@@ -1,0 +1,833 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 18:06+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:2
+msgid "Base classes"
+msgstr "Clases base"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:4
+msgid ""
+"This section documents the abstract base classes that provide shared behavior across "
+"TINTOlib methods, following a scikit-learn style layout."
+msgstr ""
+"Esta sección documenta las clases base abstractas que proporcionan el comportamiento "
+"común de los métodos de TINTOlib, con una organización al estilo de scikit-learn."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:8
+msgid "Inheritance overview"
+msgstr "Esquema de herencia"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:14
+msgid "Method"
+msgstr "Método"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:15
+msgid "Inherits from"
+msgstr "Hereda de"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:16
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:119
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:175
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:230
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:270
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:312
+msgid "Notes"
+msgstr "Notas"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:17
+msgid "TINTO"
+msgstr "TINTO"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:18
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:21
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:24
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:375
+msgid "MappingMethod"
+msgstr "MappingMethod"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:19
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:22
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:25
+msgid "Feature-to-pixel mapping + coordinates export"
+msgstr "Asignación de variables a píxeles y exportación de coordenadas"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:20
+msgid "IGTD"
+msgstr "IGTD"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:23
+msgid "REFINED"
+msgstr "REFINED"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:26
+msgid "DeepInsight"
+msgstr "DeepInsight"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:27
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:30
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:412
+msgid "ParamImageMethod"
+msgstr "ParamImageMethod"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:28
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:31
+msgid "Parametric mapping (coords → pixels) + coordinates export"
+msgstr "Asignación paramétrica (coordenadas → píxeles) y exportación de coordenadas"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:29
+msgid "Fotomics"
+msgstr "Fotomics"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:32
+msgid "BarGraph"
+msgstr "BarGraph"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:33
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:36
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:39
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:42
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:45
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:48
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:51
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:55
+msgid "AbstractImageMethod"
+msgstr "AbstractImageMethod"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:34
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:37
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:40
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:43
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:46
+msgid "Standard fit/transform utilities"
+msgstr "Utilidades estándar de ajuste y transformación"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:35
+msgid "DistanceMatrix"
+msgstr "DistanceMatrix"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:38
+msgid "Combination"
+msgstr "Combination"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:41
+msgid "SuperTML"
+msgstr "SuperTML"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:44
+msgid "FeatureWrap"
+msgstr "FeatureWrap"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:47
+msgid "BIE"
+msgstr "BIE"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:49
+msgid "Binary encoding with optional learned feature order"
+msgstr "Codificación binaria con orden de variables aprendido de forma opcional"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:50
+msgid "Clusters"
+msgstr "Clusters"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:52
+msgid "Clustering-based raster encoding"
+msgstr "Codificación en raster basada en agrupamiento"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:57
+msgid ""
+"Abstract base class that defines the common training and image-generation pipeline "
+"for all methods."
+msgstr ""
+"Clase base abstracta que define el flujo común de entrenamiento y generación de "
+"imágenes para todos los métodos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:62
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:382
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:419
+msgid "**Parameters**"
+msgstr "**Parámetros**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:64
+msgid ""
+"**problem** (str or None, required) The type of problem, defining how the images are "
+"grouped. Use ``classification``, ``unsupervised``, or ``regression``. An explicit "
+"``None`` resolves to ``\"classification\"``."
+msgstr ""
+"**problem** (str o None, obligatorio) Tipo de problema, que determina cómo se agrupan"
+" las imágenes. Use ``classification``, ``unsupervised`` o ``regression``. Un ``None``"
+" explícito se interpreta como ``\"classification\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:68
+msgid ""
+"**verbose** (bool or None, required) Whether to show execution details in the "
+"terminal. An explicit ``None`` resolves to ``False``."
+msgstr ""
+"**verbose** (bool o None, obligatorio) Indica si se muestran los detalles de "
+"ejecución en el terminal. Un ``None`` explícito se interpreta como ``False``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:71
+msgid ""
+"**transformer** : transformer or None, default=None Preprocessing transformation "
+"applied to features. Any scikit-learn compatible transformer or a custom "
+"implementation inheriting ``CustomTransformer``."
+msgstr ""
+"**transformer** : transformer o None, default=None Transformación de preprocesamiento"
+" aplicada a las variables. Puede ser cualquier transformador compatible con scikit-"
+"learn o una implementación propia que herede de ``CustomTransformer``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:75
+msgid ""
+"**format** : str, default='png' Native output format. Supported values depend on the "
+"concrete encoder. See :ref:`native-image-export`."
+msgstr ""
+"**format** : str, default='png' Formato de salida nativo. Los valores admitidos "
+"dependen del codificador concreto. Consulte :ref:`native-image-export`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:79
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:395
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:442
+msgid "**Attributes**"
+msgstr "**Atributos**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:81
+msgid "**problem** : str Resolved problem type."
+msgstr "**problem** : str Tipo de problema efectivo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:83
+msgid "**verbose** : bool Verbosity flag."
+msgstr "**verbose** : bool Indicador de salida detallada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:85
+msgid "**transformer** : transformer or None Preprocessing transformer."
+msgstr "**transformer** : transformer o None Transformador de preprocesamiento."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:87
+msgid "**format** : str Output format used by the method."
+msgstr "**format** : str Formato de salida que utiliza el método."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:92
+msgid "**Methods**"
+msgstr "**Métodos**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:330
+msgid ""
+"The following example fits classic BIE, saves and reloads the fitted state, then "
+"writes one PNG per feature row and an unsupervised problem CSV."
+msgstr ""
+"El ejemplo siguiente ajusta BIE clásico, guarda y vuelve a cargar el estado ajustado "
+"y, a continuación, escribe un PNG por fila de variables y un CSV del problema no "
+"supervisado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:347
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:404
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:452
+msgid "**Notes**"
+msgstr "**Notas**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:349
+msgid "Validates input data (numeric only, no missing values)."
+msgstr "Valida los datos de entrada (sólo numéricos y sin valores ausentes)."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:350
+msgid ""
+"The fit and export methods return ``None``. Export writes raster files and a CSV with"
+" relative paths."
+msgstr ""
+"Los métodos de ajuste y exportación devuelven ``None``. La exportación escribe "
+"archivos de raster y un CSV con rutas relativas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:356
+msgid "Fitted state and transform cohorts"
+msgstr "Estado ajustado y cohortes de transformación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:358
+msgid ""
+"For split-based evaluation, fit the common feature ``transformer``, when configured, "
+"on TRAIN through ``fit`` or ``fit_transform``. The encoder also learns any method-"
+"specific state, such as a feature-to-pixel layout, during fitting. ``transform`` "
+"reapplies that common preprocessing and reuses the fitted encoder state."
+msgstr ""
+"Para evaluar por particiones, ajuste el ``transformer`` común de las variables, si "
+"está configurado, en TRAIN mediante ``fit`` o ``fit_transform``. Durante el ajuste, "
+"el codificador también aprende el estado específico del método, como la asignación de"
+" variables a píxeles. ``transform`` vuelve a aplicar el preprocesamiento común y "
+"reutiliza el estado ajustado del codificador."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:364
+msgid ""
+"Some encoders also compute quantities from the feature rows supplied to each "
+"``transform``. :doc:`FeatureWrap <featureWrap>` refits its internal scaling, binning "
+"and one-hot encoding, :doc:`IGTD <igtd>` uses the cohort's extrema to set "
+"intensities, and :doc:`TINTO <tinto>` builds a base raster from the current cohort "
+"when ``blur=True``, ``submatrix=False`` and ``train_m=True``. These operations use "
+"features. A row's encoded image can therefore depend on which other rows are "
+"transformed alongside it. In an inductive evaluation, account for that dependence "
+"when comparing splits or assessing whether the evaluation reflects single-observation"
+" inference."
+msgstr ""
+"Algunos codificadores también calculan magnitudes a partir de las filas de variables "
+"suministradas a cada ``transform``. :doc:`FeatureWrap <featureWrap>` reajusta su "
+"escalado interno, discretización y codificación one-hot. :doc:`IGTD <igtd>` utiliza "
+"los extremos de la cohorte para fijar las intensidades. :doc:`TINTO <tinto>` "
+"construye un raster base a partir de la cohorte actual cuando ``blur=True``, "
+"``submatrix=False`` y ``train_m=True``. Estas operaciones usan las variables. La "
+"imagen codificada de una fila puede depender, por tanto, de qué otras filas se "
+"transforman con ella. En una evaluación inductiva, tenga en cuenta esa dependencia al"
+" comparar particiones o al valorar si la evaluación representa la inferencia sobre "
+"una sola observación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:377
+msgid ""
+"Abstract base class for methods that map each feature to a pixel location. Inherits "
+"from ``AbstractImageMethod``."
+msgstr ""
+"Clase base abstracta de los métodos que asignan cada variable a una posición de "
+"píxel. Hereda de ``AbstractImageMethod``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:384
+msgid ""
+"**problem** (str or None, required) An explicit ``None`` resolves to "
+"``\"classification\"``."
+msgstr ""
+"**problem** (str o None, obligatorio) Un ``None`` explícito se interpreta como "
+"``\"classification\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:386
+msgid ""
+"**verbose** (bool or None, signature default False) An explicit ``None`` also "
+"resolves to ``False``."
+msgstr ""
+"**verbose** (bool o None, valor predeterminado de la firma False) Un ``None`` "
+"explícito también se interpreta como ``False``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:388
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:425
+msgid "**transformer** : transformer or None, default=None"
+msgstr "**transformer** : transformer o None, default=None"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:389
+msgid "**zoom** : int, default=1 Multiplication factor for saving images."
+msgstr "**zoom** : int, default=1 Factor multiplicativo al guardar las imágenes."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:391
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:438
+msgid "**format** : str, default='png'"
+msgstr "**format** : str, default='png'"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:392
+msgid ""
+"**cmap** : str or None, default=None Matplotlib colormap for PNG rendering. ``None`` "
+"uses Matplotlib's configured default."
+msgstr ""
+"**cmap** : str o None, default=None Mapa de colores de Matplotlib para renderizar "
+"PNG. ``None`` usa el valor predeterminado configurado en Matplotlib."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:397
+msgid "**zoom** : int Zoom level for output images."
+msgstr "**zoom** : int Nivel de zoom de las imágenes de salida."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:399
+msgid "**cmap** : str or None Colormap used by matplotlib."
+msgstr "**cmap** : str o None Mapa de colores que utiliza Matplotlib."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:406
+msgid ""
+"Exports feature-to-pixel coordinates to ``features_positions.csv``. The "
+"implementation also has an internal ``_get_features_mapping`` helper for inspecting "
+"fitted positions, with optional column selection. Its behavior is not a stable public"
+" API."
+msgstr ""
+"Exporta las coordenadas de las variables en el raster a ``features_positions.csv``. "
+"La implementación también contiene una función auxiliar interna "
+"``_get_features_mapping`` para inspeccionar las posiciones ajustadas y, "
+"opcionalmente, seleccionar columnas. Su comportamiento no forma parte de una API "
+"pública estable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:414
+msgid ""
+"Abstract base class for parametric mapping methods that first extract feature "
+"coordinates and then assign them to pixels. Inherits from ``MappingMethod``."
+msgstr ""
+"Clase base abstracta de los métodos de asignación paramétrica que primero extraen las"
+" coordenadas de las variables y luego las asignan a píxeles. Hereda de "
+"``MappingMethod``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:421
+msgid "**dim** (int, required) Image dimension (square)."
+msgstr "**dim** (int, obligatorio) Dimensión de la imagen cuadrada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:423
+msgid ""
+"**problem** (str or None, signature default None) ``None`` resolves to "
+"``\"classification\"``."
+msgstr ""
+"**problem** (str o None, valor predeterminado de la firma None) ``None`` se "
+"interpreta como ``\"classification\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:426
+msgid "**verbose** (bool or None, signature default None) ``None`` resolves to ``False``."
+msgstr ""
+"**verbose** (bool o None, valor predeterminado de la firma None) ``None`` se "
+"interpreta como ``False``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:428
+msgid ""
+"**assignment_method** : str, default='bin' Technique to map features to pixels. "
+"Accepted names are ``bin``, ``bin_digitize``, ``quantile_transform`` and "
+"``pixel_centroids_assigner``."
+msgstr ""
+"**assignment_method** : str, default='bin' Técnica para asignar variables a píxeles. "
+"Los nombres admitidos son ``bin``, ``bin_digitize``, ``quantile_transform`` y "
+"``pixel_centroids_assigner``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:431
+msgid ""
+"**relocate** : bool, default=False Relocate features so each pixel represents a "
+"single feature."
+msgstr ""
+"**relocate** : bool, default=False Reubica las variables para que cada píxel "
+"represente una sola."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:433
+msgid ""
+"**algorithm_opt** : str, default='lsa' Optimization algorithm for assignment (``lsa``"
+" or ``greedy``)."
+msgstr ""
+"**algorithm_opt** : str, default='lsa' Algoritmo de optimización para la asignación "
+"(``lsa`` o ``greedy``)."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:435
+msgid ""
+"**group_method** : str, default='avg' Strategy to compute pixel values when multiple "
+"features map to one pixel."
+msgstr ""
+"**group_method** : str, default='avg' Estrategia para calcular los valores de los "
+"píxeles cuando varias variables se asignan al mismo píxel."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:437
+msgid "**zoom** : int, default=1"
+msgstr "**zoom** : int, default=1"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:439
+msgid "**cmap** : str, default='gray'"
+msgstr "**cmap** : str, default='gray'"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:440
+msgid "**random_seed** : int, default=1"
+msgstr "**random_seed** : int, default=1"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:444
+msgid "**_image_dim** : int Image dimension."
+msgstr "**_image_dim** : int Dimensión de la imagen."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:446
+msgid "**_assignment_method** : str"
+msgstr "**_assignment_method** : str"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:447
+msgid "**_relocate** : bool"
+msgstr "**_relocate** : bool"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:448
+msgid "**_algorithm_opt** : str"
+msgstr "**_algorithm_opt** : str"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:449
+msgid "**_group_method** : str"
+msgstr "**_group_method** : str"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:450
+msgid "**_random_seed** : int"
+msgstr "**_random_seed** : int"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:454
+msgid ""
+"Provides average or relevance-weighted pixel aggregation with ``avg`` and ``rev``, "
+"respectively."
+msgstr ""
+"Proporciona agregación de píxeles por media o ponderada por relevancia con ``avg`` y "
+"``rev``, respectivamente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:89
+msgid ""
+"**_fitted** : bool Internal fitted-state flag. Indicates whether ``fit`` has been "
+"called."
+msgstr ""
+"**_fitted** : bool Indicador interno del estado de ajuste. Indica si se ha llamado a "
+"``fit``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:96
+msgid "Fit feature preprocessing and any encoder state."
+msgstr "Ajusta el preprocesamiento de las variables y el estado del codificador, si procede."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:99
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:139
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:197
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:251
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:289
+msgid "Parameters"
+msgstr "Parámetros"
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:102
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:142
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:200
+msgid "``data``"
+msgstr "``data``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:103
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:143
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:201
+msgid "Numeric pandas DataFrame or CSV path string. **Required**."
+msgstr "DataFrame numérico de pandas o ruta CSV en forma de cadena. **Obligatorio**."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:105
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:145
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:203
+msgid ""
+"For classification or regression use the final column for the numeric target. "
+"Unsupervised data contains only features. Preserve the feature columns and their "
+"order across splits."
+msgstr ""
+"Para clasificación o regresión, reserve la última columna para el objetivo numérico. "
+"Los datos no supervisados contienen sólo variables. Conserve las columnas de "
+"variables y su orden entre particiones."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:110
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:156
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:214
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:261
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:299
+msgid "Returns"
+msgstr "Retornos"
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:111
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:157
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:215
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:262
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:300
+msgid "``None``."
+msgstr "``None``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:114
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:160
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:218
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:265
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:303
+msgid "Raises"
+msgstr "Excepciones"
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:115
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:164
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:219
+msgid "``TypeError``"
+msgstr "``TypeError``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:116
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:165
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:220
+msgid "Unsupported data input type, nonnumeric columns or missing values."
+msgstr "Tipo de entrada no admitido, columnas no numéricas o valores ausentes."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:120
+msgid ""
+"Use TRAIN only. A configured transformer fits on features. No synthetic image files "
+"are written. A failed refit leaves the encoder unfitted. Encoders and transformers "
+"may reject additional inputs."
+msgstr ""
+"Use sólo TRAIN. El transformador configurado se ajusta sobre las variables. No se "
+"escriben archivos de imágenes sintéticas. Si el reajuste falla, el codificador queda "
+"sin ajustar. Los codificadores y transformadores pueden rechazar otras entradas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:125
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:183
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:238
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:276
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:319
+msgid "Examples"
+msgstr "Ejemplos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:126
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:184
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:277
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:320
+msgid "See :ref:`the shared BIE lifecycle example <base-encoder-lifecycle-example>`."
+msgstr ""
+"Consulte :ref:`el ejemplo del ciclo de vida compartido con BIE <base-encoder-"
+"lifecycle-example>`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:130
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:188
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:242
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:281
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:324
+msgid "See also"
+msgstr "Véase también"
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:131
+msgid ""
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform`, :ref:`fitted-"
+"state-and-transform-cohorts`."
+msgstr ""
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform`, :ref:`fitted-"
+"state-and-transform-cohorts`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:136
+msgid "Export encoded rasters using fitted state."
+msgstr "Exporta rásteres codificados con el estado ajustado."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:149
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:207
+msgid "``folder``"
+msgstr "``folder``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:150
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:208
+msgid "Output directory path. **Required**."
+msgstr "Ruta del directorio de salida. **Obligatorio**."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:152
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:210
+msgid ""
+"Use a separate directory for each split. Dual export requires a new or empty regular "
+"directory."
+msgstr ""
+"Use un directorio distinto para cada partición. La exportación doble requiere un "
+"directorio ordinario nuevo o vacío."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:161
+msgid "``RuntimeError``"
+msgstr "``RuntimeError``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:162
+msgid "The encoder is unfitted."
+msgstr "El codificador está sin ajustar."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:167
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:222
+msgid "``ValueError``"
+msgstr "``ValueError``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:168
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:223
+msgid ""
+"Unsupported native format or a dual destination that is not a regular directory or is"
+" a symlink."
+msgstr ""
+"Formato nativo no admitido o destino de exportación doble que no es un directorio "
+"ordinario o es un enlace simbólico."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:171
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:226
+msgid "``FileExistsError``"
+msgstr "``FileExistsError``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:172
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:227
+msgid "Dual destination is a nonempty directory."
+msgstr "El destino de la exportación doble es un directorio no vacío."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:176
+msgid ""
+"Writes rasters and the problem CSV. Dual export also writes a manifest and uses best-"
+"effort filesystem rollback. Some methods write a feature-position CSV. See :ref"
+":`native-image-export` for paths and :ref:`fitted-state-and-transform-cohorts` for "
+"transform-cohort dependencies."
+msgstr ""
+"Escribe los rásteres y el CSV del problema. La exportación doble también escribe un "
+"manifiesto e intenta revertir las escrituras si hay un fallo. Algunos métodos "
+"escriben un CSV de posiciones de variables. Consulte :ref:`native-image-export` para "
+"las rutas y :ref:`fitted-state-and-transform-cohorts` para las dependencias de la "
+"cohorte de transformación."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:189
+msgid ""
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit`, :ref:`native-image-"
+"export`."
+msgstr ""
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit`, :ref:`native-image-"
+"export`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:194
+msgid "Fit on ``data`` and export to ``folder`` in one call."
+msgstr "Ajusta con ``data`` y exporta a ``folder`` en una sola llamada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:231
+msgid ""
+"Use TRAIN only. The method clears the fitted flag before preparing the destination, "
+"then learns the configuration and exports. For dual export, the destination is "
+"checked before fitting. The files and rollback behavior are the same as for "
+"``transform``. Fitting and export errors propagate."
+msgstr ""
+"Use sólo TRAIN. El método borra el indicador de ajuste antes de preparar el destino. "
+"Después aprende la configuración y exporta. En la exportación doble, comprueba el "
+"destino antes del ajuste. Los archivos y la reversión de escrituras siguen el mismo "
+"comportamiento que ``transform``. Los errores de ajuste y exportación se propagan."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:239
+msgid "See :ref:`native-image-export` for the Clusters fit-and-export example."
+msgstr ""
+"Consulte :ref:`native-image-export` para ver el ejemplo de ajuste y exportación de "
+"Clusters."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:243
+msgid ""
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit`, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform`."
+msgstr ""
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit`, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:248
+msgid "Write hyperparameters and available fitted state to a pickle."
+msgstr "Escribe los hiperparámetros y el estado ajustado disponible en un pickle."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:254
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:292
+msgid "``filename``"
+msgstr "``filename``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:255
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:293
+msgid "File path accepted by Python ``open``. **Default** ``\"objs.pkl\"``."
+msgstr ""
+"Ruta de archivo admitida por ``open`` de Python. **Valor predeterminado** "
+"``\"objs.pkl\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:257
+msgid "Specify the file to write. An existing file at this path is overwritten."
+msgstr ""
+"Indique el archivo que se va a escribir. Si ya existe un archivo en esa ruta, se "
+"sobrescribe."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:266
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:304
+msgid "``OSError``"
+msgstr "``OSError``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:267
+msgid "The path cannot be opened or written."
+msgstr "La ruta no se puede abrir para escritura o no se puede escribir en ella."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:271
+msgid ""
+"Saving before fitting stores the configuration without a fitted encoder. Transient "
+"export destinations and progress state are excluded. The call writes the pickle and "
+"does not export rasters."
+msgstr ""
+"Si se guarda antes del ajuste, se almacena la configuración sin un codificador "
+"ajustado. Se excluyen los destinos de exportación transitorios y el estado del "
+"progreso. La llamada escribe el pickle y no exporta rásteres."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:282
+msgid ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+msgstr ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:286
+msgid "Restore serialized attributes from a trusted pickle."
+msgstr "Restaura los atributos serializados desde un pickle de confianza."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:295
+msgid "Specify a trusted pickle containing the saved state of a compatible encoder."
+msgstr ""
+"Indique un pickle de confianza que contenga el estado guardado de un codificador "
+"compatible."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:305
+msgid "The path cannot be opened or read."
+msgstr "La ruta no se puede abrir para lectura o no se puede leer."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:307
+msgid "``pickle.UnpicklingError``"
+msgstr "``pickle.UnpicklingError``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:308
+msgid ""
+"Pickle decoding fails with an unpickling error. Other deserialization errors can also"
+" propagate."
+msgstr ""
+"La decodificación del pickle falla con un error de deserialización de pickle. También"
+" se pueden propagar otros errores de deserialización."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:313
+msgid ""
+"Load pickles only from trusted sources. The call updates instance attributes and "
+"writes no files. Fit before transforming if the restored state is unfitted. Clusters "
+"overrides this method to validate its saved fitted state."
+msgstr ""
+"Cargue únicamente archivos pickle de confianza. La llamada actualiza los atributos de"
+" la instancia y no escribe archivos. Ajuste antes de transformar si el estado "
+"restaurado está sin ajustar. Clusters sobrescribe este método para validar su estado "
+"ajustado guardado."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:325
+msgid ""
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters`, "
+":py:meth:`~TINTOlib.clusters.Clusters.loadHyperparameters`."
+msgstr ""
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters`, "
+":py:meth:`~TINTOlib.clusters.Clusters.loadHyperparameters`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:401
+msgid ""
+"**_features_mapping** : pandas.DataFrame or None Internal feature-to-pixel mapping "
+"table."
+msgstr ""
+"**_features_mapping** : pandas.DataFrame o None Tabla interna de asignación de "
+"variables a píxeles."
+

@@ -1,0 +1,184 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:97
+msgid "BIE / cBIE"
+msgstr "BIE / cBIE"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:2
+msgid "Learned Feature Layouts"
+msgstr "Disposiciones aprendidas de variables"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:4
+msgid ""
+"These synthetic image encoders learn a spatial arrangement or order of features from "
+"fitting data. A two-dimensional mapping can place related features near one another. "
+"Supervised cBIE learns a one-dimensional ordering and encodes each feature as a row "
+"of floating-point bits."
+msgstr ""
+"Estos codificadores de imágenes sintéticas aprenden una disposición espacial o un "
+"orden de las variables a partir de los datos de ajuste. Una asignación bidimensional "
+"puede situar variables relacionadas cerca unas de otras. cBIE supervisado aprende un "
+"orden unidimensional y codifica cada variable como una fila de bits en coma flotante."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:12
+msgid "Encoder"
+msgstr "Codificador"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:13
+msgid "Layout mechanism"
+msgstr "Mecanismo de disposición"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:14
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:50
+msgid ":doc:`TINTO <tinto>`"
+msgstr ":doc:`TINTO <tinto>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:15
+msgid "Feature embedding with optional spatial blurring."
+msgstr "Incrustación de variables con desenfoque espacial opcional."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:16
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:59
+msgid ":doc:`IGTD <igtd>`"
+msgstr ":doc:`IGTD <igtd>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:17
+msgid "Layout optimized to align feature and raster distance rankings."
+msgstr ""
+"Disposición optimizada para alinear los órdenes de las distancias entre variables y "
+"entre posiciones del raster."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:18
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:68
+msgid ":doc:`REFINED <refined>`"
+msgstr ":doc:`REFINED <refined>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:19
+msgid "Multidimensional scaling and hill climbing for pixel assignment."
+msgstr "Escalamiento multidimensional y búsqueda por ascenso para asignar píxeles."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:20
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:77
+msgid ":doc:`DeepInsight <deepInsight>`"
+msgstr ":doc:`DeepInsight <deepInsight>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:21
+msgid "Dimensionality reduction and parametric pixel assignment."
+msgstr "Reducción de dimensionalidad y asignación paramétrica de píxeles."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:22
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:86
+msgid ":doc:`Fotomics <fotomics>`"
+msgstr ":doc:`Fotomics <fotomics>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:23
+msgid "Fourier-derived feature coordinates and parametric pixel assignment."
+msgstr "Coordenadas de las variables derivadas de Fourier y asignación paramétrica de píxeles."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:24
+msgid ":doc:`BIE / cBIE <bie>`"
+msgstr ":doc:`BIE / cBIE <bie>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:25
+msgid ""
+"Supervised cBIE orders features by absolute Pearson correlations. Classic and "
+"unsupervised BIE preserve the input feature order."
+msgstr ""
+"cBIE supervisado ordena las variables por el valor absoluto de sus correlaciones de "
+"Pearson. Tanto BIE clásico como BIE no supervisado conservan el orden de entrada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:28
+msgid ""
+"Fit on training observations. Pixel collisions or aggregation can affect the encoded "
+"values, depending on the mapping and settings. Some raster operations also depend on "
+"the cohort supplied to transform, as described in :ref:`fitted-state-and-transform-"
+"cohorts`."
+msgstr ""
+"Ajuste el codificador con las observaciones de entrenamiento. Las colisiones entre "
+"píxeles o la agregación pueden afectar a los valores codificados según la asignación "
+"y la configuración. Algunas operaciones sobre el raster también dependen de la "
+"cohorte suministrada para la transformación, como se describe en :ref:`fitted-state-"
+"and-transform-cohorts`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:36
+msgid "Synthetic image examples"
+msgstr "Ejemplos de imágenes sintéticas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:38
+msgid ""
+"These illustrations come from the project gallery. Their raster values and "
+"presentation settings may differ from the tutorial examples."
+msgstr ""
+"Estas ilustraciones proceden de la galería del proyecto. Sus valores de raster y su "
+"configuración de presentación pueden diferir de los ejemplos del tutorial."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:45
+msgid "Synthetic image generated using the TINTO method with maximum blurring."
+msgstr "Imagen sintética generada con TINTO y el máximo desenfoque."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:54
+msgid "Synthetic image produced by the IGTD method."
+msgstr "Imagen sintética producida con IGTD."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:63
+msgid ""
+"Example of a synthetic image from the REFINED method, highlighting optimized feature "
+"placement."
+msgstr ""
+"Ejemplo de imagen sintética de REFINED que muestra la colocación optimizada de "
+"variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:72
+msgid ""
+"Image created by the DeepInsight method, visualizing data transformed using "
+"dimensionality reduction and convex hull framing."
+msgstr ""
+"Imagen de DeepInsight que visualiza la transformación mediante reducción de "
+"dimensionalidad y encuadre por envolvente convexa."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:81
+msgid ""
+"Image created by the Fotomics method, visualizing data transformed using the Fourier "
+"Transform."
+msgstr ""
+"Imagen de Fotomics que visualiza los datos transformados mediante la transformada de "
+"Fourier."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:90
+msgid ""
+"BIE method image, depicting binary encoded floating-point representations as black "
+"and white pixels."
+msgstr ""
+"Imagen de BIE que representa los bits de los números en coma flotante como píxeles "
+"blancos y negros."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:95
+msgid ":doc:`BIE <bie>`"
+msgstr ":doc:`BIE <bie>`"
+

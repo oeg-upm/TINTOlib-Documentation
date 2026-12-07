@@ -1,7 +1,453 @@
-.wy-grid-for-nav {
-    max-width: 100%;
+/* Furo's color variables live on body in light, dark and automatic mode. */
+body {
+    --tinto-border: var(--color-card-border, var(--color-foreground-border, currentColor));
+    --tinto-surface: var(--color-background-secondary, transparent);
 }
 
-.wy-nav-content {
+:where(a, button, input, summary):focus-visible {
+    outline: 2px solid var(--color-brand-content);
+    outline-offset: 3px;
+}
+
+article {
+    --tinto-table-font-size: 0.6667rem;
+    --tinto-code-font-size: 0.625rem;
+    font-family: var(--font-stack--headings);
+    font-size: 0.9167rem;
+    line-height: 1.58;
+}
+
+article h1 {
+    font-size: 1.9rem;
+    line-height: 1.15;
+}
+
+article h2 {
+    font-size: 1.43rem;
+    line-height: 1.25;
+}
+
+article h3 {
+    font-size: 1.16rem;
+    line-height: 1.3;
+}
+
+article figcaption {
+    font-size: 0.92em;
+}
+
+article :is(code, pre, .sig) {
+    font-family: var(--font-stack--monospace);
+}
+
+article :is(code, .sig-inline) {
+    font-size: 0.95em;
+}
+
+article :is(pre, .sig:not(.sig-inline)) {
+    font-size: var(--tinto-code-font-size);
+}
+
+article :is(pre, .sig:not(.sig-inline)) :is(code, .sig-inline) {
+    font-size: inherit;
+}
+
+#from-tabular-data-to-synthetic-images > h1,
+#from-tabular-data-to-synthetic-images > .tinto-intro {
+    text-align: center;
+}
+
+.tinto-intro {
+    max-width: 39rem;
+    margin: 0.5rem auto 0.8rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+img.tinto-hero-logo {
+    display: block;
+    width: 10.25rem;
+    max-width: 60%;
+    height: auto;
+    margin: 0.45rem auto;
+}
+
+.sidebar-brand-text {
+    display: block;
+    text-align: center;
+    font-weight: 700;
+}
+
+.sidebar-logo-container {
+    text-align: center;
+}
+
+.sidebar-logo-container .sidebar-logo {
+    width: 7.75rem;
+    max-width: 80%;
+    height: auto;
+    margin-inline: auto;
+}
+
+img.tinto-flow,
+.tinto-flow img {
+    display: block;
     max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+}
+
+.tinto-grid,
+.institution-grid {
+    display: grid;
+    gap: 0.875rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(11rem, 30%)), 1fr));
+    margin-block: 0.875rem;
+}
+
+article .tinto-grid > .tinto-card,
+article .institution-grid > .institution {
+    min-width: 0;
+    padding: 1.0625rem 1.125rem;
+    border: 1.5px solid var(--tinto-border);
+    border-radius: 0.45rem;
+    background: var(--tinto-surface);
+}
+
+.tinto-card > :first-child {
+    margin-top: 0;
+    font-weight: 700;
+}
+
+.tinto-card > :last-child,
+.institution > :last-child {
+    margin-bottom: 0;
+}
+
+.tinto-card > p + p {
+    margin-top: 0.35rem;
+    line-height: 1.45;
+}
+
+.institution figure {
+    margin: 0;
+    text-align: center;
+}
+
+.institution img {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    height: 5rem;
+    object-fit: contain;
+    padding: 0.4rem;
+    border-radius: 0.25rem;
+    background: #fff;
+}
+
+.institution figcaption {
+    margin-top: 0.45rem;
+    overflow-wrap: anywhere;
+}
+
+img.encoder-illustration,
+.encoder-illustration img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 21rem);
+    max-height: 15rem;
+    object-fit: contain;
+    margin-inline: auto;
+    padding: 0.2rem;
+    box-sizing: border-box;
+    background: #fff;
+    border-radius: 0.25rem;
+}
+
+:is(#bie, #clusters) img.encoder-illustration {
+    max-width: min(100%, 28rem);
+}
+
+.tinto-grid img.encoder-illustration {
+    width: 100%;
+    height: 8rem;
+    max-height: 8rem;
+}
+
+.tinto-grid figure {
+    margin: 0;
+}
+
+img.architecture-illustration,
+.architecture-illustration img {
+    display: block;
+    max-width: min(100%, 45rem);
+    height: auto;
+    margin-inline: auto;
+    box-sizing: border-box;
+    padding: 0.2rem;
+    background: #fff;
+    border-radius: 0.25rem;
+}
+
+/* Preserve Furo's prose width and keep wide data inside local scrollers. */
+article .table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+article .table-wrapper table {
+    font-size: var(--tinto-table-font-size);
+    line-height: 1.45;
+}
+
+article .table-wrapper :is(th, td) {
+    border: 1px solid var(--color-table-border, var(--tinto-border));
+    padding: 0.3rem 0.425rem;
+    word-break: normal;
+}
+
+article .table-wrapper :is(th, td) > p {
+    margin-inline: 0;
+}
+
+article .table-wrapper :is(th, td) > p:only-child {
+    margin-block: 0;
+}
+
+article .table-wrapper th {
+    background: var(--color-table-header-background, var(--tinto-surface));
+    overflow-wrap: normal;
+}
+
+article .table-wrapper td {
+    overflow-wrap: break-word;
+}
+
+article table.wide-reference {
+    width: 100%;
+    min-width: 36rem;
+    --tinto-param-column: 20%;
+    --tinto-type-column: 26%;
+    --tinto-default-column: 19%;
+    --tinto-description-column: 35%;
+}
+
+article #clusters table.wide-reference {
+    min-width: 43rem;
+    --tinto-param-column: 18%;
+    --tinto-type-column: 23%;
+    --tinto-description-column: 25%;
+    --tinto-strategy-column: 15%;
+}
+
+article table.wide-reference > thead > tr > th:nth-child(1) {
+    width: var(--tinto-param-column);
+}
+
+article table.wide-reference > thead > tr > th:nth-child(2) {
+    width: var(--tinto-type-column);
+}
+
+article table.wide-reference > thead > tr > th:nth-child(3) {
+    width: var(--tinto-default-column);
+}
+
+article table.wide-reference > thead > tr > th:nth-child(4) {
+    width: var(--tinto-description-column);
+}
+
+article #clusters table.wide-reference > thead > tr > th:nth-child(5) {
+    width: var(--tinto-strategy-column);
+}
+
+article .table-wrapper :is(th, td) :is(code, .sig-inline) {
+    font-size: inherit;
+    white-space: normal;
+    overflow-wrap: normal;
+}
+
+article .api-parameters dl > dt {
+    font-weight: 600;
+}
+
+article .api-parameters dl > dd {
+    margin: 0.2rem 0 0.75rem;
+    margin-inline-start: 1rem;
+}
+
+article .api-parameters dl > dd > p:first-child {
+    margin-block: 0 0.2rem;
+}
+
+@media (max-width: 48rem) {
+    article {
+        --tinto-table-font-size: 0.75rem;
+        --tinto-code-font-size: 0.75rem;
+    }
+}
+
+article pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+article .sd-tab-set {
+    border: 1px solid var(--tinto-border);
+    border-radius: 0.4rem;
+    background: var(--tinto-surface);
+}
+
+article .sd-tab-set > label {
+    font-family: var(--font-stack);
+    font-size: 0.875rem;
+}
+
+article .sd-tab-set > input:focus-visible + label {
+    outline: 2px solid var(--color-brand-content);
+    outline-offset: -2px;
+}
+
+article .sd-tab-set .sd-tab-content {
+    min-width: 0;
+    padding: 0.5rem 0.75rem 0.7rem;
+}
+
+@media (max-width: 30rem) {
+    #from-tabular-data-to-synthetic-images > h1 {
+        font-size: 1.8rem;
+    }
+}
+
+img.clusters-family-illustration {
+    display: block;
+    margin-inline: auto;
+    max-width: min(100%, 36rem);
+    height: auto;
+}
+
+.tinto-visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 25rem) {
+    article .tinto-grid > .tinto-card,
+    article .institution-grid > .institution {
+        padding: 1rem;
+    }
+}
+
+/* Hanging indent for APA entries. Allow long DOIs to wrap within the column. */
+article .apa-references > p {
+    margin: 0 0 0.8em;
+    padding-inline-start: 1.75em;
+    text-indent: -1.75em;
+    overflow-wrap: anywhere;
+}
+
+.tinto-language-selector {
+    position: relative;
+    align-self: flex-start;
+    flex: none;
+    color: var(--color-foreground-primary);
+}
+
+.tinto-language-selector[open] {
+    z-index: 4;
+}
+
+.tinto-language-selector summary {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-block-size: 1.5rem;
+    padding-inline: 0.25rem;
+    list-style: none;
+    border-radius: 0.25rem;
+    cursor: pointer;
+}
+
+.tinto-language-selector summary::-webkit-details-marker {
+    display: none;
+}
+
+.tinto-language-selector img {
+    display: block;
+    inline-size: 1.25rem;
+    block-size: auto;
+}
+
+.tinto-language-selector summary svg {
+    inline-size: 0.65rem;
+    block-size: 0.65rem;
+}
+
+.tinto-language-selector[open] summary svg {
+    transform: rotate(180deg);
+}
+
+.tinto-language-options {
+    position: absolute;
+    inset-block-start: calc(100% + 0.25rem);
+    inset-inline-end: 0;
+    min-inline-size: max-content;
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem;
+    border: 1px solid var(--tinto-border);
+    border-radius: 0.35rem;
+    background: var(--color-background-primary);
+    box-shadow: 0 0.2rem 0.5rem rgb(0 0 0 / 18%);
+    font-size: 0.875rem;
+}
+
+.tinto-language-options a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.55rem;
+    border-radius: 0.2rem;
+    color: inherit;
+}
+
+.tinto-language-options a:is(:hover, :focus-visible) {
+    background: var(--color-background-hover, var(--tinto-surface));
+}
+
+.tinto-language-options [aria-current="page"] {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Use the mobile header at the same breakpoint as Furo 2025.12.19. */
+@media (max-width: 63em) {
+    .content-icon-container .tinto-language-selector {
+        display: none;
+    }
+
+    .header-right .tinto-language-selector {
+        align-self: center;
+    }
+
+    .header-right .tinto-language-selector summary {
+        min-block-size: 2.75rem;
+        padding-inline: 0.4rem;
+    }
 }

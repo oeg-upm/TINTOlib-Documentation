@@ -1,0 +1,153 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:2
+msgid "Resources"
+msgstr "Recursos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:5
+msgid "Benchmarks"
+msgstr "Estudios comparativos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:7
+msgid "`TINTOlib benchmark website <https://oeg-upm.github.io/TINTOlib/>`_"
+msgstr "`Sitio del estudio comparativo de TINTOlib <https://oeg-upm.github.io/TINTOlib/>`_"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:8
+msgid "`TINTOlib benchmark repository <https://github.com/manwestc/TINTOlib-benchmark>`_"
+msgstr ""
+"`Repositorio del estudio comparativo de TINTOlib <https://github.com/manwestc"
+"/TINTOlib-benchmark>`_"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:13
+msgid "Tutorials and Courses"
+msgstr "Tutoriales y cursos"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:15
+msgid "`TINTOlib Crash Course <https://github.com/oeg-upm/TINTOlib-Crash_Course>`_"
+msgstr "`TINTOlib Crash Course <https://github.com/oeg-upm/TINTOlib-Crash_Course>`_"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:16
+#, python-format
+msgid ""
+"`Video tutorial course in English and Spanish <https://github.com/oeg-upm/TINTOlib-"
+"Crash_Course/blob/main/5_TINTOlib%20Videotutorial%20course/README.md>`_"
+msgstr ""
+"`Curso con videotutoriales en inglés y español <https://github.com/oeg-upm/TINTOlib-"
+"Crash_Course/blob/main/5_TINTOlib%20Videotutorial%20course/README.md>`_"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:17
+msgid ""
+"`TINTOlib course on Udemy (Spanish) <https://www.udemy.com/course/tintolib-deep-"
+"learning-tabutar-data-con-imagenes-sinteticas/?referralCode=16B7C59C2E3B0BD249D0>`_"
+msgstr ""
+"`Curso de TINTOlib en Udemy (español) <https://www.udemy.com/course/tintolib-deep-"
+"learning-tabutar-data-con-imagenes-sinteticas/?referralCode=16B7C59C2E3B0BD249D0>`_"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:18
+msgid ""
+"Regression notebooks in Colab: `CNN <https://colab.research.google.com/github/oeg-upm"
+"/TINTOlib-Crash_Course/blob/main/Notebooks/Challenge/Regression_CNN.ipynb>`_, `CNN + "
+"MLP <https://colab.research.google.com/github/oeg-upm/TINTOlib-"
+"Crash_Course/blob/main/Notebooks/Challenge/Regression_CNN%2BMLP.ipynb>`_, `ViT "
+"<https://colab.research.google.com/github/oeg-upm/TINTOlib-"
+"Crash_Course/blob/main/Notebooks/Challenge/Regression_ViT.ipynb>`_, and `ViT + MLP "
+"<https://colab.research.google.com/github/oeg-upm/TINTOlib-"
+"Crash_Course/blob/main/Notebooks/Challenge/Regression_ViT%2BMLP.ipynb>`_."
+msgstr ""
+"Cuadernos de regresión en Colab: `CNN <https://colab.research.google.com/github/oeg-"
+"upm/TINTOlib-Crash_Course/blob/main/Notebooks/Challenge/Regression_CNN.ipynb>`_, `CNN"
+" + MLP <https://colab.research.google.com/github/oeg-upm/TINTOlib-"
+"Crash_Course/blob/main/Notebooks/Challenge/Regression_CNN%2BMLP.ipynb>`_, `ViT "
+"<https://colab.research.google.com/github/oeg-upm/TINTOlib-"
+"Crash_Course/blob/main/Notebooks/Challenge/Regression_ViT.ipynb>`_ y `ViT + MLP "
+"<https://colab.research.google.com/github/oeg-upm/TINTOlib-"
+"Crash_Course/blob/main/Notebooks/Challenge/Regression_ViT%2BMLP.ipynb>`_."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:23
+msgid ""
+"`PyTorch and TensorFlow notebooks in the documentation repository <https://github.com"
+"/oeg-upm/TINTOlib-Documentation/tree/main/Notebooks>`_"
+msgstr ""
+"`Cuadernos de PyTorch y TensorFlow en el repositorio de documentación "
+"<https://github.com/oeg-upm/TINTOlib-Documentation/tree/main/Notebooks>`_"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:26
+msgid "GitHub Repositories"
+msgstr "Repositorios de GitHub"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:28
+msgid "`TINTOlib source code <https://github.com/oeg-upm/TINTOlib>`_"
+msgstr "`Código fuente de TINTOlib <https://github.com/oeg-upm/TINTOlib>`_"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:29
+msgid "`TINTOlib documentation <https://github.com/oeg-upm/TINTOlib-Documentation>`_"
+msgstr "`Documentación de TINTOlib <https://github.com/oeg-upm/TINTOlib-Documentation>`_"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:30
+msgid "`TINTO <https://github.com/oeg-upm/TINTO>`_"
+msgstr "`TINTO <https://github.com/oeg-upm/TINTO>`_"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:31
+msgid "`PermGrad <https://github.com/manwestc/PermGrad>`_"
+msgstr "`PermGrad <https://github.com/manwestc/PermGrad>`_"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:33
+msgid ""
+"The `PyPI package page <https://pypi.org/project/TINTOlib/>`_ lists available "
+"releases."
+msgstr ""
+"`La página del paquete en PyPI <https://pypi.org/project/TINTOlib/>`_ enumera las "
+"versiones disponibles."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:37
+msgid "Participating Institutions"
+msgstr "Instituciones participantes"
+
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/institutions.inc:5
+msgid "Universidad de Castilla-La Mancha logo"
+msgstr "Logotipo de la Universidad de Castilla-La Mancha"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/institutions.inc:9
+msgid "`Universidad de Castilla-La Mancha (UCLM) <https://www.uclm.es/>`_"
+msgstr "`Universidad de Castilla-La Mancha (UCLM) <https://www.uclm.es/>`_"
+
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/institutions.inc:13
+msgid "Universidad Nacional de Educación a Distancia logo"
+msgstr "Logotipo de la Universidad Nacional de Educación a Distancia"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/institutions.inc:17
+msgid "`Universidad Nacional de Educación a Distancia (UNED) <https://www.uned.es/>`_"
+msgstr "`Universidad Nacional de Educación a Distancia (UNED) <https://www.uned.es/>`_"
+
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/institutions.inc:21
+msgid "Universidad Politécnica de Madrid logo"
+msgstr "Logotipo de la Universidad Politécnica de Madrid"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/institutions.inc:25
+msgid "`Universidad Politécnica de Madrid (UPM) <https://www.upm.es/>`_"
+msgstr "`Universidad Politécnica de Madrid (UPM) <https://www.upm.es/>`_"
+

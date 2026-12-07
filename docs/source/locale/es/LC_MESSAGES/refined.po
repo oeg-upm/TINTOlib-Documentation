@@ -1,0 +1,506 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:2
+msgid "REFINED"
+msgstr "REFINED"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:5
+msgid "Overview"
+msgstr "Introducción"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:7
+msgid ""
+"REFINED encodes tabular observations as synthetic images using a learned feature "
+"layout. It initializes feature coordinates with multidimensional scaling (MDS), "
+"assigns features to pixel positions, and refines the assignment by hill climbing to "
+"better approximate the pairwise Euclidean distances between features in the fitting "
+"data."
+msgstr ""
+"REFINED codifica observaciones tabulares como imágenes sintéticas mediante una "
+"disposición aprendida de variables. Inicializa las coordenadas de las variables con "
+"escalamiento multidimensional (MDS), las asigna a posiciones de píxel y refina la "
+"asignación mediante búsqueda por ascenso para aproximar mejor las distancias "
+"euclídeas por pares entre variables en los datos de ajuste."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:14
+msgid "Input requirements"
+msgstr "Requisitos de entrada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:16
+msgid ""
+"Use a numeric pandas DataFrame or string CSV path with matching feature names and "
+"order. The target is last for classification and regression. Supply only features for"
+" unsupervised encoding. Install a compatible MPI launcher and ``mpi4py`` before "
+"fitting. Use enough varying TRAIN observations to estimate relationships between "
+"features."
+msgstr ""
+"Use un DataFrame numérico de pandas o una ruta CSV en forma de cadena, con los mismos"
+" nombres y el mismo orden de variables. El objetivo va al final para clasificación y "
+"regresión. Para codificación no supervisada, proporcione sólo variables. Instale un "
+"lanzador MPI compatible y ``mpi4py`` antes de ajustar. Use suficientes observaciones "
+"variadas de TRAIN para estimar las relaciones entre variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:19
+msgid "Synthetic image examples"
+msgstr "Ejemplos de imágenes sintéticas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:21
+msgid ""
+"Example of a synthetic image from the REFINED method, highlighting optimized feature "
+"placement."
+msgstr ""
+"Ejemplo de imagen sintética de REFINED que muestra la colocación optimizada de "
+"variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:27
+msgid "Existing REFINED illustration of an optimized pixel assignment."
+msgstr "Ilustración existente de REFINED con una asignación optimizada de píxeles."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:30
+msgid "Import REFINED"
+msgstr "Importación de REFINED"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:37
+msgid "Inherited base functionality"
+msgstr "Funcionalidad heredada de la clase base"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:39
+msgid ""
+"See :doc:`baseclasses` for fitted state and :ref:`native-image-export` for the "
+"feature-position CSV."
+msgstr ""
+"Consulte :doc:`baseclasses` para el estado ajustado y :ref:`native-image-export` para"
+" el CSV de posiciones de variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:42
+msgid "⚠️ Parallel Computation (mpi4py)"
+msgstr "⚠️ Cómputo paralelo (mpi4py)"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:44
+msgid ""
+"Fit uses the platform MPI launcher described in :ref:`refined-and-the-system-mpi-"
+"runtime`. A fitted transform uses the stored mapping."
+msgstr ""
+"El ajuste usa el lanzador MPI de la plataforma descrito en :ref:`refined-and-the-"
+"system-mpi-runtime`. La transformación posterior al ajuste usa la asignación "
+"almacenada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:47
+msgid "Class signature"
+msgstr "Firma de la clase"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:52
+msgid "Hyperparameters & Configuration"
+msgstr "Hiperparámetros y configuración"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:58
+msgid "Parameter"
+msgstr "Parámetro"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:59
+msgid "Type and allowed values"
+msgstr "Tipo y valores admitidos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:60
+msgid "Default"
+msgstr "Valor predeterminado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:61
+msgid "Description and effects"
+msgstr "Descripción y efectos"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:62
+msgid "``problem``"
+msgstr "``problem``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:63
+msgid "str or ``None``: ``\"classification\"``, ``\"regression\"``, ``\"unsupervised\"``"
+msgstr "str o ``None``: ``\"classification\"``, ``\"regression\"``, ``\"unsupervised\"``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:64
+msgid "``None`` → ``\"classification\"``"
+msgstr "``None`` → ``\"classification\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:65
+msgid "The type of problem, defining how the images are grouped."
+msgstr "Tipo de problema, que determina cómo se agrupan las imágenes."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:66
+msgid "``transformer``"
+msgstr "``transformer``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:67
+msgid "Compatible transformer or ``None``"
+msgstr "Transformador compatible o ``None``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:68
+msgid "``_DEFAULT_TRANSFORMER`` → a fresh ``MinMaxScaler()``"
+msgstr "``_DEFAULT_TRANSFORMER`` → una nueva instancia de ``MinMaxScaler()``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:69
+msgid ""
+"Preprocessing transformations like scaling, normalization, etc. Explicit ``None`` "
+"disables the shared preprocessing."
+msgstr ""
+"Transformaciones de preprocesamiento como escalado o normalización. Un ``None`` "
+"explícito desactiva el preprocesamiento compartido."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:70
+msgid "``verbose``"
+msgstr "``verbose``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:71
+msgid "bool or ``None``"
+msgstr "bool o ``None``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:72
+msgid "``None`` → ``False``"
+msgstr "``None`` → ``False``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:73
+msgid "Show execution details in the terminal."
+msgstr "Muestra los detalles de ejecución en el terminal."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:74
+msgid "``hcIterations``"
+msgstr "``hcIterations``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:75
+msgid "integer >= 1"
+msgstr "entero >= 1"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:76
+msgid "``5``"
+msgstr "``5``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:77
+msgid "Number of iterations for the hill climbing algorithm."
+msgstr "Número de iteraciones del algoritmo de búsqueda por ascenso."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:78
+msgid "``n_processors``"
+msgstr "``n_processors``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:79
+msgid "integer >= 2"
+msgstr "entero >= 2"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:80
+msgid "``8``"
+msgstr "``8``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:81
+msgid "The number of processors to use for the algorithm. Must be greater than 1."
+msgstr "Número de procesadores que usa el algoritmo. Debe ser mayor que 1."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:82
+msgid "``zoom``"
+msgstr "``zoom``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:83
+msgid "Positive integer"
+msgstr "Entero positivo"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:84
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:96
+msgid "``1``"
+msgstr "``1``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:85
+msgid ""
+"Multiplication factor determining the size of the saved image relative to the "
+"original size."
+msgstr ""
+"Factor multiplicativo que determina el tamaño de la imagen guardada respecto de la "
+"original."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:86
+msgid "``format``"
+msgstr "``format``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:87
+msgid "str: ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+msgstr "str: ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:88
+msgid "``'png'``"
+msgstr "``'png'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:89
+msgid "Native export format. See :ref:`native-image-export` for layouts and files."
+msgstr ""
+"Formato de exportación nativo. Consulte :ref:`native-image-export` para los formatos "
+"de ejes y los archivos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:90
+msgid "``cmap``"
+msgstr "``cmap``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:91
+msgid "Matplotlib colormap name or ``None``"
+msgstr "Nombre de un mapa de colores de Matplotlib o ``None``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:92
+msgid "``'viridis'``"
+msgstr "``'viridis'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:93
+msgid "Matplotlib colormap for PNG rendering."
+msgstr "Mapa de colores de Matplotlib para renderizar PNG."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:94
+msgid "``random_seed``"
+msgstr "``random_seed``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:95
+msgid "integer"
+msgstr "entero"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:97
+msgid "Seed for reproducibility."
+msgstr "Semilla para garantizar la reproducibilidad."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:100
+msgid "Parameter selection and recommended configurations"
+msgstr "Selección de parámetros y configuraciones recomendadas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:103
+msgid "Recommended starting configuration"
+msgstr "Configuración inicial recomendada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:105
+msgid ""
+"Use two MPI processes and a small hill-climbing budget for a teaching run, after "
+"verifying the system MPI runtime."
+msgstr ""
+"Para una ejecución didáctica, use dos procesos MPI y un presupuesto pequeño de "
+"búsqueda por ascenso después de verificar el entorno MPI del sistema."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:108
+msgid "Published configuration / research context"
+msgstr "Configuración publicada y contexto de investigación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:110
+msgid ""
+"The benchmark entry records a generation configuration but does not establish an "
+"optimized REFINED process count or hill-climbing budget. Source: `qsar-biodeg "
+"<https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
+"/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_."
+msgstr ""
+"La entrada del estudio comparativo registra una configuración de generación sin "
+"establecer un número optimizado de procesos de REFINED ni un presupuesto optimizado "
+"de búsqueda por ascenso. Fuentes: `qsar-biodeg <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
+"/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:113
+msgid "When to change these parameters"
+msgstr "Cuándo cambiar estos parámetros"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:115
+msgid ""
+"The constructor rejects ``n_processors < 2``. Raise the hill-climbing budget only "
+"when resources permit. Changing ``cmap`` changes PNG rendering; the scalar NPY "
+"representation is unaffected."
+msgstr ""
+"El constructor rechaza ``n_processors < 2``. Aumente el presupuesto de búsqueda por "
+"ascenso sólo si los recursos lo permiten. Cambiar ``cmap`` altera el renderizado PNG "
+"y deja intacta la representación NPY escalar."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:118
+msgid "Functions"
+msgstr "Funciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:120
+msgid ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
+"split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
+" for one fit-and-export call. These methods return ``None``. For fitted state, see "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+msgstr ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` en TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` para escribir "
+"una partición y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` para "
+"ajustar y exportar en una sola llamada. Estos métodos devuelven ``None``. Para el "
+"estado ajustado, consulte "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:123
+msgid "Basic usage"
+msgstr "Uso básico"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:125
+msgid ""
+"Use a small numeric TRAIN cohort and a separate validation cohort. This seeded "
+"example is illustrative."
+msgstr ""
+"Use una cohorte numérica pequeña de TRAIN y otra separada de validación. Este ejemplo"
+" con semilla fija es ilustrativo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:148
+msgid "Advanced usage"
+msgstr "Uso avanzado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:150
+msgid ""
+"Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN "
+"before exporting validation."
+msgstr ""
+"Reutilice las cohortes y la raíz de salida anteriores. Ajuste la configuración "
+"alternativa en TRAIN antes de exportar validación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:159
+msgid "Expected output"
+msgstr "Salida esperada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:161
+msgid ""
+"The default PNG colormap is viridis. The six-feature example uses a square of side "
+"``ceil(sqrt(6))``; NPY stores an HW scalar raster. The mapping encoder writes "
+"``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points to "
+"PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` records "
+"the feature grid. See :ref:`native-image-export` for classification, regression and "
+"unsupervised organization."
+msgstr ""
+"El mapa de colores PNG predeterminado es viridis. El ejemplo de seis variables usa un"
+" cuadrado de lado ``ceil(sqrt(6))`` y NPY almacena un raster escalar HW. El "
+"codificador de asignación escribe NPY ``float64`` y PNG de Matplotlib. En modo doble,"
+" el CSV de clasificación apunta al PNG, ``image_exports.csv`` empareja los formatos y"
+" ``features_positions.csv`` registra la cuadrícula de variables. Consulte :ref"
+":`native-image-export` para la organización de clasificación, regresión y aprendizaje"
+" no supervisado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:164
+msgid "Limitations and reproducibility"
+msgstr "Limitaciones y reproducibilidad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:166
+msgid ""
+"Fitting launches an MPI subprocess and uses temporary intermediate files in the "
+"working directory. Use a writable isolated directory and avoid overlapping fits "
+"there. Record the MPI runtime and library versions."
+msgstr ""
+"El ajuste inicia un subproceso MPI y utiliza archivos intermedios temporales en el "
+"directorio de trabajo. Use un directorio aislado con permisos de escritura y evite "
+"ajustes simultáneos en él. Registre el entorno MPI y las versiones de las "
+"bibliotecas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:169
+msgid "References"
+msgstr "Referencias"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:177
+msgid "**Original publications**"
+msgstr "**Publicaciones originales**"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:181
+msgid ""
+"Bazgir, O., Zhang, R., Dhruba, S. R., Rahman, R., Ghosh, S., & Pal, R. (2020). "
+"Representation of features as images with neighborhood dependencies for compatibility"
+" with convolutional neural networks. *Nature Communications, 11*\\ (1), Article 4391."
+" `https://doi.org/10.1038/s41467-020-18197-y "
+"<https://doi.org/10.1038/s41467-020-18197-y>`__"
+msgstr ""
+"Bazgir, O., Zhang, R., Dhruba, S. R., Rahman, R., Ghosh, S., & Pal, R. (2020). "
+"Representation of features as images with neighborhood dependencies for compatibility"
+" with convolutional neural networks. *Nature Communications, 11*\\ (1), Article 4391."
+" `https://doi.org/10.1038/s41467-020-18197-y "
+"<https://doi.org/10.1038/s41467-020-18197-y>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:183
+msgid "**Reference code**"
+msgstr "**Código de referencia**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:185
+msgid "`Original REFINED repository <https://github.com/omidbazgirTTU/REFINED>`__."
+msgstr "`Repositorio original de REFINED <https://github.com/omidbazgirTTU/REFINED>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:187
+msgid ""
+"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/refined.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/refined.py>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:189
+msgid "**Cite TINTOlib**"
+msgstr "**Cómo citar TINTOlib**"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:191
+msgid ":ref:`primary-software-citation`"
+msgstr ":ref:`primary-software-citation`"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/tintolib-apa.inc:3
+msgid ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+msgstr ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:195
+msgid "**BibTeX**"
+msgstr "**BibTeX**"
+

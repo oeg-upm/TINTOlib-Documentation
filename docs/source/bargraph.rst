@@ -1,105 +1,173 @@
 BarGraph
 ========
 
-The BarGraph method transforms tabular data into grayscale images by representing features as equidistant bars, each scaled according to its normalized value.
+Overview
+--------
 
-.. image:: https://raw.githubusercontent.com/oeg-upm/TINTOlib-Documentation/refs/heads/main/assets/Synthetic-images/BarGraph_zoom2_005854_zoom.png
+BarGraph is a tabular-to-images encoder that represents each observation as
+a grayscale synthetic image. It draws evenly spaced bars whose heights
+depend on the preprocessed feature values.
+
+Input requirements
+------------------
+
+Use a numeric pandas DataFrame or string CSV path with matching feature names and order. The target is last for classification and regression. Supply only features for unsupervised encoding. For interpretable heights, supply values scaled into a suitable range through the transformer. Validation values can extend beyond fitted TRAIN bounds.
+
+Synthetic image examples
+------------------------
+
+.. figure:: /_static/synthetic-images/BarGraph_zoom2_005854_zoom.png
    :width: 200px
    :align: center
    :alt: Image created by the BarGraph method, visualizing data as a series of bars.
+   :class: encoder-illustration
+
+   Existing BarGraph illustration with feature values drawn as bars.
 
 Import BarGraph
 ---------------
-To import BarGraph model use:
 
->>> from TINTOlib.bargraph import BarGraph
->>> model = BarGraph()
+.. code-block:: python
+
+   from TINTOlib.barGraph import BarGraph
+
+Class signature
+---------------
+
+.. py:class:: TINTOlib.barGraph.BarGraph(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, pixel_width=1, gap=0, zoom=1)
 
 Hyperparameters & Configuration
 -------------------------------
 
-When creating the :py:class:`BarGraph` class, some parameters can be modified. The parameters are:
-
 .. list-table::
-   :widths: 20 40 20 20
    :header-rows: 1
+   :class: wide-reference
 
-   * - Parameters
-     - Description
-     - Default value
-     - Valid values
-   * - :py:data:`problem`
+   * - Parameter
+     - Type and allowed values
+     - Default
+     - Description and effects
+   * - ``problem``
+     - str or ``None``: ``"classification"``, ``"regression"``, ``"unsupervised"``
+     - ``None`` → ``"classification"``
      - The type of problem, defining how the images are grouped.
-     - 'classification'
-     - ['classification', 'unsupervised', 'regression']
-   * - :py:data:`transformer`
-     - Preprocessing transformations like scaling, normalization, etc.
-     - MinMaxScaler()
-     - Scikit Learn transformers or custom implementation inheriting CustomTransformer.
-   * - :py:data:`verbose`
+   * - ``transformer``
+     - Compatible transformer or ``None``
+     - ``_DEFAULT_TRANSFORMER`` → a fresh ``MinMaxScaler()``
+     - Preprocessing transformations like scaling, normalization, etc. Explicit ``None`` disables the shared preprocessing.
+   * - ``verbose``
+     - bool or ``None``
+     - ``None`` → ``False``
      - Show execution details in the terminal.
-     - False
-     - [True, False]
-   * - :py:data:`pixel_width`
+   * - ``pixel_width``
+     - integer > 0
+     - ``1``
      - The width of each bar in pixels.
-     - 1
-     - integer > 0
-   * - :py:data:`gap`
-     - The gap between bars in pixels.
-     - 0
+   * - ``gap``
      - integer >= 0
-   * - :py:data:`zoom`
+     - ``0``
+     - The gap between bars in pixels.
+   * - ``zoom``
+     - Positive integer
+     - ``1``
      - Multiplication factor determining the size of the saved image relative to the original size.
-     - 1
-     - integer > 0
 
-Code example:
+Parameter selection and recommended configurations
+--------------------------------------------------
 
->>> model = BarGraph(problem='regression', pixel_width=2, gap=1, zoom=2)
+Recommended starting configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-All the parameters that aren't specifically set will have their default values.
+A one-pixel bar with a one-pixel gap provides space between the six features.
+
+Published configuration / research context
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The historical benchmark entry does not establish an optimized width, gap or zoom. Source: `qsar-biodeg <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_ · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/credit-approval_cleaned.json>`_.
+
+When to change these parameters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Tune bar width and spacing to make magnitudes legible. Zoom enlarges the saved raster with nearest-neighbor resampling. Use a nonnegative gap for valid geometry.
 
 Functions
 ---------
-BarGraph has the following functions:
 
-.. list-table::
-   :widths: 20 60 20
-   :header-rows: 1
+Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
 
-   * - Function
-     - Description
-     - Output
-   * - :py:data:`saveHyperparameters(filename)`
-     - Allows to save the defined parameters.
-     - .pkl file with the configuration
-   * - :py:data:`loadHyperparameters(filename)`
-     - Load BarGraph configuration previously saved with :py:data:`saveHyperparameters(filename)`
+Basic usage
+-----------
 
-       - filename: .pkl file path
-     -
-   * - :py:data:`fit(data)`
-     - Trains the model on the tabular data. For BarGraph, this step primarily handles setup as the transformation is stateless.
+Use a small numeric TRAIN cohort and a separate validation cohort. This seeded example is illustrative.
 
-       - data: A path to a CSV file or a Pandas DataFrame containing the features and targets. The target column must be the last column.
-     -
-   * - :py:data:`transform(data, folder)`
-     - Generates and saves synthetic images in a specified folder. Requires the model to be fitted first.
+.. code-block:: python
 
-       - data: A path to a CSV file or a Pandas DataFrame containing the features and targets. The target column must be the last column.
-       - folder: Path to the folder where the synthetic images will be saved.
-     - Folders with synthetic images
-   * - :py:data:`fit_transform(data, folder)`
-     - Combines the training and image generation steps. Fits the model to the data and generates synthetic images in one step.
+   from pathlib import Path
+   from tempfile import mkdtemp
 
-       - data: A path to a CSV file or a Pandas DataFrame containing the features and targets. The target column must be the last column.
-       - folder: Path to the folder where the synthetic images will be saved.
-     - Folders with synthetic images
+   import numpy as np
+   import pandas as pd
+   from TINTOlib.barGraph import BarGraph
 
-- **The model must be fitted** before using the `transform` method. If the model isn't fitted, a `RuntimeError` will be raised.
+   rng = np.random.default_rng(42)
+   data = pd.DataFrame(rng.uniform(0.1, 0.9, size=(32, 6)), columns=list("abcdef"))
+   data["class_id"] = np.arange(len(data)) % 2
+   train, validation = data.iloc[:24], data.iloc[24:]
+   root = Path(mkdtemp(prefix="bargraph-"))
 
-Citation
---------
-**Paper**: https://doi.org/10.1038/s41598-022-26378-6
+   encoder = BarGraph(pixel_width=1, gap=1, zoom=1)
+   encoder.fit(train)
+   encoder.transform(train, str(root / "train"))
+   encoder.transform(validation, str(root / "validation"))
 
-**Code Repository**: https://github.com/anuraganands/Non-image-data-classification-with-CNN
+Advanced usage
+--------------
+
+Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN before exporting validation.
+
+.. code-block:: python
+
+   alternative = BarGraph(pixel_width=2, gap=1, zoom=2)
+   alternative.fit(train)
+   alternative.transform(validation, str(root / "alternative"))
+
+Expected output
+---------------
+
+The grayscale side before zoom is ``pixel_width * F + gap * (F + 1)``. The basic example gives HW ``(13, 13)`` pixels. Native export is PNG. The classification CSV contains the relative PNG paths and targets, without a dual manifest or feature-position CSV. Use :ref:`image-conversion` to decode those PNG files as NPY. Decoded pixels are ``uint8``. See :ref:`native-image-export` for classification, regression and unsupervised organization.
+
+Limitations and reproducibility
+-------------------------------
+
+Small feature counts or incompatible spacing can leave little vertical room for bars. Preserve feature order when comparing the same bar positions across splits.
+
+References
+----------
+
+.. Historical HTML fragment, local to this page.
+
+.. raw:: html
+
+   <span id="citation"></span>
+
+**Original publications**
+
+.. include:: _includes/references/direct-apa.inc
+
+**Reference code**
+
+`Research code for the three encodings <https://github.com/anuraganands/Non-image-data-classification-with-CNN>`__.
+
+`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/TINTOlib/barGraph.py>`__.
+
+**Cite TINTOlib**
+
+:ref:`primary-software-citation`
+
+.. include:: _includes/references/tintolib-apa.inc
+
+**BibTeX**
+
+.. include:: _includes/references/direct-bibtex.inc
+
+.. include:: _includes/references/tintolib-bibtex.inc

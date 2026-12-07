@@ -1,0 +1,52 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../../../TINTOlib-Documentation/docs/source/contributing.rst:2
+msgid "Contributing"
+msgstr "Contribuciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/contributing.rst:4
+msgid "Use the repository that owns the material you want to discuss:"
+msgstr "Utilice el repositorio responsable del material sobre el que quiere consultar:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/contributing.rst:6
+msgid "`TINTOlib issues <https://github.com/oeg-upm/TINTOlib/issues>`_ for library behavior."
+msgstr ""
+"`Incidencias de TINTOlib <https://github.com/oeg-upm/TINTOlib/issues>`_ para el "
+"comportamiento de la biblioteca."
+
+#: ../../../../TINTOlib-Documentation/docs/source/contributing.rst:7
+msgid ""
+"`Documentation issues <https://github.com/oeg-upm/TINTOlib-Documentation/issues>`_ "
+"for this manual."
+msgstr ""
+"`Incidencias de la documentación <https://github.com/oeg-upm/TINTOlib-"
+"Documentation/issues>`_ para este manual."
+
+#: ../../../../TINTOlib-Documentation/docs/source/contributing.rst:9
+msgid ""
+"See the `project license <https://github.com/oeg-upm/TINTOlib-"
+"Documentation/blob/main/LICENSE>`_ and :doc:`changelog` for licensing and release "
+"information."
+msgstr ""
+"Consulte `la licencia del proyecto <https://github.com/oeg-upm/TINTOlib-"
+"Documentation/blob/main/LICENSE>`_ y :doc:`changelog` para conocer las condiciones de"
+" licencia y las versiones."
+

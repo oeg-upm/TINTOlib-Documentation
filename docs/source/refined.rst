@@ -1,162 +1,210 @@
 REFINED
 =======
 
-The REFINED method converts tabular data into images while maintaining the original spatial relationships between features. It begins by using Multidimensional Scaling (MDS) and Bayesian MDS to create a feature map from a distance matrix. Then, it employs a hill climbing algorithm along with iterative permutations to adjust feature placements, ensuring the Euclidean distances in the 2D image closely match those in the original dataset.
+Overview
+--------
 
-.. image:: https://raw.githubusercontent.com/oeg-upm/TINTOlib-Documentation/refs/heads/main/assets/Synthetic-images/REFINED_000100_zoom.png
+REFINED encodes tabular observations as synthetic images using a learned
+feature layout. It initializes feature coordinates with multidimensional
+scaling (MDS), assigns features to pixel positions, and refines the
+assignment by hill climbing to better approximate the pairwise Euclidean
+distances between features in the fitting data.
+
+Input requirements
+------------------
+
+Use a numeric pandas DataFrame or string CSV path with matching feature names and order. The target is last for classification and regression. Supply only features for unsupervised encoding. Install a compatible MPI launcher and ``mpi4py`` before fitting. Use enough varying TRAIN observations to estimate relationships between features.
+
+Synthetic image examples
+------------------------
+
+.. figure:: /_static/synthetic-images/REFINED_000100_zoom.png
    :width: 200px
    :align: center
    :alt: Example of a synthetic image from the REFINED method, highlighting optimized feature placement.
+   :class: encoder-illustration
+
+   Existing REFINED illustration of an optimized pixel assignment.
 
 Import REFINED
 --------------
-To import REFINED model use:
 
->>> from TINTOlib.refined import REFINED
->>> model = REFINED()
+.. code-block:: python
+
+   from TINTOlib.refined import REFINED
 
 Inherited base functionality
 ----------------------------
 
-REFINED inherits from ``MappingMethod`` (see Base classes), so it also provides:
-
-* **Feature coordinates**: a feature-to-pixel mapping exported to
-  ``features_positions.csv`` after ``fit``/``fit_transform``.
-* **Programmatic access**: ``_get_features_mapping()`` returns the feature
-  coordinates as a DataFrame once the model is fitted.
-* **Shared utilities**: ``saveHyperparameters`` / ``loadHyperparameters`` and
-  the standard ``fit`` / ``transform`` / ``fit_transform`` workflow.
+See :doc:`baseclasses` for fitted state and :ref:`native-image-export` for the feature-position CSV.
 
 ⚠️ Parallel Computation (mpi4py)
 --------------------------------
 
-REFINED uses ``mpi4py`` for parallel computation with MPI (Message Passing Interface). This requires different setup depending on your operating system.
+Fit uses the platform MPI launcher described in :ref:`refined-and-the-system-mpi-runtime`. A fitted transform uses the stored mapping.
 
-**Linux**
+Class signature
+---------------
 
-Ensure the MPI environment is installed before ``mpi4py``:
-
-.. code-block:: bash
-
-   sudo apt-get install python3
-   sudo apt install python3-pip
-   sudo apt install python3-mpi4py
-
-Then install ``mpi4py``:
-
-.. code-block:: bash
-
-   pip install mpi4py
-
-**macOS / Windows**
-
-Installation is usually direct:
-
-.. code-block:: bash
-
-   pip install mpi4py
-
-**Google Colab**
-
-Due to environment limitations, REFINED is **not compatible with Google Colab**, as it cannot utilize multiple processors via MPI.
+.. py:class:: TINTOlib.refined.REFINED(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, hcIterations=5, n_processors=8, zoom=1, format='png', cmap='viridis', random_seed=1)
 
 Hyperparameters & Configuration
 -------------------------------
 
-When creating the :py:class:`REFINED` class, some parameters can be modified. The parameters are:
-
 .. list-table::
-   :widths: 20 40 20 20
    :header-rows: 1
+   :class: wide-reference
 
-   * - Parameters
-     - Description
-     - Default value
-     - Valid values
-   * - :py:data:`problem`
+   * - Parameter
+     - Type and allowed values
+     - Default
+     - Description and effects
+   * - ``problem``
+     - str or ``None``: ``"classification"``, ``"regression"``, ``"unsupervised"``
+     - ``None`` → ``"classification"``
      - The type of problem, defining how the images are grouped.
-     - 'classification'
-     - ['classification', 'unsupervised', 'regression']
-   * - :py:data:`transformer`
-     - Preprocessing transformations like scaling, normalization, etc.
-     - MinMaxScaler()
-     - Scikit Learn transformers or custom implementation inheriting CustomTransformer.
-   * - :py:data:`verbose`
+   * - ``transformer``
+     - Compatible transformer or ``None``
+     - ``_DEFAULT_TRANSFORMER`` → a fresh ``MinMaxScaler()``
+     - Preprocessing transformations like scaling, normalization, etc. Explicit ``None`` disables the shared preprocessing.
+   * - ``verbose``
+     - bool or ``None``
+     - ``None`` → ``False``
      - Show execution details in the terminal.
-     - False
-     - [True, False]
-   * - :py:data:`hcIterations`
-     - Number of iterations for the hill climbing algorithm.
-     - 5
+   * - ``hcIterations``
      - integer >= 1
-   * - :py:data:`n_processors`
-     - The number of processors to use for the algorithm. Must be greater than 1.
-     - 8
+     - ``5``
+     - Number of iterations for the hill climbing algorithm.
+   * - ``n_processors``
      - integer >= 2
-   * - :py:data:`zoom`
+     - ``8``
+     - The number of processors to use for the algorithm. Must be greater than 1.
+   * - ``zoom``
+     - Positive integer
+     - ``1``
      - Multiplication factor determining the size of the saved image relative to the original size.
-     - 1
-     - integer > 0
-   * - :py:data:`format`
-     - Output format using images with matplotlib with [0,255] range for pixel or using npy format.
-     - 'png'
-     - ['png', 'npy']
-   * - :py:data:`cmap`
-     - Color map to use with matplotlib.
-     - 'viridis'
-     - 'viridis', 'plasma', 'inferno', 'magma', 'cividis', 'Greys', etc.
-   * - :py:data:`random_seed`
-     - Seed for reproducibility.
-     - 1
+   * - ``format``
+     - str: ``"png"``, ``"npy"``, ``"both"``
+     - ``'png'``
+     - Native export format. See :ref:`native-image-export` for layouts and files.
+   * - ``cmap``
+     - Matplotlib colormap name or ``None``
+     - ``'viridis'``
+     - Matplotlib colormap for PNG rendering.
+   * - ``random_seed``
      - integer
+     - ``1``
+     - Seed for reproducibility.
 
-Code example:
+Parameter selection and recommended configurations
+--------------------------------------------------
 
->>> model = REFINED(hcIterations=10, n_processors=4, cmap='magma')
+Recommended starting configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-All the parameters that aren't specifically set will have their default values.
+Use two MPI processes and a small hill-climbing budget for a teaching run, after verifying the system MPI runtime.
+
+Published configuration / research context
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The benchmark entry records a generation configuration but does not establish an optimized REFINED process count or hill-climbing budget. Source: `qsar-biodeg <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_ · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/credit-approval_cleaned.json>`_.
+
+When to change these parameters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The constructor rejects ``n_processors < 2``. Raise the hill-climbing budget only when resources permit. Changing ``cmap`` changes PNG rendering; the scalar NPY representation is unaffected.
 
 Functions
 ---------
-REFINED has the following functions:
 
-.. list-table::
-   :widths: 20 60 20
-   :header-rows: 1
+Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
 
-   * - Function
-     - Description
-     - Output
-   * - :py:data:`saveHyperparameters(filename)`
-     - Allows to save the defined parameters.
-     - .pkl file with the configuration
-   * - :py:data:`loadHyperparameters(filename)`
-     - Load REFINED configuration previously saved with :py:data:`saveHyperparameters(filename)`
+Basic usage
+-----------
 
-       - filename: .pkl file path
-     -
-   * - :py:data:`fit(data)`
-     - Trains the model on the tabular data. This process involves running the hill climbing algorithm via MPI to determine feature mapping.
+Use a small numeric TRAIN cohort and a separate validation cohort. This seeded example is illustrative.
 
-       - data: A path to a CSV file or a Pandas DataFrame containing the features and targets. The target column must be the last column.
-     -
-   * - :py:data:`transform(data, folder)`
-     - Generates and saves synthetic images in a specified folder. Requires the model to be fitted first.
+.. code-block:: python
 
-       - data: A path to a CSV file or a Pandas DataFrame containing the features and targets. The target column must be the last column.
-       - folder: Path to the folder where the synthetic images will be saved.
-     - Folders with synthetic images
-   * - :py:data:`fit_transform(data, folder)`
-     - Combines the training and image generation steps. Fits the model to the data and generates synthetic images in one step.
+   from pathlib import Path
+   from tempfile import mkdtemp
 
-       - data: A path to a CSV file or a Pandas DataFrame containing the features and targets. The target column must be the last column.
-       - folder: Path to the folder where the synthetic images will be saved.
-     - Folders with synthetic images
+   import numpy as np
+   import pandas as pd
+   from TINTOlib.refined import REFINED
 
-- **The model must be fitted** before using the `transform` method. If the model isn't fitted, a `RuntimeError` will be raised.
+   rng = np.random.default_rng(42)
+   data = pd.DataFrame(rng.uniform(0.1, 0.9, size=(32, 6)), columns=list("abcdef"))
+   data["class_id"] = np.arange(len(data)) % 2
+   train, validation = data.iloc[:24], data.iloc[24:]
+   root = Path(mkdtemp(prefix="refined-"))
 
-Citation
---------
-**Paper**: https://doi.org/10.1038/s41467-020-18197-y
+   encoder = REFINED(n_processors=2, hcIterations=2, format="both", random_seed=42)
+   encoder.fit(train)
+   encoder.transform(train, str(root / "train"))
+   encoder.transform(validation, str(root / "validation"))
 
-**Code Repository**: https://github.com/omidbazgirTTU/REFINED
+Advanced usage
+--------------
+
+Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN before exporting validation.
+
+.. code-block:: python
+
+   alternative = REFINED(n_processors=2, hcIterations=3, cmap="gray", format="both", random_seed=42)
+   alternative.fit(train)
+   alternative.transform(validation, str(root / "alternative"))
+
+Expected output
+---------------
+
+The default PNG colormap is viridis. The six-feature example uses a square of side ``ceil(sqrt(6))``; NPY stores an HW scalar raster. The mapping encoder writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points to PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` records the feature grid. See :ref:`native-image-export` for classification, regression and unsupervised organization.
+
+Limitations and reproducibility
+-------------------------------
+
+Fitting launches an MPI subprocess and uses temporary intermediate files in the working directory. Use a writable isolated directory and avoid overlapping fits there. Record the MPI runtime and library versions.
+
+References
+----------
+
+.. Historical HTML fragment, local to this page.
+
+.. raw:: html
+
+   <span id="citation"></span>
+
+**Original publications**
+
+.. container:: apa-references
+
+   Bazgir, O., Zhang, R., Dhruba, S. R., Rahman, R., Ghosh, S., & Pal, R. (2020). Representation of features as images with neighborhood dependencies for compatibility with convolutional neural networks. *Nature Communications, 11*\ (1), Article 4391. `https://doi.org/10.1038/s41467-020-18197-y <https://doi.org/10.1038/s41467-020-18197-y>`__
+
+**Reference code**
+
+`Original REFINED repository <https://github.com/omidbazgirTTU/REFINED>`__.
+
+`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/TINTOlib/refined.py>`__.
+
+**Cite TINTOlib**
+
+:ref:`primary-software-citation`
+
+.. include:: _includes/references/tintolib-apa.inc
+
+**BibTeX**
+
+.. code-block:: bibtex
+
+   @article{bazgir2020refined,
+     author = {Bazgir, Omid and Zhang, Ruibo and Dhruba, Saugato Rahman and Rahman, Raziur and Ghosh, Souparno and Pal, Ranadip},
+     title = {Representation of features as images with neighborhood dependencies for compatibility with convolutional neural networks},
+     year = {2020},
+     journal = {Nature Communications},
+     volume = {11},
+     number = {1},
+     pages = {4391},
+     doi = {10.1038/s41467-020-18197-y}
+   }
+
+.. include:: _includes/references/tintolib-bibtex.inc

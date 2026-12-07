@@ -1,0 +1,151 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:2
+msgid "Direct Encoding"
+msgstr "Codificación directa"
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:4
+msgid ""
+"These tabular-to-images methods use predefined visual constructions for feature "
+"values, signed differences, bit vectors or text. Some perform fitted preprocessing or"
+" use information from the transform cohort."
+msgstr ""
+"Estos métodos de transformación de datos tabulares en imágenes sintéticas usan "
+"construcciones visuales predefinidas para valores de variables, diferencias con "
+"signo, vectores de bits o texto. Algunos aplican un preprocesamiento ajustado o "
+"utilizan información de la cohorte de transformación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:11
+msgid "Encoder"
+msgstr "Codificador"
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:12
+msgid "Construction"
+msgstr "Construcción"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:13
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:46
+msgid ":doc:`BarGraph <bargraph>`"
+msgstr ":doc:`BarGraph <bargraph>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:14
+msgid "Evenly spaced bars derived from feature values."
+msgstr "Barras espaciadas uniformemente a partir de los valores de las variables."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:15
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:55
+msgid ":doc:`DistanceMatrix <distancematrix>`"
+msgstr ":doc:`DistanceMatrix <distancematrix>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:16
+msgid "Signed feature differences normalized per observation."
+msgstr "Diferencias con signo entre variables, normalizadas por observación."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:17
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:64
+msgid ":doc:`Combination <combination>`"
+msgstr ":doc:`Combination <combination>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:18
+msgid "An RGB raster with signed differences, bars and feature magnitudes."
+msgstr "Raster RGB con diferencias con signo, barras y magnitudes de las variables."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:19
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:73
+msgid ":doc:`FeatureWrap <featureWrap>`"
+msgstr ":doc:`FeatureWrap <featureWrap>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:20
+msgid "Numeric features discretized and one-hot encoded into bit vectors."
+msgstr ""
+"Variables numéricas discretizadas y codificadas como vectores de bits mediante one-"
+"hot."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:21
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:82
+msgid ":doc:`SuperTML <supertml>`"
+msgstr ":doc:`SuperTML <supertml>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:22
+msgid "Feature values rendered as text at fixed or variable font sizes."
+msgstr ""
+"Valores de las variables representados como texto con tamaños de letra fijos o "
+"variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:24
+msgid ""
+"FeatureWrap fits internal encoding steps on each transform cohort. SuperTML's "
+"variable-font mode learns feature importance and requires targets. For original-order"
+" binary rows, see :doc:`classic BIE <bie>` in Learned Feature Layouts."
+msgstr ""
+"FeatureWrap ajusta las etapas internas de codificación en cada cohorte de "
+"transformación. El modo de tamaño de letra variable de SuperTML aprende la "
+"importancia de las variables y requiere objetivos. Para obtener filas binarias en el "
+"orden original, consulte :doc:`BIE clásico <bie>` en Disposiciones aprendidas de "
+"variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:32
+msgid "Synthetic image examples"
+msgstr "Ejemplos de imágenes sintéticas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:34
+msgid ""
+"These illustrations come from the project gallery. Their raster values and "
+"presentation settings may differ from the tutorial examples."
+msgstr ""
+"Estas ilustraciones proceden de la galería del proyecto. Sus valores de raster y su "
+"configuración de presentación pueden diferir de los ejemplos del tutorial."
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:41
+msgid "Image created by the BarGraph method, visualizing data as a series of bars."
+msgstr "Imagen de BarGraph que visualiza los datos como una serie de barras."
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:50
+msgid "DistanceMatrix synthetic image of signed differences between feature values."
+msgstr ""
+"Imagen sintética de DistanceMatrix con diferencias con signo entre valores de las "
+"variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:59
+msgid ""
+"Combination method image, integrating features of the BarGraph and DistanceMatrix "
+"methods."
+msgstr "Imagen de Combination que integra elementos de BarGraph y DistanceMatrix."
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:68
+msgid ""
+"FeatureWrap method image, encoding features as binary vectors transformed into pixel "
+"values."
+msgstr ""
+"Imagen de FeatureWrap que codifica las variables como vectores binarios transformados"
+" en valores de píxel."
+
+#: ../../../../TINTOlib-Documentation/docs/source/direct_encoding.rst:77
+msgid ""
+"Synthetic image generated using the SuperTML-EF method, featuring uniform font size "
+"for all features."
+msgstr "Imagen sintética de SuperTML-EF con tamaño de letra uniforme para todas las variables."
+

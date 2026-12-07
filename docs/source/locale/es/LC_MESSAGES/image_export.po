@@ -1,0 +1,554 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 16:49+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:4
+msgid "Native synthetic image export"
+msgstr "Exportación nativa de imágenes sintéticas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:6
+msgid ""
+"The following table defines native capabilities for TINTOlib 1.4.1. All encoders "
+"export PNG by default. For the PNG-only encoders, use :ref:`image-conversion` to "
+"create NPY files from decoded PNG pixels."
+msgstr ""
+"La tabla siguiente define las capacidades nativas de TINTOlib 1.4.1. Todos los "
+"codificadores exportan PNG de forma predeterminada. Para los que sólo exportan PNG, "
+"utilice :ref:`image-conversion` para crear archivos NPY a partir de los píxeles PNG "
+"decodificados."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:14
+msgid "Encoder"
+msgstr "Codificador"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:15
+msgid "Default PNG rendering"
+msgstr "Renderizado PNG predeterminado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:16
+msgid "Native NPY dtype and layout"
+msgstr "Tipo de datos y formato de ejes NPY nativo"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:17
+msgid "``both``"
+msgstr "``both``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:18
+msgid "Feature positions CSV"
+msgstr "CSV de posiciones de variables"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:19
+msgid ":doc:`TINTO <tinto>`"
+msgstr ":doc:`TINTO <tinto>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:20
+msgid "Matplotlib ``binary``"
+msgstr "Matplotlib ``binary``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:21
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:26
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:31
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:36
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:41
+msgid "``float64``, HW"
+msgstr "``float64``, HW"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:22
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:23
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:27
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:28
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:32
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:33
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:37
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:38
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:42
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:43
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:47
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:52
+msgid "Yes"
+msgstr "Sí"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:24
+msgid ":doc:`IGTD <igtd>`"
+msgstr ":doc:`IGTD <igtd>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:25
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:35
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:40
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:70
+msgid "Matplotlib ``gray``"
+msgstr "Matplotlib ``gray``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:29
+msgid ":doc:`REFINED <refined>`"
+msgstr ":doc:`REFINED <refined>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:30
+msgid "Matplotlib ``viridis``"
+msgstr "Matplotlib ``viridis``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:34
+msgid ":doc:`DeepInsight <deepInsight>`"
+msgstr ":doc:`DeepInsight <deepInsight>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:39
+msgid ":doc:`Fotomics <fotomics>`"
+msgstr ":doc:`Fotomics <fotomics>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:44
+msgid ":doc:`BIE / cBIE <bie>`"
+msgstr ":doc:`BIE / cBIE <bie>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:45
+msgid "Matplotlib ``gray`` with fixed limits 0 and 1"
+msgstr "Matplotlib ``gray`` con límites fijos de 0 y 1"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:46
+msgid "``uint8``, HW, levels 0 and 255"
+msgstr "``uint8``, HW, niveles 0 y 255"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:48
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:53
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:57
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:58
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:62
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:63
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:67
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:68
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:72
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:73
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:77
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:78
+msgid "No"
+msgstr "No"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:49
+msgid ":doc:`Clusters <clusters>`"
+msgstr ":doc:`Clusters <clusters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:50
+msgid "Pillow L or RGB"
+msgstr "Pillow L o RGB"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:51
+msgid "``uint8`` or ``float64``, HW or HWC"
+msgstr "``uint8`` o ``float64``, HW o HWC"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:54
+msgid ":doc:`BarGraph <bargraph>`"
+msgstr ":doc:`BarGraph <bargraph>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:55
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:60
+msgid "Pillow L"
+msgstr "Pillow L"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:56
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:61
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:66
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:71
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:76
+msgid "—"
+msgstr "—"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:59
+msgid ":doc:`DistanceMatrix <distancematrix>`"
+msgstr ":doc:`DistanceMatrix <distancematrix>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:64
+msgid ":doc:`Combination <combination>`"
+msgstr ":doc:`Combination <combination>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:65
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:75
+msgid "Pillow RGB"
+msgstr "Pillow RGB"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:69
+msgid ":doc:`FeatureWrap <featureWrap>`"
+msgstr ":doc:`FeatureWrap <featureWrap>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:74
+msgid ":doc:`SuperTML <supertml>`"
+msgstr ":doc:`SuperTML <supertml>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:127
+msgid "Native raster values and layouts"
+msgstr "Valores y formatos de ejes del raster nativo"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:129
+msgid ""
+"HW denotes height and width. HWC adds a trailing channel axis. The five "
+"``MappingMethod`` encoders export a two-dimensional scalar raster as ``float64`` NPY."
+" Their PNG writer applies the selected ``cmap`` and Matplotlib's per-image scaling to"
+" render RGBA pixels. Even a grayscale colormap produces RGBA. The colormap affects "
+"PNG rendering only. These encoders and BIE apply ``zoom`` once by repeating both "
+"spatial axes. BIE's 32- or 64-bit IEEE-754 precision controls the raster width before"
+" zoom. Its NPY storage uses one ``uint8`` per cell."
+msgstr ""
+"HW indica altura y anchura. HWC añade un eje final de canales. Los cinco "
+"codificadores ``MappingMethod`` exportan un raster escalar bidimensional como NPY "
+"``float64``. Su escritor PNG aplica el ``cmap`` seleccionado y el escalado por imagen"
+" de Matplotlib para renderizar píxeles RGBA. Incluso un mapa de colores en escala de "
+"grises produce RGBA. El mapa de colores sólo afecta al renderizado PNG. Estos "
+"codificadores y BIE aplican ``zoom`` una vez al repetir ambos ejes espaciales. La "
+"precisión IEEE-754 de 32 o 64 bits de BIE controla la anchura del raster antes del "
+"zoom. El almacenamiento NPY usa un ``uint8`` por celda."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:138
+msgid ""
+"Clusters stores the exact quantized PNG raster in its default ``npy_dtype=\"uint8\"``"
+" export. Monochrome algorithms produce HW arrays and ``mixMethod`` produces HWC "
+"arrays with three channels. Set ``npy_dtype=\"float64\"`` with ``format=\"npy\"`` or "
+"``format=\"both\"`` to save the values before clipping and rounding to ``uint8``. "
+"These values reflect the fitted ``StandardScaler``, the chosen latent transformation,"
+" and the per-channel intensity scaling fitted on TRAIN. They include the raster's "
+"zero padding and any unused zero-filled RGB channels. Holdout cells can fall outside "
+"[0, 255] before quantization. The PNG branch continues to use the quantized raster. "
+"The float array represents encoded raster values and provides no inverse to the "
+"original tabular observations."
+msgstr ""
+"Clusters almacena el raster PNG cuantizado exacto en su exportación predeterminada "
+"``npy_dtype=\"uint8\"``. Los algoritmos monocromáticos producen arrays HW, y "
+"``mixMethod`` produce arrays HWC con tres canales. Establezca "
+"``npy_dtype=\"float64\"`` con ``format=\"npy\"`` o ``format=\"both\"`` para guardar "
+"los valores antes del recorte y redondeo a ``uint8``. Estos valores reflejan el "
+"``StandardScaler`` ajustado, la transformación latente elegida y el escalado de "
+"intensidad por canal ajustado en TRAIN. Incluyen el relleno con ceros del raster y "
+"los canales RGB sin usar, también rellenos de ceros. Las celdas de las particiones "
+"reservadas pueden quedar fuera de [0, 255] antes de la cuantización. La rama PNG "
+"sigue usando el raster cuantizado. El array de coma flotante representa valores de "
+"raster codificados y no ofrece una inversa que recupere las observaciones tabulares "
+"originales."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:150
+msgid ""
+"For example, the following Clusters encoder writes both a grayscale PNG and the pre-"
+"quantization scalar NPY for each row in the classification table created in step 2 of"
+" :doc:`quickstart`."
+msgstr ""
+"Por ejemplo, el siguiente codificador Clusters escribe un PNG en escala de grises y "
+"el NPY escalar anterior a la cuantización por cada fila de la tabla de clasificación "
+"creada en el paso 2 de :doc:`quickstart`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:165
+msgid "Output paths and CSV files"
+msgstr "Rutas de salida y archivos CSV"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:167
+msgid ""
+"Single-format exports preserve the historical relative paths. For example, the first "
+"sample in class ``0`` goes under ``00/000000.png`` or ``00/000000.npy``. In dual "
+"mode, both representations are rendered from one per-sample rasterization. "
+"``fit_transform`` fits once and then exports. ``transform`` uses the existing fitted "
+"state."
+msgstr ""
+"Las exportaciones en un solo formato conservan las rutas relativas históricas. Por "
+"ejemplo, la primera muestra de la clase ``0`` se guarda en ``00/000000.png`` o "
+"``00/000000.npy``. En modo doble, las dos representaciones se renderizan a partir de "
+"una sola rasterización por muestra. ``fit_transform`` ajusta una vez y luego exporta."
+" ``transform`` usa el estado ajustado existente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:182
+msgid ""
+"With regression or unsupervised input, paths use ``images/`` in place of the class "
+"directory (for example ``png/images/000000.png``). The root problem CSV is "
+"``classification.csv``, ``regression.csv``, or ``unsupervised.csv``, with columns "
+"``images``, ``values``, and the original input feature columns. ``values`` holds the "
+"target. For unsupervised output, it is generally empty; TINTO and Clusters write a "
+"zero placeholder. Classification uses integer class folder names derived from the "
+"numeric target, padded to at least two digits. In dual mode, ``images`` points to the"
+" relative PNG path and ``image_exports.csv`` supplies the zero-based "
+"``sample_index``, ``png`` and ``npy`` relative routes. Use that manifest to read both"
+" representations. Only the five mapping encoders write ``features_positions.csv`` "
+"during export. Its coordinates refer to the encoder grid before zoom. The mapping CSV"
+" columns are ``feature``, ``row`` and ``column``."
+msgstr ""
+"Con entradas de regresión o no supervisadas, las rutas usan ``images/`` en lugar del "
+"directorio de clase (por ejemplo, ``png/images/000000.png``). El CSV del problema en "
+"la raíz es ``classification.csv``, ``regression.csv`` o ``unsupervised.csv``, con las"
+" columnas ``images``, ``values`` y las columnas de variables originales. ``values`` "
+"contiene el objetivo. Para salidas no supervisadas suele estar vacío. TINTO y "
+"Clusters escriben un cero como marcador. La clasificación usa nombres de directorio "
+"de clase enteros derivados del objetivo numérico y rellenados hasta al menos dos "
+"dígitos. En modo doble, ``images`` apunta a la ruta relativa del PNG y "
+"``image_exports.csv`` indica ``sample_index`` con base cero, y las rutas relativas "
+"``png`` y ``npy``. Use ese manifiesto para leer ambas representaciones. Sólo los "
+"cinco codificadores de asignación escriben ``features_positions.csv`` durante la "
+"exportación. Sus coordenadas se refieren a la cuadrícula del codificador antes del "
+"zoom. Las columnas del CSV de asignación son ``feature``, ``row`` y ``column``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:198
+msgid "Examples by encoder family"
+msgstr "Ejemplos por familia de codificadores"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:200
+msgid ""
+"The :doc:`quickstart` shows native dual export for TINTO, including the feature-"
+"position CSV. The :ref:`BIE basic usage <bie-basic-usage>` shows dual export for a "
+"``uint8`` HW raster without that CSV. The Clusters example above writes a scalar "
+"float64 NPY beside its quantized PNG. For an RGB raster and channel order, see "
+":doc:`clusters_mixmethod`."
+msgstr ""
+":doc:`quickstart` muestra la exportación doble nativa de TINTO, incluido el CSV de "
+"posiciones de variables. El :ref:`uso básico de BIE <bie-basic-usage>` muestra la "
+"exportación doble de un raster HW ``uint8`` sin ese CSV. El ejemplo de Clusters "
+"anterior escribe un NPY escalar float64 junto a su PNG cuantizado. Para un raster RGB"
+" y el orden de los canales, consulte :doc:`clusters_mixmethod`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:206
+msgid "Example rows for the first class-zero sample in a dual export:"
+msgstr "Filas de ejemplo de la primera muestra de la clase cero en una exportación doble:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:217
+msgid ""
+"The classification example shows only the route and label of the row; the feature "
+"columns follow them."
+msgstr ""
+"El ejemplo de clasificación sólo muestra la ruta y la etiqueta de la fila. A "
+"continuación figuran las columnas de variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:221
+msgid "Destination and rollback"
+msgstr "Destino y reversión de la escritura"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:223
+msgid ""
+"Dual export requires a new or empty regular directory. An existing symlink or non-"
+"directory raises ``ValueError``; an existing non-empty directory raises "
+"``FileExistsError``. ``fit_transform`` checks the destination before fitting. File "
+"pairs are staged together with overwrite disabled. Before publishing the problem CSV "
+"and manifest, the encoder checks sample counts, route uniqueness, and matching stems "
+"and subfolders. If export fails, it attempts to remove the files it created and to "
+"clean up empty output directories. This is best-effort filesystem rollback. Use "
+"separate output directories for different splits and export runs."
+msgstr ""
+"La exportación doble exige un directorio ordinario nuevo o vacío. Un enlace simbólico"
+" o una ruta existente que no sea un directorio provoca ``ValueError``. Un directorio "
+"existente que no esté vacío provoca ``FileExistsError``. ``fit_transform`` comprueba "
+"el destino antes del ajuste. Los pares de archivos se preparan juntos sin "
+"sobrescritura. Antes de publicar el CSV del problema y el manifiesto, el codificador "
+"comprueba el número de muestras, la unicidad de las rutas y la coincidencia de los "
+"nombres base y subdirectorios. Si la exportación falla, intenta eliminar los archivos"
+" creados y limpiar los directorios de salida vacíos. La reversión del sistema de "
+"archivos se realiza en la medida de lo posible. Use directorios de salida separados "
+"para cada partición y cada ejecución de exportación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:80
+msgid ""
+"The PNG-only constructors have no ``format`` argument. Assigning ``npy`` or ``both`` "
+"to an instance's ``format`` causes export to raise ``ValueError``."
+msgstr ""
+"Los constructores que sólo exportan PNG carecen del argumento ``format``. Si se "
+"asigna ``npy`` o ``both`` al atributo ``format`` de una instancia, la exportación "
+"lanza ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:87
+msgid "Native export parameters"
+msgstr "Parámetros de exportación nativa"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:89
+msgid ""
+"Use the linked encoder pages for constructor signatures and complete parameter "
+"tables. ``data`` and ``folder`` are lifecycle arguments; the remaining settings "
+"belong to constructors that expose them."
+msgstr ""
+"Consulte las páginas de los codificadores enlazados para ver las firmas de los "
+"constructores y las tablas de parámetros completas. ``data`` y ``folder`` son "
+"argumentos del ciclo de vida. Los demás ajustes pertenecen a los constructores que "
+"los exponen."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:97
+msgid "Parameter"
+msgstr "Parámetro"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:98
+msgid "Where exposed"
+msgstr "Dónde se ofrece"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:99
+msgid "Default or required"
+msgstr "Predeterminado u obligatorio"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:100
+msgid "Effect and constraints"
+msgstr "Efecto y restricciones"
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:101
+msgid "``format``"
+msgstr "``format``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:102
+msgid ""
+":doc:`TINTO <tinto>`, :doc:`IGTD <igtd>`, :doc:`REFINED <refined>`, :doc:`DeepInsight"
+" <deepInsight>`, :doc:`Fotomics <fotomics>`, :doc:`BIE <bie>` and :doc:`Clusters "
+"<clusters>`."
+msgstr ""
+":doc:`TINTO <tinto>`, :doc:`IGTD <igtd>`, :doc:`REFINED <refined>`, :doc:`DeepInsight"
+" <deepInsight>`, :doc:`Fotomics <fotomics>`, :doc:`BIE <bie>` y :doc:`Clusters "
+"<clusters>`."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:103
+msgid "``\"png\"``"
+msgstr "``\"png\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:104
+msgid ""
+"The seven classes also accept ``\"npy\"`` and ``\"both\"``. Pass by keyword for BIE "
+"and Clusters. The other five constructors do not expose this parameter."
+msgstr ""
+"Las siete clases también admiten ``\"npy\"`` y ``\"both\"``. En BIE y Clusters, "
+"páselo por nombre. Los otros cinco constructores carecen de este parámetro."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:105
+msgid "``zoom``"
+msgstr "``zoom``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:106
+msgid ""
+"The five mapping encoders above, BIE, :doc:`BarGraph <bargraph>`, "
+":doc:`DistanceMatrix <distancematrix>`, :doc:`Combination <combination>` and "
+":doc:`FeatureWrap <featureWrap>`."
+msgstr ""
+"Los cinco codificadores de asignación anteriores, BIE, :doc:`BarGraph <bargraph>`, "
+":doc:`DistanceMatrix <distancematrix>`, :doc:`Combination <combination>` y "
+":doc:`FeatureWrap <featureWrap>`."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:107
+msgid "``1``"
+msgstr "``1``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:108
+msgid ""
+"Spatial enlargement. Mapping encoders and BIE repeat spatial cells; consult each PNG-"
+"only method for its rendering behavior. Clusters and SuperTML do not expose ``zoom``."
+msgstr ""
+"Ampliación espacial. Los codificadores de asignación y BIE repiten las celdas "
+"espaciales. Consulte cada método que sólo exporta PNG para conocer cómo renderiza. "
+"Clusters y SuperTML carecen de ``zoom``."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:109
+msgid "``cmap``"
+msgstr "``cmap``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:110
+msgid "TINTO, IGTD, REFINED, DeepInsight and Fotomics."
+msgstr "TINTO, IGTD, REFINED, DeepInsight y Fotomics."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:111
+msgid "See rendering defaults above."
+msgstr "Consulte los valores de renderizado predeterminados de la tabla anterior."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:112
+msgid ""
+"Matplotlib colormap for PNG output only. It does not change native NPY values. The "
+"linked method tables give the defaults and supported settings."
+msgstr ""
+"Mapa de colores de Matplotlib sólo para la salida PNG. No cambia los valores NPY "
+"nativos. Las tablas de los métodos enlazados indican los valores predeterminados y "
+"los ajustes admitidos."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:113
+msgid "``npy_dtype``"
+msgstr "``npy_dtype``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:114
+msgid ":doc:`Clusters <clusters>` (keyword-only)."
+msgstr ":doc:`Clusters <clusters>` (sólo por nombre)."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:115
+msgid "``\"uint8\"``"
+msgstr "``\"uint8\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:116
+msgid ""
+"The default stores quantized raster values. Use ``\"float64\"`` with "
+"``format=\"npy\"`` or ``\"both\"`` for values before quantization."
+msgstr ""
+"Por defecto almacena los valores cuantizados del ráster. Use ``\"float64\"`` con "
+"``format=\"npy\"`` o ``\"both\"`` para obtener los valores antes de cuantizar."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:117
+msgid "``data``"
+msgstr "``data``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:118
+msgid "Shared ``fit``, ``transform`` and ``fit_transform``."
+msgstr "Compartido por ``fit``, ``transform`` y ``fit_transform``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:119
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:123
+msgid "Required"
+msgstr "Obligatorio"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:120
+msgid ""
+"Numeric pandas DataFrame or CSV path string. Supply the numeric target as the final "
+"column for classification/regression, and only features for unsupervised input."
+msgstr ""
+"DataFrame numérico de pandas o ruta CSV en forma de cadena. Para clasificación y "
+"regresión, incluya el objetivo numérico en la última columna. Para entradas no "
+"supervisadas, proporcione sólo variables."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:121
+msgid "``folder``"
+msgstr "``folder``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:122
+msgid "Shared ``transform`` and ``fit_transform``."
+msgstr "Compartido por ``transform`` y ``fit_transform``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_export.rst:124
+msgid ""
+"Output directory path. Choose a separate directory for each split. Dual export "
+"requires a new or empty regular directory."
+msgstr ""
+"Ruta del directorio de salida. Elija un directorio distinto para cada partición. La "
+"exportación doble requiere un directorio ordinario nuevo o vacío."
+

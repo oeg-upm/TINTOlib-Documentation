@@ -1,0 +1,25 @@
+{%- extends "!page.html" -%}
+{% block body -%}
+  {% set page_body = super() %}
+  {% if tinto_bilingual_preview or (tinto_rtd_bilingual_version and language == tinto_rtd_language) %}
+    {# Furo 2025.12.19 has no separate blocks for the two icon bars. #}
+    {% set mobile_toc = '<label class="toc-overlay-icon toc-header-icon' %}
+    {% set desktop_toc = '<label class="toc-overlay-icon toc-content-icon' %}
+    {% if page_body.count(mobile_toc) == 1 and page_body.count(desktop_toc) == 1 %}
+      {% set selector %}{% include 'language-selector.html' %}{% endset %}
+      {% set page_body = page_body
+        | replace(mobile_toc, selector ~ mobile_toc, 1)
+        | replace(desktop_toc, selector ~ desktop_toc, 1) %}
+    {% endif %}
+  {% endif %}
+  {% if language == 'es' -%}
+    {# These fixed Furo aria-label values have no gettext calls upstream. #}
+    {% set page_body = page_body
+      | replace('aria-label="Toggle site navigation sidebar"', 'aria-label="Mostrar u ocultar la navegación del sitio"')
+      | replace('aria-label="Toggle table of contents sidebar"', 'aria-label="Mostrar u ocultar el índice de contenidos"')
+      | replace('aria-label="Toggle Light / Dark / Auto color theme"', 'aria-label="Alternar entre el tema claro, oscuro y automático"')
+      | replace('aria-label="On Read the Docs"', 'aria-label="En Read the Docs"')
+      | replace('aria-label="On GitHub"', 'aria-label="En GitHub"') %}
+  {%- endif %}
+  {{ page_body }}
+{%- endblock body %}

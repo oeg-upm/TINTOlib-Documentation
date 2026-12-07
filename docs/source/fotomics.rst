@@ -1,157 +1,240 @@
 Fotomics
 ========
 
+Overview
+--------
+
 The Fotomics method transforms tabular data into synthetic images using the Fourier Transform. It computes the Fourier Transform of the input set, averages the real and imaginary values across samples to determine feature coordinates, and maps them to a 2D grid. This implementation extends the original method by introducing multiple techniques for mapping features to pixels, optimization algorithms for handling feature collisions, and flexible pixel value aggregation strategies including relevance-weighted calculations.
 
-.. image:: https://raw.githubusercontent.com/oeg-upm/TINTOlib-Documentation/refs/heads/main/assets/Synthetic-images/FOTOMICS_OT19Z_GPAVG_000170_zoom.png
+By default Fotomics preprocesses features with ``LogScaler``. During
+``fit``, the scaler stores the minimum of each feature and the global
+maximum of the log-transformed training values. During ``transform``
+it uses the fitted minima to compute
+``z = X + abs(min_by_feature) + 1``. Since 1.4.1, finite arguments
+below 1 are set to 1 before taking the natural logarithm. This avoids
+an undefined logarithm for finite holdout values with ``z <= 0``.
+The scaler then divides by the fitted log maximum and clips the result
+to [0, 1]. The lower saturation applies to finite values. NaN propagates
+and negative infinity is represented as NaN through this step.
+
+Input requirements
+------------------
+
+Use a numeric pandas DataFrame or string CSV path with matching feature names and order. The target is last for classification and regression. Supply only features for unsupervised encoding. Supply ``image_dim``, finite inputs and enough variation for the fitted LogScaler and Fourier coordinates. Keep the same columns across splits.
+
+Synthetic image examples
+------------------------
+
+.. figure:: /_static/synthetic-images/FOTOMICS_OT19Z_GPAVG_000170_zoom.png
    :width: 200px
    :align: center
    :alt: Image created by the Fotomics method, visualizing data transformed using the Fourier Transform.
+   :class: encoder-illustration
+
+   Existing Fotomics illustration of features mapped to a pixel grid.
 
 Import Fotomics
 ---------------
-To import Fotomics model use:
 
->>> from TINTOlib.fotomics import Fotomics
->>> model = Fotomics(image_dim=30)
+.. code-block:: python
+
+   from TINTOlib.fotomics import Fotomics
 
 Inherited base functionality
 ----------------------------
 
-Fotomics inherits from ``ParamImageMethod`` (see Base classes), so it also provides:
+See :doc:`baseclasses` for fitted state and :ref:`native-image-export` for the feature-position CSV.
 
-* **Feature coordinates**: a feature-to-pixel mapping exported to
-  ``features_positions.csv`` after ``fit``/``fit_transform``.
-* **Programmatic access**: ``_get_features_mapping()`` returns the feature
-  coordinates as a DataFrame once the model is fitted.
-* **Shared utilities**: ``saveHyperparameters`` / ``loadHyperparameters`` and
-  the standard ``fit`` / ``transform`` / ``fit_transform`` workflow.
+Class signature
+---------------
+
+.. py:class:: TINTOlib.fotomics.Fotomics(image_dim, problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=False, outliers=True, min_percentile=10, max_percentile=90, outliers_treatment='zero', assignment_method='bin_digitize', relocate=False, algorithm_opt='lsa', group_method='avg', zoom=1, format='png', cmap='gray', random_seed=1)
 
 Hyperparameters & Configuration
 -------------------------------
 
-When creating the :py:class:`Fotomics` class, some parameters can be modified. The parameters are:
-
 .. list-table::
-   :widths: 20 40 20 20
    :header-rows: 1
+   :class: wide-reference
 
-   * - Parameters
-     - Description
-     - Default value
-     - Valid values
-   * - :py:data:`image_dim`
+   * - Parameter
+     - Type and allowed values
+     - Default
+     - Description and effects
+   * - ``image_dim``
+     - Positive integer
+     - Required
      - Order size for a square matrix image.
-     - **Required**
-     - integer
-   * - :py:data:`problem`
+   * - ``problem``
+     - str or ``None``: ``"classification"``, ``"regression"``, ``"unsupervised"``
+     - ``None`` → ``"classification"``
      - The type of problem, defining how the images are grouped.
-     - 'classification'
-     - ['classification', 'unsupervised', 'regression']
-   * - :py:data:`transformer`
-     - Preprocessing transformations like scaling, normalization, etc.
-     - LogScaler()
-     - Scikit Learn transformers or custom implementation inheriting CustomTransformer.
-   * - :py:data:`verbose`
+   * - ``transformer``
+     - Compatible transformer or ``None``
+     - ``_DEFAULT_TRANSFORMER`` → a fresh ``LogScaler()``
+     - Preprocessing transformations like scaling, normalization, etc. Explicit ``None`` disables the shared preprocessing.
+   * - ``verbose``
+     - bool or ``None``
+     - ``False``
      - Show execution details in the terminal.
-     - False
-     - [True, False]
-   * - :py:data:`outliers`
+   * - ``outliers``
+     - bool
+     - ``True``
      - Treat outliers after Fourier transform.
-     - True
-     - [True, False]
-   * - :py:data:`min_percentile`
+   * - ``min_percentile``
+     - Numeric percentile in [0, 100]
+     - ``10``
      - Minimum percentile for outlier detection.
-     - 10
-     - integer
-   * - :py:data:`max_percentile`
+   * - ``max_percentile``
+     - Numeric percentile in [0, 100]
+     - ``90``
      - Maximum percentile for outlier detection.
-     - 90
-     - integer
-   * - :py:data:`outliers_treatment`
+   * - ``outliers_treatment``
+     - str: ``"zero"``, ``"max/min"``, ``"avg"``
+     - ``'zero'``
      - Technique to treat outliers.
-     - 'zero'
-     - ['zero', 'max_min', 'avg']
-   * - :py:data:`assignment_method`
+   * - ``assignment_method``
+     - ['bin', 'bin_digitize', 'quantile_transform', 'pixel_centroids_assigner']
+     - ``'bin_digitize'``
      - Technique to map features to pixels.
-     - 'bin_digitize'
-     - str (e.g., 'bin_digitize')
-   * - :py:data:`relocate`
+   * - ``relocate``
+     - bool
+     - ``False``
      - Relocate features so that each pixel can represent a single feature.
-     - False
-     - [True, False]
-   * - :py:data:`algorithm_opt`
+   * - ``algorithm_opt``
+     - ['lsa', 'greedy']. The greedy backend requires the ``greedy`` extra.
+     - ``'lsa'``
      - Optimization algorithm applied in the pixel assignment stage.
-     - 'linear_sum'
-     - str (e.g., 'linear_sum')
-   * - :py:data:`group_method`
+   * - ``group_method``
+     - ['avg', 'rev']
+     - ``'avg'``
      - Technique to calculate pixel values sharing multiple features.
-     - 'avg'
-     - str (e.g., 'avg')
-   * - :py:data:`zoom`
+   * - ``zoom``
+     - Positive integer
+     - ``1``
      - Multiplication factor determining the size of the saved image relative to the original size.
-     - 1
-     - integer > 0
-   * - :py:data:`format`
-     - Output format using images with matplotlib with [0,255] range for pixel or using npy format.
-     - 'png'
-     - ['png', 'npy']
-   * - :py:data:`cmap`
-     - Color map to use with matplotlib.
-     - 'gray'
-     - 'viridis', 'plasma', 'inferno', 'magma', 'cividis', 'Greys', etc.
-   * - :py:data:`random_seed`
-     - Seed for reproducibility.
-     - 1
+   * - ``format``
+     - str: ``"png"``, ``"npy"``, ``"both"``
+     - ``'png'``
+     - Native export format. See :ref:`native-image-export` for layouts and files.
+   * - ``cmap``
+     - Matplotlib colormap name or ``None``
+     - ``'gray'``
+     - Matplotlib colormap for PNG rendering.
+   * - ``random_seed``
      - integer
+     - ``1``
+     - Seed for reproducibility.
 
-Code example:
+Parameter selection and recommended configurations
+--------------------------------------------------
 
->>> model = Fotomics(image_dim=30, outliers=False, zoom=2)
+Recommended starting configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-All the parameters that aren't specifically set will have their default values.
+Use the fitted LogScaler, default percentile treatment and average grouping for a first inspection of the Fourier-derived layout.
+
+Published configuration / research context
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+No exact published encoder configuration is established here.
+
+When to change these parameters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use percentiles in increasing order within 0 to 100. Outlier treatment acts on Fourier coordinates during fitting and differs from clipping raster intensities. Inspect collisions before choosing relocation or relevance-weighted grouping.
 
 Functions
 ---------
-Fotomics has the following functions:
 
-.. list-table::
-   :widths: 20 60 20
-   :header-rows: 1
+Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
 
-   * - Function
-     - Description
-     - Output
-   * - :py:data:`saveHyperparameters(filename)`
-     - Allows to save the defined parameters.
-     - .pkl file with the configuration
-   * - :py:data:`loadHyperparameters(filename)`
-     - Load Fotomics configuration previously saved with :py:data:`saveHyperparameters(filename)`
+Basic usage
+-----------
 
-       - filename: .pkl file path
-     -
-   * - :py:data:`fit(data)`
-     - Trains the model on the tabular data. This step computes the Fourier Transform and determines feature coordinates.
+Use a small numeric TRAIN cohort and a separate validation cohort. This seeded example is illustrative.
 
-       - data: A path to a CSV file or a Pandas DataFrame containing the features and targets. The target column must be the last column.
-     -
-   * - :py:data:`transform(data, folder)`
-     - Generates and saves synthetic images in a specified folder. Requires the model to be fitted first.
+.. code-block:: python
 
-       - data: A path to a CSV file or a Pandas DataFrame containing the features and targets. The target column must be the last column.
-       - folder: Path to the folder where the synthetic images will be saved.
-     - Folders with synthetic images
-   * - :py:data:`fit_transform(data, folder)`
-     - Combines the training and image generation steps. Fits the model to the data and generates synthetic images in one step.
+   from pathlib import Path
+   from tempfile import mkdtemp
 
-       - data: A path to a CSV file or a Pandas DataFrame containing the features and targets. The target column must be the last column.
-       - folder: Path to the folder where the synthetic images will be saved.
-     - Folders with synthetic images
+   import numpy as np
+   import pandas as pd
+   from TINTOlib.fotomics import Fotomics
 
-- **The model must be fitted** before using the `transform` method. If the model isn't fitted, a `RuntimeError` will be raised.
+   rng = np.random.default_rng(42)
+   data = pd.DataFrame(rng.uniform(0.1, 0.9, size=(32, 6)), columns=list("abcdef"))
+   data["class_id"] = np.arange(len(data)) % 2
+   train, validation = data.iloc[:24], data.iloc[24:]
+   root = Path(mkdtemp(prefix="fotomics-"))
 
-Citation
---------
-**Paper**: https://doi.org/10.1007/s10462-022-10357-4
+   encoder = Fotomics(image_dim=8, format="both", random_seed=42)
+   encoder.fit(train)
+   encoder.transform(train, str(root / "train"))
+   encoder.transform(validation, str(root / "validation"))
 
-**Code Repository**: https://github.com/VafaeeLab/Fotomics-Imagification
+Advanced usage
+--------------
+
+Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN before exporting validation.
+
+.. code-block:: python
+
+   alternative = Fotomics(image_dim=8, outliers=False, assignment_method="bin_digitize", format="npy", random_seed=42)
+   alternative.fit(train)
+   alternative.transform(validation, str(root / "alternative"))
+
+Expected output
+---------------
+
+Expect an HW ``(8, 8)`` scalar array with this configuration. The mapping encoder writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points to PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` records the feature grid. See :ref:`native-image-export` for classification, regression and unsupervised organization.
+
+Limitations and reproducibility
+-------------------------------
+
+The LogScaler uses TRAIN minima and a fitted log maximum. Version 1.4.1 saturates finite low logarithm arguments at one. This handles that specific lower-domain case and leaves non-finite input handling outside the contract.
+
+References
+----------
+
+.. Historical HTML fragment, local to this page.
+
+.. raw:: html
+
+   <span id="citation"></span>
+
+**Original publications**
+
+.. container:: apa-references
+
+   Zandavi, S. M., Liu, D., Chung, V., Anaissi, A., & Vafaee, F. (2023). Fotomics: Fourier transform-based omics imagification for deep learning-based cell-identity mapping using single-cell omics profiles. *Artificial Intelligence Review, 56*\ (7), 7263–7278. `https://doi.org/10.1007/s10462-022-10357-4 <https://doi.org/10.1007/s10462-022-10357-4>`__
+
+**Reference code**
+
+`Original Fotomics repository <https://github.com/VafaeeLab/Fotomics-Imagification>`__.
+
+`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/TINTOlib/fotomics.py>`__.
+
+**Cite TINTOlib**
+
+:ref:`primary-software-citation`
+
+.. include:: _includes/references/tintolib-apa.inc
+
+**BibTeX**
+
+.. code-block:: bibtex
+
+   @article{zandavi2023fotomics,
+     author = {Zandavi, Seid Miad and Liu, Derong and Chung, Vera and Anaissi, Ali and Vafaee, Fatemeh},
+     title = {{Fotomics}: Fourier transform-based omics imagification for deep learning-based cell-identity mapping using single-cell omics profiles},
+     year = {2023},
+     journal = {Artificial Intelligence Review},
+     volume = {56},
+     number = {7},
+     pages = {7263--7278},
+     doi = {10.1007/s10462-022-10357-4}
+   }
+
+.. include:: _includes/references/tintolib-bibtex.inc

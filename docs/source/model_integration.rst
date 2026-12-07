@@ -1,0 +1,188 @@
+.. _model-integration:
+
+Deep Learning Integration
+=========================
+
+.. Historical HTML fragments are local aliases, not Sphinx labels.
+
+.. raw:: html
+
+   <span id="id1"></span>
+
+Use the problem CSV for targets and relative routes. If you also use
+tabular inputs in a hybrid neural network, keep the rows and original
+feature columns aligned with the corresponding synthetic images and fit
+tabular preprocessing on TRAIN. The dual-export manifest pairs PNG and NPY
+with the same zero-based sample index within each output directory.
+
+Load a batch
+------------
+
+After completing :doc:`quickstart`, use the checked TINTO arrays
+``x_train``, ``x_validation`` and their target vectors. The
+tutorial loads scalar NPY as NCHW ``float32`` without dividing by
+255. For a channels-last model, load with ``output_layout="HWC"``
+to obtain NHWC and keep the manifest order.
+
+Use ``channels=3`` to explicitly replicate a single channel for models
+that require three. For opaque RGBA PNGs, request
+``drop_opaque_alpha=True`` before loading three-channel data. Use the
+same representation, axis order, dtype and preprocessing across model
+splits. ``load_images`` adds no normalization on its own. Set
+``divisor=255`` only for a pixel-scale raster when a unit-range float
+array is required, and apply that division only once across the loader and
+the model's input pipeline. Leave the divisor unset for already scaled
+floats. For native mapping NPY, choose a scalar preprocessing policy based
+on the encoder's raster values. If fitting :ref:`raster-scaling`, use
+TRAIN only and reuse the scale on later splits.
+See :ref:`io-load-image`, :ref:`io-load-images` and :ref:`scale-transform`
+for the complete loading and scaling options.
+
+Native float NPY and its visualization PNG can have different values and
+channel counts. For a comparison that holds decoded pixels fixed across
+file formats, save the same ``uint8`` raster to PNG and NPY using
+``save_raster`` and load both with the same explicit options.
+
+Convolutional Neural Networks (CNNs)
+------------------------------------
+
+A CNN can extract spatial features from encoded rasters. Configure its input
+layer for the raster's channel count and the tensor layout expected by the
+framework. Pooling or a prediction head can map visual features to class
+scores or a regression output.
+
+.. raw:: html
+
+   <span id="id2"></span>
+
+.. figure:: /_static/architectures/tabular-to-image-cnn.webp
+   :name: integration-tabular-to-image-cnn
+   :target: _static/architectures/tabular-to-image-cnn.webp
+   :alt: A synthetic image passes through four convolutional stages and a fully connected prediction head.
+   :class: architecture-illustration
+
+   Maintainer-supplied illustration of a CNN workflow on synthetic images.
+   Layer sizes in the diagram are illustrative.
+
+Vision Transformers (ViTs)
+--------------------------
+
+A ViT typically partitions the encoded raster into patches and operates on
+a sequence of patch embeddings. Match patch geometry, input size and
+channels to the selected implementation.
+
+.. raw:: html
+
+   <span id="id3"></span>
+
+.. figure:: /_static/architectures/tabular-to-image-vit.webp
+   :name: integration-tabular-to-image-vit
+   :target: _static/architectures/tabular-to-image-vit.webp
+   :alt: Synthetic image patches are projected and given positional embeddings. A transformer processes the tokens and sends its class token to the prediction head.
+   :class: architecture-illustration
+
+   Maintainer-supplied illustration of a ViT workflow on synthetic images.
+
+Hybrid Neural Networks
+----------------------
+
+A hybrid model can take each observation through two paths: a CNN or ViT
+processes its synthetic image and a tabular branch, such as an MLP, processes
+its numeric features. The two representations are fused before a
+classification or regression head. Keep the paired observations aligned
+and use the training split to fit branch preprocessing.
+
+.. raw:: html
+
+   <span id="id4"></span>
+
+.. figure:: /_static/architectures/hybrid-cnn-vit-mlp.webp
+   :name: integration-hybrid-cnn-vit-mlp
+   :target: _static/architectures/hybrid-cnn-vit-mlp.webp
+   :alt: A visual branch processes synthetic images and a tabular branch processes the original features. Their representations join before prediction.
+   :class: architecture-illustration
+
+   Maintainer-supplied illustration of hybrid integration with a visual
+   branch, a tabular branch and feature fusion. Choose a CNN or a ViT
+   for the visual branch according to the model being implemented.
+
+TINTOlib provides the encoding and raster utilities. Model architectures
+and layer dimensions are selected in the downstream framework.
+See :ref:`tutorials-and-courses` for code examples and
+:doc:`publications` for research context.
+
+PyTorch forward demonstrations
+------------------------------
+
+The following blocks run in order with synthetic tensors. They
+illustrate input and output contracts, independently of the layer sizes
+in the figures.
+
+.. code-block:: python
+
+   import torch
+   from torch import nn
+
+   rng = torch.Generator().manual_seed(42)
+   images = torch.randn(4, 1, 16, 16, generator=rng)
+   features = torch.randn(4, 12, generator=rng)
+
+   cnn_features = nn.Sequential(
+       nn.Conv2d(1, 8, kernel_size=3, padding=1),
+       nn.ReLU(),
+       nn.AdaptiveAvgPool2d((2, 2)),
+       nn.Flatten(),
+   )
+   cnn = nn.Sequential(cnn_features, nn.Linear(32, 2))
+   cnn_logits = cnn(images)  # Shape (4, 2)
+
+For the ViT example, a convolution creates non-overlapping 4 by 4 patch
+embeddings. Both spatial dimensions are multiples of the patch side.
+The embedding width is divisible by the number of attention heads. This
+example averages patch tokens. The supplied ViT diagram uses a CLS token.
+
+.. code-block:: python
+
+   class PatchFeatures(nn.Module):
+       def __init__(self):
+           super().__init__()
+           self.patches = nn.Conv2d(1, 16, kernel_size=4, stride=4)
+           self.position = nn.Parameter(torch.zeros(1, 16, 16))
+           self.encoder = nn.TransformerEncoderLayer(
+               d_model=16, nhead=4, dim_feedforward=32, dropout=0.0,
+               batch_first=True,
+           )
+
+       def forward(self, rasters):
+           tokens = self.patches(rasters).flatten(2).transpose(1, 2)
+           return self.encoder(tokens + self.position).mean(dim=1)
+
+   vit_features = PatchFeatures()
+   vit = nn.Sequential(vit_features, nn.Linear(16, 2))
+   vit_logits = vit(images)  # Shape (4, 2)
+
+The hybrids use the feature extractors from those two blocks before
+their prediction heads. Each tabular row corresponds to the same
+observation as its raster and contains features only.
+
+.. code-block:: python
+
+   class Hybrid(nn.Module):
+       def __init__(self, visual, visual_width):
+           super().__init__()
+           self.visual = visual
+           self.tabular = nn.Sequential(nn.Linear(12, 8), nn.ReLU())
+           self.head = nn.Linear(visual_width + 8, 2)
+
+       def forward(self, rasters, values):
+           fused = torch.cat((self.visual(rasters), self.tabular(values)), dim=1)
+           return self.head(fused)
+
+   cnn_mlp = Hybrid(cnn_features, 32)
+   vit_mlp = Hybrid(vit_features, 16)
+   cnn_mlp_logits = cnn_mlp(images, features)  # Fusion (4, 40), logits (4, 2)
+   vit_mlp_logits = vit_mlp(images, features)  # Fusion (4, 24), logits (4, 2)
+
+For regression, replace the two-logit heads with a single linear output
+and train against continuous targets using a regression loss. These
+forward demonstrations do not measure predictive performance.

@@ -1,0 +1,87 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:2
+msgid "Changelog"
+msgstr "Historial de cambios"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:5
+msgid "1.4.1 (2026-12-06)"
+msgstr "1.4.1 (2026-12-06)"
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:7
+msgid ""
+"Seven encoders support :ref:`native-image-export` to PNG and NPY in the same run. BIE"
+" and Clusters expose keyword-only export options. Five encoders continue to export "
+"PNG natively. The release adds :ref:`image-conversion`, explicit array loaders, and "
+":ref:`raster-scaling`."
+msgstr ""
+"Siete codificadores admiten :ref:`native-image-export` a PNG y NPY en la misma "
+"ejecución. BIE y Clusters exponen opciones de exportación que deben pasarse por "
+"nombre. Cinco codificadores siguen exportando PNG de forma nativa. La versión añade "
+":ref:`image-conversion`, cargadores explícitos de arrays y :ref:`raster-scaling`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:12
+msgid ""
+"The default :doc:`Fotomics <fotomics>` preprocessor, ``LogScaler``, now saturates "
+"finite logarithm arguments below 1 at 1. It retains the fitted normalization and "
+"final clipping to [0, 1]."
+msgstr ""
+"El preprocesador predeterminado de :doc:`Fotomics <fotomics>`, ``LogScaler``, ahora "
+"satura a 1 los argumentos finitos del logaritmo inferiores a 1. Conserva la "
+"normalización ajustada y el recorte final a [0, 1]."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:17
+msgid "1.4.0 (2026-11-21)"
+msgstr "1.4.0 (2026-11-21)"
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:19
+msgid ""
+"Supervised :doc:`BIE <bie>` defaults to Pearson/greedy feature ordering. Set "
+"``correlated=False`` for classic BIE. Unsupervised BIE preserves input feature order."
+msgstr ""
+":doc:`BIE <bie>` supervisado ordena las variables con Pearson y un algoritmo voraz de"
+" forma predeterminada. Establezca ``correlated=False`` para usar BIE clásico. BIE no "
+"supervisado conserva el orden de entrada de las variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:23
+msgid ""
+"The `tagged TINTOlib changelog <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/CHANGELOG.md>`_ records the full release history and "
+"compatibility details."
+msgstr ""
+"`El historial de cambios de TINTOlib en el tag <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/CHANGELOG.md>`_ recoge todas las versiones y los detalles de"
+" compatibilidad."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:27
+msgid ""
+"The tagged repository also includes the `numerical I/O guide <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/docs/image_io.md>`_ and a `synthetic export and conversion "
+"example <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/examples/export_io_r2_example.py>`_."
+msgstr ""
+"El repositorio en el tag también incluye `una guía de entrada y salida numérica "
+"<https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/docs/image_io.md>`_ y `un ejemplo de"
+" exportación y conversión de imágenes sintéticas <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/examples/export_io_r2_example.py>`_."
+

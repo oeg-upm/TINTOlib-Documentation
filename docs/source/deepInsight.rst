@@ -1,99 +1,127 @@
 DeepInsight
 ===========
 
+Overview
+--------
+
 The DeepInsight method transforms non-image tabular data into synthetic images by spatially arranging features based on their similarity. The process begins by applying a dimensionality reduction technique (PCA, t-SNE, or Kernel PCA) to project the feature space into a two-dimensional plane. A convex hull algorithm then identifies the minimum-area rectangle containing the projected points and rotates it to align with the image axes. Finally, feature values are mapped to their corresponding pixel locations. This structured arrangement places related features close together so that convolutional neural networks can exploit local spatial dependencies.
 
 When PCA is selected, DeepInsight can derive feature relevance from the absolute loadings of the first principal component. This relevance can be used to relocate colliding features or to calculate the value of a shared pixel as a relevance-weighted average.
 
-.. image:: https://raw.githubusercontent.com/oeg-upm/TINTOlib-Documentation/refs/heads/main/assets/Synthetic-images/DEEPINSIGHT_CENTROIDS_000807_zoom.png
+Input requirements
+------------------
+
+Use a numeric pandas DataFrame or string CSV path with matching feature names and order. The target is last for classification and regression. Supply only features for unsupervised encoding. Supply ``image_dim`` and enough distinct feature coordinates to form a nondegenerate hull. For t-SNE check its sample/perplexity constraint on the transposed feature matrix.
+
+Synthetic image examples
+------------------------
+
+.. figure:: /_static/synthetic-images/DEEPINSIGHT_CENTROIDS_000807_zoom.png
    :width: 200px
    :align: center
    :alt: Image created by the DeepInsight method, visualizing data transformed using dimensionality reduction and convex hull framing.
+   :class: encoder-illustration
+
+   Existing DeepInsight illustration of a two-dimensional feature embedding.
 
 Import DeepInsight
 ------------------
-To import DeepInsight model use:
 
->>> from TINTOlib.deepInsight import DeepInsight
->>> model = DeepInsight(image_dim=30)
+.. code-block:: python
+
+   from TINTOlib.deepInsight import DeepInsight
 
 Inherited base functionality
 ----------------------------
 
-DeepInsight inherits from ``ParamImageMethod`` (see Base classes), so it also provides:
+See :doc:`baseclasses` for fitted state and :ref:`native-image-export` for the feature-position CSV.
 
-* **Feature coordinates**: a feature-to-pixel mapping exported to
-  ``features_positions.csv`` after ``fit``/``fit_transform``.
-* **Programmatic access**: ``_get_features_mapping()`` returns the feature
-  coordinates as a DataFrame once the model is fitted.
-* **Shared utilities**: ``saveHyperparameters`` / ``loadHyperparameters`` and
-  the standard ``fit`` / ``transform`` / ``fit_transform`` workflow.
+Class signature
+---------------
+
+.. py:class:: TINTOlib.deepInsight.DeepInsight(image_dim, problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, algorithm_rd='PCA', assignment_method='bin', relocate=False, algorithm_opt='lsa', group_method='avg', zoom=1, format='png', cmap='gray', random_seed=1)
 
 Hyperparameters & Configuration
 -------------------------------
 
-When creating the :py:class:`DeepInsight` class, some parameters can be modified. The parameters are:
-
 .. list-table::
-   :widths: 20 40 20 20
    :header-rows: 1
+   :class: wide-reference
 
-   * - Parameters
-     - Description
-     - Default value
-     - Valid values
-   * - :py:data:`image_dim`
+   * - Parameter
+     - Type and allowed values
+     - Default
+     - Description and effects
+   * - ``image_dim``
+     - Positive integer
+     - Required
      - Order size for a square matrix image.
-     - **Required**
-     - integer
-   * - :py:data:`problem`
+   * - ``problem``
+     - str or ``None``: ``"classification"``, ``"regression"``, ``"unsupervised"``
+     - ``None`` → ``"classification"``
      - The type of problem, defining how the images are grouped.
-     - 'classification'
-     - ['classification', 'unsupervised', 'regression']
-   * - :py:data:`transformer`
-     - Preprocessing transformations like scaling, normalization, etc.
-     - MinMaxScaler()
-     - Scikit Learn transformers or custom implementation inheriting CustomTransformer.
-   * - :py:data:`verbose`
+   * - ``transformer``
+     - Compatible transformer or ``None``
+     - ``_DEFAULT_TRANSFORMER`` → a fresh ``MinMaxScaler()``
+     - Preprocessing transformations like scaling, normalization, etc. Explicit ``None`` disables the shared preprocessing.
+   * - ``verbose``
+     - bool or ``None``
+     - ``None`` → ``False``
      - Show execution details in the terminal.
-     - False
-     - [True, False]
-   * - :py:data:`algorithm_rd`
-     - Dimensionality reduction algorithm to determine feature coordinates.
-     - 'PCA'
+   * - ``algorithm_rd``
      - ['PCA', 't-SNE', 'KPCA']
-   * - :py:data:`assignment_method`
+     - ``'PCA'``
+     - Dimensionality reduction algorithm to determine feature coordinates.
+   * - ``assignment_method``
+     - ['bin', 'bin_digitize', 'quantile_transform', 'pixel_centroids_assigner']
+     - ``'bin'``
      - Technique to map features to pixels.
-     - 'bin'
-     - str (e.g., 'bin')
-   * - :py:data:`relocate`
+   * - ``relocate``
+     - bool
+     - ``False``
      - Relocate features so that each pixel can represent a single feature (only if algorithm_rd is 'PCA').
-     - False
-     - [True, False]
-   * - :py:data:`algorithm_opt`
+   * - ``algorithm_opt``
+     - ['lsa', 'greedy']. The greedy backend requires the ``greedy`` extra.
+     - ``'lsa'``
      - Optimization algorithm applied in the pixel assignment stage.
-     - 'linear_sum'
-     - str (e.g., 'linear_sum')
-   * - :py:data:`group_method`
-     - Technique to calculate pixel values sharing multiple features.
-     - 'avg'
+   * - ``group_method``
      - ['avg', 'rev']. ``avg`` uses the arithmetic mean; ``rev`` uses a relevance-weighted mean and requires ``algorithm_rd='PCA'``.
-   * - :py:data:`zoom`
+     - ``'avg'``
+     - Technique to calculate pixel values sharing multiple features.
+   * - ``zoom``
+     - Positive integer
+     - ``1``
      - Multiplication factor determining the size of the saved image relative to the original size.
-     - 1
-     - integer > 0
-   * - :py:data:`format`
-     - Output format using images with matplotlib with [0,255] range for pixel or using npy format.
-     - 'png'
-     - ['png', 'npy']
-   * - :py:data:`cmap`
-     - Color map to use with matplotlib.
-     - 'gray'
-     - 'viridis', 'plasma', 'inferno', 'magma', 'cividis', 'Greys', etc.
-   * - :py:data:`random_seed`
-     - Seed for reproducibility.
-     - 1
+   * - ``format``
+     - str: ``"png"``, ``"npy"``, ``"both"``
+     - ``'png'``
+     - Native export format. See :ref:`native-image-export` for layouts and files.
+   * - ``cmap``
+     - Matplotlib colormap name or ``None``
+     - ``'gray'``
+     - Matplotlib colormap for PNG rendering.
+   * - ``random_seed``
      - integer
+     - ``1``
+     - Seed for reproducibility.
+
+Parameter selection and recommended configurations
+--------------------------------------------------
+
+Recommended starting configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use PCA, the default bin assignment and average grouping to keep geometry and collision handling easy to interpret.
+
+Published configuration / research context
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+No exact published encoder configuration is established here.
+
+When to change these parameters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Increase the grid if too many features share cells. PCA supports relevance-based relocation and weighted grouping. ``algorithm_opt="greedy"`` requires the optional backend. The base assigner allowlist applies even if a relevance name is mentioned in a subclass check.
 
 PCA relevance options
 ~~~~~~~~~~~~~~~~~~~~~
@@ -103,55 +131,97 @@ With ``algorithm_rd='PCA'``, the absolute loadings of the first principal compon
 * ``group_method='rev'`` computes a relevance-weighted average when multiple features occupy the same pixel.
 * ``relocate=True`` uses feature relevance in the assignment cost when relocating colliding features. The assignment algorithm is selected with ``algorithm_opt``.
 
-Code examples:
-
->>> model = DeepInsight(image_dim=50, algorithm_rd='t-SNE', cmap='viridis', random_seed=42)
->>> weighted_model = DeepInsight(image_dim=50, algorithm_rd='PCA', group_method='rev')
->>> relocated_model = DeepInsight(image_dim=50, algorithm_rd='PCA', relocate=True)
-
-All the parameters that aren't specifically set will have their default values.
-
 Functions
 ---------
-DeepInsight has the following functions:
 
-.. list-table::
-   :widths: 20 60 20
-   :header-rows: 1
+Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
 
-   * - Function
-     - Description
-     - Output
-   * - :py:data:`saveHyperparameters(filename)`
-     - Allows to save the defined parameters.
-     - .pkl file with the configuration
-   * - :py:data:`loadHyperparameters(filename)`
-     - Load DeepInsight configuration previously saved with :py:data:`saveHyperparameters(filename)`
+Basic usage
+-----------
 
-       - filename: .pkl file path
-     -
-   * - :py:data:`fit(data)`
-     - Trains the model on the tabular data. This step performs dimensionality reduction to map features to the 2D grid.
+Use a small numeric TRAIN cohort and a separate validation cohort. This seeded example is illustrative.
 
-       - data: A path to a CSV file or a Pandas DataFrame containing the features and targets. The target column must be the last column.
-     -
-   * - :py:data:`transform(data, folder)`
-     - Generates and saves synthetic images in a specified folder. Requires the model to be fitted first.
+.. code-block:: python
 
-       - data: A path to a CSV file or a Pandas DataFrame containing the features and targets. The target column must be the last column.
-       - folder: Path to the folder where the synthetic images will be saved.
-     - Folders with synthetic images
-   * - :py:data:`fit_transform(data, folder)`
-     - Combines the training and image generation steps. Fits the model to the data and generates synthetic images in one step.
+   from pathlib import Path
+   from tempfile import mkdtemp
 
-       - data: A path to a CSV file or a Pandas DataFrame containing the features and targets. The target column must be the last column.
-       - folder: Path to the folder where the synthetic images will be saved.
-     - Folders with synthetic images
+   import numpy as np
+   import pandas as pd
+   from TINTOlib.deepInsight import DeepInsight
 
-- **The model must be fitted** before using the `transform` method. If the model isn't fitted, a `RuntimeError` will be raised.
+   rng = np.random.default_rng(42)
+   data = pd.DataFrame(rng.uniform(0.1, 0.9, size=(32, 6)), columns=list("abcdef"))
+   data["class_id"] = np.arange(len(data)) % 2
+   train, validation = data.iloc[:24], data.iloc[24:]
+   root = Path(mkdtemp(prefix="deepInsight-"))
 
-Citation
---------
-**Paper**: https://doi.org/10.1038/s41598-019-47765-6
+   encoder = DeepInsight(image_dim=8, algorithm_rd="PCA", format="both", random_seed=42)
+   encoder.fit(train)
+   encoder.transform(train, str(root / "train"))
+   encoder.transform(validation, str(root / "validation"))
 
-**Code Repository**: https://github.com/alok-ai-lab/pyDeepInsight
+Advanced usage
+--------------
+
+Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN before exporting validation.
+
+.. code-block:: python
+
+   alternative = DeepInsight(image_dim=8, algorithm_rd="PCA", relocate=True, algorithm_opt="lsa", group_method="rev", format="npy", random_seed=42)
+   alternative.fit(train)
+   alternative.transform(validation, str(root / "alternative"))
+
+Expected output
+---------------
+
+Expect an HW ``(8, 8)`` scalar array with this configuration. The mapping encoder writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points to PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` records the feature grid. See :ref:`native-image-export` for classification, regression and unsupervised organization.
+
+Limitations and reproducibility
+-------------------------------
+
+Dimensionality reduction and binning depend on the fitting data and the software versions. Relocation requires adequate grid capacity. The recommended settings do not assume predictive gains.
+
+References
+----------
+
+.. Historical HTML fragment, local to this page.
+
+.. raw:: html
+
+   <span id="citation"></span>
+
+**Original publications**
+
+.. container:: apa-references
+
+   Sharma, A., Vans, E., Shigemizu, D., Boroevich, K. A., & Tsunoda, T. (2019). DeepInsight: A methodology to transform a non-image data to an image for convolution neural network architecture. *Scientific Reports, 9*\ (1), Article 11399. `https://doi.org/10.1038/s41598-019-47765-6 <https://doi.org/10.1038/s41598-019-47765-6>`__
+
+**Reference code**
+
+`Related pyDeepInsight implementation <https://github.com/alok-ai-lab/pyDeepInsight>`__.
+
+`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/TINTOlib/deepInsight.py>`__.
+
+**Cite TINTOlib**
+
+:ref:`primary-software-citation`
+
+.. include:: _includes/references/tintolib-apa.inc
+
+**BibTeX**
+
+.. code-block:: bibtex
+
+   @article{sharma2019deepinsight,
+     author = {Sharma, Alok and Vans, Edwin and Shigemizu, Daichi and Boroevich, Keith A. and Tsunoda, Tatsuhiko},
+     title = {{DeepInsight}: A methodology to transform a non-image data to an image for convolution neural network architecture},
+     year = {2019},
+     journal = {Scientific Reports},
+     volume = {9},
+     number = {1},
+     pages = {11399},
+     doi = {10.1038/s41598-019-47765-6}
+   }
+
+.. include:: _includes/references/tintolib-bibtex.inc
