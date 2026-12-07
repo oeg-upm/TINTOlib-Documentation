@@ -16,10 +16,10 @@ Tutorials and Courses
 * `Video tutorial course in English and Spanish <https://github.com/oeg-upm/TINTOlib-Crash_Course/blob/main/5_TINTOlib%20Videotutorial%20course/README.md>`_
 * `TINTOlib course on Udemy (Spanish) <https://www.udemy.com/course/tintolib-deep-learning-tabutar-data-con-imagenes-sinteticas/?referralCode=16B7C59C2E3B0BD249D0>`_
 * Regression notebooks in Colab:
-  `CNN <https://colab.research.google.com/github/oeg-upm/TINTOlib-Crash_Course/blob/main/Notebooks/Challenge/Regression_CNN.ipynb>`_,
-  `CNN + MLP <https://colab.research.google.com/github/oeg-upm/TINTOlib-Crash_Course/blob/main/Notebooks/Challenge/Regression_CNN%2BMLP.ipynb>`_,
-  `ViT <https://colab.research.google.com/github/oeg-upm/TINTOlib-Crash_Course/blob/main/Notebooks/Challenge/Regression_ViT.ipynb>`_,
-  and `ViT + MLP <https://colab.research.google.com/github/oeg-upm/TINTOlib-Crash_Course/blob/main/Notebooks/Challenge/Regression_ViT%2BMLP.ipynb>`_.
+  `CNN <https://colab.research.google.com/github/oeg-upm/TINTOlib-Crash_Course/blob/main/5_TINTOlib%20Videotutorial%20course/1.Regression_CNN.ipynb>`_,
+  `CNN + MLP <https://colab.research.google.com/github/oeg-upm/TINTOlib-Crash_Course/blob/main/1_Notebooks/Challenge/Regression_CNN%2BMLP.ipynb>`_,
+  `ViT <https://colab.research.google.com/github/oeg-upm/TINTOlib-Crash_Course/blob/main/5_TINTOlib%20Videotutorial%20course/3.Regression_ViT.ipynb>`_,
+  and `ViT + MLP <https://colab.research.google.com/github/oeg-upm/TINTOlib-Crash_Course/blob/main/1_Notebooks/Challenge/Regression_ViT%2BMLP.ipynb>`_.
 * `PyTorch and TensorFlow notebooks in the documentation repository <https://github.com/oeg-upm/TINTOlib-Documentation/tree/main/Notebooks>`_
 
 GitHub Repositories

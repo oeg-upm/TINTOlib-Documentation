@@ -9,17 +9,71 @@ separado en cada edición.
 
 ## Compilación local y archivo de evidencias
 
-Ejecute este bloque en Terminal desde el repositorio. Usa el entorno documental
-de R2 y una copia de las fuentes en el directorio de evidencias, de modo que
-también los `.mo` que genere Sphinx queden fuera del repositorio. El directorio
-padre de las dos ediciones será `html/`.
+Desde la raíz del clon, abra una sesión Bash en macOS o Linux. Para el entorno
+local se recomienda Python 3.13 o posterior con los módulos `venv` y `pip`.
+Tenga disponibles Git, `rsync`, `zip` y una de las herramientas
+`shasum` o `sha256sum`.
+
+Por defecto, el bloque usa `python3` para crear un entorno virtual en un
+directorio hermano del clon e instala `docs/requirements.txt`. Si su Python
+compatible está disponible como `python3.13`, use ese nombre en la línea
+de `bootstrap`. Si ya dispone de un entorno compatible, puede definir
+`TINTO_DOCS_PYTHON` con la ruta absoluta a su ejecutable `bin/python`.
+Las dependencias se instalan en el intérprete seleccionado. Puede definir
+`TINTO_DOCS_EVIDENCE_DIR` con otra ruta externa al repositorio. El bloque crea
+esa carpeta si hace falta.
 
 ```bash
-repo="$PWD"
-handoff="$(cd ../_handoff/TINTOlib-Documentation && pwd)"
-doc_python="${TINTO_DOCS_PYTHON:-$handoff/.venv-furo-01b-r2-20261207_142856/bin/python}"
-out="$handoff/DOC_I18N_01_HTML_$(date +%Y%m%d_%H%M%S)"
-test -x "$doc_python" && test -f "$repo/docs/source/conf.py" && mkdir "$out" &&
+repo="$(pwd -P)"
+
+prepare_docs() {
+  local bootstrap="${TINTO_DOCS_PYTHON:-python3}"
+  test -f "$repo/docs/source/conf.py" || {
+    printf '%s\n' 'Ejecute el bloque desde la raíz del clon.' >&2
+    return 1
+  }
+  handoff="$("$bootstrap" - "$repo" "${TINTO_DOCS_EVIDENCE_DIR:-}" <<'PY'
+from pathlib import Path
+import sys
+
+if sys.version_info < (3, 12):
+    sys.exit("Se necesita Python 3.12 o posterior.")
+repo = Path(sys.argv[1])
+requested = sys.argv[2]
+evidence = Path(requested).expanduser() if requested else repo.with_name(repo.name + "-evidencias")
+evidence = evidence.resolve()
+if evidence.is_relative_to(repo):
+    sys.exit("El directorio de evidencias debe estar fuera del repositorio.")
+evidence.mkdir(parents=True, exist_ok=True)
+print(evidence)
+PY
+  )" || return 1
+
+  if [[ -n "${TINTO_DOCS_PYTHON:-}" ]]; then
+    doc_python="$TINTO_DOCS_PYTHON"
+  else
+    "$bootstrap" -m venv "$handoff/.venv" || return 1
+    doc_python="$handoff/.venv/bin/python"
+  fi
+  "$doc_python" -m pip install -r "$repo/docs/requirements.txt"
+}
+
+prepare_docs
+```
+
+Cuando termine la instalación, ejecute el siguiente bloque en la misma
+sesión. Crea una copia de las fuentes para que Sphinx escriba los `.mo`
+fuera del repositorio y deja ambas ediciones bajo `html/`.
+
+```bash
+if command -v sha256sum >/dev/null 2>&1; then
+  sha256_cmd=(sha256sum)
+else
+  sha256_cmd=(shasum -a 256)
+fi
+
+test -x "$doc_python" &&
+out="$(mktemp -d "$handoff/DOC_I18N_01_HTML_XXXXXXXX")" &&
 (
   set -e
   mkdir "$out/source"
@@ -32,12 +86,12 @@ test -x "$doc_python" && test -f "$repo/docs/source/conf.py" && mkdir "$out" &&
   "$doc_python" -m pip freeze > "$out/requirements-resolved.txt"
   (
     cd "$out/source"
-    find . -type f -print0 | xargs -0 shasum -a 256 | LC_ALL=C sort
+    find . -type f -print0 | xargs -0 "${sha256_cmd[@]}" | LC_ALL=C sort
   ) > "$out/source-sha256.txt"
   (
     cd "$out/source"
     find locale/es/LC_MESSAGES -name '*.po' -print0 |
-      xargs -0 shasum -a 256 | LC_ALL=C sort
+      xargs -0 "${sha256_cmd[@]}" | LC_ALL=C sort
   ) > "$out/catalogs-sha256.txt"
   export TINTO_DOCS_BILINGUAL_PREVIEW=1
   for lang in en es; do
@@ -78,7 +132,8 @@ siguiente antes de cerrar la revisión.
   búsqueda y el índice. El control cerrado muestra la bandera del idioma activo.
   Pruebe el cambio desde un enlace con fragmento y compruebe que se abre la
   página equivalente sin hash y en la misma pestaña.
-- Compare la edición EN con el HTML estricto R2. Coteje los fragmentos
+- Si tiene a mano el HTML estricto anterior, úselo como referencia para la
+  edición EN. Coteje los fragmentos
   `#citation` y `#references` de los 19 métodos, `#id1` en Clusters y
   `#id1` a `#id4` en integración. Compruebe los equivalentes en ES, los IDs
   de la API, los enlaces locales y la unicidad de IDs dentro de cada página.
@@ -98,7 +153,7 @@ en el recibo.
   zip -q -r "$out.zip" html ./*.log ./*.txt -x '*/.DS_Store'
   if test -d qa; then zip -q -r "$out.zip" qa -x '*/.DS_Store'; fi
 )
-shasum -a 256 "$out.zip" > "$out.zip.sha256"
+"${sha256_cmd[@]}" "$out.zip" > "$out.zip.sha256"
 ```
 
 ## Actualización incremental
@@ -151,12 +206,10 @@ y mantiene el selector nativo de RTD y su selección de versiones. Compruebe
 el resultado en ambos idiomas, una versión fuera de la lista y una vista
 previa de PR. [Traducciones en RTD](https://docs.readthedocs.com/platform/stable/localization.html) · [Variables del build](https://docs.readthedocs.com/platform/stable/reference/environment-variables.html)
 
-Para comprobar la paridad del entorno, repita la compilación local con
-`TINTO_DOCS_PYTHON` apuntando a un entorno preparado con Python 3.12 y las
-dependencias de `docs/requirements.txt`. Compare `python-version.txt` y
-`requirements-resolved.txt` con los registros de RTD. El pin de Sphinx para
-Python 3.12 es 9.1.0; la ejecución local de R2 usó Sphinx 9.2.0 y Python 3.15.2.
-Revise los dos HTML y logs antes de dar por válida la equivalencia.
+Valide Python 3.12 y Sphinx 9.1.0 en Read the Docs, que instala los pins de
+`docs/requirements.txt` para ese intérprete. Revise en RTD las compilaciones
+EN y ES, sus logs y las rutas publicadas. El entorno local con Python 3.13
+o posterior usa Sphinx 9.2.0.
 
 ## Inventario DOC-I18N-01
 
