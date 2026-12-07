@@ -1,0 +1,618 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:2
+msgid "Fotomics"
+msgstr "Fotomics"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:5
+msgid "Overview"
+msgstr "Introducción"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:7
+msgid ""
+"The Fotomics method transforms tabular data into synthetic images using the Fourier "
+"Transform. It computes the Fourier Transform of the input set, averages the real and "
+"imaginary values across samples to determine feature coordinates, and maps them to a "
+"2D grid. This implementation extends the original method by introducing multiple "
+"techniques for mapping features to pixels, optimization algorithms for handling "
+"feature collisions, and flexible pixel value aggregation strategies including "
+"relevance-weighted calculations."
+msgstr ""
+"Fotomics transforma datos tabulares en imágenes sintéticas mediante la transformada "
+"de Fourier. Calcula la transformada de Fourier del conjunto de entrada, promedia los "
+"valores reales e imaginarios entre muestras para obtener las coordenadas de las "
+"variables y las sitúa en una cuadrícula 2D. Esta implementación amplía el método "
+"original con varias técnicas de asignación de variables a píxeles, algoritmos de "
+"optimización para resolver colisiones y estrategias flexibles de agregación de "
+"valores de píxel, incluidos cálculos ponderados por relevancia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:9
+msgid ""
+"By default Fotomics preprocesses features with ``LogScaler``. During ``fit``, the "
+"scaler stores the minimum of each feature and the global maximum of the log-"
+"transformed training values. During ``transform`` it uses the fitted minima to "
+"compute ``z = X + abs(min_by_feature) + 1``. Since 1.4.1, finite arguments below 1 "
+"are set to 1 before taking the natural logarithm. This avoids an undefined logarithm "
+"for finite holdout values with ``z <= 0``. The scaler then divides by the fitted log "
+"maximum and clips the result to [0, 1]. The lower saturation applies to finite "
+"values. NaN propagates and negative infinity is represented as NaN through this step."
+msgstr ""
+"De forma predeterminada, Fotomics preprocesa las variables con ``LogScaler``. Durante"
+" ``fit``, el escalador almacena el mínimo de cada variable y el máximo global de los "
+"valores de entrenamiento tras la transformación logarítmica. Durante ``transform`` "
+"usa los mínimos ajustados para calcular ``z = X + abs(min_by_feature) + 1``. A partir"
+" de 1.4.1, los argumentos finitos inferiores a 1 se fijan en 1 antes de calcular el "
+"logaritmo natural. Así se evita un logaritmo indefinido para valores finitos de las "
+"particiones reservadas con ``z <= 0``. Después, el escalador divide por el máximo "
+"logarítmico ajustado y recorta el resultado a [0, 1]. La saturación inferior se "
+"aplica a valores finitos. NaN se propaga y el infinito negativo se representa como "
+"NaN en este paso."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:21
+msgid "Input requirements"
+msgstr "Requisitos de entrada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:23
+msgid ""
+"Use a numeric pandas DataFrame or string CSV path with matching feature names and "
+"order. The target is last for classification and regression. Supply only features for"
+" unsupervised encoding. Supply ``image_dim``, finite inputs and enough variation for "
+"the fitted LogScaler and Fourier coordinates. Keep the same columns across splits."
+msgstr ""
+"Use un DataFrame numérico de pandas o una ruta CSV en forma de cadena, con los mismos"
+" nombres y el mismo orden de variables. El objetivo va al final para clasificación y "
+"regresión. Para codificación no supervisada, proporcione sólo variables. Indique "
+"``image_dim``, entradas finitas y variación suficiente para el LogScaler ajustado y "
+"las coordenadas de Fourier. Mantenga las mismas columnas en todas las particiones."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:26
+msgid "Synthetic image examples"
+msgstr "Ejemplos de imágenes sintéticas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:28
+msgid ""
+"Image created by the Fotomics method, visualizing data transformed using the Fourier "
+"Transform."
+msgstr ""
+"Imagen de Fotomics que visualiza los datos transformados mediante la transformada de "
+"Fourier."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:34
+msgid "Existing Fotomics illustration of features mapped to a pixel grid."
+msgstr "Ilustración existente de Fotomics con variables asignadas a una cuadrícula de píxeles."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:37
+msgid "Import Fotomics"
+msgstr "Importación de Fotomics"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:44
+msgid "Inherited base functionality"
+msgstr "Funcionalidad heredada de la clase base"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:46
+msgid ""
+"See :doc:`baseclasses` for fitted state and :ref:`native-image-export` for the "
+"feature-position CSV."
+msgstr ""
+"Consulte :doc:`baseclasses` para el estado ajustado y :ref:`native-image-export` para"
+" el CSV de posiciones de variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:49
+msgid "Class signature"
+msgstr "Firma de la clase"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:54
+msgid "Hyperparameters & Configuration"
+msgstr "Hiperparámetros y configuración"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:60
+msgid "Parameter"
+msgstr "Parámetro"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:61
+msgid "Type and allowed values"
+msgstr "Tipo y valores admitidos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:62
+msgid "Default"
+msgstr "Valor predeterminado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:63
+msgid "Description and effects"
+msgstr "Descripción y efectos"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:64
+msgid "``image_dim``"
+msgstr "``image_dim``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:65
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:113
+msgid "Positive integer"
+msgstr "Entero positivo"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:66
+msgid "Required"
+msgstr "Obligatorio"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:67
+msgid "Order size for a square matrix image."
+msgstr "Dimensión de la matriz cuadrada de la imagen."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:68
+msgid "``problem``"
+msgstr "``problem``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:69
+msgid "str or ``None``: ``\"classification\"``, ``\"regression\"``, ``\"unsupervised\"``"
+msgstr "str o ``None``: ``\"classification\"``, ``\"regression\"``, ``\"unsupervised\"``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:70
+msgid "``None`` → ``\"classification\"``"
+msgstr "``None`` → ``\"classification\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:71
+msgid "The type of problem, defining how the images are grouped."
+msgstr "Tipo de problema, que determina cómo se agrupan las imágenes."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:72
+msgid "``transformer``"
+msgstr "``transformer``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:73
+msgid "Compatible transformer or ``None``"
+msgstr "Transformador compatible o ``None``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:74
+msgid "``_DEFAULT_TRANSFORMER`` → a fresh ``LogScaler()``"
+msgstr "``_DEFAULT_TRANSFORMER`` → una nueva instancia de ``LogScaler()``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:75
+msgid ""
+"Preprocessing transformations like scaling, normalization, etc. Explicit ``None`` "
+"disables the shared preprocessing."
+msgstr ""
+"Transformaciones de preprocesamiento como escalado o normalización. Un ``None`` "
+"explícito desactiva el preprocesamiento compartido."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:76
+msgid "``verbose``"
+msgstr "``verbose``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:77
+msgid "bool or ``None``"
+msgstr "bool o ``None``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:78
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:102
+msgid "``False``"
+msgstr "``False``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:79
+msgid "Show execution details in the terminal."
+msgstr "Muestra los detalles de ejecución en el terminal."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:80
+msgid "``outliers``"
+msgstr "``outliers``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:81
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:101
+msgid "bool"
+msgstr "bool"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:82
+msgid "``True``"
+msgstr "``True``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:83
+msgid "Treat outliers after Fourier transform."
+msgstr "Trata los valores atípicos después de la transformada de Fourier."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:84
+msgid "``min_percentile``"
+msgstr "``min_percentile``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:85
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:89
+msgid "Numeric percentile in [0, 100]"
+msgstr "Percentil numérico en [0, 100]"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:86
+msgid "``10``"
+msgstr "``10``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:87
+msgid "Minimum percentile for outlier detection."
+msgstr "Percentil mínimo para detectar valores atípicos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:88
+msgid "``max_percentile``"
+msgstr "``max_percentile``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:90
+msgid "``90``"
+msgstr "``90``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:91
+msgid "Maximum percentile for outlier detection."
+msgstr "Percentil máximo para detectar valores atípicos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:92
+msgid "``outliers_treatment``"
+msgstr "``outliers_treatment``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:93
+msgid "str: ``\"zero\"``, ``\"max/min\"``, ``\"avg\"``"
+msgstr "str: ``\"zero\"``, ``\"max/min\"``, ``\"avg\"``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:94
+msgid "``'zero'``"
+msgstr "``'zero'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:95
+msgid "Technique to treat outliers."
+msgstr "Técnica para tratar los valores atípicos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:96
+msgid "``assignment_method``"
+msgstr "``assignment_method``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:97
+msgid "['bin', 'bin_digitize', 'quantile_transform', 'pixel_centroids_assigner']"
+msgstr "['bin', 'bin_digitize', 'quantile_transform', 'pixel_centroids_assigner']"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:98
+msgid "``'bin_digitize'``"
+msgstr "``'bin_digitize'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:99
+msgid "Technique to map features to pixels."
+msgstr "Técnica para asignar variables a píxeles."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:100
+msgid "``relocate``"
+msgstr "``relocate``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:103
+msgid "Relocate features so that each pixel can represent a single feature."
+msgstr "Reubica las variables para que cada píxel represente una sola."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:104
+msgid "``algorithm_opt``"
+msgstr "``algorithm_opt``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:105
+msgid "['lsa', 'greedy']. The greedy backend requires the ``greedy`` extra."
+msgstr "['lsa', 'greedy']. El backend voraz requiere el extra ``greedy``."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:106
+msgid "``'lsa'``"
+msgstr "``'lsa'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:107
+msgid "Optimization algorithm applied in the pixel assignment stage."
+msgstr "Algoritmo de optimización aplicado en la etapa de asignación de píxeles."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:108
+msgid "``group_method``"
+msgstr "``group_method``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:109
+msgid "['avg', 'rev']"
+msgstr "['avg', 'rev']"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:110
+msgid "``'avg'``"
+msgstr "``'avg'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:111
+msgid "Technique to calculate pixel values sharing multiple features."
+msgstr "Técnica para calcular los valores de píxeles que comparten varias variables."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:112
+msgid "``zoom``"
+msgstr "``zoom``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:114
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:126
+msgid "``1``"
+msgstr "``1``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:115
+msgid ""
+"Multiplication factor determining the size of the saved image relative to the "
+"original size."
+msgstr ""
+"Factor multiplicativo que determina el tamaño de la imagen guardada respecto de la "
+"original."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:116
+msgid "``format``"
+msgstr "``format``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:117
+msgid "str: ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+msgstr "str: ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:118
+msgid "``'png'``"
+msgstr "``'png'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:119
+msgid "Native export format. See :ref:`native-image-export` for layouts and files."
+msgstr ""
+"Formato de exportación nativo. Consulte :ref:`native-image-export` para los formatos "
+"de ejes y los archivos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:120
+msgid "``cmap``"
+msgstr "``cmap``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:121
+msgid "Matplotlib colormap name or ``None``"
+msgstr "Nombre de un mapa de colores de Matplotlib o ``None``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:122
+msgid "``'gray'``"
+msgstr "``'gray'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:123
+msgid "Matplotlib colormap for PNG rendering."
+msgstr "Mapa de colores de Matplotlib para renderizar PNG."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:124
+msgid "``random_seed``"
+msgstr "``random_seed``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:125
+msgid "integer"
+msgstr "entero"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:127
+msgid "Seed for reproducibility."
+msgstr "Semilla para garantizar la reproducibilidad."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:130
+msgid "Parameter selection and recommended configurations"
+msgstr "Selección de parámetros y configuraciones recomendadas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:133
+msgid "Recommended starting configuration"
+msgstr "Configuración inicial recomendada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:135
+msgid ""
+"Use the fitted LogScaler, default percentile treatment and average grouping for a "
+"first inspection of the Fourier-derived layout."
+msgstr ""
+"Use el LogScaler ajustado, el tratamiento de percentiles predeterminado y la "
+"agrupación por media para una primera inspección de la disposición derivada de "
+"Fourier."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:138
+msgid "Published configuration / research context"
+msgstr "Configuración publicada y contexto de investigación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:140
+msgid "No exact published encoder configuration is established here."
+msgstr "Aquí no se establece una configuración de codificador publicada exacta."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:143
+msgid "When to change these parameters"
+msgstr "Cuándo cambiar estos parámetros"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:145
+msgid ""
+"Use percentiles in increasing order within 0 to 100. Outlier treatment acts on "
+"Fourier coordinates during fitting and differs from clipping raster intensities. "
+"Inspect collisions before choosing relocation or relevance-weighted grouping."
+msgstr ""
+"Use percentiles en orden creciente dentro del intervalo de 0 a 100. El tratamiento de"
+" valores atípicos actúa sobre las coordenadas de Fourier durante el ajuste y es "
+"distinto del recorte de intensidades del raster. Inspeccione las colisiones antes de "
+"elegir reubicación o agrupación ponderada por relevancia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:148
+msgid "Functions"
+msgstr "Funciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:150
+msgid ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
+"split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
+" for one fit-and-export call. These methods return ``None``. For fitted state, see "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+msgstr ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` en TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` para escribir "
+"una partición y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` para "
+"ajustar y exportar en una sola llamada. Estos métodos devuelven ``None``. Para el "
+"estado ajustado, consulte "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:153
+msgid "Basic usage"
+msgstr "Uso básico"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:155
+msgid ""
+"Use a small numeric TRAIN cohort and a separate validation cohort. This seeded "
+"example is illustrative."
+msgstr ""
+"Use una cohorte numérica pequeña de TRAIN y otra separada de validación. Este ejemplo"
+" con semilla fija es ilustrativo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:178
+msgid "Advanced usage"
+msgstr "Uso avanzado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:180
+msgid ""
+"Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN "
+"before exporting validation."
+msgstr ""
+"Reutilice las cohortes y la raíz de salida anteriores. Ajuste la configuración "
+"alternativa en TRAIN antes de exportar validación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:189
+msgid "Expected output"
+msgstr "Salida esperada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:191
+msgid ""
+"Expect an HW ``(8, 8)`` scalar array with this configuration. The mapping encoder "
+"writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points"
+" to PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` "
+"records the feature grid. See :ref:`native-image-export` for classification, "
+"regression and unsupervised organization."
+msgstr ""
+"Con esta configuración se espera un array escalar HW ``(8, 8)``. El codificador de "
+"asignación escribe NPY ``float64`` y PNG de Matplotlib. En modo doble, el CSV de "
+"clasificación apunta al PNG, ``image_exports.csv`` empareja los formatos y "
+"``features_positions.csv`` registra la cuadrícula de variables. Consulte :ref"
+":`native-image-export` para la organización de clasificación, regresión y aprendizaje"
+" no supervisado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:194
+msgid "Limitations and reproducibility"
+msgstr "Limitaciones y reproducibilidad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:196
+msgid ""
+"The LogScaler uses TRAIN minima and a fitted log maximum. Version 1.4.1 saturates "
+"finite low logarithm arguments at one. This handles that specific lower-domain case "
+"and leaves non-finite input handling outside the contract."
+msgstr ""
+"LogScaler usa los mínimos de TRAIN y un máximo logarítmico ajustado. La versión 1.4.1"
+" satura en uno los argumentos finitos pequeños del logaritmo. Esto cubre ese caso "
+"específico del límite inferior del dominio y deja fuera del contrato el tratamiento "
+"de entradas no finitas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:199
+msgid "References"
+msgstr "Referencias"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:207
+msgid "**Original publications**"
+msgstr "**Publicaciones originales**"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:211
+msgid ""
+"Zandavi, S. M., Liu, D., Chung, V., Anaissi, A., & Vafaee, F. (2023). Fotomics: "
+"Fourier transform-based omics imagification for deep learning-based cell-identity "
+"mapping using single-cell omics profiles. *Artificial Intelligence Review, 56*\\ (7),"
+" 7263–7278. `https://doi.org/10.1007/s10462-022-10357-4 "
+"<https://doi.org/10.1007/s10462-022-10357-4>`__"
+msgstr ""
+"Zandavi, S. M., Liu, D., Chung, V., Anaissi, A., & Vafaee, F. (2023). Fotomics: "
+"Fourier transform-based omics imagification for deep learning-based cell-identity "
+"mapping using single-cell omics profiles. *Artificial Intelligence Review, 56*\\ (7),"
+" 7263–7278. `https://doi.org/10.1007/s10462-022-10357-4 "
+"<https://doi.org/10.1007/s10462-022-10357-4>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:213
+msgid "**Reference code**"
+msgstr "**Código de referencia**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:215
+msgid ""
+"`Original Fotomics repository <https://github.com/VafaeeLab/Fotomics-"
+"Imagification>`__."
+msgstr ""
+"`Repositorio original de Fotomics <https://github.com/VafaeeLab/Fotomics-"
+"Imagification>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:217
+msgid ""
+"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/fotomics.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/fotomics.py>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:219
+msgid "**Cite TINTOlib**"
+msgstr "**Cómo citar TINTOlib**"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:221
+msgid ":ref:`primary-software-citation`"
+msgstr ":ref:`primary-software-citation`"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/tintolib-apa.inc:3
+msgid ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+msgstr ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:225
+msgid "**BibTeX**"
+msgstr "**BibTeX**"
+

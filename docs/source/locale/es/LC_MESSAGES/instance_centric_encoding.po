@@ -1,0 +1,184 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:57
+msgid "K-means"
+msgstr "K-means"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:57
+msgid "K-medoids"
+msgstr "K-medoids"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:57
+msgid "Gaussian Mixture"
+msgstr "Mezcla gaussiana"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:57
+msgid "Agglomerative Clustering + KNN"
+msgstr "Agrupamiento aglomerativo + KNN"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:57
+msgid "Kernel Density Estimation"
+msgstr "Estimación de densidad por núcleos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:57
+msgid "Factor Analysis"
+msgstr "Análisis factorial"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:57
+msgid "MixMethod"
+msgstr "MixMethod"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:2
+msgid "Instance-Centric Encoding"
+msgstr "Codificación centrada en instancias"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:4
+msgid ""
+"The :py:class:`~TINTOlib.clusters.Clusters` class fits a ``StandardScaler`` on TRAIN "
+"before learning a representation. At transform time each standardized observation is "
+"mapped through the fitted strategy and then through fitted intensity scaling. "
+"MixMethod fits a separate intensity scaler for each channel. Vectors are padded with "
+"zeros to square rasters. The seven strategies are internal modes of one public class."
+msgstr ""
+"La clase :py:class:`~TINTOlib.clusters.Clusters` ajusta un ``StandardScaler`` en "
+"TRAIN antes de aprender una representación. Al transformar, cada observación "
+"estandarizada pasa por la estrategia ajustada y después por el escalado de intensidad"
+" ajustado. MixMethod ajusta un escalador de intensidad distinto para cada canal. Los "
+"vectores se rellenan con ceros hasta formar rasters cuadrados. Las siete estrategias "
+"son modos internos de una sola clase pública."
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:15
+msgid "Strategy"
+msgstr "Estrategia"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:16
+msgid "Encoded quantity"
+msgstr "Magnitud codificada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:17
+msgid "Geometry (side before padding uses representation length)"
+msgstr ""
+"Geometría (el lado se calcula a partir de la longitud de la representación antes del "
+"relleno)"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:19
+msgid ":doc:`K-means <clusters_kmeans>`"
+msgstr ":doc:`K-means <clusters_kmeans>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:20
+msgid "One distance or RBF similarity per centroid."
+msgstr "Una distancia o similitud RBF por centroide."
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:21
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:24
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:27
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:30
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:36
+msgid "HW, side ``ceil(sqrt(K))`` for K latent coordinates."
+msgstr "HW, lado ``ceil(sqrt(K))`` para K coordenadas latentes."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:22
+msgid ":doc:`K-medoids <clusters_kmedoids>`"
+msgstr ":doc:`K-medoids <clusters_kmedoids>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:23
+msgid "One distance or RBF similarity per medoid."
+msgstr "Una distancia o similitud RBF por medoide."
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:25
+msgid ":doc:`Gaussian Mixture <clusters_gaussian_mixture>`"
+msgstr ":doc:`Mezcla gaussiana <clusters_gaussian_mixture>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:26
+msgid "Posterior probability for each fitted mixture component."
+msgstr "Probabilidad posterior de cada componente de la mezcla ajustada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:28
+msgid ":doc:`Agglomerative Clustering + KNN <clusters_agglomerative_knn>`"
+msgstr ":doc:`Agrupamiento aglomerativo + KNN <clusters_agglomerative_knn>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:29
+msgid "Neighbor-based probabilities for hierarchical cluster labels."
+msgstr "Probabilidades derivadas de vecinos para las etiquetas de agrupamiento jerárquico."
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:31
+msgid ":doc:`Kernel Density Estimation <clusters_kde>`"
+msgstr ":doc:`Estimación de densidad por núcleos <clusters_kde>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:32
+msgid "One estimated density per input feature."
+msgstr "Una densidad estimada por variable de entrada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:33
+msgid "HW, side ``ceil(sqrt(F))`` for F features."
+msgstr "HW, lado ``ceil(sqrt(F))`` para F variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:34
+msgid ":doc:`Factor Analysis <clusters_factor_analysis>`"
+msgstr ":doc:`Análisis factorial <clusters_factor_analysis>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:35
+msgid "One latent score per retained factor."
+msgstr "Una puntuación latente por factor retenido."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:37
+msgid ":doc:`MixMethod <clusters_mixmethod>`"
+msgstr ":doc:`MixMethod <clusters_mixmethod>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:38
+msgid "One supported representation per channel, in list order."
+msgstr "Una representación admitida por canal, en el orden de la lista."
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:39
+msgid "HWC RGB with three channels and side ``ceil(sqrt(K))``."
+msgstr "HWC RGB con tres canales y lado ``ceil(sqrt(K))``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:44
+msgid "Synthetic image examples"
+msgstr "Ejemplos de imágenes sintéticas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:46
+msgid ""
+"This project illustration demonstrates several raster patterns and channel "
+"configurations. It is separate from the teaching examples and does not establish "
+"comparable performance."
+msgstr ""
+"Esta ilustración del proyecto muestra varios patrones de raster y configuraciones de "
+"canales. Es independiente de los ejemplos didácticos y no establece resultados "
+"comparables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:50
+msgid "Illustration of grayscale and multi-channel synthetic images from Clusters strategies."
+msgstr ""
+"Ilustración de imágenes sintéticas en escala de grises y multicanal de las "
+"estrategias de Clusters."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:55
+msgid ":doc:`Clusters <clusters>`"
+msgstr ":doc:`Clusters <clusters>`"
+

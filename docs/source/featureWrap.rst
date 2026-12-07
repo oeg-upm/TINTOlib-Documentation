@@ -1,105 +1,202 @@
 FeatureWrap
 ===========
 
-The FeatureWrap method transforms tabular data into synthetic images by encoding features as binary vectors. Categorical data are one-hot encoded, while numerical data are normalized, discretized, and then encoded. These binary vectors are concatenated, padded if necessary, and converted into pixel values ranging from 0 to 255 to create the final image.
+Overview
+--------
 
-.. image:: https://raw.githubusercontent.com/oeg-upm/TINTOlib-Documentation/refs/heads/main/assets/Synthetic-images/FeatureWrap_264844_zoom.png
+FeatureWrap is a synthetic image encoder that represents numeric features
+as binary vectors. It concatenates and pads the vectors, then groups their
+bits into pixel values from 0 to 255. The public API validates input through
+``AbstractImageMethod`` and requires numeric columns. Encode any text
+categories as numeric features before passing them to the encoder.
+
+During each ``transform``, FeatureWrap fits an internal
+``MinMaxScaler``, a uniform ``KBinsDiscretizer``, and a
+``OneHotEncoder`` to the supplied cohort, feature by feature. The
+one-hot categories are the configured bin indices. This internal step also
+runs during ``fit_transform`` and is independent of the common
+``transformer``, which is fitted during ``fit`` when configured.
+Consequently, a feature value can fall into different bins in different
+splits, or when other rows are added to or removed from the same
+transformation call. Comparisons across splits should account for this
+cohort dependence, especially when an inductive evaluation requires a
+fixed transformation for each unseen observation.
+
+Input requirements
+------------------
+
+Use a numeric pandas DataFrame or string CSV path with matching feature names and order. The target is last for classification and regression. Supply only features for unsupervised encoding. Supply numeric columns. The implementation uses each transform cohort to fit its internal scaling, discretization and one-hot encoding.
+
+Synthetic image examples
+------------------------
+
+.. figure:: /_static/synthetic-images/FeatureWrap_264844_zoom.png
    :width: 200px
    :align: center
    :alt: FeatureWrap method image, encoding features as binary vectors transformed into pixel values.
+   :class: encoder-illustration
+
+   Existing FeatureWrap illustration showing bit vectors grouped into pixels.
 
 Import FeatureWrap
 ------------------
-To import FeatureWrap model use:
 
->>> from TINTOlib.featureWrap import FeatureWrap
->>> model = FeatureWrap()
+.. code-block:: python
+
+   from TINTOlib.featureWrap import FeatureWrap
+
+Class signature
+---------------
+
+.. py:class:: TINTOlib.featureWrap.FeatureWrap(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, size=(8, 8), bins=10, zoom=1)
 
 Hyperparameters & Configuration
 -------------------------------
 
-When creating the :py:class:`FeatureWrap` class, some parameters can be modified. The parameters are:
-
 .. list-table::
-   :widths: 20 40 20 20
    :header-rows: 1
+   :class: wide-reference
 
-   * - Parameters
-     - Description
-     - Default value
-     - Valid values
-   * - :py:data:`problem`
+   * - Parameter
+     - Type and allowed values
+     - Default
+     - Description and effects
+   * - ``problem``
+     - str or ``None``: ``"classification"``, ``"regression"``, ``"unsupervised"``
+     - ``None`` → ``"classification"``
      - The type of problem, defining how the images are grouped.
-     - 'classification'
-     - ['classification', 'unsupervised', 'regression']
-   * - :py:data:`transformer`
-     - Preprocessing transformations like scaling, normalization, etc.
-     - MinMaxScaler()
-     - Scikit Learn transformers or custom implementation inheriting CustomTransformer.
-   * - :py:data:`verbose`
+   * - ``transformer``
+     - Compatible transformer or ``None``
+     - ``_DEFAULT_TRANSFORMER`` → a fresh ``MinMaxScaler()``
+     - Preprocessing transformations like scaling, normalization, etc. Explicit ``None`` disables the shared preprocessing.
+   * - ``verbose``
+     - bool or ``None``
+     - ``None`` → ``False``
      - Show execution details in the terminal.
-     - False
-     - [True, False]
-   * - :py:data:`size`
-     - The width and height of the final image, in pixels (rows x columns).
-     - (8, 8)
+   * - ``size``
      - tuple of two positive integers
-   * - :py:data:`bins`
-     - The number of bins or intervals used for grouping numeric data.
-     - 10
+     - ``(8, 8)``
+     - The width and height of the final image, in pixels (rows x columns).
+   * - ``bins``
      - integer > 1
-   * - :py:data:`zoom`
+     - ``10``
+     - The number of bins or intervals used for grouping numeric data.
+   * - ``zoom``
+     - Positive integer
+     - ``1``
      - Multiplication factor determining the size of the saved image relative to the original size.
-     - 1
-     - integer > 0
 
-Code example:
+Parameter selection and recommended configurations
+--------------------------------------------------
 
->>> model = FeatureWrap(size=(10, 10), bins=20, verbose=True)
+Recommended starting configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-All the parameters that aren't specifically set will have their default values.
+Start with ten bins and an 8-by-8 raster for the six-feature teaching input.
+
+Published configuration / research context
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The benchmark used ``size=[8, 8]`` for qsar-biodeg and credit-approval_cleaned and ``size=[9, 9]`` for student_performance_por. Source: `qsar-biodeg <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_ · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/credit-approval_cleaned.json>`_. The paths label qsar-biodeg and credit-approval_cleaned as binary tasks and student_performance_por as regression.
+
+When to change these parameters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Increase the target size or reduce the bins if the concatenated encoding exceeds the available bit capacity. Preserve feature order and account for the per-cohort quantization.
 
 Functions
 ---------
-FeatureWrap has the following functions:
 
-.. list-table::
-   :widths: 20 60 20
-   :header-rows: 1
+Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
 
-   * - Function
-     - Description
-     - Output
-   * - :py:data:`saveHyperparameters(filename)`
-     - Allows to save the defined parameters.
-     - .pkl file with the configuration
-   * - :py:data:`loadHyperparameters(filename)`
-     - Load FeatureWrap configuration previously saved with :py:data:`saveHyperparameters(filename)`
+Basic usage
+-----------
 
-       - filename: .pkl file path
-     -
-   * - :py:data:`fit(data)`
-     - Trains the model on the tabular data. For FeatureWrap, this step prepares the transformer but the primary logic is applied during transformation.
+Use a small numeric TRAIN cohort and a separate validation cohort. This seeded example is illustrative.
 
-       - data: A path to a CSV file or a Pandas DataFrame containing the features and targets. The target column must be the last column.
-     -
-   * - :py:data:`transform(data, folder)`
-     - Generates and saves synthetic images in a specified folder. Requires the model to be fitted first.
+.. code-block:: python
 
-       - data: A path to a CSV file or a Pandas DataFrame containing the features and targets. The target column must be the last column.
-       - folder: Path to the folder where the synthetic images will be saved.
-     - Folders with synthetic images
-   * - :py:data:`fit_transform(data, folder)`
-     - Combines the training and image generation steps. Fits the model to the data and generates synthetic images in one step.
+   from pathlib import Path
+   from tempfile import mkdtemp
 
-       - data: A path to a CSV file or a Pandas DataFrame containing the features and targets. The target column must be the last column.
-       - folder: Path to the folder where the synthetic images will be saved.
-     - Folders with synthetic images
+   import numpy as np
+   import pandas as pd
+   from TINTOlib.featureWrap import FeatureWrap
 
-- **The model must be fitted** before using the `transform` method. If the model isn't fitted, a `RuntimeError` will be raised.
+   rng = np.random.default_rng(42)
+   data = pd.DataFrame(rng.uniform(0.1, 0.9, size=(32, 6)), columns=list("abcdef"))
+   data["class_id"] = np.arange(len(data)) % 2
+   train, validation = data.iloc[:24], data.iloc[24:]
+   root = Path(mkdtemp(prefix="featureWrap-"))
 
-Citation
---------
-**Paper**: https://doi.org/10.1007/978-3-319-70139-4_87
+   encoder = FeatureWrap(size=(8, 8), bins=10, zoom=1)
+   encoder.fit(train)
+   encoder.transform(train, str(root / "train"))
+   encoder.transform(validation, str(root / "validation"))
 
-**Code Repository**: https://github.com/oeg-upm/TINTO
+Advanced usage
+--------------
+
+Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN before exporting validation.
+
+.. code-block:: python
+
+   alternative = FeatureWrap(size=(9, 9), bins=12, zoom=1)
+   alternative.fit(train)
+   alternative.transform(validation, str(root / "alternative"))
+
+Expected output
+---------------
+
+Expect an 8-by-8 grayscale visualization in the basic example. PNG rendering uses Matplotlib and may be decoded as RGBA. Native export is PNG. The classification CSV contains the relative PNG paths and targets, without a dual manifest or feature-position CSV. Use :ref:`image-conversion` to decode those PNG files as NPY. Decoded pixels are ``uint8``. See :ref:`native-image-export` for classification, regression and unsupervised organization.
+
+Limitations and reproducibility
+-------------------------------
+
+Identical observations can be encoded differently when their transform cohort changes. Assess that dependency explicitly in split-based comparisons.
+
+References
+----------
+
+.. Historical HTML fragment, local to this page.
+
+.. raw:: html
+
+   <span id="citation"></span>
+
+**Related research**
+
+.. container:: apa-references
+
+   Li, Z., Qin, Z., Huang, K., Yang, X., & Ye, S. (2017). Intrusion detection using convolutional neural networks for representation learning. In D. Liu, S. Xie, Y. Li, D. Zhao, & E.-S. M. El-Alfy (Eds.), *Neural information processing: 24th International Conference, ICONIP 2017, Proceedings, Part V* (Vol. 10638, pp. 858–866). Springer. `https://doi.org/10.1007/978-3-319-70139-4_87 <https://doi.org/10.1007/978-3-319-70139-4_87>`__
+
+**Reference code**
+
+`Related tabular-to-images software: TINTO <https://github.com/oeg-upm/TINTO>`__.
+
+`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/TINTOlib/featureWrap.py>`__.
+
+**Cite TINTOlib**
+
+:ref:`primary-software-citation`
+
+.. include:: _includes/references/tintolib-apa.inc
+
+**BibTeX**
+
+.. code-block:: bibtex
+
+   @incollection{li2017intrusion,
+     author = {Li, Zhipeng and Qin, Zheng and Huang, Kai and Yang, Xiao and Ye, Shuxiong},
+     title = {Intrusion detection using convolutional neural networks for representation learning},
+     year = {2017},
+     booktitle = {Neural information processing: 24th International Conference, {ICONIP} 2017, Proceedings, Part V},
+     editor = {Liu, Derong and Xie, Shengli and Li, Yuanqing and Zhao, Dongbin and El-Alfy, El-Sayed M.},
+     series = {Lecture Notes in Computer Science},
+     volume = {10638},
+     pages = {858--866},
+     publisher = {Springer},
+     doi = {10.1007/978-3-319-70139-4_87}
+   }
+
+.. include:: _includes/references/tintolib-bibtex.inc

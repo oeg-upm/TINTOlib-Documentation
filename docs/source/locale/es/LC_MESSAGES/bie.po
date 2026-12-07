@@ -1,0 +1,538 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:2
+msgid "BIE"
+msgstr "BIE"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:5
+msgid "Overview"
+msgstr "Introducción"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:7
+msgid ""
+"Binary Image Encoding (BIE) converts each numeric observation into a synthetic image "
+"of floating-point bits. Correlated Binary Image Encoding (cBIE) is the default "
+"supervised behavior of the same Python class. Classic BIE is available through "
+"``correlated=False``."
+msgstr ""
+"La codificación binaria de imágenes (BIE, Binary Image Encoding) convierte cada "
+"observación numérica en una imagen sintética de bits en coma flotante. La "
+"codificación binaria correlacionada (cBIE) es el comportamiento supervisado "
+"predeterminado de la misma clase de Python. BIE clásico se selecciona mediante "
+"``correlated=False``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:13
+msgid "Encoding mechanism"
+msgstr "Mecanismo de codificación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:15
+msgid ""
+"After feature preprocessing, each raster row encodes one feature as 32 or 64 IEEE-754"
+" bits. A bit of 0 or 1 becomes a raster value of 0 or 255. ``zoom`` repeats rows and "
+"columns."
+msgstr ""
+"Tras preprocesar las variables, cada fila del raster codifica una variable como 32 o "
+"64 bits IEEE-754. Un bit de 0 o 1 se convierte en un valor de raster de 0 o 255. "
+"``zoom`` repite las filas y columnas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:19
+msgid ""
+"Supervised cBIE computes absolute Pearson correlations between the preprocessed TRAIN"
+" feature columns and the numeric target, aligning observations by position. The order"
+" starts with the feature most strongly correlated with the target. Each subsequent "
+"feature is the unvisited feature most strongly correlated with the last one selected."
+" ``transform`` uses the ordering learned during ``fit``. Classic BIE preserves the "
+"input order. Unsupervised BIE always preserves the input order, regardless of "
+"``correlated``."
+msgstr ""
+"cBIE supervisado calcula las correlaciones absolutas de Pearson entre las columnas de"
+" variables preprocesadas de TRAIN y el objetivo numérico, alineando las observaciones"
+" por posición. El orden empieza por la variable con mayor correlación con el "
+"objetivo. Cada variable posterior es la variable aún no visitada con mayor "
+"correlación con la última seleccionada. ``transform`` usa el orden aprendido durante "
+"``fit``. BIE clásico conserva el orden de entrada. BIE no supervisado siempre "
+"conserva el orden de entrada con independencia de ``correlated``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:29
+msgid "Input requirements"
+msgstr "Requisitos de entrada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:31
+msgid ""
+"Supply finite numeric features as a pandas DataFrame or a string CSV path. For "
+"classification and regression, include a numeric target as the last column. "
+"Unsupervised input contains only features. Preserve feature names and order across "
+"splits, and provide preprocessing that preserves the feature count. Supervised cBIE "
+"requires finite correlations and raises ``ValueError`` when a training feature or "
+"target has undefined correlations, for example because it is constant."
+msgstr ""
+"Proporcione variables numéricas finitas en un DataFrame de pandas o como ruta CSV en "
+"forma de cadena. Para clasificación y regresión, incluya un objetivo numérico como "
+"última columna. La entrada no supervisada sólo contiene variables. Conserve los "
+"nombres y el orden de las variables entre particiones y use un preprocesamiento que "
+"conserve el número de variables. cBIE supervisado requiere correlaciones finitas y "
+"lanza ``ValueError`` cuando alguna variable de entrenamiento o el objetivo tiene "
+"correlaciones indefinidas, por ejemplo, por ser constante."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:40
+msgid "Synthetic image examples"
+msgstr "Ejemplos de imágenes sintéticas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:42
+msgid "BIE synthetic image showing black and white rows of floating-point bits."
+msgstr ""
+"Imagen sintética de BIE con filas en blanco y negro que representan bits en coma "
+"flotante."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:46
+msgid "Existing BIE illustration, independent of the examples below."
+msgstr "Ilustración existente de BIE, independiente de los ejemplos siguientes."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:49
+msgid "Import BIE"
+msgstr "Importación de BIE"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:56
+msgid "Class signature"
+msgstr "Firma de la clase"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:60
+msgid ""
+"Binary image encoder with an optional learned feature ordering. Parameters before "
+"``*`` can be passed by position or keyword."
+msgstr ""
+"Codificador binario de imágenes con orden aprendido de las variables opcional. Los "
+"parámetros anteriores a ``*`` se pueden pasar por posición o por nombre."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:64
+msgid "Hyperparameters & Configuration"
+msgstr "Hiperparámetros y configuración"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:70
+msgid "Parameter"
+msgstr "Parámetro"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:71
+msgid "Type and allowed values"
+msgstr "Tipo y valores admitidos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:72
+msgid "Default"
+msgstr "Valor predeterminado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:73
+msgid "Description and effects"
+msgstr "Descripción y efectos"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:74
+msgid "``problem``"
+msgstr "``problem``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:75
+msgid "str or None; classification, regression, unsupervised"
+msgstr "str o None. Valores: classification, regression, unsupervised"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:76
+msgid "``None`` → ``\"classification\"``"
+msgstr "``None`` → ``\"classification\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:77
+msgid "Selects target handling and output routes."
+msgstr "Selecciona el tratamiento de objetivos y las rutas de salida."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:78
+msgid "``transformer``"
+msgstr "``transformer``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:79
+msgid "Compatible fit/transform object or None"
+msgstr "Objeto compatible con fit y transform, o None"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:80
+msgid "``_DEFAULT_TRANSFORMER`` → a fresh ``MinMaxScaler()``"
+msgstr "``_DEFAULT_TRANSFORMER`` → una nueva instancia de ``MinMaxScaler()``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:81
+msgid "Fits shared feature preprocessing. Explicit ``None`` bypasses it."
+msgstr ""
+"Ajusta el preprocesamiento compartido de las variables. Un ``None`` explícito lo "
+"omite."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:82
+msgid "``verbose``"
+msgstr "``verbose``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:83
+msgid "bool or None"
+msgstr "bool o None"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:84
+msgid "``None`` → ``False``"
+msgstr "``None`` → ``False``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:85
+msgid "Controls terminal progress."
+msgstr "Controla la información de progreso en el terminal."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:86
+msgid "``precision``"
+msgstr "``precision``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:87
+msgid "int; ``32`` or ``64``"
+msgstr "int. Valores: ``32`` o ``64``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:88
+msgid "``32``"
+msgstr "``32``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:89
+msgid "IEEE-754 columns per feature before zoom; NPY still uses one byte per cell."
+msgstr "Columnas IEEE-754 por variable antes del zoom. NPY sigue usando un byte por celda."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:90
+msgid "``zoom``"
+msgstr "``zoom``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:91
+msgid "Positive int"
+msgstr "Entero positivo"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:92
+msgid "``1``"
+msgstr "``1``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:93
+msgid ""
+"Repeats rows and columns. Invalid ``zoom`` or ``precision`` values raise "
+"``ValueError``, and incompatible types raise ``TypeError``."
+msgstr ""
+"Repite filas y columnas. Los valores ``zoom`` o ``precision`` no válidos provocan "
+"``ValueError`` y los tipos incompatibles provocan ``TypeError``."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:94
+msgid "``correlated``"
+msgstr "``correlated``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:95
+msgid "bool"
+msgstr "bool"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:96
+msgid "``True``"
+msgstr "``True``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:97
+msgid ""
+"Selects the supervised correlation order. It has no effect on ordering in "
+"unsupervised mode; a non-Boolean raises ``TypeError``."
+msgstr ""
+"Selecciona el orden de correlación supervisado. No afecta al orden en modo no "
+"supervisado. Un valor no booleano provoca ``TypeError``."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:98
+msgid "``format``"
+msgstr "``format``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:99
+msgid "Keyword-only str; ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+msgstr "str, sólo por nombre. Valores: ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:100
+msgid "``\"png\"``"
+msgstr "``\"png\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:101
+msgid ""
+"Selects native export. See :ref:`native-image-export` for layouts and destination "
+"requirements."
+msgstr ""
+"Selecciona la exportación nativa. Consulte :ref:`native-image-export` para conocer "
+"los formatos de ejes y los requisitos de destino."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:104
+msgid "Parameter selection and recommended configurations"
+msgstr "Selección de parámetros y configuraciones recomendadas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:107
+msgid "Recommended starting configuration"
+msgstr "Configuración inicial recomendada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:109
+msgid ""
+"Use the default scaler, 32-bit encoding and unit zoom on a training table with "
+"finite, nonconstant features and a nonconstant target for cBIE."
+msgstr ""
+"Use el escalador predeterminado, codificación de 32 bits y zoom unitario sobre una "
+"tabla de entrenamiento con variables finitas y no constantes y un objetivo no "
+"constante para cBIE."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:113
+msgid "Published configuration / research context"
+msgstr "Configuración publicada y contexto de investigación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:115
+msgid ""
+"The historical BIE generation JSONs set ``precision=64``. These settings do not "
+"identify the feature order of a 1.4.1 cBIE run. The paths label qsar-biodeg and "
+"credit-approval_cleaned as binary tasks and student_performance_por as regression. "
+"`qsar-biodeg <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
+"/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_."
+msgstr ""
+"Los JSON históricos de generación de BIE establecen ``precision=64``. Estos ajustes "
+"no identifican el orden de las variables de una ejecución cBIE de 1.4.1. Las rutas "
+"identifican qsar-biodeg y credit-approval_cleaned como tareas binarias, y "
+"student_performance_por como regresión. `qsar-biodeg <https://github.com/manwestc"
+"/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
+"/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:124
+msgid "When to change these parameters"
+msgstr "Cuándo cambiar estos parámetros"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:126
+msgid ""
+"Choose classic mode for original feature order in a supervised workflow. Use 64-bit "
+"encoding to retain a wider IEEE-754 representation, at the cost of more raster "
+"columns. Increase zoom for visual inspection."
+msgstr ""
+"Elija el modo clásico para conservar el orden original de las variables en un flujo "
+"supervisado. Use codificación de 64 bits para conservar una representación IEEE-754 "
+"más ancha, a costa de más columnas en el raster. Aumente el zoom para la inspección "
+"visual."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:131
+msgid "Functions"
+msgstr "Funciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:133
+msgid ""
+"BIE inherits :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit`, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform`, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`. "
+"These methods return ``None``."
+msgstr ""
+"BIE hereda :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit`, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform`, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`. "
+"Estos métodos devuelven ``None``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:144
+msgid "Basic usage"
+msgstr "Uso básico"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:146
+msgid ""
+"Fit the supervised feature order with TRAIN and transform a separate validation "
+"cohort. Use new or empty output directories for dual export."
+msgstr ""
+"Ajuste el orden supervisado de las variables con TRAIN y transforme una cohorte de "
+"validación separada. Use directorios de salida nuevos o vacíos para la exportación "
+"doble."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:169
+msgid "Advanced usage"
+msgstr "Uso avanzado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:171
+msgid ""
+"Reuse the numeric inputs above to encode the features in their original order. Here "
+"``transformer=None`` encodes the supplied feature values directly."
+msgstr ""
+"Reutilice las entradas numéricas anteriores para codificar las variables en su orden "
+"original. Aquí ``transformer=None`` codifica directamente los valores de variables "
+"suministrados."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:186
+msgid "Expected output structure"
+msgstr "Estructura de salida esperada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:188
+msgid ""
+"The basic example writes one pair per observation. The NPY shape is ``(2, 32)``, with"
+" ``uint8`` values of 0 or 255. PNG is rendered by Matplotlib with the gray colormap "
+"and fixed rendering bounds."
+msgstr ""
+"El ejemplo básico escribe un par por observación. El NPY tiene forma ``(2, 32)``, con"
+" valores ``uint8`` de 0 o 255. Matplotlib renderiza el PNG con el mapa de colores "
+"gray y límites de renderizado fijos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:202
+msgid ""
+"The problem CSV points to the PNG files and the manifest pairs the two formats. No "
+"feature coordinates CSV is written. The classic example writes NPY files under "
+"``images/`` with shape ``(4, 128)`` and an ``unsupervised.csv`` with empty target "
+"values."
+msgstr ""
+"El CSV del problema apunta a los archivos PNG y el manifiesto empareja los dos "
+"formatos. No se escribe un CSV de coordenadas de variables. El ejemplo clásico "
+"escribe archivos NPY en ``images/`` con forma ``(4, 128)`` y un archivo "
+"``unsupervised.csv`` con valores objetivo vacíos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:208
+msgid "Limitations and reproducibility"
+msgstr "Limitaciones y reproducibilidad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:210
+msgid ""
+"The class does not impute undefined correlations. The numeric encoding of "
+"classification labels can change the learned layout. Keep the preprocessor, feature "
+"columns and label coding fixed when comparing outputs. The floating-point "
+"representation describes values after any configured preprocessing."
+msgstr ""
+"La clase no imputa correlaciones indefinidas. La codificación numérica de las "
+"etiquetas de clasificación puede cambiar la disposición aprendida. Mantenga fijos el "
+"preprocesador, las columnas de variables y la codificación de las etiquetas al "
+"comparar salidas. La representación en coma flotante describe los valores tras el "
+"preprocesamiento configurado, si lo hay."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:217
+msgid "References"
+msgstr "Referencias"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:225
+msgid "**Original publications**"
+msgstr "**Publicaciones originales**"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:229
+msgid ""
+"Briner, N., Cullen, D., Halladay, J., Miller, D., Primeau, R., Avila, A., Basnet, R.,"
+" & Doleck, T. (2023). Tabular-to-image transformations for the classification of "
+"anonymous network traffic using deep residual networks. *IEEE Access, 11*, "
+"113100–113113. `https://doi.org/10.1109/ACCESS.2023.3323927 "
+"<https://doi.org/10.1109/ACCESS.2023.3323927>`__"
+msgstr ""
+"Briner, N., Cullen, D., Halladay, J., Miller, D., Primeau, R., Avila, A., Basnet, R.,"
+" & Doleck, T. (2023). Tabular-to-image transformations for the classification of "
+"anonymous network traffic using deep residual networks. *IEEE Access, 11*, "
+"113100–113113. `https://doi.org/10.1109/ACCESS.2023.3323927 "
+"<https://doi.org/10.1109/ACCESS.2023.3323927>`__"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:231
+msgid ""
+"Halladay, J., Cullen, D., Briner, N., Miller, D., Primeau, R., Avila, A., Watson, W.,"
+" Basnet, R., & Doleck, T. (2025). BIE: Binary image encoding for the classification "
+"of tabular data. *Journal of Data Science, 23*\\ (1), 109–129. "
+"`https://doi.org/10.6339/24-JDS1122 <https://doi.org/10.6339/24-JDS1122>`__"
+msgstr ""
+"Halladay, J., Cullen, D., Briner, N., Miller, D., Primeau, R., Avila, A., Watson, W.,"
+" Basnet, R., & Doleck, T. (2025). BIE: Binary image encoding for the classification "
+"of tabular data. *Journal of Data Science, 23*\\ (1), 109–129. "
+"`https://doi.org/10.6339/24-JDS1122 <https://doi.org/10.6339/24-JDS1122>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:233
+msgid ""
+"The 2023 IEEE Access article introduces BIE. The 2025 Journal of Data Science article"
+" describes BIE and correlated BIE (cBIE)."
+msgstr ""
+"El artículo de 2023 en IEEE Access presenta BIE. El artículo de 2025 en Journal of "
+"Data Science describe BIE y BIE correlacionado (cBIE)."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:235
+msgid "**Reference code**"
+msgstr "**Código de referencia**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:237
+msgid ""
+"`IEEE Xplore record for the original BIE article "
+"<https://ieeexplore.ieee.org/document/10278393>`__."
+msgstr ""
+"`Registro de IEEE Xplore del artículo original de BIE "
+"<https://ieeexplore.ieee.org/document/10278393>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:239
+msgid ""
+"`Journal of Data Science supplementary code <https://jds-"
+"online.org/journal/JDS/article/1360/file/12976>`__."
+msgstr ""
+"`Código complementario de Journal of Data Science <https://jds-"
+"online.org/journal/JDS/article/1360/file/12976>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:241
+msgid ""
+"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/bie.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/bie.py>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:243
+msgid "**Cite TINTOlib**"
+msgstr "**Cómo citar TINTOlib**"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:245
+msgid ":ref:`primary-software-citation`"
+msgstr ":ref:`primary-software-citation`"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/tintolib-apa.inc:3
+msgid ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+msgstr ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:249
+msgid "**BibTeX**"
+msgstr "**BibTeX**"
+

@@ -1,0 +1,670 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:2
+msgid "IGTD"
+msgstr "IGTD"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:5
+msgid "Overview"
+msgstr "Introducción"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:7
+msgid ""
+"The Image Generator for Tabular Data (IGTD) encodes tabular observations as synthetic"
+" images using a learned feature layout. It ranks pairwise feature distances using the"
+" selected measure, ranks distances between raster positions, and iteratively "
+"rearranges features to reduce disagreement between the two rankings."
+msgstr ""
+"Image Generator for Tabular Data (IGTD) codifica observaciones tabulares como "
+"imágenes sintéticas mediante una disposición aprendida de las variables. Ordena las "
+"distancias por pares entre variables con la medida seleccionada y las distancias "
+"entre posiciones del raster. Luego reorganiza las variables de forma iterativa para "
+"reducir la discrepancia entre los dos órdenes."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:14
+msgid "Input requirements"
+msgstr "Requisitos de entrada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:16
+msgid ""
+"Use a numeric pandas DataFrame or string CSV path with matching feature names and "
+"order. The target is last for classification and regression. Supply only features for"
+" unsupervised encoding. The product of the two ``scale`` entries must cover all "
+"features. Correlation-based feature distances need varying training columns."
+msgstr ""
+"Use un DataFrame numérico de pandas o una ruta CSV en forma de cadena, con los mismos"
+" nombres y el mismo orden de variables. El objetivo va al final para clasificación y "
+"regresión. Para codificación no supervisada, proporcione sólo variables. El producto "
+"de las dos entradas de ``scale`` debe cubrir todas las variables. Las distancias "
+"entre variables basadas en correlación requieren columnas de entrenamiento con "
+"variación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:19
+msgid "Synthetic image examples"
+msgstr "Ejemplos de imágenes sintéticas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:21
+msgid "Synthetic image produced by the IGTD method."
+msgstr "Imagen sintética producida con IGTD."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:27
+msgid "Existing IGTD illustration of values arranged on the learned feature grid."
+msgstr ""
+"Ilustración existente de IGTD con los valores dispuestos sobre la cuadrícula de "
+"variables aprendida."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:30
+msgid "Import IGTD"
+msgstr "Importación de IGTD"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:37
+msgid "Inherited base functionality"
+msgstr "Funcionalidad heredada de la clase base"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:39
+msgid ""
+"See :doc:`baseclasses` for fitted state and :ref:`native-image-export` for the "
+"feature-position CSV."
+msgstr ""
+"Consulte :doc:`baseclasses` para el estado ajustado y :ref:`native-image-export` para"
+" el CSV de posiciones de variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:42
+msgid "Class signature"
+msgstr "Firma de la clase"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:47
+msgid "Hyperparameters & Configuration"
+msgstr "Hiperparámetros y configuración"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:53
+msgid "Parameter"
+msgstr "Parámetro"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:54
+msgid "Type and allowed values"
+msgstr "Tipo y valores admitidos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:55
+msgid "Default"
+msgstr "Valor predeterminado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:56
+msgid "Description and effects"
+msgstr "Descripción y efectos"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:57
+msgid "``problem``"
+msgstr "``problem``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:58
+msgid "str or ``None``: ``\"classification\"``, ``\"regression\"``, ``\"unsupervised\"``"
+msgstr "str o ``None``: ``\"classification\"``, ``\"regression\"``, ``\"unsupervised\"``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:59
+msgid "``None`` → ``\"classification\"``"
+msgstr "``None`` → ``\"classification\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:60
+msgid "The type of problem, defining how the images are grouped."
+msgstr "Tipo de problema, que determina cómo se agrupan las imágenes."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:61
+msgid "``transformer``"
+msgstr "``transformer``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:62
+msgid "Compatible transformer or ``None``"
+msgstr "Transformador compatible o ``None``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:63
+msgid "``_DEFAULT_TRANSFORMER`` → a fresh ``MinMaxScaler()``"
+msgstr "``_DEFAULT_TRANSFORMER`` → una nueva instancia de ``MinMaxScaler()``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:64
+msgid ""
+"Preprocessing transformations like scaling, normalization, etc. Explicit ``None`` "
+"disables the shared preprocessing."
+msgstr ""
+"Transformaciones de preprocesamiento como escalado o normalización. Un ``None`` "
+"explícito desactiva el preprocesamiento compartido."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:65
+msgid "``verbose``"
+msgstr "``verbose``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:66
+msgid "bool or ``None``"
+msgstr "bool o ``None``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:67
+msgid "``None`` → ``False``"
+msgstr "``None`` → ``False``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:68
+msgid "Show execution details in the terminal."
+msgstr "Muestra los detalles de ejecución en el terminal."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:69
+msgid "``scale``"
+msgstr "``scale``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:70
+msgid "Two positive integer dimensions"
+msgstr "Dos dimensiones enteras positivas"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:71
+msgid "``[6, 6]``"
+msgstr "``[6, 6]``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:72
+msgid ""
+"The number of pixel rows and columns in the image. The product (rows x columns) must "
+"be greater than or equal to the number of features."
+msgstr ""
+"Número de filas y columnas de píxeles de la imagen. El producto (filas × columnas) "
+"debe ser mayor o igual que el número de variables."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:73
+msgid "``fea_dist_method``"
+msgstr "``fea_dist_method``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:74
+msgid ""
+"['Pearson', 'Spearman', 'set', 'Euclidean', 'Wasserstein', 'Jensen', 'Geodesic', "
+"'Tropical']"
+msgstr ""
+"['Pearson', 'Spearman', 'set', 'Euclidean', 'Wasserstein', 'Jensen', 'Geodesic', "
+"'Tropical']"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:75
+msgid "``'Pearson'``"
+msgstr "``'Pearson'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:76
+msgid "Method to calculate pairwise distances between features."
+msgstr "Método para calcular las distancias por pares entre variables."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:77
+msgid "``image_dist_method``"
+msgstr "``image_dist_method``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:78
+msgid "['Euclidean', 'Manhattan']"
+msgstr "['Euclidean', 'Manhattan']"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:79
+msgid "``'Euclidean'``"
+msgstr "``'Euclidean'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:80
+msgid "Method to calculate distances between pixels in the image."
+msgstr "Método para calcular las distancias entre píxeles de la imagen."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:81
+msgid "``error``"
+msgstr "``error``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:82
+msgid "['squared', 'abs']"
+msgstr "['squared', 'abs']"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:83
+msgid "``'squared'``"
+msgstr "``'squared'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:84
+msgid "Function to evaluate differences between feature and pixel distance rankings."
+msgstr ""
+"Función para evaluar las discrepancias entre los órdenes de distancias de variables y"
+" de píxeles."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:85
+msgid "``max_step``"
+msgstr "``max_step``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:86
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:90
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:94
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:114
+msgid "integer"
+msgstr "entero"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:87
+msgid "``1000``"
+msgstr "``1000``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:88
+msgid "Maximum number of iterations for the algorithm if it does not converge."
+msgstr "Número máximo de iteraciones del algoritmo si no converge."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:89
+msgid "``val_step``"
+msgstr "``val_step``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:91
+msgid "``50``"
+msgstr "``50``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:92
+msgid "Number of steps to check gain on the objective function for convergence."
+msgstr ""
+"Número de pasos entre comprobaciones de mejora de la función objetivo para determinar"
+" la convergencia."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:93
+msgid "``switch_t``"
+msgstr "``switch_t``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:95
+msgid "``0``"
+msgstr "``0``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:96
+msgid "Threshold for error change rate to determine if switching features should occur."
+msgstr "Umbral de la tasa de cambio del error para decidir si se intercambian variables."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:97
+msgid "``min_gain``"
+msgstr "``min_gain``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:98
+msgid "float"
+msgstr "float"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:99
+msgid "``1e-05``"
+msgstr "``1e-05``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:100
+msgid "Minimum improvement in the objective function to continue optimization."
+msgstr "Mejora mínima en la función objetivo necesaria para continuar la optimización."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:101
+msgid "``zoom``"
+msgstr "``zoom``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:102
+msgid "Positive integer"
+msgstr "Entero positivo"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:103
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:115
+msgid "``1``"
+msgstr "``1``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:104
+msgid ""
+"Multiplication factor determining the size of the saved image relative to the "
+"original size."
+msgstr ""
+"Factor multiplicativo que determina el tamaño de la imagen guardada respecto de la "
+"original."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:105
+msgid "``format``"
+msgstr "``format``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:106
+msgid "str: ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+msgstr "str: ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:107
+msgid "``'png'``"
+msgstr "``'png'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:108
+msgid "Native export format. See :ref:`native-image-export` for layouts and files."
+msgstr ""
+"Formato de exportación nativo. Consulte :ref:`native-image-export` para los formatos "
+"de ejes y los archivos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:109
+msgid "``cmap``"
+msgstr "``cmap``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:110
+msgid "Matplotlib colormap name or ``None``"
+msgstr "Nombre de un mapa de colores de Matplotlib o ``None``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:111
+msgid "``'gray'``"
+msgstr "``'gray'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:112
+msgid "Matplotlib colormap for PNG rendering."
+msgstr "Mapa de colores de Matplotlib para renderizar PNG."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:113
+msgid "``random_seed``"
+msgstr "``random_seed``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:116
+msgid "Seed for reproducibility."
+msgstr "Semilla para garantizar la reproducibilidad."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:119
+msgid "Parameter selection and recommended configurations"
+msgstr "Selección de parámetros y configuraciones recomendadas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:122
+msgid "Recommended starting configuration"
+msgstr "Configuración inicial recomendada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:124
+msgid ""
+"A 3-by-3 grid holds six features with a short optimization budget. Pearson, Euclidean"
+" raster distance and squared error are the encoder defaults."
+msgstr ""
+"Una cuadrícula de 3 por 3 contiene seis variables con un presupuesto de optimización "
+"pequeño. Pearson, distancia euclídea en el raster y error cuadrático son los valores "
+"predeterminados del codificador."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:127
+msgid "Published configuration / research context"
+msgstr "Configuración publicada y contexto de investigación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:129
+msgid ""
+"The benchmark used ``fea_dist_method=\"Euclidean\", image_dist_method=\"Euclidean\", "
+"error=\"abs\", max_step=30000, val_step=500`` in the three generation JSONs. These "
+"are historical settings, independent of the current defaults and the smaller teaching"
+" budget. Source: `qsar-biodeg <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
+"/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_. The paths label qsar-biodeg and credit-"
+"approval_cleaned as binary tasks and student_performance_por as regression."
+msgstr ""
+"El estudio comparativo usó ``fea_dist_method=\"Euclidean\", "
+"image_dist_method=\"Euclidean\", error=\"abs\", max_step=30000, val_step=500`` en los"
+" tres JSON de generación. Son ajustes históricos, independientes de los valores "
+"predeterminados actuales y del menor presupuesto didáctico. Fuentes: `qsar-biodeg "
+"<https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
+"/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_. Las rutas identifican qsar-biodeg y credit-"
+"approval_cleaned como tareas binarias, y student_performance_por como regresión."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:132
+msgid "When to change these parameters"
+msgstr "Cuándo cambiar estos parámetros"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:134
+msgid ""
+"Increase the grid when its capacity is below the feature count. Increase the step "
+"budget for larger runs and inspect convergence. ``val_step`` and ``min_gain`` control"
+" the stagnation check, and ``switch_t`` controls the swap threshold."
+msgstr ""
+"Amplíe la cuadrícula cuando tenga menos celdas que variables. Para ejecuciones "
+"mayores, aumente el presupuesto de pasos e inspeccione la convergencia. ``val_step`` "
+"y ``min_gain`` controlan la comprobación de estancamiento, y ``switch_t`` regula el "
+"umbral de intercambio."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:137
+msgid "Feature-distance methods"
+msgstr "Métodos de distancia entre variables"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:139
+msgid ""
+"``fea_dist_method`` determines how relationships between columns are represented "
+"before IGTD optimizes their pixel positions:"
+msgstr ""
+"``fea_dist_method`` determina cómo se representan las relaciones entre columnas antes"
+" de que IGTD optimice sus posiciones de píxel:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:141
+msgid "``Pearson`` and ``Spearman`` use linear and rank correlation, respectively."
+msgstr "``Pearson`` y ``Spearman`` usan correlación lineal y de rangos, respectivamente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:142
+msgid ""
+"``set`` uses the Jaccard index and is intended for binary features without all-zero "
+"columns."
+msgstr ""
+"``set`` usa el índice de Jaccard y está pensado para variables binarias sin columnas "
+"compuestas sólo de ceros."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:143
+msgid "``Euclidean`` uses the Euclidean distance between feature vectors."
+msgstr "``Euclidean`` usa la distancia euclídea entre vectores de variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:144
+msgid ""
+"``Wasserstein`` compares the empirical distributions of pairs of features using the "
+"Wasserstein distance."
+msgstr ""
+"``Wasserstein`` compara las distribuciones empíricas de pares de variables mediante "
+"la distancia de Wasserstein."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:145
+msgid "``Jensen`` uses the Jensen-Shannon distance between feature vectors."
+msgstr "``Jensen`` usa la distancia de Jensen-Shannon entre vectores de variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:146
+msgid ""
+"``Geodesic`` embeds the features with Isomap and measures Euclidean distance in the "
+"resulting three-dimensional manifold representation."
+msgstr ""
+"``Geodesic`` incrusta las variables mediante Isomap y mide la distancia euclídea en "
+"la representación tridimensional resultante de la variedad."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:147
+msgid ""
+"``Tropical`` uses tropical distance, which is based on the range of coordinate-wise "
+"differences between two feature vectors."
+msgstr ""
+"``Tropical`` usa la distancia tropical, basada en el rango de las diferencias entre "
+"las coordenadas de dos vectores de variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:150
+msgid "Functions"
+msgstr "Funciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:152
+msgid ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
+"split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
+" for one fit-and-export call. These methods return ``None``. For fitted state, see "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+msgstr ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` en TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` para escribir "
+"una partición y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` para "
+"ajustar y exportar en una sola llamada. Estos métodos devuelven ``None``. Para el "
+"estado ajustado, consulte "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:155
+msgid "Basic usage"
+msgstr "Uso básico"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:157
+msgid ""
+"Use a small numeric TRAIN cohort and a separate validation cohort. This seeded "
+"example is illustrative."
+msgstr ""
+"Use una cohorte numérica pequeña de TRAIN y otra separada de validación. Este ejemplo"
+" con semilla fija es ilustrativo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:180
+msgid "Advanced usage"
+msgstr "Uso avanzado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:182
+msgid ""
+"Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN "
+"before exporting validation."
+msgstr ""
+"Reutilice las cohortes y la raíz de salida anteriores. Ajuste la configuración "
+"alternativa en TRAIN antes de exportar validación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:191
+msgid "Expected output"
+msgstr "Salida esperada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:193
+msgid ""
+"With ``scale=[3, 3]`` and ``zoom=1``, each numerical raster has HW shape ``(3, 3)``. "
+"The mapping encoder writes ``float64`` NPY and Matplotlib PNG. In dual mode the "
+"classification CSV points to PNG, ``image_exports.csv`` pairs the formats, and "
+"``features_positions.csv`` records the feature grid. See :ref:`native-image-export` "
+"for classification, regression and unsupervised organization."
+msgstr ""
+"Con ``scale=[3, 3]`` y ``zoom=1``, cada raster numérico tiene forma HW ``(3, 3)``. El"
+" codificador de asignación escribe NPY ``float64`` y PNG de Matplotlib. En modo "
+"doble, el CSV de clasificación apunta al PNG, ``image_exports.csv`` empareja los "
+"formatos y ``features_positions.csv`` registra la cuadrícula de variables. Consulte "
+":ref:`native-image-export` para la organización de clasificación, regresión y "
+"aprendizaje no supervisado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:196
+msgid "Limitations and reproducibility"
+msgstr "Limitaciones y reproducibilidad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:198
+msgid ""
+"The feature mapping is fitted on TRAIN. Raster intensity uses the extrema of each "
+"transform cohort, so splitting the same observations into different batches can "
+"change their encoded values. In the exported scalar raster, larger preprocessed "
+"values map towards 0 and unoccupied cells are filled with 255. An input cohort with "
+"zero global range cannot yield meaningful intensity scaling."
+msgstr ""
+"La asignación de variables se ajusta en TRAIN. La intensidad del raster usa los "
+"extremos de cada cohorte de transformación. Dividir las mismas observaciones en lotes"
+" distintos puede cambiar sus valores codificados. En el raster escalar exportado, los"
+" valores preprocesados mayores se asignan hacia 0 y las celdas sin ocupar se rellenan"
+" con 255. Una cohorte de entrada con rango global nulo no permite un escalado de "
+"intensidad interpretable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:204
+msgid "References"
+msgstr "Referencias"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:212
+msgid "**Original publications**"
+msgstr "**Publicaciones originales**"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:216
+msgid ""
+"Zhu, Y., Brettin, T., Xia, F., Partin, A., Shukla, M., Yoo, H., Evrard, Y. A., "
+"Doroshow, J. H., & Stevens, R. L. (2021). Converting tabular data into images for "
+"deep learning with convolutional neural networks. *Scientific Reports, 11*\\ (1), "
+"Article 11325. `https://doi.org/10.1038/s41598-021-90923-y "
+"<https://doi.org/10.1038/s41598-021-90923-y>`__"
+msgstr ""
+"Zhu, Y., Brettin, T., Xia, F., Partin, A., Shukla, M., Yoo, H., Evrard, Y. A., "
+"Doroshow, J. H., & Stevens, R. L. (2021). Converting tabular data into images for "
+"deep learning with convolutional neural networks. *Scientific Reports, 11*\\ (1), "
+"Article 11325. `https://doi.org/10.1038/s41598-021-90923-y "
+"<https://doi.org/10.1038/s41598-021-90923-y>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:218
+msgid "**Reference code**"
+msgstr "**Código de referencia**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:220
+msgid "`Original IGTD repository <https://github.com/zhuyitan/igtd>`__."
+msgstr "`Repositorio original de IGTD <https://github.com/zhuyitan/igtd>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:222
+msgid ""
+"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/igtd.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/igtd.py>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:224
+msgid "**Cite TINTOlib**"
+msgstr "**Cómo citar TINTOlib**"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:226
+msgid ":ref:`primary-software-citation`"
+msgstr ":ref:`primary-software-citation`"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/tintolib-apa.inc:3
+msgid ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+msgstr ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:230
+msgid "**BibTeX**"
+msgstr "**BibTeX**"
+

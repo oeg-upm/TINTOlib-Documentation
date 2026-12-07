@@ -1,0 +1,499 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:2
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:22
+msgid "Kernel Density Estimation"
+msgstr "Estimación de densidad por núcleos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:5
+msgid "Overview"
+msgstr "Introducción"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:7
+msgid ""
+"Fit a univariate density to each standardized TRAIN feature. For validation, the "
+"implementation exponentiates each fitted log density at the observation’s feature "
+"value, then applies intensity scaling. There is one latent coordinate per feature."
+msgstr ""
+"Ajuste una densidad univariante a cada variable estandarizada de TRAIN. En "
+"validación, la implementación aplica la exponencial al logaritmo de la densidad "
+"ajustada en el valor de la variable de cada observación y escala después la "
+"intensidad. Hay una coordenada latente por variable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:10
+msgid "Input requirements"
+msgstr "Requisitos de entrada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:12
+msgid ""
+"Pass numeric TRAIN and validation DataFrames with the same feature columns, or "
+"equivalent CSV paths. For supervised workflows the numeric target is last. "
+"Unsupervised workflows receive only features. Clusters fits a StandardScaler before "
+"fitting the strategy."
+msgstr ""
+"Pase DataFrames numéricos de TRAIN y validación con las mismas columnas de variables,"
+" o sus rutas CSV equivalentes. En flujos supervisados, el objetivo numérico va al "
+"final. Los flujos no supervisados sólo reciben variables. Clusters ajusta un "
+"StandardScaler antes de ajustar la estrategia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:15
+msgid "Synthetic image examples"
+msgstr "Ejemplos de imágenes sintéticas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:17
+msgid "A four-by-four grayscale grid of density-derived intensities."
+msgstr ""
+"Cuadrícula de cuatro por cuatro en escala de grises con intensidades derivadas de la "
+"densidad."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:24
+msgid ""
+"This panel is cropped from the historical :ref:`instance-centric-encoding-gallery`. "
+"It illustrates the strategy without representing a result of the examples below or "
+"supporting a comparative performance claim."
+msgstr ""
+"Este panel es un recorte de :ref:`instance-centric-encoding-gallery`. Ilustra la "
+"estrategia sin presentar un resultado de los ejemplos siguientes ni servir como "
+"evidencia de rendimiento comparativo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:30
+msgid "Import Clusters"
+msgstr "Importación de Clusters"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:37
+msgid "Class signature"
+msgstr "Firma de la clase"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:39
+msgid ""
+"This is :py:class:`~TINTOlib.clusters.Clusters` with ``algorithm=\"kde\"``. The "
+"canonical class signature and common output controls are documented in "
+":doc:`clusters`."
+msgstr ""
+"Es :py:class:`~TINTOlib.clusters.Clusters` con ``algorithm=\"kde\"``. La firma "
+"canónica de la clase y los controles comunes de salida se documentan en "
+":doc:`clusters`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:42
+msgid "Hyperparameters & Configuration"
+msgstr "Hiperparámetros y configuración"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:48
+msgid "Parameter"
+msgstr "Parámetro"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:49
+msgid "Type and allowed values"
+msgstr "Tipo y valores admitidos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:50
+msgid "Default"
+msgstr "Valor predeterminado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:51
+msgid "Description and effects"
+msgstr "Descripción y efectos"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:52
+msgid "``algorithm``"
+msgstr "``algorithm``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:53
+msgid "str: ``'kde'``"
+msgstr "str: ``'kde'``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:54
+msgid "``\"kmeans\"``"
+msgstr "``\"kmeans\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:55
+msgid "Select this strategy explicitly."
+msgstr "Seleccione esta estrategia de forma explícita."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:56
+msgid "``problem``"
+msgstr "``problem``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:57
+msgid "str or ``None``: ['classification', 'unsupervised', 'regression']"
+msgstr "str o ``None``: ['classification', 'unsupervised', 'regression']"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:58
+msgid "None (resolves to 'classification')"
+msgstr "None (se interpreta como 'classification')"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:59
+msgid "The type of problem, defining how the images are grouped."
+msgstr "Tipo de problema, que determina cómo se agrupan las imágenes."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:60
+msgid "``verbose``"
+msgstr "``verbose``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:61
+msgid "bool or ``None``"
+msgstr "bool o ``None``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:62
+msgid "None (resolves to False)"
+msgstr "None (se interpreta como False)"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:63
+msgid "Show execution details in the terminal."
+msgstr "Muestra los detalles de ejecución en el terminal."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:64
+msgid "``bandwidth``"
+msgstr "``bandwidth``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:65
+msgid "float"
+msgstr "float"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:66
+msgid "``None`` → 1.0"
+msgstr "``None`` → 1.0"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:67
+msgid "Bandwidth used in kernel density estimation."
+msgstr "Ancho de banda utilizado para estimar la densidad por núcleos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:68
+msgid "``kernel``"
+msgstr "``kernel``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:69
+msgid "['gaussian', 'tophat', 'epanechnikov', 'exponential', 'linear', 'cosine']"
+msgstr "['gaussian', 'tophat', 'epanechnikov', 'exponential', 'linear', 'cosine']"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:70
+msgid "``None`` → 'gaussian'"
+msgstr "``None`` → 'gaussian'"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:71
+msgid "Kernel type used by the KDE algorithm."
+msgstr "Tipo de núcleo que utiliza el algoritmo KDE."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:72
+msgid "``metric``"
+msgstr "``metric``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:73
+msgid "str: ``\"euclidean\"``, ``\"manhattan\"``, ``\"chebyshev\"``"
+msgstr "str: ``\"euclidean\"``, ``\"manhattan\"``, ``\"chebyshev\"``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:74
+msgid "``None`` → 'euclidean'"
+msgstr "``None`` → 'euclidean'"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:75
+msgid ""
+"Selects a distance for supported strategies. The constructor maps ``\"manhattan\"`` "
+"to ``\"cityblock\"``."
+msgstr ""
+"Selecciona una distancia para las estrategias compatibles. El constructor convierte "
+"``\"manhattan\"`` en ``\"cityblock\"``."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:76
+msgid "``format``"
+msgstr "``format``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:77
+msgid "str: ['png', 'npy', 'both']"
+msgstr "str: ['png', 'npy', 'both']"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:78
+msgid "``'png'``"
+msgstr "``'png'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:79
+msgid "Keyword-only native export format. See :ref:`native-image-export`."
+msgstr ""
+"Formato de exportación nativo que sólo se admite por nombre. Consulte :ref:`native-"
+"image-export`."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:80
+msgid "``npy_dtype``"
+msgstr "``npy_dtype``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:81
+msgid "str: ['uint8', 'float64']"
+msgstr "str: ['uint8', 'float64']"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:82
+msgid "``'uint8'``"
+msgstr "``'uint8'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:83
+msgid ""
+"Keyword-only NPY dtype. The float64 option stores raster values before quantization "
+"and requires NPY or dual export."
+msgstr ""
+"Tipo de datos NPY que sólo se admite por nombre. La opción float64 almacena los "
+"valores del raster antes de cuantizar y requiere exportación NPY o doble."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:86
+msgid "Parameter selection and recommended configurations"
+msgstr "Selección de parámetros y configuraciones recomendadas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:89
+msgid "Recommended starting configuration"
+msgstr "Configuración inicial recomendada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:91
+msgid ""
+"Use the default Gaussian kernel and a positive fixed bandwidth. This strategy has no "
+"automatic component selection. No exact published parameter recipe is established "
+"here."
+msgstr ""
+"Use el núcleo gaussiano predeterminado y un ancho de banda positivo fijo. Esta "
+"estrategia carece de selección automática de componentes. Aquí no se establece una "
+"receta de parámetros publicada exacta."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:94
+msgid "When to change these parameters"
+msgstr "Cuándo cambiar estos parámetros"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:96
+msgid ""
+"A positive bandwidth controls smoothing. Narrow bandwidths make estimates more local;"
+" compact-support kernels can give zero density away from observed training values. "
+"Euclidean is a suitable starting metric for interpreting the density normalization. "
+"KDE takes no cluster count and is unavailable as a MixMethod channel."
+msgstr ""
+"Un ancho de banda positivo controla el suavizado. Un ancho menor hace que las "
+"estimaciones sean más locales. Los núcleos de soporte compacto pueden producir "
+"densidad cero lejos de los valores observados en entrenamiento. La distancia euclídea"
+" es un punto de partida apropiado para interpretar la normalización de densidad. KDE "
+"no recibe un número de grupos y no está disponible como canal de MixMethod."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:99
+msgid "Functions"
+msgstr "Funciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:101
+msgid ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
+"split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
+" for one fit-and-export call. These methods return ``None``. For fitted state, see "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+msgstr ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` en TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` para escribir "
+"una partición y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` para "
+"ajustar y exportar en una sola llamada. Estos métodos devuelven ``None``. Para el "
+"estado ajustado, consulte "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:104
+msgid "Basic usage"
+msgstr "Uso básico"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:126
+msgid "Advanced usage"
+msgstr "Uso avanzado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:128
+msgid ""
+"Reuse the TRAIN and validation inputs above to fit an alternative configuration and "
+"inspect prequantization values."
+msgstr ""
+"Reutilice las entradas TRAIN y de validación anteriores para ajustar una "
+"configuración alternativa e inspeccionar los valores antes de cuantizar."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:140
+msgid "Expected output"
+msgstr "Salida esperada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:142
+msgid ""
+"The basic example writes one PNG/NPY pair per row with 3 × 3 HW geometry. The NPY "
+"uses ``uint8``, matching the quantized raster pixel values. Zero padding fills any "
+"unused cells. The problem CSV gives PNG paths and targets, and ``image_exports.csv`` "
+"pairs the formats. There is no feature-position CSV. The alternative writes scalar or"
+" channel-wise ``float64`` prequantization rasters; validation values may extend "
+"outside [0, 255]. These are latent raster values after fitted scaling. See :ref"
+":`native-image-export` for directory and CSV conventions."
+msgstr ""
+"El ejemplo básico escribe un par PNG/NPY por fila, con geometría HW de 3 × 3. El NPY "
+"usa ``uint8`` y coincide con los valores de píxel del raster cuantizado. Las celdas "
+"sin usar se rellenan con ceros. El CSV del problema contiene las rutas PNG y los "
+"objetivos, y ``image_exports.csv`` empareja los formatos. No hay CSV de posiciones de"
+" variables. La alternativa escribe rasters ``float64`` antes de la cuantización, "
+"escalares o por canales. Los valores de validación pueden quedar fuera de [0, 255]. "
+"Son valores del raster latente después del escalado ajustado. Consulte :ref:`native-"
+"image-export` para conocer las convenciones de directorios y CSV."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:145
+msgid "Limitations and reproducibility"
+msgstr "Limitaciones y reproducibilidad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:147
+msgid ""
+"Record the training cohort, strategy parameters, allowed random seed and dependency "
+"versions. The examples describe expected encoding structure. See :doc:`clusters` for "
+"persistence and fitted-state errors."
+msgstr ""
+"Registre la cohorte de entrenamiento, los parámetros de estrategia, la semilla "
+"aleatoria admitida y las versiones de las dependencias. Los ejemplos describen la "
+"estructura esperada de la codificación. Consulte :doc:`clusters` para conocer la "
+"persistencia y los errores de estado ajustado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:150
+msgid "References"
+msgstr "Referencias"
+
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-section.inc:1
+msgid "**Related research**"
+msgstr "**Investigación relacionada**"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-research-apa.inc:3
+msgid ""
+"Martínez-Moreno, S., Liu, J., Castillo-Cara, M., Suni-Lopez, F., & García-Castro, R. "
+"(2026). *CLUSTERS: Instance-centric synthetic images for tabular learning and "
+"functional analysis of hybrid fusion* [Preprint]. HAL Open Science (hal-05755301). "
+"`https://hal.science/hal-05755301/ <https://hal.science/hal-05755301/>`__"
+msgstr ""
+"Martínez-Moreno, S., Liu, J., Castillo-Cara, M., Suni-Lopez, F., & García-Castro, R. "
+"(2026). *CLUSTERS: Instance-centric synthetic images for tabular learning and "
+"functional analysis of hybrid fusion* [Preprint]. HAL Open Science (hal-05755301). "
+"`https://hal.science/hal-05755301/ <https://hal.science/hal-05755301/>`__"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-research-apa.inc:5
+msgid ""
+"Martínez Moreno, S. (2026). *Generación de imágenes sintéticas mediante métodos no "
+"supervisados para la librería TINTOlib* [Master’s thesis, Universidad Nacional de "
+"Educación a Distancia]. e-spacio UNED. `https://hdl.handle.net/20.500.14468/33233 "
+"<https://hdl.handle.net/20.500.14468/33233>`__"
+msgstr ""
+"Martínez Moreno, S. (2026). *Generación de imágenes sintéticas mediante métodos no "
+"supervisados para la librería TINTOlib* [Master’s thesis, Universidad Nacional de "
+"Educación a Distancia]. e-spacio UNED. `https://hdl.handle.net/20.500.14468/33233 "
+"<https://hdl.handle.net/20.500.14468/33233>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-section.inc:5
+msgid ""
+"Additional preprint record: `https://doi.org/10.13140/RG.2.2.33026.85441 "
+"<https://doi.org/10.13140/RG.2.2.33026.85441>`__. The HAL and ResearchGate records "
+"are listed together for discovery. The relationship between their versions is "
+"unverified."
+msgstr ""
+"Registro adicional del preprint: `https://doi.org/10.13140/RG.2.2.33026.85441 "
+"<https://doi.org/10.13140/RG.2.2.33026.85441>`__. Los registros de HAL y ResearchGate"
+" se muestran juntos para facilitar su localización. La relación entre sus versiones "
+"sigue sin verificarse."
+
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-section.inc:7
+msgid "**Reference code**"
+msgstr "**Código de referencia**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-section.inc:9
+msgid ""
+"`CLUSTERS reproducibility repository, v1.0.0 "
+"<https://github.com/DCY1117/CLUSTERS/tree/v1.0.0>`__."
+msgstr ""
+"`Repositorio de reproducibilidad de CLUSTERS, v1.0.0 "
+"<https://github.com/DCY1117/CLUSTERS/tree/v1.0.0>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-section.inc:11
+msgid ""
+"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/clusters.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/clusters.py>`__."
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-software-apa.inc:3
+msgid ""
+"Martínez-Moreno, S., Liu, J., Castillo-Cara, M., Suni, F., & García-Castro, R. (2026,"
+" August 28). *CLUSTERS reproducibility repository* (Version 1.0.0) [Computer "
+"software]. Zenodo. `https://doi.org/10.5281/zenodo.22146963 "
+"<https://doi.org/10.5281/zenodo.22146963>`__"
+msgstr ""
+"Martínez-Moreno, S., Liu, J., Castillo-Cara, M., Suni, F., & García-Castro, R. (2026,"
+" August 28). *CLUSTERS reproducibility repository* (Version 1.0.0) [Computer "
+"software]. Zenodo. `https://doi.org/10.5281/zenodo.22146963 "
+"<https://doi.org/10.5281/zenodo.22146963>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-section.inc:15
+msgid "**Cite TINTOlib**"
+msgstr "**Cómo citar TINTOlib**"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-section.inc:17
+msgid ":ref:`primary-software-citation`"
+msgstr ":ref:`primary-software-citation`"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/tintolib-apa.inc:3
+msgid ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+msgstr ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-section.inc:21
+msgid "**BibTeX**"
+msgstr "**BibTeX**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:160
+msgid ""
+"See :doc:`clusters` for the shared class API and :doc:`instance_centric_encoding` for"
+" the family overview."
+msgstr ""
+"Consulte :doc:`clusters` para la API de la clase compartida y "
+":doc:`instance_centric_encoding` para la introducción a la familia."
+

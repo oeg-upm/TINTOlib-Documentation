@@ -1,0 +1,610 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:2
+msgid "DeepInsight"
+msgstr "DeepInsight"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:5
+msgid "Overview"
+msgstr "Introducción"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:7
+msgid ""
+"The DeepInsight method transforms non-image tabular data into synthetic images by "
+"spatially arranging features based on their similarity. The process begins by "
+"applying a dimensionality reduction technique (PCA, t-SNE, or Kernel PCA) to project "
+"the feature space into a two-dimensional plane. A convex hull algorithm then "
+"identifies the minimum-area rectangle containing the projected points and rotates it "
+"to align with the image axes. Finally, feature values are mapped to their "
+"corresponding pixel locations. This structured arrangement places related features "
+"close together so that convolutional neural networks can exploit local spatial "
+"dependencies."
+msgstr ""
+"DeepInsight transforma datos tabulares en imágenes sintéticas al disponer "
+"espacialmente las variables según su similitud. Primero aplica una técnica de "
+"reducción de dimensionalidad (PCA, t-SNE o PCA con núcleo) para proyectar el espacio "
+"de variables en un plano bidimensional. Después, un algoritmo de envolvente convexa "
+"identifica el rectángulo de área mínima que contiene los puntos proyectados y lo gira"
+" para alinearlo con los ejes de la imagen. Finalmente, asigna los valores de las "
+"variables a sus posiciones de píxel. Esta disposición acerca las variables "
+"relacionadas para que las redes neuronales convolucionales puedan aprovechar las "
+"dependencias espaciales locales."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:9
+msgid ""
+"When PCA is selected, DeepInsight can derive feature relevance from the absolute "
+"loadings of the first principal component. This relevance can be used to relocate "
+"colliding features or to calculate the value of a shared pixel as a relevance-"
+"weighted average."
+msgstr ""
+"Al seleccionar PCA, DeepInsight puede derivar la relevancia de las variables a partir"
+" del valor absoluto de las cargas del primer componente principal. Esa relevancia "
+"puede utilizarse para reubicar variables que coinciden o para calcular el valor de un"
+" píxel compartido mediante una media ponderada por relevancia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:12
+msgid "Input requirements"
+msgstr "Requisitos de entrada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:14
+msgid ""
+"Use a numeric pandas DataFrame or string CSV path with matching feature names and "
+"order. The target is last for classification and regression. Supply only features for"
+" unsupervised encoding. Supply ``image_dim`` and enough distinct feature coordinates "
+"to form a nondegenerate hull. For t-SNE check its sample/perplexity constraint on the"
+" transposed feature matrix."
+msgstr ""
+"Use un DataFrame numérico de pandas o una ruta CSV en forma de cadena, con los mismos"
+" nombres y el mismo orden de variables. El objetivo va al final para clasificación y "
+"regresión. Para codificación no supervisada, proporcione sólo variables. Indique "
+"``image_dim`` y suficientes coordenadas distintas para formar una envolvente no "
+"degenerada. En t-SNE, compruebe la restricción entre número de muestras y perplejidad"
+" sobre la matriz de variables transpuesta."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:17
+msgid "Synthetic image examples"
+msgstr "Ejemplos de imágenes sintéticas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:19
+msgid ""
+"Image created by the DeepInsight method, visualizing data transformed using "
+"dimensionality reduction and convex hull framing."
+msgstr ""
+"Imagen de DeepInsight que visualiza la transformación mediante reducción de "
+"dimensionalidad y encuadre por envolvente convexa."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:25
+msgid "Existing DeepInsight illustration of a two-dimensional feature embedding."
+msgstr "Ilustración existente de DeepInsight con una incrustación bidimensional de variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:28
+msgid "Import DeepInsight"
+msgstr "Importación de DeepInsight"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:35
+msgid "Inherited base functionality"
+msgstr "Funcionalidad heredada de la clase base"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:37
+msgid ""
+"See :doc:`baseclasses` for fitted state and :ref:`native-image-export` for the "
+"feature-position CSV."
+msgstr ""
+"Consulte :doc:`baseclasses` para el estado ajustado y :ref:`native-image-export` para"
+" el CSV de posiciones de variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:40
+msgid "Class signature"
+msgstr "Firma de la clase"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:45
+msgid "Hyperparameters & Configuration"
+msgstr "Hiperparámetros y configuración"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:51
+msgid "Parameter"
+msgstr "Parámetro"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:52
+msgid "Type and allowed values"
+msgstr "Tipo y valores admitidos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:53
+msgid "Default"
+msgstr "Valor predeterminado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:54
+msgid "Description and effects"
+msgstr "Descripción y efectos"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:55
+msgid "``image_dim``"
+msgstr "``image_dim``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:56
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:92
+msgid "Positive integer"
+msgstr "Entero positivo"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:57
+msgid "Required"
+msgstr "Obligatorio"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:58
+msgid "Order size for a square matrix image."
+msgstr "Dimensión de la matriz cuadrada de la imagen."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:59
+msgid "``problem``"
+msgstr "``problem``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:60
+msgid "str or ``None``: ``\"classification\"``, ``\"regression\"``, ``\"unsupervised\"``"
+msgstr "str o ``None``: ``\"classification\"``, ``\"regression\"``, ``\"unsupervised\"``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:61
+msgid "``None`` → ``\"classification\"``"
+msgstr "``None`` → ``\"classification\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:62
+msgid "The type of problem, defining how the images are grouped."
+msgstr "Tipo de problema, que determina cómo se agrupan las imágenes."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:63
+msgid "``transformer``"
+msgstr "``transformer``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:64
+msgid "Compatible transformer or ``None``"
+msgstr "Transformador compatible o ``None``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:65
+msgid "``_DEFAULT_TRANSFORMER`` → a fresh ``MinMaxScaler()``"
+msgstr "``_DEFAULT_TRANSFORMER`` → una nueva instancia de ``MinMaxScaler()``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:66
+msgid ""
+"Preprocessing transformations like scaling, normalization, etc. Explicit ``None`` "
+"disables the shared preprocessing."
+msgstr ""
+"Transformaciones de preprocesamiento como escalado o normalización. Un ``None`` "
+"explícito desactiva el preprocesamiento compartido."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:67
+msgid "``verbose``"
+msgstr "``verbose``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:68
+msgid "bool or ``None``"
+msgstr "bool o ``None``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:69
+msgid "``None`` → ``False``"
+msgstr "``None`` → ``False``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:70
+msgid "Show execution details in the terminal."
+msgstr "Muestra los detalles de ejecución en el terminal."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:71
+msgid "``algorithm_rd``"
+msgstr "``algorithm_rd``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:72
+msgid "['PCA', 't-SNE', 'KPCA']"
+msgstr "['PCA', 't-SNE', 'KPCA']"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:73
+msgid "``'PCA'``"
+msgstr "``'PCA'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:74
+msgid "Dimensionality reduction algorithm to determine feature coordinates."
+msgstr ""
+"Algoritmo de reducción de dimensionalidad para determinar las coordenadas de las "
+"variables."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:75
+msgid "``assignment_method``"
+msgstr "``assignment_method``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:76
+msgid "['bin', 'bin_digitize', 'quantile_transform', 'pixel_centroids_assigner']"
+msgstr "['bin', 'bin_digitize', 'quantile_transform', 'pixel_centroids_assigner']"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:77
+msgid "``'bin'``"
+msgstr "``'bin'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:78
+msgid "Technique to map features to pixels."
+msgstr "Técnica para asignar variables a píxeles."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:79
+msgid "``relocate``"
+msgstr "``relocate``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:80
+msgid "bool"
+msgstr "bool"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:81
+msgid "``False``"
+msgstr "``False``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:82
+msgid ""
+"Relocate features so that each pixel can represent a single feature (only if "
+"algorithm_rd is 'PCA')."
+msgstr ""
+"Reubica las variables para que cada píxel represente una sola (sólo si algorithm_rd "
+"es 'PCA')."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:83
+msgid "``algorithm_opt``"
+msgstr "``algorithm_opt``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:84
+msgid "['lsa', 'greedy']. The greedy backend requires the ``greedy`` extra."
+msgstr "['lsa', 'greedy']. El backend voraz requiere el extra ``greedy``."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:85
+msgid "``'lsa'``"
+msgstr "``'lsa'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:86
+msgid "Optimization algorithm applied in the pixel assignment stage."
+msgstr "Algoritmo de optimización aplicado en la etapa de asignación de píxeles."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:87
+msgid "``group_method``"
+msgstr "``group_method``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:88
+msgid ""
+"['avg', 'rev']. ``avg`` uses the arithmetic mean; ``rev`` uses a relevance-weighted "
+"mean and requires ``algorithm_rd='PCA'``."
+msgstr ""
+"['avg', 'rev']. ``avg`` usa la media aritmética. ``rev`` usa una media ponderada por "
+"relevancia y requiere ``algorithm_rd='PCA'``."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:89
+msgid "``'avg'``"
+msgstr "``'avg'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:90
+msgid "Technique to calculate pixel values sharing multiple features."
+msgstr "Técnica para calcular los valores de píxeles que comparten varias variables."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:91
+msgid "``zoom``"
+msgstr "``zoom``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:93
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:105
+msgid "``1``"
+msgstr "``1``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:94
+msgid ""
+"Multiplication factor determining the size of the saved image relative to the "
+"original size."
+msgstr ""
+"Factor multiplicativo que determina el tamaño de la imagen guardada respecto de la "
+"original."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:95
+msgid "``format``"
+msgstr "``format``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:96
+msgid "str: ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+msgstr "str: ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:97
+msgid "``'png'``"
+msgstr "``'png'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:98
+msgid "Native export format. See :ref:`native-image-export` for layouts and files."
+msgstr ""
+"Formato de exportación nativo. Consulte :ref:`native-image-export` para los formatos "
+"de ejes y los archivos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:99
+msgid "``cmap``"
+msgstr "``cmap``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:100
+msgid "Matplotlib colormap name or ``None``"
+msgstr "Nombre de un mapa de colores de Matplotlib o ``None``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:101
+msgid "``'gray'``"
+msgstr "``'gray'``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:102
+msgid "Matplotlib colormap for PNG rendering."
+msgstr "Mapa de colores de Matplotlib para renderizar PNG."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:103
+msgid "``random_seed``"
+msgstr "``random_seed``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:104
+msgid "integer"
+msgstr "entero"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:106
+msgid "Seed for reproducibility."
+msgstr "Semilla para garantizar la reproducibilidad."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:109
+msgid "Parameter selection and recommended configurations"
+msgstr "Selección de parámetros y configuraciones recomendadas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:112
+msgid "Recommended starting configuration"
+msgstr "Configuración inicial recomendada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:114
+msgid ""
+"Use PCA, the default bin assignment and average grouping to keep geometry and "
+"collision handling easy to interpret."
+msgstr ""
+"Use PCA, la asignación por intervalos predeterminada y la agrupación por media para "
+"facilitar la interpretación de la geometría y el tratamiento de las colisiones."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:117
+msgid "Published configuration / research context"
+msgstr "Configuración publicada y contexto de investigación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:119
+msgid "No exact published encoder configuration is established here."
+msgstr "Aquí no se establece una configuración de codificador publicada exacta."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:122
+msgid "When to change these parameters"
+msgstr "Cuándo cambiar estos parámetros"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:124
+msgid ""
+"Increase the grid if too many features share cells. PCA supports relevance-based "
+"relocation and weighted grouping. ``algorithm_opt=\"greedy\"`` requires the optional "
+"backend. The base assigner allowlist applies even if a relevance name is mentioned in"
+" a subclass check."
+msgstr ""
+"Amplíe la cuadrícula si demasiadas variables comparten celdas. PCA admite la "
+"reubicación según relevancia y la agrupación ponderada. ``algorithm_opt=\"greedy\"`` "
+"requiere el backend opcional. Se aplica la lista de valores admitidos por el "
+"asignador base incluso si la comprobación de una subclase menciona un nombre "
+"relacionado con la relevancia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:127
+msgid "PCA relevance options"
+msgstr "Opciones de relevancia de PCA"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:129
+msgid ""
+"With ``algorithm_rd='PCA'``, the absolute loadings of the first principal component "
+"are scaled and used as feature relevance scores. Two parameters can use these scores:"
+msgstr ""
+"Con ``algorithm_rd='PCA'``, se escalan las cargas absolutas del primer componente "
+"principal y se usan como puntuaciones de relevancia de las variables. Dos parámetros "
+"pueden usar esas puntuaciones:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:131
+msgid ""
+"``group_method='rev'`` computes a relevance-weighted average when multiple features "
+"occupy the same pixel."
+msgstr ""
+"``group_method='rev'`` calcula una media ponderada por relevancia cuando varias "
+"variables ocupan el mismo píxel."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:132
+msgid ""
+"``relocate=True`` uses feature relevance in the assignment cost when relocating "
+"colliding features. The assignment algorithm is selected with ``algorithm_opt``."
+msgstr ""
+"``relocate=True`` usa la relevancia de las variables en el coste de asignación al "
+"reubicar las que coinciden. El algoritmo de asignación se selecciona con "
+"``algorithm_opt``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:135
+msgid "Functions"
+msgstr "Funciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:137
+msgid ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
+"split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
+" for one fit-and-export call. These methods return ``None``. For fitted state, see "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+msgstr ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` en TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` para escribir "
+"una partición y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` para "
+"ajustar y exportar en una sola llamada. Estos métodos devuelven ``None``. Para el "
+"estado ajustado, consulte "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:140
+msgid "Basic usage"
+msgstr "Uso básico"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:142
+msgid ""
+"Use a small numeric TRAIN cohort and a separate validation cohort. This seeded "
+"example is illustrative."
+msgstr ""
+"Use una cohorte numérica pequeña de TRAIN y otra separada de validación. Este ejemplo"
+" con semilla fija es ilustrativo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:165
+msgid "Advanced usage"
+msgstr "Uso avanzado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:167
+msgid ""
+"Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN "
+"before exporting validation."
+msgstr ""
+"Reutilice las cohortes y la raíz de salida anteriores. Ajuste la configuración "
+"alternativa en TRAIN antes de exportar validación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:176
+msgid "Expected output"
+msgstr "Salida esperada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:178
+msgid ""
+"Expect an HW ``(8, 8)`` scalar array with this configuration. The mapping encoder "
+"writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points"
+" to PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` "
+"records the feature grid. See :ref:`native-image-export` for classification, "
+"regression and unsupervised organization."
+msgstr ""
+"Con esta configuración se espera un array escalar HW ``(8, 8)``. El codificador de "
+"asignación escribe NPY ``float64`` y PNG de Matplotlib. En modo doble, el CSV de "
+"clasificación apunta al PNG, ``image_exports.csv`` empareja los formatos y "
+"``features_positions.csv`` registra la cuadrícula de variables. Consulte :ref"
+":`native-image-export` para la organización de clasificación, regresión y aprendizaje"
+" no supervisado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:181
+msgid "Limitations and reproducibility"
+msgstr "Limitaciones y reproducibilidad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:183
+msgid ""
+"Dimensionality reduction and binning depend on the fitting data and the software "
+"versions. Relocation requires adequate grid capacity. The recommended settings do not"
+" assume predictive gains."
+msgstr ""
+"La reducción de dimensionalidad y la discretización por intervalos dependen de los "
+"datos de ajuste y de las versiones del software. La reubicación requiere que la "
+"cuadrícula tenga capacidad suficiente. Los ajustes recomendados no presuponen mejoras"
+" predictivas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:186
+msgid "References"
+msgstr "Referencias"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:194
+msgid "**Original publications**"
+msgstr "**Publicaciones originales**"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:198
+msgid ""
+"Sharma, A., Vans, E., Shigemizu, D., Boroevich, K. A., & Tsunoda, T. (2019). "
+"DeepInsight: A methodology to transform a non-image data to an image for convolution "
+"neural network architecture. *Scientific Reports, 9*\\ (1), Article 11399. "
+"`https://doi.org/10.1038/s41598-019-47765-6 "
+"<https://doi.org/10.1038/s41598-019-47765-6>`__"
+msgstr ""
+"Sharma, A., Vans, E., Shigemizu, D., Boroevich, K. A., & Tsunoda, T. (2019). "
+"DeepInsight: A methodology to transform a non-image data to an image for convolution "
+"neural network architecture. *Scientific Reports, 9*\\ (1), Article 11399. "
+"`https://doi.org/10.1038/s41598-019-47765-6 "
+"<https://doi.org/10.1038/s41598-019-47765-6>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:200
+msgid "**Reference code**"
+msgstr "**Código de referencia**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:202
+msgid ""
+"`Related pyDeepInsight implementation <https://github.com/alok-ai-"
+"lab/pyDeepInsight>`__."
+msgstr ""
+"`Implementación relacionada pyDeepInsight <https://github.com/alok-ai-"
+"lab/pyDeepInsight>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:204
+msgid ""
+"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/deepInsight.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/deepInsight.py>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:206
+msgid "**Cite TINTOlib**"
+msgstr "**Cómo citar TINTOlib**"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:208
+msgid ":ref:`primary-software-citation`"
+msgstr ":ref:`primary-software-citation`"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/tintolib-apa.inc:3
+msgid ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+msgstr ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:212
+msgid "**BibTeX**"
+msgstr "**BibTeX**"
+

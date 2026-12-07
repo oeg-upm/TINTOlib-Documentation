@@ -1,0 +1,252 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 16:49+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:4
+msgid "Deep Learning Integration"
+msgstr "Integración con aprendizaje profundo"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:12
+msgid ""
+"Use the problem CSV for targets and relative routes. If you also use tabular inputs "
+"in a hybrid neural network, keep the rows and original feature columns aligned with "
+"the corresponding synthetic images and fit tabular preprocessing on TRAIN. The dual-"
+"export manifest pairs PNG and NPY with the same zero-based sample index within each "
+"output directory."
+msgstr ""
+"Use el CSV del problema para los objetivos y las rutas relativas. Si también utiliza "
+"entradas tabulares en una red neuronal híbrida, mantenga las filas y columnas de "
+"variables originales alineadas con las imágenes sintéticas correspondientes y ajuste "
+"el preprocesamiento tabular en TRAIN. El manifiesto de exportación doble empareja PNG"
+" y NPY con el mismo índice de muestra, de base cero, en cada directorio de salida."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:19
+msgid "Load a batch"
+msgstr "Cargue un lote"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:21
+msgid ""
+"After completing :doc:`quickstart`, use the checked TINTO arrays ``x_train``, "
+"``x_validation`` and their target vectors. The tutorial loads scalar NPY as NCHW "
+"``float32`` without dividing by 255. For a channels-last model, load with "
+"``output_layout=\"HWC\"`` to obtain NHWC and keep the manifest order."
+msgstr ""
+"Tras completar :doc:`quickstart`, use los arrays de TINTO comprobados ``x_train`` y "
+"``x_validation``, y sus vectores objetivo. El tutorial carga el NPY escalar como NCHW"
+" ``float32`` sin dividir por 255. Para un modelo con canales al final, cargue con "
+"``output_layout=\"HWC\"`` para obtener NHWC y mantenga el orden del manifiesto."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:41
+msgid ""
+"Native float NPY and its visualization PNG can have different values and channel "
+"counts. For a comparison that holds decoded pixels fixed across file formats, save "
+"the same ``uint8`` raster to PNG and NPY using ``save_raster`` and load both with the"
+" same explicit options."
+msgstr ""
+"Un NPY nativo en coma flotante y su PNG de visualización pueden tener valores y "
+"números de canales distintos. Para comparar formatos manteniendo fijos los píxeles "
+"decodificados, guarde el mismo raster ``uint8`` en PNG y NPY mediante ``save_raster``"
+" y cargue ambos con las mismas opciones explícitas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:47
+msgid "Convolutional Neural Networks (CNNs)"
+msgstr "Redes neuronales convolucionales (CNN)"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:49
+msgid ""
+"A CNN can extract spatial features from encoded rasters. Configure its input layer "
+"for the raster's channel count and the tensor layout expected by the framework. "
+"Pooling or a prediction head can map visual features to class scores or a regression "
+"output."
+msgstr ""
+"Una CNN puede extraer características espaciales de los rasters codificados. "
+"Configure la capa de entrada según el número de canales del raster y el formato de "
+"tensor que espera el framework. Una agregación o un cabezal de predicción puede "
+"convertir las características visuales en puntuaciones de clase o una salida de "
+"regresión."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:58
+msgid ""
+"A synthetic image passes through four convolutional stages and a fully connected "
+"prediction head."
+msgstr ""
+"Una imagen sintética pasa por cuatro etapas convolucionales y un cabezal de "
+"predicción totalmente conectado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:64
+msgid ""
+"Maintainer-supplied illustration of a CNN workflow on synthetic images. Layer sizes "
+"in the diagram are illustrative."
+msgstr ""
+"Ilustración aportada por el mantenedor de un flujo CNN sobre imágenes sintéticas. Los"
+" tamaños de las capas del diagrama son ilustrativos. Las etiquetas conv y fc "
+"identifican, respectivamente, capas convolucionales y totalmente conectadas. OUT "
+"indica la salida."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:68
+msgid "Vision Transformers (ViTs)"
+msgstr "Transformers de visión (ViT)"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:70
+msgid ""
+"A ViT typically partitions the encoded raster into patches and operates on a sequence"
+" of patch embeddings. Match patch geometry, input size and channels to the selected "
+"implementation."
+msgstr ""
+"Un ViT suele dividir el raster codificado en parches y operar sobre una secuencia de "
+"incrustaciones de parches. Adapte la geometría del parche, el tamaño de entrada y los"
+" canales a la implementación seleccionada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:78
+msgid ""
+"Synthetic image patches are projected and given positional embeddings. A transformer "
+"processes the tokens and sends its class token to the prediction head."
+msgstr ""
+"Se proyectan los parches de la imagen sintética y se les asignan incrustaciones "
+"posicionales. Un transformer procesa los tokens y envía el token de clase al cabezal "
+"de predicción."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:84
+msgid "Maintainer-supplied illustration of a ViT workflow on synthetic images."
+msgstr ""
+"Ilustración aportada por el mantenedor de un flujo ViT sobre imágenes sintéticas. El "
+"bloque inferior aplana los parches, aplica una proyección lineal y añade la "
+"incrustación posicional. El bloque superior es el codificador transformer."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:87
+msgid "Hybrid Neural Networks"
+msgstr "Redes neuronales híbridas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:89
+msgid ""
+"A hybrid model can take each observation through two paths: a CNN or ViT processes "
+"its synthetic image and a tabular branch, such as an MLP, processes its numeric "
+"features. The two representations are fused before a classification or regression "
+"head. Keep the paired observations aligned and use the training split to fit branch "
+"preprocessing."
+msgstr ""
+"Un modelo híbrido puede procesar cada observación por dos vías. Una CNN o un ViT "
+"procesa la imagen sintética y una rama tabular, como un MLP, procesa las variables "
+"numéricas. Las dos representaciones se fusionan antes del cabezal de clasificación o "
+"regresión. Mantenga alineadas las observaciones emparejadas y use la partición de "
+"entrenamiento para ajustar el preprocesamiento de las ramas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:99
+msgid ""
+"A visual branch processes synthetic images and a tabular branch processes the "
+"original features. Their representations join before prediction."
+msgstr ""
+"Una rama visual procesa las imágenes sintéticas y una rama tabular procesa las "
+"variables originales. Sus representaciones se unen antes de la predicción."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:105
+msgid ""
+"Maintainer-supplied illustration of hybrid integration with a visual branch, a "
+"tabular branch and feature fusion. Choose a CNN or a ViT for the visual branch "
+"according to the model being implemented."
+msgstr ""
+"Ilustración aportada por el mantenedor de una integración híbrida con rama visual, "
+"rama tabular y fusión de características. Elija una CNN o un ViT para la rama visual "
+"según el modelo que implemente. La leyenda indica concatenación, aplanado, capa densa"
+" con ReLU y capa lineal."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:109
+msgid ""
+"TINTOlib provides the encoding and raster utilities. Model architectures and layer "
+"dimensions are selected in the downstream framework. See :ref:`tutorials-and-courses`"
+" for code examples and :doc:`publications` for research context."
+msgstr ""
+"TINTOlib proporciona la codificación y las utilidades de raster. Las arquitecturas de"
+" modelo y las dimensiones de las capas se eligen en el framework posterior. Consulte "
+":ref:`tutorials-and-courses` para ejemplos de código y :doc:`publications` para el "
+"contexto de investigación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:115
+msgid "PyTorch forward demonstrations"
+msgstr "Ejemplos de pasada hacia delante en PyTorch"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:117
+msgid ""
+"The following blocks run in order with synthetic tensors. They illustrate input and "
+"output contracts, independently of the layer sizes in the figures."
+msgstr ""
+"Los bloques siguientes se ejecutan en orden con tensores sintéticos. Ilustran los "
+"contratos de entrada y salida independientemente de los tamaños de las capas de las "
+"figuras."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:139
+msgid ""
+"For the ViT example, a convolution creates non-overlapping 4 by 4 patch embeddings. "
+"Both spatial dimensions are multiples of the patch side. The embedding width is "
+"divisible by the number of attention heads. This example averages patch tokens. The "
+"supplied ViT diagram uses a CLS token."
+msgstr ""
+"En el ejemplo ViT, una convolución crea incrustaciones de parches no solapados de 4 "
+"por 4. Ambas dimensiones espaciales son múltiplos del lado del parche. La anchura de "
+"la incrustación es divisible por el número de cabezas de atención. El ejemplo "
+"promedia los tokens de los parches. El diagrama de ViT suministrado usa un token CLS."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:164
+msgid ""
+"The hybrids use the feature extractors from those two blocks before their prediction "
+"heads. Each tabular row corresponds to the same observation as its raster and "
+"contains features only."
+msgstr ""
+"Los modelos híbridos usan los extractores de características de esos dos bloques "
+"antes de sus cabezales de predicción. Cada fila tabular corresponde a la misma "
+"observación que su raster y sólo contiene variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:186
+msgid ""
+"For regression, replace the two-logit heads with a single linear output and train "
+"against continuous targets using a regression loss. These forward demonstrations do "
+"not measure predictive performance."
+msgstr ""
+"Para regresión, sustituya los cabezales de dos logits por una sola salida lineal y "
+"entrene con objetivos continuos mediante una pérdida de regresión. Estos ejemplos de "
+"pasada hacia delante no miden el rendimiento predictivo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:27
+msgid ""
+"Use ``channels=3`` to explicitly replicate a single channel for models that require "
+"three. For opaque RGBA PNGs, request ``drop_opaque_alpha=True`` before loading three-"
+"channel data. Use the same representation, axis order, dtype and preprocessing across"
+" model splits. ``load_images`` adds no normalization on its own. Set ``divisor=255`` "
+"only for a pixel-scale raster when a unit-range float array is required, and apply "
+"that division only once across the loader and the model's input pipeline. Leave the "
+"divisor unset for already scaled floats. For native mapping NPY, choose a scalar "
+"preprocessing policy based on the encoder's raster values. If fitting :ref:`raster-"
+"scaling`, use TRAIN only and reuse the scale on later splits. See :ref:`io-load-"
+"image`, :ref:`io-load-images` and :ref:`scale-transform` for the complete loading and"
+" scaling options."
+msgstr ""
+"Use ``channels=3`` para replicar explícitamente un único canal si el modelo requiere "
+"tres. Para PNG RGBA opacos, solicite ``drop_opaque_alpha=True`` antes de cargar los "
+"tres canales. Utilice la misma representación, orden de ejes, tipo de dato y "
+"preprocesamiento en todas las particiones del modelo. ``load_images`` no añade "
+"normalización por sí solo. Defina ``divisor=255`` únicamente para un ráster en escala"
+" de píxeles cuando necesite un array de coma flotante en el intervalo unitario. "
+"Aplique esa división una sola vez entre el cargador y el procesamiento de entrada del"
+" modelo. Deje el divisor sin definir para valores de coma flotante ya escalados. En "
+"los NPY nativos de codificadores de asignación, elija el preprocesamiento escalar "
+"según los valores del ráster del codificador. Si ajusta :ref:`raster-scaling`, use "
+"sólo TRAIN y reutilice la escala en las particiones posteriores. Consulte :ref:`io-"
+"load-image`, :ref:`io-load-images` y :ref:`scale-transform` para conocer todas las "
+"opciones de carga y escalado."
+

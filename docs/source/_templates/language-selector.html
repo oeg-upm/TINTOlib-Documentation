@@ -1,0 +1,20 @@
+{%- set languages = {'en': ('English', 'uk.svg'), 'es': ('Español', 'spain.svg')} -%}
+{%- set current_name, current_flag = languages[language] -%}
+{%- set label = 'Idioma de la documentación' if language == 'es' else 'Documentation language' -%}
+{%- set root = '../' * (pagename.count('/') + 1) if tinto_bilingual_preview else '/' -%}
+<details class="tinto-language-selector">
+  <summary>
+    <img src="{{ pathto('_static/flags/' ~ current_flag, 1) | e }}" alt="">
+    <span class="tinto-visually-hidden">{{ label }}: <span lang="{{ language }}">{{ current_name }}</span></span>
+    <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+  </summary>
+  <ul class="tinto-language-options">
+    {% for code, (name, flag) in languages.items() %}
+      {% set version_path = '' if tinto_bilingual_preview else tinto_rtd_bilingual_version ~ '/' %}
+      <li><a href="{{ (root ~ code ~ '/' ~ version_path ~ pagename ~ '.html') | e }}"
+             lang="{{ code }}" hreflang="{{ code }}"{% if code == language %} aria-current="page"{% endif %}>
+        <img src="{{ pathto('_static/flags/' ~ flag, 1) | e }}" alt=""> {{ name }}
+      </a></li>
+    {% endfor %}
+  </ul>
+</details>

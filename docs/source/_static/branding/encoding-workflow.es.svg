@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 352" role="img" aria-labelledby="title description">
+  <title id="title">Modelo híbrido con imágenes sintéticas</title>
+  <desc id="description">Los datos tabulares se dividen en dos ramas. TINTOlib codifica una imagen sintética para una CNN o un ViT. El MLP recibe un vector de variables tabulares por separado. La representación visual entra en la fusión por arriba y la tabular, por abajo. La representación fusionada se usa para la predicción.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 7 3.5 0 7Z" fill="#584755"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="702" height="350" rx="14" fill="#fff" stroke="#cbc1c8"/>
+  <rect x="134" y="16" width="380" height="120" rx="12" fill="#eeeff8"/>
+  <rect x="134" y="215" width="380" height="120" rx="12" fill="#eaf4ed"/>
+
+  <g fill="none" stroke="#584755" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M96 165H115V85H161"/>
+    <path d="M96 165H115V282H185"/>
+    <path d="M245 85H289"/>
+    <path d="M352 85H410"/>
+    <path d="M471 85H548V139"/>
+    <path d="M285 282H389"/>
+    <path d="M469 282H593V200H563V188"/>
+    <path d="M578 165H617"/>
+  </g>
+
+  <g stroke="#584755" stroke-width="1.5">
+    <rect x="26" y="142" width="70" height="46" rx="4" fill="#fff"/>
+    <path d="M27 153H95V143H27Z" fill="#eadce4" stroke="none"/>
+    <path d="M26 153H96M26 165H96M26 176H96M49 142V188M73 142V188" fill="none"/>
+  </g>
+
+  <rect x="165" y="65" width="80" height="40" rx="6" fill="#770334"/>
+  <g stroke="#fff" stroke-width="1">
+    <rect x="294" y="59" width="56" height="53" rx="3" fill="#aeb6d9"/>
+    <path d="M308 60h14v13h14v13h-14v13h-14z" fill="#565a90" stroke="none"/>
+    <path d="M336 86h14v26h-28V99h14z" fill="#cac7e7" stroke="none"/>
+    <path d="M294 73h56m-56 13h56m-56 13h56M308 59v53m14-53v53m14-53v53" fill="none"/>
+  </g>
+  <g stroke="#565a90" stroke-width="1.4">
+    <path d="m416 74 28-13v36l-28 13z" fill="#b9c1df"/>
+    <path d="m429 74 28-13v36l-28 13z" fill="#d2d7ee"/>
+    <path d="m442 74 28-13v36l-28 13z" fill="#eaecf7"/>
+  </g>
+
+  <g stroke="#53725a" stroke-width="1.4">
+    <rect x="190" y="272" width="18" height="19" rx="2" fill="#d3e6d5"/>
+    <rect x="209" y="272" width="18" height="19" rx="2" fill="#a9ccb2"/>
+    <rect x="228" y="272" width="18" height="19" rx="2" fill="#e8f4eb"/>
+    <rect x="247" y="272" width="18" height="19" rx="2" fill="#a9ccb2"/>
+    <rect x="266" y="272" width="18" height="19" rx="2" fill="#d3e6d5"/>
+    <path d="M398 270l23-9 24 11m-47-2 23 12 24-10m-47 21 23-11 24 10m-47 1 23 10 24-11m0-20 23 10-23 10" fill="none"/>
+    <g fill="#e3f0e5">
+      <circle cx="398" cy="270" r="4"/><circle cx="398" cy="293" r="4"/>
+      <circle cx="421" cy="261" r="4"/><circle cx="421" cy="282" r="4"/><circle cx="421" cy="303" r="4"/>
+      <circle cx="445" cy="272" r="4"/><circle cx="445" cy="292" r="4"/><circle cx="468" cy="282" r="4"/>
+    </g>
+  </g>
+
+  <rect x="520" y="143" width="57" height="43" rx="7" fill="#f3e7ed" stroke="#770334" stroke-width="1.5"/>
+  <path d="M536 154l13 10 13-10m-13 10v11" fill="none" stroke="#770334" stroke-width="2"/>
+  <rect x="622" y="143" width="55" height="43" rx="6" fill="#fff" stroke="#770334" stroke-width="1.5"/>
+  <path d="M633 155h33m-33 10h25m-25 10h16" fill="none" stroke="#770334" stroke-width="3"/>
+
+  <g font-family="system-ui, sans-serif" font-size="16" fill="#30282f" text-anchor="middle">
+    <text x="61" y="210">Datos tabulares</text>
+    <text x="198" y="42" font-weight="650">Rama visual</text>
+    <text x="205" y="90" fill="#fff" font-weight="650">TINTOlib</text>
+    <text x="205" y="124">Codificador</text>
+    <text x="322" y="130">Imagen sintética</text>
+    <text x="444" y="130">CNN o ViT</text>
+    <text x="201" y="242" font-weight="650">Rama tabular</text>
+    <text x="237" y="317">Vector de variables</text>
+    <text x="431" y="324">MLP</text>
+    <text x="548" y="220" font-weight="650">Fusión</text>
+    <text x="649" y="211" font-weight="650">Predicción</text>
+  </g>
+</svg>

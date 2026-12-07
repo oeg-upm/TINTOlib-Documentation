@@ -1,0 +1,387 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:2
+msgid "Combination"
+msgstr "Combination"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:5
+msgid "Overview"
+msgstr "Introducción"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:7
+#, python-brace-format
+msgid ""
+"Combination encodes each tabular observation as an RGB synthetic image. The first "
+"(red) channel uses the signed differences :math:`D_{ij} = x_i - x_j` between "
+"preprocessed feature values, with min–max normalization per observation as in "
+":doc:`distancematrix`. The green channel encodes feature magnitudes as bars. The blue"
+" channel repeats each feature value across its row and applies min–max normalization "
+"per observation."
+msgstr ""
+"Combination codifica cada observación tabular como una imagen sintética RGB. El "
+"primer canal (rojo) usa las diferencias con signo :math:`D_{ij} = x_i - x_j` entre "
+"los valores preprocesados de las variables, con normalización mín–máx por observación"
+" como en :doc:`distancematrix`. El canal verde representa las magnitudes de las "
+"variables como barras. El canal azul repite el valor de cada variable a lo largo de "
+"su fila y aplica normalización mín–máx por observación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:16
+msgid "Input requirements"
+msgstr "Requisitos de entrada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:18
+msgid ""
+"Use a numeric pandas DataFrame or string CSV path with matching feature names and "
+"order. The target is last for classification and regression. Supply only features for"
+" unsupervised encoding. Provide enough varying numeric features to support the "
+"signed-difference normalization and the magnitude normalization."
+msgstr ""
+"Use un DataFrame numérico de pandas o una ruta CSV en forma de cadena, con los mismos"
+" nombres y el mismo orden de variables. El objetivo va al final para clasificación y "
+"regresión. Para codificación no supervisada, proporcione sólo variables. Use "
+"suficientes variables numéricas que varíen para que se puedan normalizar las "
+"diferencias con signo y las magnitudes."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:21
+msgid "Synthetic image examples"
+msgstr "Ejemplos de imágenes sintéticas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:23
+msgid ""
+"Combination method image, integrating features of the BarGraph and DistanceMatrix "
+"methods."
+msgstr "Imagen de Combination que integra elementos de BarGraph y DistanceMatrix."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:29
+msgid "Existing Combination illustration of a three-channel raster."
+msgstr "Ilustración existente de Combination con un raster de tres canales."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:32
+msgid "Import Combination"
+msgstr "Importación de Combination"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:39
+msgid "Class signature"
+msgstr "Firma de la clase"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:44
+msgid "Hyperparameters & Configuration"
+msgstr "Hiperparámetros y configuración"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:50
+msgid "Parameter"
+msgstr "Parámetro"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:51
+msgid "Type and allowed values"
+msgstr "Tipo y valores admitidos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:52
+msgid "Default"
+msgstr "Valor predeterminado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:53
+msgid "Description and effects"
+msgstr "Descripción y efectos"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:54
+msgid "``problem``"
+msgstr "``problem``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:55
+msgid "str or ``None``: ``\"classification\"``, ``\"regression\"``, ``\"unsupervised\"``"
+msgstr "str o ``None``: ``\"classification\"``, ``\"regression\"``, ``\"unsupervised\"``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:56
+msgid "``None`` → ``\"classification\"``"
+msgstr "``None`` → ``\"classification\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:57
+msgid "The type of problem, defining how the images are grouped."
+msgstr "Tipo de problema, que determina cómo se agrupan las imágenes."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:58
+msgid "``transformer``"
+msgstr "``transformer``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:59
+msgid "Compatible transformer or ``None``"
+msgstr "Transformador compatible o ``None``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:60
+msgid "``_DEFAULT_TRANSFORMER`` → a fresh ``MinMaxScaler()``"
+msgstr "``_DEFAULT_TRANSFORMER`` → una nueva instancia de ``MinMaxScaler()``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:61
+msgid ""
+"Preprocessing transformations like scaling, normalization, etc. Explicit ``None`` "
+"disables the shared preprocessing."
+msgstr ""
+"Transformaciones de preprocesamiento como escalado o normalización. Un ``None`` "
+"explícito desactiva el preprocesamiento compartido."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:62
+msgid "``verbose``"
+msgstr "``verbose``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:63
+msgid "bool or ``None``"
+msgstr "bool o ``None``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:64
+msgid "``None`` → ``False``"
+msgstr "``None`` → ``False``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:65
+msgid "Show execution details in the terminal."
+msgstr "Muestra los detalles de ejecución en el terminal."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:66
+msgid "``zoom``"
+msgstr "``zoom``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:67
+msgid "Positive integer"
+msgstr "Entero positivo"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:68
+msgid "``1``"
+msgstr "``1``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:69
+msgid ""
+"Multiplication factor determining the size of the saved image relative to the "
+"original size."
+msgstr ""
+"Factor multiplicativo que determina el tamaño de la imagen guardada respecto de la "
+"original."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:72
+msgid "Parameter selection and recommended configurations"
+msgstr "Selección de parámetros y configuraciones recomendadas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:75
+msgid "Recommended starting configuration"
+msgstr "Configuración inicial recomendada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:77
+msgid ""
+"Use the default scaler and unit zoom to inspect the three representations at their "
+"native grid size."
+msgstr ""
+"Use el escalador predeterminado y zoom unitario para inspeccionar las tres "
+"representaciones con su tamaño de cuadrícula nativo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:80
+msgid "Published configuration / research context"
+msgstr "Configuración publicada y contexto de investigación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:82
+msgid ""
+"The historical benchmark entry does not establish an optimized zoom. Source: `qsar-"
+"biodeg <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
+"/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_."
+msgstr ""
+"La entrada histórica del estudio comparativo no establece un zoom optimizado. "
+"Fuentes: `qsar-biodeg <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
+"/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:85
+msgid "When to change these parameters"
+msgstr "Cuándo cambiar estos parámetros"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:87
+msgid ""
+"Use more than two features to leave vertical space after bar padding. Zoom duplicates"
+" spatial cells while preserving channel order."
+msgstr ""
+"Use más de dos variables para dejar espacio vertical después de rellenar las barras. "
+"El zoom duplica las celdas espaciales y conserva el orden de canales."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:90
+msgid "Functions"
+msgstr "Funciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:92
+msgid ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
+"split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
+" for one fit-and-export call. These methods return ``None``. For fitted state, see "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+msgstr ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` en TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` para escribir "
+"una partición y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` para "
+"ajustar y exportar en una sola llamada. Estos métodos devuelven ``None``. Para el "
+"estado ajustado, consulte "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:95
+msgid "Basic usage"
+msgstr "Uso básico"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:97
+msgid ""
+"Use a small numeric TRAIN cohort and a separate validation cohort. This seeded "
+"example is illustrative."
+msgstr ""
+"Use una cohorte numérica pequeña de TRAIN y otra separada de validación. Este ejemplo"
+" con semilla fija es ilustrativo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:120
+msgid "Advanced usage"
+msgstr "Uso avanzado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:122
+msgid ""
+"Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN "
+"before exporting validation."
+msgstr ""
+"Reutilice las cohortes y la raíz de salida anteriores. Ajuste la configuración "
+"alternativa en TRAIN antes de exportar validación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:131
+msgid "Expected output"
+msgstr "Salida esperada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:133
+msgid ""
+"The RGB HWC shape is ``(F * zoom, F * zoom, 3)``; the basic example gives ``(6, 6, "
+"3)``. Native export is PNG. The classification CSV contains the relative PNG paths "
+"and targets, without a dual manifest or feature-position CSV. Use :ref:`image-"
+"conversion` to decode those PNG files as NPY. Decoded pixels are ``uint8``. See :ref"
+":`native-image-export` for classification, regression and unsupervised organization."
+msgstr ""
+"La forma RGB HWC es ``(F * zoom, F * zoom, 3)`` y el ejemplo básico produce ``(6, 6, "
+"3)``. El formato de exportación nativo es PNG. El CSV de clasificación contiene las "
+"rutas relativas de los PNG y los objetivos, sin manifiesto doble ni CSV de posiciones"
+" de variables. Use :ref:`image-conversion` para decodificar esos PNG como NPY. Los "
+"píxeles decodificados son ``uint8``. Consulte :ref:`native-image-export` para la "
+"organización de clasificación, regresión y aprendizaje no supervisado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:136
+msgid "Limitations and reproducibility"
+msgstr "Limitaciones y reproducibilidad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:138
+msgid ""
+"A constant preprocessed observation has zero range in the signed-difference and "
+"magnitude normalizations. The RGB channels are different encodings, rather than a "
+"colormap of a scalar array."
+msgstr ""
+"Una observación preprocesada constante tiene rango nulo en la normalización de "
+"diferencias con signo y de magnitudes. Los canales RGB contienen codificaciones "
+"distintas y no proceden de aplicar un mapa de colores a un array escalar."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:141
+msgid "References"
+msgstr "Referencias"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:149
+msgid "**Original publications**"
+msgstr "**Publicaciones originales**"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/direct-apa.inc:3
+msgid ""
+"Sharma, A., & Kumar, D. (2022). Classification with 2-D convolutional neural networks"
+" for breast cancer diagnosis. *Scientific Reports, 12*\\ (1), Article 21857. "
+"`https://doi.org/10.1038/s41598-022-26378-6 "
+"<https://doi.org/10.1038/s41598-022-26378-6>`__"
+msgstr ""
+"Sharma, A., & Kumar, D. (2022). Classification with 2-D convolutional neural networks"
+" for breast cancer diagnosis. *Scientific Reports, 12*\\ (1), Article 21857. "
+"`https://doi.org/10.1038/s41598-022-26378-6 "
+"<https://doi.org/10.1038/s41598-022-26378-6>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:153
+msgid "**Reference code**"
+msgstr "**Código de referencia**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:155
+msgid ""
+"`Research code for the three encodings <https://github.com/anuraganands/Non-image-"
+"data-classification-with-CNN>`__."
+msgstr ""
+"`Código de investigación de las tres codificaciones <https://github.com/anuraganands"
+"/Non-image-data-classification-with-CNN>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:157
+msgid ""
+"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/combination.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/combination.py>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:159
+msgid "**Cite TINTOlib**"
+msgstr "**Cómo citar TINTOlib**"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:161
+msgid ":ref:`primary-software-citation`"
+msgstr ":ref:`primary-software-citation`"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/tintolib-apa.inc:3
+msgid ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+msgstr ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:165
+msgid "**BibTeX**"
+msgstr "**BibTeX**"
+

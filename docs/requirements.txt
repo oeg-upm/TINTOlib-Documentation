@@ -1,1 +1,5 @@
-sphinx-rtd-theme
+# Read the Docs uses Python 3.12. Sphinx 9.2 requires Python 3.13 or later.
+Sphinx==9.1.0 ; python_version == "3.12"
+Sphinx==9.2.0 ; python_version >= "3.13"
+furo==2025.12.19
+sphinx-design==0.8.0

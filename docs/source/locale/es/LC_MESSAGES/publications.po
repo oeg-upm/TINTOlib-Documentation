@@ -1,0 +1,291 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:2
+msgid "Research & Publications"
+msgstr "Investigación y publicaciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:7
+msgid "Primary Software Citation"
+msgstr "Referencia principal del software"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/tintolib-apa.inc:3
+msgid ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+msgstr ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:11
+msgid "`TINTOlib source code <https://github.com/oeg-upm/TINTOlib>`__."
+msgstr "`Código fuente de TINTOlib <https://github.com/oeg-upm/TINTOlib>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:16
+msgid "Benchmark"
+msgstr "Estudio comparativo"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:20
+msgid ""
+"Liu, J., Castillo-Cara, M., & García-Castro, R. (2026). A comprehensive benchmark of "
+"spatial encoding methods for tabular data with deep neural networks. *Information "
+"Fusion, 130*, Article 104088. `https://doi.org/10.1016/j.inffus.2025.104088 "
+"<https://doi.org/10.1016/j.inffus.2025.104088>`__"
+msgstr ""
+"Liu, J., Castillo-Cara, M., & García-Castro, R. (2026). A comprehensive benchmark of "
+"spatial encoding methods for tabular data with deep neural networks. *Information "
+"Fusion, 130*, Article 104088. `https://doi.org/10.1016/j.inffus.2025.104088 "
+"<https://doi.org/10.1016/j.inffus.2025.104088>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:22
+msgid "`Benchmark research code <https://github.com/manwestc/TINTOlib-benchmark>`__."
+msgstr "`Código del estudio comparativo <https://github.com/manwestc/TINTOlib-benchmark>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:24
+msgid "`Interactive benchmark results <https://oeg-upm.github.io/TINTOlib/>`__."
+msgstr ""
+"`Resultados interactivos del estudio comparativo <https://oeg-"
+"upm.github.io/TINTOlib/>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:39
+msgid "Interpretability"
+msgstr "Interpretabilidad"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:43
+msgid ""
+"Mondragon-Ruiz, G., Liu, J., Castillo-Cara, M., & García-Castro, R. (2026). "
+"Interpretable CNN–KAN hybrid architectures for tabular data with synthetic image "
+"encoding. *Information Processing & Management, 63*\\ (8), Article 104954. "
+"`https://doi.org/10.1016/j.ipm.2026.104954 "
+"<https://doi.org/10.1016/j.ipm.2026.104954>`__"
+msgstr ""
+"Mondragon-Ruiz, G., Liu, J., Castillo-Cara, M., & García-Castro, R. (2026). "
+"Interpretable CNN–KAN hybrid architectures for tabular data with synthetic image "
+"encoding. *Information Processing & Management, 63*\\ (8), Article 104954. "
+"`https://doi.org/10.1016/j.ipm.2026.104954 "
+"<https://doi.org/10.1016/j.ipm.2026.104954>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:45
+msgid "`CNN–KAN research code <https://github.com/DCY1117/Interpretable-CNN-KAN>`__."
+msgstr ""
+"`Código de investigación de CNN–KAN <https://github.com/DCY1117/Interpretable-CNN-"
+"KAN>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:47
+msgid "`Software archive, v0.1 <https://doi.org/10.5281/zenodo.20311005>`__."
+msgstr "`Archivo del software, v0.1 <https://doi.org/10.5281/zenodo.20311005>`__."
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:64
+msgid ""
+"Escalera-González, F., Castillo-Cara, M., Rincón-Zamorano, M., & Orozco-Barbosa, L. "
+"(2026). PermGrad: Interpretable hybrid neural networks with synthetic images for "
+"tabular data. *Knowledge-Based Systems, 350*, Article 116507. "
+"`https://doi.org/10.1016/j.knosys.2026.116507 "
+"<https://doi.org/10.1016/j.knosys.2026.116507>`__"
+msgstr ""
+"Escalera-González, F., Castillo-Cara, M., Rincón-Zamorano, M., & Orozco-Barbosa, L. "
+"(2026). PermGrad: Interpretable hybrid neural networks with synthetic images for "
+"tabular data. *Knowledge-Based Systems, 350*, Article 116507. "
+"`https://doi.org/10.1016/j.knosys.2026.116507 "
+"<https://doi.org/10.1016/j.knosys.2026.116507>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:66
+msgid "`PermGrad research code <https://github.com/manwestc/PermGrad>`__."
+msgstr "`Código de investigación de PermGrad <https://github.com/manwestc/PermGrad>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:81
+msgid "Applications"
+msgstr "Aplicaciones"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:85
+msgid ""
+"Liu, J., Castillo-Cara, M., García-Castro, R., & Orozco-Barbosa, L. (2026). "
+"Interpretable hybrid Vision Transformer architectures for MIMO-based indoor "
+"localization using synthetic spatial representations. *IEEE Internet of Things "
+"Journal, 13*\\ (15), 33954–33966. `https://doi.org/10.1109/JIOT.2026.3696106 "
+"<https://doi.org/10.1109/JIOT.2026.3696106>`__"
+msgstr ""
+"Liu, J., Castillo-Cara, M., García-Castro, R., & Orozco-Barbosa, L. (2026). "
+"Interpretable hybrid Vision Transformer architectures for MIMO-based indoor "
+"localization using synthetic spatial representations. *IEEE Internet of Things "
+"Journal, 13*\\ (15), 33954–33966. `https://doi.org/10.1109/JIOT.2026.3696106 "
+"<https://doi.org/10.1109/JIOT.2026.3696106>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:87
+msgid ""
+"`Related HyNN-MIMO-Localization repository <https://github.com/manwestc/HyNN-MIMO-"
+"Localization>`__."
+msgstr ""
+"`Repositorio relacionado HyNN-MIMO-Localization <https://github.com/manwestc/HyNN-"
+"MIMO-Localization>`__."
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:104
+msgid ""
+"Castillo-Cara, M., Martínez-Gómez, J., Ballesteros-Jerez, J., García-Varea, I., "
+"García-Castro, R., & Orozco-Barbosa, L. (2025). MIMO-based indoor localisation with "
+"hybrid neural networks: Leveraging synthetic images from tidy data for enhanced deep "
+"learning. *IEEE Journal of Selected Topics in Signal Processing, 19*\\ (3), 559–571. "
+"`https://doi.org/10.1109/JSTSP.2025.3555067 "
+"<https://doi.org/10.1109/JSTSP.2025.3555067>`__"
+msgstr ""
+"Castillo-Cara, M., Martínez-Gómez, J., Ballesteros-Jerez, J., García-Varea, I., "
+"García-Castro, R., & Orozco-Barbosa, L. (2025). MIMO-based indoor localisation with "
+"hybrid neural networks: Leveraging synthetic images from tidy data for enhanced deep "
+"learning. *IEEE Journal of Selected Topics in Signal Processing, 19*\\ (3), 559–571. "
+"`https://doi.org/10.1109/JSTSP.2025.3555067 "
+"<https://doi.org/10.1109/JSTSP.2025.3555067>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:106
+msgid ""
+"`HybridNN MIMO localisation research code <https://github.com/manwestc/MIMO-indoor-"
+"localization-with-HybridNN-TINTOlib>`__."
+msgstr ""
+"`Código de investigación de localización MIMO con HybridNN "
+"<https://github.com/manwestc/MIMO-indoor-localization-with-HybridNN-TINTOlib>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:124
+msgid "Foundations"
+msgstr "Fundamentos"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/tinto-apa.inc:3
+msgid ""
+"Castillo-Cara, M., Talla-Chumpitaz, R., García-Castro, R., & Orozco-Barbosa, L. "
+"(2023). TINTO: Converting tidy data into image for classification with 2-dimensional "
+"convolutional neural networks. *SoftwareX, 22*, Article 101391. "
+"`https://doi.org/10.1016/j.softx.2023.101391 "
+"<https://doi.org/10.1016/j.softx.2023.101391>`__"
+msgstr ""
+"Castillo-Cara, M., Talla-Chumpitaz, R., García-Castro, R., & Orozco-Barbosa, L. "
+"(2023). TINTO: Converting tidy data into image for classification with 2-dimensional "
+"convolutional neural networks. *SoftwareX, 22*, Article 101391. "
+"`https://doi.org/10.1016/j.softx.2023.101391 "
+"<https://doi.org/10.1016/j.softx.2023.101391>`__"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/tinto-apa.inc:5
+msgid ""
+"Talla-Chumpitaz, R., Castillo-Cara, M., Orozco-Barbosa, L., & García-Castro, R. "
+"(2023). A novel deep learning approach using blurring image techniques for Bluetooth-"
+"based indoor localisation. *Information Fusion, 91*, 173–186. "
+"`https://doi.org/10.1016/j.inffus.2022.10.011 "
+"<https://doi.org/10.1016/j.inffus.2022.10.011>`__"
+msgstr ""
+"Talla-Chumpitaz, R., Castillo-Cara, M., Orozco-Barbosa, L., & García-Castro, R. "
+"(2023). A novel deep learning approach using blurring image techniques for Bluetooth-"
+"based indoor localisation. *Information Fusion, 91*, 173–186. "
+"`https://doi.org/10.1016/j.inffus.2022.10.011 "
+"<https://doi.org/10.1016/j.inffus.2022.10.011>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:128
+msgid "`Original TINTO code <https://github.com/oeg-upm/TINTO>`__."
+msgstr "`Código original de TINTO <https://github.com/oeg-upm/TINTO>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:135
+msgid "Instance-centric encoding research"
+msgstr "Investigación sobre codificación centrada en instancias"
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:137
+msgid "**Related research**"
+msgstr "**Investigación relacionada**"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-research-apa.inc:3
+msgid ""
+"Martínez-Moreno, S., Liu, J., Castillo-Cara, M., Suni-Lopez, F., & García-Castro, R. "
+"(2026). *CLUSTERS: Instance-centric synthetic images for tabular learning and "
+"functional analysis of hybrid fusion* [Preprint]. HAL Open Science (hal-05755301). "
+"`https://hal.science/hal-05755301/ <https://hal.science/hal-05755301/>`__"
+msgstr ""
+"Martínez-Moreno, S., Liu, J., Castillo-Cara, M., Suni-Lopez, F., & García-Castro, R. "
+"(2026). *CLUSTERS: Instance-centric synthetic images for tabular learning and "
+"functional analysis of hybrid fusion* [Preprint]. HAL Open Science (hal-05755301). "
+"`https://hal.science/hal-05755301/ <https://hal.science/hal-05755301/>`__"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-research-apa.inc:5
+msgid ""
+"Martínez Moreno, S. (2026). *Generación de imágenes sintéticas mediante métodos no "
+"supervisados para la librería TINTOlib* [Master’s thesis, Universidad Nacional de "
+"Educación a Distancia]. e-spacio UNED. `https://hdl.handle.net/20.500.14468/33233 "
+"<https://hdl.handle.net/20.500.14468/33233>`__"
+msgstr ""
+"Martínez Moreno, S. (2026). *Generación de imágenes sintéticas mediante métodos no "
+"supervisados para la librería TINTOlib* [Master’s thesis, Universidad Nacional de "
+"Educación a Distancia]. e-spacio UNED. `https://hdl.handle.net/20.500.14468/33233 "
+"<https://hdl.handle.net/20.500.14468/33233>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:141
+msgid ""
+"Additional preprint record: `https://doi.org/10.13140/RG.2.2.33026.85441 "
+"<https://doi.org/10.13140/RG.2.2.33026.85441>`__. The HAL and ResearchGate records "
+"are listed together for discovery. The relationship between their versions is "
+"unverified."
+msgstr ""
+"Registro adicional del preprint: `https://doi.org/10.13140/RG.2.2.33026.85441 "
+"<https://doi.org/10.13140/RG.2.2.33026.85441>`__. Los registros de HAL y ResearchGate"
+" se muestran juntos para facilitar su localización. La relación entre sus versiones "
+"sigue sin verificarse."
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:143
+msgid "**Reference code**"
+msgstr "**Código de referencia**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:145
+msgid ""
+"`CLUSTERS reproducibility repository, v1.0.0 "
+"<https://github.com/DCY1117/CLUSTERS/tree/v1.0.0>`__."
+msgstr ""
+"`Repositorio de reproducibilidad de CLUSTERS, v1.0.0 "
+"<https://github.com/DCY1117/CLUSTERS/tree/v1.0.0>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/publications.rst:147
+msgid ""
+"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/clusters.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/clusters.py>`__."
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-software-apa.inc:3
+msgid ""
+"Martínez-Moreno, S., Liu, J., Castillo-Cara, M., Suni, F., & García-Castro, R. (2026,"
+" August 28). *CLUSTERS reproducibility repository* (Version 1.0.0) [Computer "
+"software]. Zenodo. `https://doi.org/10.5281/zenodo.22146963 "
+"<https://doi.org/10.5281/zenodo.22146963>`__"
+msgstr ""
+"Martínez-Moreno, S., Liu, J., Castillo-Cara, M., Suni, F., & García-Castro, R. (2026,"
+" August 28). *CLUSTERS reproducibility repository* (Version 1.0.0) [Computer "
+"software]. Zenodo. `https://doi.org/10.5281/zenodo.22146963 "
+"<https://doi.org/10.5281/zenodo.22146963>`__"
+

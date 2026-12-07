@@ -1,0 +1,257 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:116
+msgid "Overview"
+msgstr "Introducción"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:116
+msgid "Installation"
+msgstr "Instalación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:116
+msgid "Quickstart"
+msgstr "Inicio rápido"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:116
+msgid "Getting Started"
+msgstr "Primeros pasos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:125
+msgid "Synthetic Image Encoders"
+msgstr "Codificadores de imágenes sintéticas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:134
+msgid "User Guide"
+msgstr "Guía de usuario"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:141
+msgid "API Reference"
+msgstr "Referencia de la API"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:148
+msgid "Research & Resources"
+msgstr "Investigación y recursos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:156
+msgid "Project Information"
+msgstr "Información del proyecto"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:-1
+msgid ""
+"TINTOlib 1.4.1 documentation for tabular-to-images encoding and numerical raster "
+"export."
+msgstr ""
+"Documentación de TINTOlib 1.4.1 sobre la transformación de datos tabulares en "
+"imágenes sintéticas y la exportación de rasters numéricos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:-1
+msgid ""
+"tabular-to-images, synthetic images, encoded images, tabular data, computer vision, "
+"deep learning, hybrid neural networks"
+msgstr ""
+"tabular-to-images, imágenes sintéticas, imágenes codificadas, datos tabulares, visión"
+" por computador, aprendizaje profundo, redes neuronales híbridas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:4
+msgid "From Tabular Data to Synthetic Images"
+msgstr "De datos tabulares a imágenes sintéticas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:10
+msgid "TINTOlib logo"
+msgstr "Logotipo de TINTOlib"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:16
+msgid ""
+"A unified Python framework for tabular-to-images encoding, computer vision and hybrid"
+" neural networks."
+msgstr ""
+"Un entorno unificado en Python para transformar datos tabulares en imágenes "
+"sintéticas y trabajar con visión por computador y redes neuronales híbridas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:22
+msgid ""
+"`GitHub <https://github.com/oeg-upm/TINTOlib>`_ · `PyPI "
+"<https://pypi.org/project/TINTOlib/>`_ · `Benchmark <https://oeg-"
+"upm.github.io/TINTOlib/>`_ · :ref:`Primary software citation <primary-software-"
+"citation>`"
+msgstr ""
+"`GitHub <https://github.com/oeg-upm/TINTOlib>`_ · `PyPI "
+"<https://pypi.org/project/TINTOlib/>`_ · `Benchmark <https://oeg-"
+"upm.github.io/TINTOlib/>`_ · :ref:`Referencia principal del software <primary-"
+"software-citation>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:27
+msgid ""
+"TINTOlib provides twelve Python encoder classes across three families. Each synthetic"
+" image represents an input observation. The library supports classification, "
+"regression and unsupervised workflows. Check each method's input requirements when "
+"choosing an encoder."
+msgstr ""
+"TINTOlib ofrece doce clases de codificadores Python en tres familias. Cada imagen "
+"sintética representa una observación de entrada. La biblioteca admite flujos de "
+"clasificación, regresión y aprendizaje no supervisado. Consulte los requisitos de "
+"entrada de cada método al elegir un codificador."
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:32
+msgid ""
+"Tabular data splits into a TINTOlib encoding branch followed by a CNN or ViT, and a "
+"feature-vector branch followed by an MLP. Both branches enter fusion before "
+"prediction."
+msgstr ""
+"Los datos tabulares se dividen en una rama con codificación TINTOlib seguida de una "
+"CNN o un ViT, y otra con un vector de variables seguido de un MLP. Las dos ramas se "
+"fusionan antes de la predicción."
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:36
+msgid ""
+"Conceptual hybrid model. TINTOlib encodes tabular data as synthetic images for the "
+"visual branch. The MLP receives a separate feature vector from the tabular data. A "
+"CNN or ViT can also be used on its own. See :ref:`model-integration`."
+msgstr ""
+"Modelo híbrido conceptual. TINTOlib codifica los datos tabulares como imágenes "
+"sintéticas para la rama visual. El MLP recibe por separado un vector de variables de "
+"los datos tabulares. También se puede utilizar una CNN o un ViT por separado. "
+"Consulte :ref:`model-integration`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:44
+msgid "Explore the manual"
+msgstr "Explore el manual"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:50
+msgid ":doc:`Getting Started <quickstart>`"
+msgstr ":doc:`Primeros pasos <quickstart>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:52
+msgid "Install TINTOlib and encode a training and validation split."
+msgstr "Instale TINTOlib y codifique una partición de entrenamiento y validación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:56
+msgid ":ref:`Synthetic Image Encoders <encoder-families>`"
+msgstr ":ref:`Codificadores de imágenes sintéticas <encoder-families>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:58
+msgid "Choose a family and compare encoding mechanisms."
+msgstr "Elija una familia y compare los mecanismos de codificación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:62
+msgid ":doc:`User Guide <user_guide>`"
+msgstr ":doc:`Guía de usuario <user_guide>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:64
+msgid "Export, convert and scale rasters for model input."
+msgstr "Exporte, convierta y escale rasters para utilizarlos como entrada del modelo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:68
+msgid ":doc:`API Reference <api>`"
+msgstr ":doc:`Referencia de la API <api>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:70
+msgid "Find encoder classes, shared methods and raster utilities."
+msgstr ""
+"Consulte las clases de codificadores, los métodos compartidos y las utilidades para "
+"rasters."
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:74
+msgid ":doc:`Research & Publications <publications>`"
+msgstr ":doc:`Investigación y publicaciones <publications>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:76
+msgid "Cite the library and find associated publications."
+msgstr "Cite la biblioteca y consulte las publicaciones asociadas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:80
+msgid ":ref:`Tutorials & Courses <tutorials-and-courses>`"
+msgstr ":ref:`Tutoriales y cursos <tutorials-and-courses>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:82
+msgid "Find notebooks, videos and hands-on courses."
+msgstr "Encuentre cuadernos, vídeos y cursos prácticos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:87
+msgid "Encoder families"
+msgstr "Familias de codificadores"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:93
+msgid ":doc:`learned_feature_layouts`"
+msgstr ":doc:`learned_feature_layouts`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:95
+msgid ""
+"Six classes that place or order features using fitted relationships, including "
+"supervised cBIE."
+msgstr ""
+"Seis clases que sitúan u ordenan las variables según relaciones aprendidas durante el"
+" ajuste, incluido cBIE supervisado."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:100
+msgid ":doc:`instance_centric_encoding`"
+msgstr ":doc:`instance_centric_encoding`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:102
+msgid ""
+"One class, Clusters, offers seven strategies based on distances, probabilities, "
+"densities, latent factors or multiple channels."
+msgstr ""
+"Una clase, Clusters, ofrece siete estrategias basadas en distancias, probabilidades, "
+"densidades, factores latentes o varios canales."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:107
+msgid ":doc:`direct_encoding`"
+msgstr ":doc:`direct_encoding`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:109
+msgid "Five classes that encode values using predefined visual constructions."
+msgstr "Cinco clases que codifican valores mediante construcciones visuales predefinidas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:112
+msgid "Participating Institutions"
+msgstr "Instituciones participantes"
+
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/institutions.inc:5
+msgid "Universidad de Castilla-La Mancha logo"
+msgstr "Logotipo de la Universidad de Castilla-La Mancha"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/institutions.inc:9
+msgid "`Universidad de Castilla-La Mancha (UCLM) <https://www.uclm.es/>`_"
+msgstr "`Universidad de Castilla-La Mancha (UCLM) <https://www.uclm.es/>`_"
+
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/institutions.inc:13
+msgid "Universidad Nacional de Educación a Distancia logo"
+msgstr "Logotipo de la Universidad Nacional de Educación a Distancia"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/institutions.inc:17
+msgid "`Universidad Nacional de Educación a Distancia (UNED) <https://www.uned.es/>`_"
+msgstr "`Universidad Nacional de Educación a Distancia (UNED) <https://www.uned.es/>`_"
+
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/institutions.inc:21
+msgid "Universidad Politécnica de Madrid logo"
+msgstr "Logotipo de la Universidad Politécnica de Madrid"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/institutions.inc:25
+msgid "`Universidad Politécnica de Madrid (UPM) <https://www.upm.es/>`_"
+msgstr "`Universidad Politécnica de Madrid (UPM) <https://www.upm.es/>`_"
+

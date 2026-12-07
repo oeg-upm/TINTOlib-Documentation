@@ -1,0 +1,452 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:2
+msgid "FeatureWrap"
+msgstr "FeatureWrap"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:5
+msgid "Overview"
+msgstr "Introducción"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:7
+msgid ""
+"FeatureWrap is a synthetic image encoder that represents numeric features as binary "
+"vectors. It concatenates and pads the vectors, then groups their bits into pixel "
+"values from 0 to 255. The public API validates input through ``AbstractImageMethod`` "
+"and requires numeric columns. Encode any text categories as numeric features before "
+"passing them to the encoder."
+msgstr ""
+"FeatureWrap es un codificador de imágenes sintéticas que representa variables "
+"numéricas como vectores binarios. Concatena y rellena los vectores, y agrupa sus bits"
+" en valores de píxel de 0 a 255. La API pública valida la entrada mediante "
+"``AbstractImageMethod`` y requiere columnas numéricas. Codifique las categorías de "
+"texto como variables numéricas antes de pasarlas al codificador."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:13
+msgid ""
+"During each ``transform``, FeatureWrap fits an internal ``MinMaxScaler``, a uniform "
+"``KBinsDiscretizer``, and a ``OneHotEncoder`` to the supplied cohort, feature by "
+"feature. The one-hot categories are the configured bin indices. This internal step "
+"also runs during ``fit_transform`` and is independent of the common ``transformer``, "
+"which is fitted during ``fit`` when configured. Consequently, a feature value can "
+"fall into different bins in different splits, or when other rows are added to or "
+"removed from the same transformation call. Comparisons across splits should account "
+"for this cohort dependence, especially when an inductive evaluation requires a fixed "
+"transformation for each unseen observation."
+msgstr ""
+"En cada ``transform``, FeatureWrap ajusta un ``MinMaxScaler`` interno, un "
+"``KBinsDiscretizer`` uniforme y un ``OneHotEncoder`` a la cohorte suministrada, "
+"variable por variable. Las categorías one-hot son los índices de intervalo "
+"configurados. Este paso interno también se ejecuta durante ``fit_transform`` y es "
+"independiente del ``transformer`` común, que se ajusta durante ``fit`` si está "
+"configurado. Por tanto, el valor de una variable puede caer en intervalos distintos "
+"según la partición o si se añaden o quitan otras filas en la misma llamada de "
+"transformación. Las comparaciones entre particiones deben tener en cuenta esta "
+"dependencia de la cohorte, en particular si la evaluación inductiva requiere una "
+"transformación fija para cada observación nueva."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:26
+msgid "Input requirements"
+msgstr "Requisitos de entrada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:28
+msgid ""
+"Use a numeric pandas DataFrame or string CSV path with matching feature names and "
+"order. The target is last for classification and regression. Supply only features for"
+" unsupervised encoding. Supply numeric columns. The implementation uses each "
+"transform cohort to fit its internal scaling, discretization and one-hot encoding."
+msgstr ""
+"Use un DataFrame numérico de pandas o una ruta CSV en forma de cadena, con los mismos"
+" nombres y el mismo orden de variables. El objetivo va al final para clasificación y "
+"regresión. Para codificación no supervisada, proporcione sólo variables. Proporcione "
+"columnas numéricas. La implementación utiliza cada cohorte de transformación para "
+"ajustar su escalado interno, su discretización y su codificación one-hot."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:31
+msgid "Synthetic image examples"
+msgstr "Ejemplos de imágenes sintéticas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:33
+msgid ""
+"FeatureWrap method image, encoding features as binary vectors transformed into pixel "
+"values."
+msgstr ""
+"Imagen de FeatureWrap que codifica las variables como vectores binarios transformados"
+" en valores de píxel."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:39
+msgid "Existing FeatureWrap illustration showing bit vectors grouped into pixels."
+msgstr "Ilustración existente de FeatureWrap con vectores de bits agrupados en píxeles."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:42
+msgid "Import FeatureWrap"
+msgstr "Importación de FeatureWrap"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:49
+msgid "Class signature"
+msgstr "Firma de la clase"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:54
+msgid "Hyperparameters & Configuration"
+msgstr "Hiperparámetros y configuración"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:60
+msgid "Parameter"
+msgstr "Parámetro"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:61
+msgid "Type and allowed values"
+msgstr "Tipo y valores admitidos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:62
+msgid "Default"
+msgstr "Valor predeterminado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:63
+msgid "Description and effects"
+msgstr "Descripción y efectos"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:64
+msgid "``problem``"
+msgstr "``problem``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:65
+msgid "str or ``None``: ``\"classification\"``, ``\"regression\"``, ``\"unsupervised\"``"
+msgstr "str o ``None``: ``\"classification\"``, ``\"regression\"``, ``\"unsupervised\"``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:66
+msgid "``None`` → ``\"classification\"``"
+msgstr "``None`` → ``\"classification\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:67
+msgid "The type of problem, defining how the images are grouped."
+msgstr "Tipo de problema, que determina cómo se agrupan las imágenes."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:68
+msgid "``transformer``"
+msgstr "``transformer``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:69
+msgid "Compatible transformer or ``None``"
+msgstr "Transformador compatible o ``None``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:70
+msgid "``_DEFAULT_TRANSFORMER`` → a fresh ``MinMaxScaler()``"
+msgstr "``_DEFAULT_TRANSFORMER`` → una nueva instancia de ``MinMaxScaler()``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:71
+msgid ""
+"Preprocessing transformations like scaling, normalization, etc. Explicit ``None`` "
+"disables the shared preprocessing."
+msgstr ""
+"Transformaciones de preprocesamiento como escalado o normalización. Un ``None`` "
+"explícito desactiva el preprocesamiento compartido."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:72
+msgid "``verbose``"
+msgstr "``verbose``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:73
+msgid "bool or ``None``"
+msgstr "bool o ``None``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:74
+msgid "``None`` → ``False``"
+msgstr "``None`` → ``False``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:75
+msgid "Show execution details in the terminal."
+msgstr "Muestra los detalles de ejecución en el terminal."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:76
+msgid "``size``"
+msgstr "``size``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:77
+msgid "tuple of two positive integers"
+msgstr "tupla de dos enteros positivos"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:78
+msgid "``(8, 8)``"
+msgstr "``(8, 8)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:79
+msgid "The width and height of the final image, in pixels (rows x columns)."
+msgstr "Anchura y altura de la imagen final, en píxeles (filas × columnas)."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:80
+msgid "``bins``"
+msgstr "``bins``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:81
+msgid "integer > 1"
+msgstr "entero > 1"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:82
+msgid "``10``"
+msgstr "``10``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:83
+msgid "The number of bins or intervals used for grouping numeric data."
+msgstr "Número de intervalos utilizados para agrupar los datos numéricos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:84
+msgid "``zoom``"
+msgstr "``zoom``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:85
+msgid "Positive integer"
+msgstr "Entero positivo"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:86
+msgid "``1``"
+msgstr "``1``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:87
+msgid ""
+"Multiplication factor determining the size of the saved image relative to the "
+"original size."
+msgstr ""
+"Factor multiplicativo que determina el tamaño de la imagen guardada respecto de la "
+"original."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:90
+msgid "Parameter selection and recommended configurations"
+msgstr "Selección de parámetros y configuraciones recomendadas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:93
+msgid "Recommended starting configuration"
+msgstr "Configuración inicial recomendada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:95
+msgid "Start with ten bins and an 8-by-8 raster for the six-feature teaching input."
+msgstr ""
+"Para la entrada didáctica de seis variables, empiece con diez intervalos y un raster "
+"de 8 por 8."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:98
+msgid "Published configuration / research context"
+msgstr "Configuración publicada y contexto de investigación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:100
+msgid ""
+"The benchmark used ``size=[8, 8]`` for qsar-biodeg and credit-approval_cleaned and "
+"``size=[9, 9]`` for student_performance_por. Source: `qsar-biodeg "
+"<https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
+"/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_. The paths label qsar-biodeg and credit-"
+"approval_cleaned as binary tasks and student_performance_por as regression."
+msgstr ""
+"El estudio comparativo usó ``size=[8, 8]`` para qsar-biodeg y credit-"
+"approval_cleaned, y ``size=[9, 9]`` para student_performance_por. Fuentes: `qsar-"
+"biodeg <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
+"/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_. Las rutas identifican qsar-biodeg y credit-"
+"approval_cleaned como tareas binarias, y student_performance_por como regresión."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:103
+msgid "When to change these parameters"
+msgstr "Cuándo cambiar estos parámetros"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:105
+msgid ""
+"Increase the target size or reduce the bins if the concatenated encoding exceeds the "
+"available bit capacity. Preserve feature order and account for the per-cohort "
+"quantization."
+msgstr ""
+"Aumente el tamaño de destino o reduzca el número de intervalos si la codificación "
+"concatenada supera la capacidad de bits disponible. Conserve el orden de las "
+"variables y tenga en cuenta la cuantización por cohorte."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:108
+msgid "Functions"
+msgstr "Funciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:110
+msgid ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
+"split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
+" for one fit-and-export call. These methods return ``None``. For fitted state, see "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+msgstr ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` en TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` para escribir "
+"una partición y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` para "
+"ajustar y exportar en una sola llamada. Estos métodos devuelven ``None``. Para el "
+"estado ajustado, consulte "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:113
+msgid "Basic usage"
+msgstr "Uso básico"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:115
+msgid ""
+"Use a small numeric TRAIN cohort and a separate validation cohort. This seeded "
+"example is illustrative."
+msgstr ""
+"Use una cohorte numérica pequeña de TRAIN y otra separada de validación. Este ejemplo"
+" con semilla fija es ilustrativo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:138
+msgid "Advanced usage"
+msgstr "Uso avanzado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:140
+msgid ""
+"Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN "
+"before exporting validation."
+msgstr ""
+"Reutilice las cohortes y la raíz de salida anteriores. Ajuste la configuración "
+"alternativa en TRAIN antes de exportar validación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:149
+msgid "Expected output"
+msgstr "Salida esperada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:151
+msgid ""
+"Expect an 8-by-8 grayscale visualization in the basic example. PNG rendering uses "
+"Matplotlib and may be decoded as RGBA. Native export is PNG. The classification CSV "
+"contains the relative PNG paths and targets, without a dual manifest or feature-"
+"position CSV. Use :ref:`image-conversion` to decode those PNG files as NPY. Decoded "
+"pixels are ``uint8``. See :ref:`native-image-export` for classification, regression "
+"and unsupervised organization."
+msgstr ""
+"El ejemplo básico produce una visualización en escala de grises de 8 por 8. "
+"Matplotlib renderiza el PNG, que se puede decodificar como RGBA. El formato de "
+"exportación nativo es PNG. El CSV de clasificación contiene las rutas relativas de "
+"los PNG y los objetivos, sin manifiesto doble ni CSV de posiciones de variables. Use "
+":ref:`image-conversion` para decodificar esos PNG como NPY. Los píxeles decodificados"
+" son ``uint8``. Consulte :ref:`native-image-export` para la organización de "
+"clasificación, regresión y aprendizaje no supervisado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:154
+msgid "Limitations and reproducibility"
+msgstr "Limitaciones y reproducibilidad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:156
+msgid ""
+"Identical observations can be encoded differently when their transform cohort "
+"changes. Assess that dependency explicitly in split-based comparisons."
+msgstr ""
+"Las observaciones idénticas se pueden codificar de manera distinta al cambiar la "
+"cohorte de transformación. Evalúe explícitamente esa dependencia al comparar "
+"particiones."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:159
+msgid "References"
+msgstr "Referencias"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:167
+msgid "**Related research**"
+msgstr "**Investigación relacionada**"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:171
+msgid ""
+"Li, Z., Qin, Z., Huang, K., Yang, X., & Ye, S. (2017). Intrusion detection using "
+"convolutional neural networks for representation learning. In D. Liu, S. Xie, Y. Li, "
+"D. Zhao, & E.-S. M. El-Alfy (Eds.), *Neural information processing: 24th "
+"International Conference, ICONIP 2017, Proceedings, Part V* (Vol. 10638, pp. "
+"858–866). Springer. `https://doi.org/10.1007/978-3-319-70139-4_87 "
+"<https://doi.org/10.1007/978-3-319-70139-4_87>`__"
+msgstr ""
+"Li, Z., Qin, Z., Huang, K., Yang, X., & Ye, S. (2017). Intrusion detection using "
+"convolutional neural networks for representation learning. In D. Liu, S. Xie, Y. Li, "
+"D. Zhao, & E.-S. M. El-Alfy (Eds.), *Neural information processing: 24th "
+"International Conference, ICONIP 2017, Proceedings, Part V* (Vol. 10638, pp. "
+"858–866). Springer. `https://doi.org/10.1007/978-3-319-70139-4_87 "
+"<https://doi.org/10.1007/978-3-319-70139-4_87>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:173
+msgid "**Reference code**"
+msgstr "**Código de referencia**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:175
+msgid "`Related tabular-to-images software: TINTO <https://github.com/oeg-upm/TINTO>`__."
+msgstr ""
+"`Software relacionado de transformación de datos tabulares en imágenes sintéticas: "
+"TINTO <https://github.com/oeg-upm/TINTO>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:177
+msgid ""
+"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/featureWrap.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/featureWrap.py>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:179
+msgid "**Cite TINTOlib**"
+msgstr "**Cómo citar TINTOlib**"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:181
+msgid ":ref:`primary-software-citation`"
+msgstr ":ref:`primary-software-citation`"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/tintolib-apa.inc:3
+msgid ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+msgstr ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:185
+msgid "**BibTeX**"
+msgstr "**BibTeX**"
+

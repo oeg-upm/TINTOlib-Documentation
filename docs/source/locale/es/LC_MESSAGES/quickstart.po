@@ -1,0 +1,231 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:2
+msgid "Quickstart"
+msgstr "Inicio rápido"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:4
+msgid ""
+"This tutorial fits TINTO on synthetic numeric training data and feeds the encoded "
+"rasters to a small PyTorch classifier. It is a CPU teaching example with a fixed seed"
+" and a validation split."
+msgstr ""
+"Este tutorial ajusta TINTO con datos numéricos sintéticos de entrenamiento y utiliza "
+"los rasters codificados como entrada para un clasificador pequeño de PyTorch. Es un "
+"ejemplo didáctico para CPU con semilla fija y una partición de validación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:9
+msgid "1. Prepare the environment"
+msgstr "1. Prepare el entorno"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:11
+msgid ""
+"Follow :ref:`installation` for TINTOlib 1.4.1 and the optional PyTorch installation. "
+"The encoder uses the core dependencies. PyTorch is needed only for the model steps "
+"below."
+msgstr ""
+"Siga :ref:`installation` para instalar TINTOlib 1.4.1 y, opcionalmente, PyTorch. El "
+"codificador utiliza las dependencias principales. PyTorch sólo es necesario para los "
+"pasos del modelo que figuran a continuación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:16
+msgid "2. Create and split tabular data"
+msgstr "2. Cree y divida los datos tabulares"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:18
+msgid ""
+"Keep feature names and order consistent. Put the integer class ID last for "
+"classification. The split preserves class proportions and resets row indices because "
+"export indices are local positions within each split."
+msgstr ""
+"Mantenga los nombres y el orden de las variables. Para clasificación, coloque en "
+"último lugar el identificador de clase entero. La división conserva las proporciones "
+"de clase y reinicia los índices de fila porque los índices de exportación son "
+"posiciones locales a cada partición."
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:48
+msgid "3. Fit once and export each split"
+msgstr "3. Ajuste una vez y exporte cada partición"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:64
+msgid ""
+"This configuration applies the fitted preprocessor and feature layout to both splits."
+" Fitting on TRAIN keeps validation observations out of the layout and preprocessing "
+"fit. Some other encoder modes use :ref:`transform-cohort statistics <fitted-state-"
+"and-transform-cohorts>`. Dual export uses separate new destinations and writes raster"
+" paths relative to the split directory."
+msgstr ""
+"Esta configuración aplica el preprocesador y la disposición de variables ajustados a "
+"ambas particiones. Al ajustar en TRAIN, las observaciones de validación quedan fuera "
+"del ajuste de la disposición y del preprocesamiento. Otros modos de codificación usan"
+" :ref:`estadísticas de la cohorte de transformación <fitted-state-and-transform-"
+"cohorts>`. La exportación doble usa destinos nuevos separados y escribe las rutas de "
+"los rasters relativas al directorio de la partición."
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:82
+msgid ""
+"The classification CSV references PNG files and keeps target and feature columns. The"
+" manifest pairs PNG with NPY by ``sample_index``. The mapping CSV gives fitted "
+"feature positions. PNG uses a visualization colormap and autoscaling, while NPY "
+"contains the scalar raster."
+msgstr ""
+"El CSV de clasificación hace referencia a archivos PNG y conserva las columnas de "
+"objetivo y de variables. El manifiesto empareja PNG con NPY por ``sample_index``. El "
+"CSV de asignación indica las posiciones ajustadas de las variables. PNG usa un mapa "
+"de colores y escalado automático para visualización. NPY contiene el raster escalar."
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:88
+msgid "4. Load and check the raster batch"
+msgstr "4. Cargue y compruebe el lote de rasters"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:125
+msgid "Array"
+msgstr "Array"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:126
+msgid "Expected shape"
+msgstr "Forma esperada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:127
+msgid "Dtype"
+msgstr "Tipo de datos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:128
+msgid "Training rasters"
+msgstr "Rasters de entrenamiento"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:129
+msgid "``(96, 1, 16, 16)``"
+msgstr "``(96, 1, 16, 16)``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:130
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:133
+msgid "``float32``"
+msgstr "``float32``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:131
+msgid "Validation rasters"
+msgstr "Rasters de validación"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:132
+msgid "``(32, 1, 16, 16)``"
+msgstr "``(32, 1, 16, 16)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:134
+msgid "Training and validation targets"
+msgstr "Objetivos de entrenamiento y validación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:135
+msgid "``(96,)`` and ``(32,)``"
+msgstr "``(96,)`` y ``(32,)``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:136
+msgid "``int64``"
+msgstr "``int64``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:138
+msgid ""
+"Leave ``divisor`` unset for this floating-point raster. If a separate scaling policy "
+"is needed, fit :ref:`raster-scaling` on TRAIN only and reuse its bounds on "
+"validation. The tabular feature columns used for the alignment check exclude the "
+"target."
+msgstr ""
+"Deje ``divisor`` sin definir para este raster en coma flotante. Si necesita una "
+"política de escalado aparte, ajuste :ref:`raster-scaling` exclusivamente en TRAIN y "
+"reutilice sus límites en validación. Las columnas de variables tabulares usadas para "
+"comprobar la alineación excluyen el objetivo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:144
+msgid "5. Inspect a synthetic image"
+msgstr "5. Inspeccione una imagen sintética"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:155
+msgid "Historical TINTO synthetic image with blurred feature regions."
+msgstr "Imagen sintética histórica de TINTO con regiones de variables desenfocadas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:159
+msgid ""
+"Historical TINTO illustration from a blurred encoding. The tutorial uses a separate "
+"synthetic dataset and disables blur."
+msgstr ""
+"Ilustración histórica de TINTO a partir de una codificación con desenfoque. El "
+"tutorial utiliza un conjunto sintético distinto y desactiva el desenfoque."
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:163
+msgid "6. Train a small classifier and evaluate on validation"
+msgstr "6. Entrene un clasificador pequeño y evalúelo en validación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:204
+msgid ""
+"Each forward pass returns ``(batch_size, 2)`` logits. Cross-entropy takes logits "
+"directly and integer class indices. The reported validation loss averages over "
+"observations and accuracy is the fraction classified correctly. Numerical values "
+"depend on execution and are outside the tutorial contract."
+msgstr ""
+"Cada pasada hacia delante devuelve logits de forma ``(batch_size, 2)``. La entropía "
+"cruzada toma directamente los logits y los índices de clase enteros. La pérdida de "
+"validación indicada es la media sobre las observaciones, y la exactitud es la "
+"fracción de observaciones clasificadas correctamente. Los valores numéricos dependen "
+"de la ejecución y quedan fuera del contrato del tutorial."
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:211
+msgid "Classification with cBIE"
+msgstr "Clasificación con cBIE"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:213
+msgid ""
+"For the alternative binary encoding workflow, see :doc:`bie`. It includes a "
+"supervised TRAIN/validation example and classic BIE configuration."
+msgstr ""
+"Para el flujo alternativo de codificación binaria, consulte :doc:`bie`. Incluye un "
+"ejemplo supervisado con TRAIN y validación, y la configuración de BIE clásico."
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:217
+msgid "Regression and unsupervised input"
+msgstr "Regresión y entrada no supervisada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:219
+msgid ""
+"Regression uses a numeric continuous target in the final column. A regression model "
+"typically uses one output and a regression loss such as mean squared error. "
+"Unsupervised encoding starts with a feature-only table and writes encoded "
+"observations without a supervised learning objective. These examples reuse the "
+"training and validation tables above."
+msgstr ""
+"La regresión usa un objetivo numérico continuo en la última columna. Un modelo de "
+"regresión suele tener una salida y una pérdida de regresión, como el error cuadrático"
+" medio. La codificación no supervisada parte de una tabla que sólo contiene variables"
+" y escribe observaciones codificadas sin un objetivo de aprendizaje supervisado. "
+"Estos ejemplos reutilizan las tablas de entrenamiento y validación anteriores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/quickstart.rst:238
+msgid ""
+"Both write one raster per observation in ``images/`` and the corresponding problem "
+"CSV. See :ref:`native-image-export` for details."
+msgstr ""
+"Ambos escriben un raster por observación en ``images/`` y el CSV del problema "
+"correspondiente. Consulte :ref:`native-image-export` para más detalles."
+

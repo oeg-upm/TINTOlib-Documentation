@@ -1,0 +1,669 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 18:06+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:2
+msgid "SuperTML"
+msgstr "SuperTML"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:5
+msgid "Overview"
+msgstr "Introducción"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:7
+msgid ""
+"The SuperTML method transforms tabular data into synthetic images by drawing data "
+"values directly onto a 3-channel (RGB) image. Each feature is assigned a specific "
+"region on the image, depicted as text representing the numerical value. SuperTML "
+"offers two distinct variations:"
+msgstr ""
+"SuperTML transforma datos tabulares en imágenes sintéticas al dibujar los valores "
+"directamente sobre una imagen de 3 canales (RGB). Cada variable se asigna a una "
+"región específica de la imagen, donde el valor numérico aparece como texto. SuperTML "
+"ofrece dos variantes:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:9
+msgid ""
+"**SuperTML_EF (Equal Font)**: - This approach assigns equally sized regions for each "
+"feature and uses a uniform font size across the image, ensuring that all features are"
+" treated equally in terms of visual representation."
+msgstr ""
+"**SuperTML_EF (tamaño de letra uniforme)**: - Asigna regiones de igual tamaño a cada "
+"variable y utiliza un tamaño de letra uniforme en la imagen, de modo que todas las "
+"variables reciban el mismo tratamiento visual."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:12
+msgid ""
+"**SuperTML_VF (Variable Font)**: - In this variation, the size of the region and the "
+"font size are adjusted based on the feature's importance (calculated via Random "
+"Forest). More significant features receive larger regions and font sizes, "
+"highlighting key features more prominently."
+msgstr ""
+"**SuperTML_VF (tamaño de letra variable)**: - Ajusta el tamaño de la región y de la "
+"letra a partir de la importancia de la variable calculada con un bosque aleatorio "
+"(Random Forest). Las variables de mayor importancia reciben regiones y letras más "
+"grandes, con lo que destacan visualmente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:16
+msgid "Input requirements"
+msgstr "Requisitos de entrada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:18
+msgid ""
+"Use a numeric pandas DataFrame or string CSV path with matching feature names and "
+"order. The target is last for classification and regression. Supply only features for"
+" unsupervised encoding. Pillow must resolve ``arial.ttf`` as described in :ref"
+":`supertml-font`. VF requires a numeric target. EF accepts unsupervised input."
+msgstr ""
+"Use un DataFrame numérico de pandas o una ruta CSV en forma de cadena, con los mismos"
+" nombres y el mismo orden de variables. El objetivo va al final para clasificación y "
+"regresión. Para codificación no supervisada, proporcione sólo variables. Pillow debe "
+"poder localizar ``arial.ttf`` tal como se describe en :ref:`supertml-font`. VF "
+"requiere un objetivo numérico. EF acepta entradas no supervisadas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:21
+msgid "Synthetic image examples"
+msgstr "Ejemplos de imágenes sintéticas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:23
+msgid ""
+"Synthetic image generated using the SuperTML-EF method, featuring uniform font size "
+"for all features."
+msgstr "Imagen sintética de SuperTML-EF con tamaño de letra uniforme para todas las variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:29
+msgid "Existing SuperTML illustration showing numeric values rendered as text."
+msgstr ""
+"Ilustración existente de SuperTML que muestra valores numéricos renderizados como "
+"texto."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:32
+msgid "Import SuperTML"
+msgstr "Importación de SuperTML"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:39
+msgid "⚠️ Font Requirements"
+msgstr "⚠️ Requisitos de tipografía"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:41
+msgid "See :ref:`supertml-font` for platform-specific Arial setup and verification."
+msgstr ""
+"Consulte :ref:`supertml-font` para la configuración y comprobación de Arial en cada "
+"plataforma."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:44
+msgid "Class signature"
+msgstr "Firma de la clase"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:49
+msgid "Hyperparameters & Configuration"
+msgstr "Hiperparámetros y configuración"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:55
+msgid "Parameter"
+msgstr "Parámetro"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:56
+msgid "Type and allowed values"
+msgstr "Tipo y valores admitidos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:57
+msgid "Default"
+msgstr "Valor predeterminado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:58
+msgid "Description and effects"
+msgstr "Descripción y efectos"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:59
+msgid "``problem``"
+msgstr "``problem``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:60
+msgid "str or ``None``: ``\"classification\"``, ``\"regression\"``, ``\"unsupervised\"``"
+msgstr "str o ``None``: ``\"classification\"``, ``\"regression\"``, ``\"unsupervised\"``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:61
+msgid "``None`` → ``\"classification\"``"
+msgstr "``None`` → ``\"classification\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:62
+msgid "The type of problem, defining how the images are grouped."
+msgstr "Tipo de problema, que determina cómo se agrupan las imágenes."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:63
+msgid "``transformer``"
+msgstr "``transformer``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:64
+msgid "Compatible transformer or ``None``"
+msgstr "Transformador compatible o ``None``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:65
+msgid "``_DEFAULT_TRANSFORMER`` → a fresh ``MinMaxScaler()``"
+msgstr "``_DEFAULT_TRANSFORMER`` → una nueva instancia de ``MinMaxScaler()``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:66
+msgid ""
+"Preprocessing transformations like scaling, normalization, etc. Explicit ``None`` "
+"disables the shared preprocessing."
+msgstr ""
+"Transformaciones de preprocesamiento como escalado o normalización. Un ``None`` "
+"explícito desactiva el preprocesamiento compartido."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:67
+msgid "``verbose``"
+msgstr "``verbose``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:68
+msgid "bool or ``None``"
+msgstr "bool o ``None``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:69
+msgid "``None`` → ``False``"
+msgstr "``None`` → ``False``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:70
+msgid "Show execution details in the terminal."
+msgstr "Muestra los detalles de ejecución en el terminal."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:71
+msgid "``pixels``"
+msgstr "``pixels``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:72
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:80
+msgid "Positive integer"
+msgstr "Entero positivo"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:73
+msgid "``224``"
+msgstr "``224``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:74
+msgid ""
+"The number of pixels used to create the image (one side). Total pixels = pixels * "
+"pixels."
+msgstr ""
+"Número de píxeles utilizado para crear la imagen (un lado). Total de píxeles = pixels"
+" * pixels."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:75
+msgid "``feature_importance``"
+msgstr "``feature_importance``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:76
+msgid "bool"
+msgstr "bool"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:77
+msgid "``False``"
+msgstr "``False``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:78
+msgid ""
+"If False, SuperTML-EF (Equal Font) is used. If True, SuperTML-VF (Variable Font) is "
+"used, scaling font size by feature importance."
+msgstr ""
+"Si es False, se usa SuperTML-EF (tamaño de letra uniforme). Si es True, se usa "
+"SuperTML-VF (tamaño de letra variable), que adapta el tamaño de letra según la "
+"importancia de la variable."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:79
+msgid "``font_size``"
+msgstr "``font_size``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:81
+msgid "``10``"
+msgstr "``10``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:82
+msgid "The base size of the font used to render text on the generated images."
+msgstr ""
+"Tamaño base de la letra que se utiliza para renderizar texto en las imágenes "
+"generadas."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:83
+msgid "``random_seed``"
+msgstr "``random_seed``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:84
+msgid "integer"
+msgstr "entero"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:85
+msgid "``1``"
+msgstr "``1``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:86
+msgid "Seed for reproducibility."
+msgstr "Semilla para garantizar la reproducibilidad."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:89
+msgid "Parameter selection and recommended configurations"
+msgstr "Selección de parámetros y configuraciones recomendadas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:92
+msgid "Recommended starting configuration"
+msgstr "Configuración inicial recomendada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:94
+msgid ""
+"Start with equal font size (EF) once Arial is available. EF supports feature-only "
+"data in unsupervised mode."
+msgstr ""
+"Empiece con tamaño de letra uniforme (EF) cuando Arial esté disponible. EF admite "
+"datos que sólo contienen variables en modo no supervisado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:97
+msgid "Published configuration / research context"
+msgstr "Configuración publicada y contexto de investigación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:99
+msgid ""
+"The public generation JSONs use ``font_size=10``. This setting describes historical "
+"rendering, without certifying a universal font choice. Source: `qsar-biodeg "
+"<https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
+"/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_. The paths label qsar-biodeg and credit-"
+"approval_cleaned as binary tasks and student_performance_por as regression."
+msgstr ""
+"Los JSON públicos de generación usan ``font_size=10``. Este ajuste describe el "
+"renderizado histórico y no establece un tamaño de letra universal. Fuentes: `qsar-"
+"biodeg <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
+"/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_. Las rutas identifican qsar-biodeg y credit-"
+"approval_cleaned como tareas binarias, y student_performance_por como regresión."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:102
+msgid "When to change these parameters"
+msgstr "Cuándo cambiar estos parámetros"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:104
+msgid ""
+"Use a larger canvas or adjust font size if the texts overlap. Variable-font (VF) mode"
+" fits a supervised random forest on TRAIN and uses its feature importance for text "
+"size."
+msgstr ""
+"Use un lienzo mayor o ajuste el tamaño de letra si los textos se solapan. El modo de "
+"letra variable (VF) ajusta un bosque aleatorio supervisado en TRAIN y usa la "
+"importancia de sus variables para el tamaño del texto."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:107
+msgid "Functions"
+msgstr "Funciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:109
+msgid ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
+"split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
+" for one fit-and-export call. These methods return ``None``. For fitted state, see "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+msgstr ""
+"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` en TRAIN, "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` para escribir "
+"una partición y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` para "
+"ajustar y exportar en una sola llamada. Estos métodos devuelven ``None``. Para el "
+"estado ajustado, consulte "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
+":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:209
+msgid "Basic usage"
+msgstr "Uso básico"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:211
+msgid ""
+"Use a small numeric TRAIN cohort and a separate validation cohort. This seeded "
+"example is illustrative."
+msgstr ""
+"Use una cohorte numérica pequeña de TRAIN y otra separada de validación. Este ejemplo"
+" con semilla fija es ilustrativo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:234
+msgid "Advanced usage"
+msgstr "Uso avanzado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:238
+msgid ""
+"Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN "
+"before exporting validation."
+msgstr ""
+"Reutilice las cohortes y la raíz de salida anteriores. Ajuste la configuración "
+"alternativa en TRAIN antes de exportar validación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:247
+msgid "Expected output"
+msgstr "Salida esperada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:249
+msgid ""
+"Expect an RGB PNG with HWC shape ``(224, 224, 3)``. Native export is PNG. The "
+"classification CSV contains the relative PNG paths and targets, without a dual "
+"manifest or feature-position CSV. Use :ref:`image-conversion` to decode those PNG "
+"files as NPY. Decoded pixels are ``uint8``. See :ref:`native-image-export` for "
+"classification, regression and unsupervised organization."
+msgstr ""
+"Se espera un PNG RGB con forma HWC ``(224, 224, 3)``. El formato de exportación "
+"nativo es PNG. El CSV de clasificación contiene las rutas relativas de los PNG y los "
+"objetivos, sin manifiesto doble ni CSV de posiciones de variables. Use :ref:`image-"
+"conversion` para decodificar esos PNG como NPY. Los píxeles decodificados son "
+"``uint8``. Consulte :ref:`native-image-export` para la organización de clasificación,"
+" regresión y aprendizaje no supervisado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:252
+msgid "Limitations and reproducibility"
+msgstr "Limitaciones y reproducibilidad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:254
+msgid ""
+"An unavailable font causes Pillow to raise ``OSError``. VF shuffles rows with NumPy "
+"before selecting up to 100,000 rows, so ``random_seed`` controls the forest but does "
+"not seed this sampling step by itself."
+msgstr ""
+"Si la fuente no está disponible, Pillow lanza ``OSError``. VF mezcla las filas con "
+"NumPy antes de seleccionar hasta 100,000 filas, por lo que ``random_seed`` controla "
+"el bosque pero por sí solo no fija la semilla de este muestreo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:257
+msgid "References"
+msgstr "Referencias"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:265
+msgid "**Original publications**"
+msgstr "**Publicaciones originales**"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:269
+msgid ""
+"Sun, B., Yang, L., Zhang, W., Lin, M., Dong, P., Young, C., & Dong, J. (2019). "
+"SuperTML: Two-dimensional word embedding for the precognition on structured tabular "
+"data. In *2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition "
+"Workshops (CVPRW)* (pp. 2973–2981). IEEE. `https://doi.org/10.1109/CVPRW.2019.00360 "
+"<https://doi.org/10.1109/CVPRW.2019.00360>`__"
+msgstr ""
+"Sun, B., Yang, L., Zhang, W., Lin, M., Dong, P., Young, C., & Dong, J. (2019). "
+"SuperTML: Two-dimensional word embedding for the precognition on structured tabular "
+"data. In *2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition "
+"Workshops (CVPRW)* (pp. 2973–2981). IEEE. `https://doi.org/10.1109/CVPRW.2019.00360 "
+"<https://doi.org/10.1109/CVPRW.2019.00360>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:271
+msgid "**Reference code**"
+msgstr "**Código de referencia**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:273
+msgid ""
+"`CVF proceedings: SuperTML paper "
+"<https://openaccess.thecvf.com/content_CVPRW_2019/papers/Precognition"
+"/Sun_SuperTML_Two-"
+"Dimensional_Word_Embedding_for_the_Precognition_on_Structured_Tabular_CVPRW_2019_paper.pdf>`__."
+msgstr ""
+"`Actas de CVF: artículo de SuperTML "
+"<https://openaccess.thecvf.com/content_CVPRW_2019/papers/Precognition"
+"/Sun_SuperTML_Two-"
+"Dimensional_Word_Embedding_for_the_Precognition_on_Structured_Tabular_CVPRW_2019_paper.pdf>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:275
+msgid ""
+"`Related SuperTML HiggsML implementation "
+"<https://github.com/GilesStrong/SuperTML_HiggsML_Test>`__."
+msgstr ""
+"`Implementación relacionada SuperTML HiggsML "
+"<https://github.com/GilesStrong/SuperTML_HiggsML_Test>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:277
+msgid ""
+"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/supertml.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.1/TINTOlib/supertml.py>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:279
+msgid "**Cite TINTOlib**"
+msgstr "**Cómo citar TINTOlib**"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:281
+msgid ":ref:`primary-software-citation`"
+msgstr ":ref:`primary-software-citation`"
+
+#. Identical by design: Official bibliographic record
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/tintolib-apa.inc:3
+msgid ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+msgstr ""
+"Liu, J., González-Fernández, D., Castillo-Cara, M., & García-Castro, R. (2025). "
+"TINTOlib: A Python library for transforming tabular data into synthetic images for "
+"deep neural networks. *SoftwareX, 32*, Article 102444. "
+"`https://doi.org/10.1016/j.softx.2025.102444 "
+"<https://doi.org/10.1016/j.softx.2025.102444>`__"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:285
+msgid "**BibTeX**"
+msgstr "**BibTeX**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:113
+msgid "Check whether a proposed text rectangle meets an existing rectangle."
+msgstr "Comprueba si un rectángulo de texto propuesto entra en contacto con otro existente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:116
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:175
+msgid "Parameters"
+msgstr "Parámetros"
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:119
+msgid "``x``"
+msgstr "``x``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:120
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:126
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:132
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:138
+msgid "Numeric coordinate or length supporting addition and comparison. **Required**."
+msgstr "Coordenada o longitud numérica que admite suma y comparación. **Obligatorio**."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:123
+msgid "Horizontal origin of the proposed rectangle."
+msgstr "Origen horizontal del rectángulo propuesto."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:125
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:183
+msgid "``y``"
+msgstr "``y``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:129
+msgid "Vertical origin of the proposed rectangle."
+msgstr "Origen vertical del rectángulo propuesto."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:131
+msgid "``text_width``"
+msgstr "``text_width``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:135
+msgid "Width used to compute the right boundary."
+msgstr "Anchura utilizada para calcular el límite derecho."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:137
+msgid "``text_height``"
+msgstr "``text_height``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:141
+msgid "Height used to compute the bottom boundary."
+msgstr "Altura utilizada para calcular el límite inferior."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:143
+msgid "``positions``"
+msgstr "``positions``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:144
+msgid "Iterable of ``(x, y, width, height)`` tuples. **Required**."
+msgstr "Iterable de tuplas ``(x, y, width, height)``. **Obligatorio**."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:146
+msgid "Rectangles already placed. Touching boundaries count as overlap."
+msgstr "Rectángulos ya colocados. Los bordes que se tocan cuentan como solapamiento."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:149
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:189
+msgid "Returns"
+msgstr "Retornos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:150
+msgid "``bool``, ``True`` if any rectangle touches or intersects the proposal."
+msgstr "``bool``, ``True`` si algún rectángulo toca o intersecta el rectángulo propuesto."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:153
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:193
+msgid "Notes"
+msgstr "Notas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:154
+msgid ""
+"This geometry helper does not require fitted state, add any positions or write files."
+" The caller supplies correctly formed rectangles."
+msgstr ""
+"Esta función auxiliar de geometría no requiere estado ajustado, no añade posiciones "
+"ni escribe archivos. Quien realiza la llamada proporciona rectángulos bien formados."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:158
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:201
+msgid "Examples"
+msgstr "Ejemplos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:159
+msgid ""
+"See :ref:`the SuperTML-VF workflow <supertml-vf-example>` that uses the placement "
+"helper during rendering."
+msgstr ""
+"Consulte :ref:`el flujo de SuperTML-VF <supertml-vf-example>`, que usa la función "
+"auxiliar de colocación durante el renderizado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:163
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:205
+msgid "See also"
+msgstr "Véase también"
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:164
+msgid ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform`."
+msgstr ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:168
+msgid "Fit a Random Forest for the configured supervised task and store feature importances."
+msgstr ""
+"Ajusta un bosque aleatorio (Random Forest) para la tarea supervisada configurada y "
+"guarda la importancia de las variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:171
+msgid ""
+"The tagged implementation signature is ``calculate_feature_importances(X: np.ndarray,"
+" y: np.ndarray) -> None``."
+msgstr ""
+"La firma de la implementación del tag es ``calculate_feature_importances(X: "
+"np.ndarray, y: np.ndarray) -> None``."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:178
+msgid "``X``"
+msgstr "``X``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:179
+msgid "2D numeric ``numpy.ndarray``. **Required**."
+msgstr "``numpy.ndarray`` numérico 2D. **Obligatorio**."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:181
+msgid "Prepared feature matrix, with one row per observation."
+msgstr "Matriz de variables preparada, con una fila por observación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:184
+msgid "Numeric ``numpy.ndarray``. **Required**."
+msgstr "``numpy.ndarray`` numérico. **Obligatorio**."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:186
+msgid "Prepared target vector aligned with the rows of ``X``."
+msgstr "Vector objetivo preparado y alineado con las filas de ``X``."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:190
+msgid "``None``."
+msgstr "``None``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:194
+msgid ""
+"Updates ``feature_importances`` but does not fit preprocessing, mark the encoder "
+"fitted or write files. The method permutes rows with NumPy and fits on at most "
+"100,000 rows. ``random_seed`` configures the forest, not that permutation. Invalid "
+"training data can be rejected by the underlying estimator. Use ``fit`` for the full "
+"VF workflow."
+msgstr ""
+"Actualiza ``feature_importances``, pero no ajusta el preprocesamiento, no marca el "
+"codificador como ajustado ni escribe archivos. El método permuta las filas con NumPy "
+"y ajusta con un máximo de 100,000 filas. ``random_seed`` configura el bosque y no esa"
+" permutación. El estimador subyacente puede rechazar datos de entrenamiento no "
+"válidos. Use ``fit`` para el flujo completo de VF."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:202
+msgid "See :ref:`the SuperTML-VF workflow <supertml-vf-example>`."
+msgstr "Consulte :ref:`el flujo de SuperTML-VF <supertml-vf-example>`."
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:206
+msgid ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit`."
+msgstr ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit`."
+
