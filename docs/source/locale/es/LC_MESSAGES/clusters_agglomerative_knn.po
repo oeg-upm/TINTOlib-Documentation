@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 14:43+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -328,16 +328,6 @@ msgstr "Número de grupos"
 #: ../../../../TINTOlib-Documentation/docs/source/clusters_agglomerative_knn.rst:106
 msgid "``n_clusters`` acts twice, because it also sets the neighborhood of the classifier:"
 msgstr "``n_clusters`` actúa dos veces, porque también fija el vecindario del clasificador:"
-
-#: ../../../../TINTOlib-Documentation/docs/source/clusters_agglomerative_knn.rst:108
-msgid ""
-"``n_clusters`` sets how many values describe each observation. The side of the image "
-"is its square root, rounded up. A perfect square such as 16 or 25 leaves no empty "
-"cells. A larger number gives more detail and takes longer to fit."
-msgstr ""
-"``n_clusters`` fija cuántos valores describen cada observación. El lado de la imagen "
-"es su raíz cuadrada, redondeada hacia arriba. Un cuadrado perfecto, como 16 o 25, no "
-"deja celdas vacías. Un número mayor da más detalle y tarda más en ajustarse."
 
 #: ../../../../TINTOlib-Documentation/docs/source/clusters_agglomerative_knn.rst:109
 msgid ""
@@ -663,15 +653,6 @@ msgstr ""
 "estructura esperada de la codificación. Consulte :doc:`clusters` para conocer la "
 "persistencia y los errores de estado ajustado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters_agglomerative_knn.rst:238
-msgid ""
-"Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. The"
-" encoding of this strategy is the same as in 1.4.1. See :ref:`clusters-inspection`."
-msgstr ""
-"Cada celda se puede identificar con ``entity_coordinates_``, disponible desde la "
-"versión 1.4.2. La codificación de esta estrategia es la misma que en 1.4.1. Consulte "
-":ref:`clusters-inspection`."
-
 #: ../../../../TINTOlib-Documentation/docs/source/clusters_agglomerative_knn.rst:241
 msgid "Blog & Tutorials"
 msgstr "Blog y tutoriales"
@@ -743,14 +724,6 @@ msgid ""
 msgstr ""
 "`Repositorio de reproducibilidad de CLUSTERS, v1.0.0 "
 "<https://github.com/DCY1117/CLUSTERS/tree/v1.0.0>`__."
-
-#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-section.inc:11
-msgid ""
-"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/clusters.py>`__."
-msgstr ""
-"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/clusters.py>`__."
 
 #. Identical by design: Official bibliographic record
 #: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-software-apa.inc:3
@@ -826,3 +799,59 @@ msgid ""
 msgstr ""
 "Base del clasificador de vecinos más próximos que convierte las etiquetas de clúster "
 "en las probabilidades codificadas."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_agglomerative_knn.rst:80
+msgid "``image_size``"
+msgstr "``image_size``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_agglomerative_knn.rst:81
+msgid ""
+"Keyword-only; ``\"default\"``, ``\"squared\"``, ``\"auto\"`` or a tuple ``(height, "
+"width)`` of positive integers"
+msgstr ""
+"Sólo por nombre; ``\"default\"``, ``\"squared\"``, ``\"auto\"`` o una tupla ``(height, "
+"width)`` de enteros positivos"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_agglomerative_knn.rst:82
+msgid "``\"default\"`` → ``\"squared\"``"
+msgstr "``\"default\"`` → ``\"squared\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_agglomerative_knn.rst:83
+msgid ""
+"Canvas in pixels, decided in ``fit``. It must hold one cell per cluster. See "
+":doc:`clusters`."
+msgstr ""
+"Lienzo en píxeles, decidido en ``fit``. Debe contener una celda por cluster. Consulte "
+":doc:`clusters`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_agglomerative_knn.rst:112
+msgid ""
+"``n_clusters`` sets how many values describe each observation. With the default "
+"``image_size``, the side of the image is its square root, rounded up, and a perfect "
+"square such as 16 or 25 leaves no empty cells. A larger number gives more detail and "
+"takes longer to fit."
+msgstr ""
+"``n_clusters`` fija cuántos valores describen cada observación. Con el ``image_size`` "
+"predeterminado, el lado de la imagen es su raíz cuadrada redondeada hacia arriba, y un "
+"cuadrado perfecto como 16 o 25 no deja celdas vacías. Un número mayor da más detalle y "
+"tarda más en ajustarse."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_agglomerative_knn.rst:242
+msgid ""
+"Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. That "
+"version did not change the encoding of this strategy with respect to 1.4.1. See :ref"
+":`clusters-inspection`."
+msgstr ""
+"Cada celda se puede identificar con ``entity_coordinates_``, añadido en la versión "
+"1.4.2. Aquella versión no cambió la codificación de esta estrategia respecto a la "
+"1.4.1. Consulte :ref:`clusters-inspection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_agglomerative_knn.rst:11
+msgid ""
+"`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/clusters.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/clusters.py>`__."

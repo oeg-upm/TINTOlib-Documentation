@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 14:43+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -112,33 +112,9 @@ msgstr ""
 "cBIE supervisado ordena las variables por el valor absoluto de sus correlaciones de "
 "Pearson. Tanto BIE clásico como BIE no supervisado conservan el orden de entrada."
 
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:28
-msgid ""
-"Fit on training observations. Pixel collisions or aggregation can affect the encoded "
-"values, depending on the mapping and settings. Some raster operations also depend on "
-"the cohort supplied to transform, as described in :ref:`fitted-state-and-transform-"
-"cohorts`. Use :doc:`model_inspection` to read the learned positions."
-msgstr ""
-"Ajuste el codificador con las observaciones de entrenamiento. Las colisiones entre "
-"píxeles o la agregación pueden afectar a los valores codificados según la asignación "
-"y la configuración. Algunas operaciones sobre el raster también dependen de la "
-"cohorte suministrada para la transformación, como se describe en :ref:`fitted-state-"
-"and-transform-cohorts`. Use :doc:`model_inspection` para leer las posiciones "
-"aprendidas."
-
 #: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:37
 msgid "Pixel collisions and feature relocation"
 msgstr "Colisiones entre píxeles y reubicación de variables"
-
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:39
-msgid ""
-"Two features collide when the method places them on the same pixel. IGTD and REFINED "
-"give every feature its own pixel. TINTO, DeepInsight and Fotomics can produce "
-"collisions, and ``relocate`` moves features to free pixels."
-msgstr ""
-"Dos variables colisionan cuando el método las sitúa en el mismo píxel. IGTD y REFINED"
-" dan a cada variable su propio píxel. TINTO, DeepInsight y Fotomics pueden producir "
-"colisiones, y ``relocate`` mueve variables a píxeles libres."
 
 #: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:43
 msgid ""
@@ -215,22 +191,6 @@ msgstr "Distancia Manhattan multiplicada por la relevancia de la variable."
 msgid "Capacity"
 msgstr "Capacidad"
 
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:66
-msgid "At most ``pixels * pixels`` features."
-msgstr "Como máximo ``pixels * pixels`` variables."
-
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:67
-msgid "At most ``image_dim * image_dim`` features."
-msgstr "Como máximo ``image_dim * image_dim`` variables."
-
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:69
-msgid ""
-"If there are more features than pixels, ``fit`` raises ``ValueError`` with the text "
-"``CAPACITY_EXCEEDED``."
-msgstr ""
-"Si hay más variables que píxeles, ``fit`` lanza ``ValueError`` con el texto "
-"``CAPACITY_EXCEEDED``."
-
 #: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:72
 msgid ""
 "**Solvers.** ``relocate=\"lsa\"`` finds a minimum-cost assignment for the cost matrix"
@@ -262,22 +222,6 @@ msgstr ""
 "et al. No reproduce exactamente su algoritmo. Sustituye al paquete externo "
 "``asymmetric-greedy-search`` que DeepInsight y Fotomics usaban hasta la versión 1.4.1"
 " y que ya no es una dependencia."
-
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:87
-msgid ""
-"**Displacement cost.** ``relocate_metric`` accepts ``None`` for the default cost, "
-"``\"manhattan\"``, ``\"euclidean\"``, ``\"sqeuclidean\"``, ``\"chebyshev\"`` or "
-"``(\"minkowski\", p)`` with ``1 <= p <= 64``. It changes only the cost of moving a "
-"feature during ``fit``. The projection, the relevance and the drawing stay the same. "
-"Costs from different metrics are not comparable. A metric without an active "
-"``relocate`` raises ``ValueError``."
-msgstr ""
-"**Coste de desplazamiento.** ``relocate_metric`` admite ``None`` para el coste "
-"predeterminado, ``\"manhattan\"``, ``\"euclidean\"``, ``\"sqeuclidean\"``, "
-"``\"chebyshev\"`` o ``(\"minkowski\", p)`` con ``1 <= p <= 64``. Sólo cambia el coste"
-" de mover una variable durante ``fit``. La proyección, la relevancia y el dibujo no "
-"cambian. Los costes de métricas distintas no son comparables. Una métrica sin "
-"``relocate`` activo lanza ``ValueError``."
 
 #: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:94
 msgid ""
@@ -325,16 +269,6 @@ msgstr ""
 msgid "Update calls that use Boolean relocate"
 msgstr "Actualizar llamadas con relocate booleano"
 
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:138
-msgid ""
-"DeepInsight and Fotomics still accept Boolean ``relocate`` and ``algorithm_opt``. A "
-"valid call with either one emits a ``FutureWarning`` in the constructor. No removal "
-"date has been set."
-msgstr ""
-"DeepInsight y Fotomics siguen admitiendo ``relocate`` booleano y ``algorithm_opt``. "
-"Una llamada válida con cualquiera de ellos emite un ``FutureWarning`` en el "
-"constructor. No se ha fijado una fecha de retirada."
-
 #: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:145
 msgid "Earlier call"
 msgstr "Llamada anterior"
@@ -349,52 +283,14 @@ msgid "``DeepInsight(image_dim=8, relocate=True)``"
 msgstr "``DeepInsight(image_dim=8, relocate=True)``"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:148
-msgid "``DeepInsight(image_dim=8, relocate=\"lsa\")``"
-msgstr "``DeepInsight(image_dim=8, relocate=\"lsa\")``"
-
-#. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:149
 msgid "``DeepInsight(image_dim=8, relocate=True, algorithm_opt=\"greedy\")``"
 msgstr "``DeepInsight(image_dim=8, relocate=True, algorithm_opt=\"greedy\")``"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:150
-msgid "``DeepInsight(image_dim=8, relocate=\"greedy\")``"
-msgstr "``DeepInsight(image_dim=8, relocate=\"greedy\")``"
-
-#. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:151
 msgid "``DeepInsight(image_dim=8, relocate=False)``"
 msgstr "``DeepInsight(image_dim=8, relocate=False)``"
-
-#. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:152
-msgid "``DeepInsight(image_dim=8)``"
-msgstr "``DeepInsight(image_dim=8)``"
-
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:154
-msgid ""
-"There is one exception. ``algorithm_opt=\"greedy\"`` without relocation selects the "
-"solver of the initial assignment, for example with "
-"``assignment_method=\"pixel_centroids_assigner\"``. Keep it in that case. Replacing "
-"it with ``relocate=\"greedy\"`` would move features again and could change the "
-"layout."
-msgstr ""
-"Hay una excepción. ``algorithm_opt=\"greedy\"`` sin reubicación selecciona el "
-"algoritmo de la asignación inicial, por ejemplo con "
-"``assignment_method=\"pixel_centroids_assigner\"``. Consérvelo en ese caso. "
-"Sustituirlo por ``relocate=\"greedy\"`` volvería a mover variables y podría cambiar "
-"la disposición."
-
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:160
-msgid ""
-"Version 1.4.2 also corrects the relocation cost of both encoders, so fitting again "
-"can give a different layout from 1.4.1 even with an equivalent call."
-msgstr ""
-"La versión 1.4.2 también corrige el coste de reubicación de ambos codificadores, por "
-"lo que un nuevo ajuste puede dar una disposición distinta de la de 1.4.1 incluso con "
-"una llamada equivalente."
 
 #: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:166
 msgid "Synthetic image examples"
@@ -503,3 +399,114 @@ msgstr ""
 "Feature Ordering <https://www.manuelcastillo.eu/blog/2026/12/12-tintolib-bie-"
 "cbie/>`__. Codificación IEEE-754 y orden supervisado de las variables, para la "
 "versión 1.4.1."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:28
+msgid ""
+"Fit on training observations. Pixel collisions or aggregation can affect the encoded "
+"values, depending on the mapping and settings. With the deprecated ``train_m=True``, "
+"TINTO also uses the rows supplied to transform, as described in :ref:`fitted-state-and-"
+"transform-cohorts`. Use :doc:`model_inspection` to read the learned positions."
+msgstr ""
+"Se ajusta con las observaciones de entrenamiento. Las colisiones de píxeles o la "
+"agregación pueden afectar a los valores codificados, según el mapeo y la configuración."
+" Con el obsoleto ``train_m=True``, TINTO usa además las filas entregadas a transform, "
+"como se describe en :ref:`fitted-state-and-transform-cohorts`. Use "
+":doc:`model_inspection` para leer las posiciones aprendidas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:39
+msgid ""
+"Two features collide when the method places them on the same pixel. IGTD and REFINED "
+"give every feature its own pixel. TINTO, DeepInsight and Fotomics can produce "
+"collisions, and ``relocate`` moves features to free pixels. Since version 1.4.3 they "
+"apply ``\"lsa\"`` by default when it is admissible; see :ref:`relocation-"
+"default-1-4-3`."
+msgstr ""
+"Dos variables colisionan cuando el método las coloca en el mismo píxel. IGTD y REFINED "
+"dan a cada variable su propio píxel. TINTO, DeepInsight y Fotomics pueden producir "
+"colisiones, y ``relocate`` mueve variables a píxeles libres. Desde la versión 1.4.3 "
+"aplican ``\"lsa\"`` de forma predeterminada cuando es admisible; consulte :ref"
+":`relocation-default-1-4-3`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:68
+msgid "At most ``height * width`` features."
+msgstr "Como máximo ``height * width`` variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:71
+msgid ""
+"With an explicit ``relocate``, more features than pixels make ``fit`` raise "
+"``ValueError`` with the text ``CAPACITY_EXCEEDED``. With ``relocate`` omitted, no "
+"relocation is applied in that case."
+msgstr ""
+"Con un ``relocate`` explícito, si hay más variables que píxeles ``fit`` produce "
+"``ValueError`` con el texto ``CAPACITY_EXCEEDED``. Con ``relocate`` omitido, en ese "
+"caso no se aplica reubicación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:90
+msgid ""
+"**Displacement cost.** ``relocate_metric`` accepts ``None`` for the default cost, "
+"``\"manhattan\"``, ``\"euclidean\"``, ``\"sqeuclidean\"``, ``\"chebyshev\"`` or "
+"``(\"minkowski\", p)`` with ``1 <= p <= 64``. It changes only the cost of moving a "
+"feature during ``fit``. The projection, the relevance and the drawing stay the same. "
+"Costs from different metrics are not comparable. A metric with ``relocate`` omitted "
+"asks for ``\"lsa\"``; with ``relocate=None`` it raises ``ValueError``."
+msgstr ""
+"**Coste de desplazamiento.** ``relocate_metric`` acepta ``None`` para el coste "
+"predeterminado, ``\"manhattan\"``, ``\"euclidean\"``, ``\"sqeuclidean\"``, "
+"``\"chebyshev\"`` o ``(\"minkowski\", p)`` con ``1 <= p <= 64``. Sólo cambia el coste "
+"de mover una variable durante ``fit``. La proyección, la relevancia y el dibujo no "
+"cambian. Los costes de métricas distintas no son comparables. Una métrica con "
+"``relocate`` omitido pide ``\"lsa\"``; con ``relocate=None`` produce ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:142
+msgid ""
+"DeepInsight and Fotomics still accept Boolean ``relocate`` and ``algorithm_opt``. A "
+"valid call with either one emits a ``FutureWarning`` in the constructor. No removal "
+"date has been set. Since version 1.4.3, omitting ``relocate`` applies ``\"lsa\"`` when "
+"it is admissible, so the replacement of ``relocate=False`` is an explicit "
+"``relocate=None``. The calls in the second column also replace the deprecated "
+"``image_dim``."
+msgstr ""
+"DeepInsight y Fotomics siguen aceptando ``relocate`` booleano y ``algorithm_opt``. Una "
+"llamada válida con cualquiera de ellos emite un ``FutureWarning`` en el constructor. No"
+" se ha fijado fecha de eliminación. Desde la versión 1.4.3, omitir ``relocate`` aplica "
+"``\"lsa\"`` cuando es admisible, así que la sustitución de ``relocate=False`` es un "
+"``relocate=None`` explícito. Las llamadas de la segunda columna sustituyen también el "
+"obsoleto ``image_dim``."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:155
+msgid "``DeepInsight(image_size=(8, 8), relocate=\"lsa\")``"
+msgstr "``DeepInsight(image_size=(8, 8), relocate=\"lsa\")``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:157
+msgid "``DeepInsight(image_size=(8, 8), relocate=\"greedy\")``"
+msgstr "``DeepInsight(image_size=(8, 8), relocate=\"greedy\")``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:159
+msgid "``DeepInsight(image_size=(8, 8), relocate=None)``"
+msgstr "``DeepInsight(image_size=(8, 8), relocate=None)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:161
+msgid ""
+"There is one exception. ``algorithm_opt=\"greedy\"`` without relocation selects the "
+"solver of the initial assignment, for example with "
+"``assignment_method=\"pixel_centroids_assigner\"``. It has no exact substitute: keep it"
+" in that case while it is available. Replacing it with ``relocate=\"greedy\"`` would "
+"move features again and could change the layout."
+msgstr ""
+"Hay una excepción. ``algorithm_opt=\"greedy\"`` sin reubicación selecciona el algoritmo"
+" de la asignación inicial, por ejemplo con "
+"``assignment_method=\"pixel_centroids_assigner\"``. No tiene un sustituto exacto: "
+"consérvelo en ese caso mientras esté disponible. Sustituirlo por "
+"``relocate=\"greedy\"`` volvería a mover variables y podría cambiar la disposición."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:167
+msgid ""
+"Version 1.4.2 also corrected the relocation cost of both encoders, so fitting again can"
+" give a different layout from 1.4.1 even with an equivalent call."
+msgstr ""
+"La versión 1.4.2 también corrigió el coste de reubicación de ambos codificadores, así "
+"que volver a ajustar puede dar una disposición distinta de la de 1.4.1 incluso con una "
+"llamada equivalente."

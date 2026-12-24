@@ -43,10 +43,30 @@ See :ref:`supertml-font` for platform-specific Arial setup and verification.
 Class signature
 ---------------
 
-.. py:class:: TINTOlib.supertml.SuperTML(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, pixels=224, feature_importance=False, font_size=10, random_seed=1, *, format='png')
+.. py:class:: TINTOlib.supertml.SuperTML(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, pixels=UNSET, feature_importance=False, font_size=10, random_seed=1, *, format='png', image_size='default')
+
+   ``pixels`` is **deprecated**. In this signature, ``UNSET`` means that the argument is omitted.
 
 Hyperparameters & Configuration
 -------------------------------
+
+.. warning::
+
+   ``pixels`` is deprecated and will be removed in a future version. Both forms work for now, and the old one emits a ``FutureWarning``. Use ``image_size`` in new code and update existing code before the old parameter is removed.
+
+   ``problem="supervised"`` is deprecated and will be removed in a future version. It is accepted for now and emits a ``FutureWarning``. Use ``problem="classification"`` in new code and update existing code before the old value is removed. The problem CSV takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``.
+
+.. code-block:: python
+
+   # Before (deprecated)
+   encoder = SuperTML(pixels=224)
+   encoder = SuperTML(problem="supervised")
+
+   # After
+   encoder = SuperTML(image_size=(224, 224))
+   encoder = SuperTML(problem="classification")
+
+``pixels=n`` and ``image_size=(n, n)`` give the same result. Passing both raises ``ValueError``. See :ref:`deprecated-parameters-1-4-3`.
 
 .. list-table::
    :header-rows: 1
@@ -68,10 +88,10 @@ Hyperparameters & Configuration
      - bool or ``None``
      - ``None`` → ``False``
      - Show execution details in the terminal.
-   * - ``pixels``
-     - Positive integer
-     - ``224``
-     - The number of pixels used to create the image (one side). Total pixels = pixels * pixels.
+   * - ``image_size``
+     - Keyword-only; ``"default"`` or a tuple ``(height, width)`` of positive integers
+     - ``"default"`` → ``(224, 224)``
+     - Image size in pixels; rectangles are allowed. EF splits the width into columns and the height into rows, and VF places text within both sides. Font and font size do not change with it. A single integer raises ``TypeError``; for a square image write ``(n, n)``.
    * - ``feature_importance``
      - bool
      - ``False``
@@ -79,7 +99,7 @@ Hyperparameters & Configuration
    * - ``font_size``
      - Positive integer
      - ``10``
-     - The base size of the font used to render text on the generated images.
+     - The base size of the font used to render text on the generated images. Booleans and non-integers raise ``TypeError``, and values below 1 raise ``ValueError``.
    * - ``random_seed``
      - integer
      - ``1``
@@ -88,6 +108,20 @@ Hyperparameters & Configuration
      - Keyword-only str; ``"png"``, ``"npy"``, ``"both"``
      - ``"png"``
      - Selects native export. See :ref:`native-image-export` for layouts and destination requirements.
+   * - ``pixels``
+     - **Deprecated.** Positive integer
+     - Omitted
+     - Replaced by ``image_size=(n, n)``. Deprecated since 1.4.3.
+
+The attribute ``image_pixels`` is the side of a square image and is ``None`` on a non-square one; read ``spatial_metadata_['logical_shape']`` there.
+
+Behavior changed in 1.4.3
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* VF orders the TRAIN rows with a generator seeded with ``random_seed``, without using or changing NumPy's global generator. The order is the one that 1.4.2 produced after ``np.random.seed(random_seed)``. A 1.4.2 run without that call was not reproducible.
+* VF emits one ``UserWarning`` per ``transform`` when some texts do not fit in the image.
+* EF raises ``ValueError`` when the image is too small for its cells.
+* ``pixels`` and ``font_size`` are validated as positive integers.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -105,7 +139,7 @@ The public generation JSONs use ``font_size=10``. This setting describes histori
 When to change these parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use a larger canvas or adjust font size if the texts overlap. Variable-font (VF) mode fits a supervised random forest on TRAIN and uses its feature importance for text size.
+Use a larger ``image_size`` or adjust the font size if the texts overlap. Variable-font (VF) mode fits a supervised random forest on TRAIN and uses its feature importance for text size.
 
 Font modes and size
 ~~~~~~~~~~~~~~~~~~~
@@ -113,10 +147,10 @@ Font modes and size
 ``feature_importance`` selects between the two modes and changes the meaning of ``font_size``:
 
 * ``feature_importance=False`` is EF. Every feature has a fixed cell and the same font size. It accepts unsupervised data, and ``get_feature_regions()`` describes the cells.
-* ``feature_importance=True`` is VF. ``fit`` trains a random forest on TRAIN, a classifier or a regressor according to ``problem``. The features are then drawn from most to least important in the first free place, so the position depends on the observation. A feature without a free place is omitted without warning. It requires a target.
+* ``feature_importance=True`` is VF. ``fit`` trains a random forest on TRAIN, a classifier or a regressor according to ``problem``. The features are then drawn from most to least important in the first free place, so the position depends on the observation. A text without a free place is not drawn, and each ``transform`` call reports them in one ``UserWarning``. It requires a target. If every feature importance is zero, it raises ``ValueError``.
 * ``font_size`` is the size of every text in EF and the size of the most important feature in VF. The others shrink in proportion to their importance, down to 1. Larger text is easier to resolve, but it can invade the next cell in EF and leave features out in VF.
-* ``pixels`` enlarges the canvas and gives the texts more room. Memory and storage grow with its square.
-* ``random_seed`` controls the random forest. It has no effect in EF.
+* A larger ``image_size`` gives the texts more room. Memory and storage grow with ``height * width``. In EF, an image too small for its grid of cells raises ``ValueError`` in ``fit`` and ``transform``.
+* ``random_seed`` controls the random forest and the order of the TRAIN rows that it receives. It has no effect in EF.
 
 Both modes write each value with three decimals, so smaller differences do not appear in the image.
 
@@ -286,9 +320,10 @@ Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :
    .. rubric:: Notes
 
    Updates ``feature_importances`` but does not fit preprocessing, mark the
-   encoder fitted or write files. The method permutes rows with NumPy and
-   fits on at most 100,000 rows. ``random_seed`` configures the forest, not
-   that permutation. Invalid training data can be rejected by the
+   encoder fitted or write files. The method permutes rows with a local
+   generator and fits on at most 100,000 rows. ``random_seed`` seeds both the
+   forest and that permutation; NumPy's global generator is not used or
+   changed. Invalid training data can be rejected by the
    underlying estimator. Use ``fit`` for the full VF workflow.
 
    .. rubric:: Examples
@@ -352,7 +387,7 @@ Use a small numeric TRAIN cohort and a separate validation cohort. This seeded e
    train, validation = data.iloc[:24], data.iloc[24:]
    root = Path(mkdtemp(prefix="supertml-"))
 
-   encoder = SuperTML(pixels=224, feature_importance=False, font_size=10, random_seed=42, format="both")
+   encoder = SuperTML(image_size=(224, 224), feature_importance=False, font_size=10, random_seed=42, format="both")
    encoder.fit(train)
    encoder.transform(train, str(root / "train"))
    encoder.transform(validation, str(root / "validation"))
@@ -366,7 +401,7 @@ Reuse the cohorts and output root above. Fit the alternative configuration on TR
 
 .. code-block:: python
 
-   alternative = SuperTML(pixels=224, feature_importance=True, font_size=10, random_seed=42, format="npy")
+   alternative = SuperTML(image_size=(224, 224), feature_importance=True, font_size=10, random_seed=42, format="npy")
    alternative.fit(train)
    alternative.transform(validation, str(root / "alternative"))
 
@@ -377,6 +412,8 @@ Expect an RGB PNG with HWC shape ``(224, 224, 3)``. The NPY is ``uint8`` with th
 
 Implementation improvements in 1.4.2
 ------------------------------------
+
+Historical comparison between versions 1.4.1 and 1.4.2.
 
 .. list-table::
    :header-rows: 1
@@ -395,14 +432,14 @@ Implementation improvements in 1.4.2
      - Equal-font mode describes its cells. In variable-font mode, ``fitted_state_`` includes the feature importances.
      - Read-only. The encoding does not change.
 
-Text placement and the random forest are unchanged.
+Text placement and the random forest were unchanged in that release.
 
 The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
 
 Limitations and reproducibility
 -------------------------------
 
-An unavailable font causes Pillow to raise ``OSError``. VF shuffles rows with NumPy before selecting up to 100,000 rows, so ``random_seed`` controls the forest but does not seed this sampling step by itself. VF can leave out features without warning when no space remains on the canvas. It raises ``ValueError`` with unsupervised data in every format. A batch of 224-pixel RGB images reaches the limit of :ref:`io-load-images` at 111 images.
+An unavailable font causes Pillow to raise ``OSError``. VF can leave out texts when no space remains in the image; it reports them with a ``UserWarning``. It raises ``ValueError`` with unsupervised data in every format. With the default ``max_batch_bytes`` of :ref:`io-load-images`, one batch holds up to 14,266 RGB ``uint8`` images of 224 by 224 pixels. ``transform`` requires the columns of ``fit``, with the same names and order.
 
 References
 ----------
@@ -425,7 +462,7 @@ References
 
 `Related SuperTML HiggsML implementation <https://github.com/GilesStrong/SuperTML_HiggsML_Test>`__.
 
-`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/supertml.py>`__.
+`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.3/TINTOlib/supertml.py>`__.
 
 **Cite TINTOlib**
 

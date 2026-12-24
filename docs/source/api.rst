@@ -99,6 +99,11 @@ Encoder Methods
 
 Clusters and SuperTML also have :ref:`helper methods <encoder-helpers-index>`.
 
+In all twelve encoders, ``transform`` requires the feature columns of ``fit``,
+with the same names and order. ``image_size`` sets the canvas of eight of them;
+see :ref:`choose-image-size`. ``TINTOlib.__version__`` returns the installed
+version. To write your own encoder, see :doc:`custom_encoders`.
+
 Fitted state and inspection
 ---------------------------
 
@@ -117,8 +122,8 @@ Raster I/O
 
 The ``TINTOlib.utils.image_io`` module provides
 :ref:`image-conversion` and :ref:`raster-scaling`.
-See the `v1.4.2 tagged source
-<https://github.com/oeg-upm/TINTOlib/tree/v1.4.2/TINTOlib>`_ for the
+See the `v1.4.3 tagged source
+<https://github.com/oeg-upm/TINTOlib/tree/v1.4.3/TINTOlib>`_ for the
 published implementation.
 
 The canonical signatures and contracts are in :ref:`image-conversion`.

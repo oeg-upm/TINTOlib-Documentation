@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 18:06+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -380,27 +380,6 @@ msgstr ""
 " variables a píxeles. ``transform`` vuelve a aplicar el preprocesamiento común y "
 "reutiliza el estado ajustado del codificador."
 
-#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:509
-msgid ""
-"Some encoders also compute quantities from the feature rows supplied to each "
-"``transform``. :doc:`FeatureWrap <featureWrap>` refits its internal scaling, binning "
-"and one-hot encoding, and :doc:`TINTO <tinto>` builds a base raster from the current "
-"cohort when ``blur=True``, ``submatrix=False`` and ``train_m=True``. These operations"
-" use features. A row's encoded image can therefore depend on which other rows are "
-"transformed alongside it. In an inductive evaluation, account for that dependence "
-"when comparing splits or assessing whether the evaluation reflects single-observation"
-" inference."
-msgstr ""
-"Algunos codificadores también calculan magnitudes a partir de las filas de variables "
-"suministradas a cada ``transform``. :doc:`FeatureWrap <featureWrap>` reajusta su "
-"escalado interno, discretización y codificación one-hot. :doc:`TINTO <tinto>` "
-"construye un raster base a partir de la cohorte actual cuando ``blur=True``, "
-"``submatrix=False`` y ``train_m=True``. Estas operaciones usan las variables. La "
-"imagen codificada de una fila puede depender, por tanto, de qué otras filas se "
-"transforman con ella. En una evaluación inductiva, tenga en cuenta esa dependencia al"
-" comparar particiones o al valorar si la evaluación representa la inferencia sobre "
-"una sola observación."
-
 #: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:518
 msgid ""
 "Since version 1.4.2, :doc:`IGTD <igtd>` uses the intensity bounds learned on TRAIN "
@@ -494,10 +473,6 @@ msgstr ""
 msgid "ParamImageMethod parameters"
 msgstr "Parámetros de ParamImageMethod"
 
-#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:919
-msgid "**dim** (int, required) Image dimension (square)."
-msgstr "**dim** (int, obligatorio) Dimensión de la imagen cuadrada."
-
 #: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:921
 msgid ""
 "**problem** (str or None, signature default None) ``None`` resolves to "
@@ -583,10 +558,6 @@ msgstr ""
 msgid "ParamImageMethod attributes"
 msgstr "Atributos de ParamImageMethod"
 
-#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:952
-msgid "**_image_dim** : int Image dimension."
-msgstr "**_image_dim** : int Dimensión de la imagen."
-
 #. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:954
 msgid "**_assignment_method** : str"
@@ -640,14 +611,6 @@ msgstr ""
 msgid ":py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`"
 msgstr ":py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:980
-msgid ""
-"``DataFrame`` with the weight of each feature, or ``None`` without relocation or "
-"``group_method=\"rev\"``."
-msgstr ""
-"``DataFrame`` con el peso de cada variable, o ``None`` si no se usa reubicación ni "
-"``group_method=\"rev\"``."
-
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:981
 msgid ":ref:`inspect-relevance`"
@@ -664,14 +627,6 @@ msgid ""
 msgstr ""
 "Un ``pandas.DataFrame`` con ``feature_index``, ``feature`` y ``encoder_relevance``, o"
 " ``None``."
-
-#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:1000
-msgid ""
-"It is ``None`` when neither relocation nor ``group_method=\"rev\"`` is used, or when "
-"a saved state does not record how the weights were computed."
-msgstr ""
-"Es ``None`` cuando no se usa ni la reubicación ni ``group_method=\"rev\"``, o cuando "
-"un estado guardado no registra cómo se calcularon los pesos."
 
 #: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:129
 msgid ""
@@ -1802,3 +1757,97 @@ msgstr ":ref:`inspect-attribution`."
 #: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:788
 msgid "MappingMethod properties"
 msgstr "Propiedades de MappingMethod"
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:107
+msgid ""
+"``problem=\"supervised\"`` is deprecated and will be removed in a future version. It is"
+" accepted for now and emits a ``FutureWarning``. Use ``problem=\"classification\"`` in "
+"new code and update existing code before the old value is removed. The problem CSV "
+"takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``."
+msgstr ""
+"``problem=\"supervised\"`` está obsoleto y se eliminará en una versión futura. De "
+"momento se acepta y emite un ``FutureWarning``. Use ``problem=\"classification\"`` en "
+"el código nuevo y actualice el existente antes de que se elimine el valor antiguo. El "
+"CSV del problema toma su nombre de este valor, así que ``supervised.csv`` pasa a ser "
+"``classification.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:243
+msgid ""
+"The feature columns differ from those of ``fit`` in number, name or order; unsupported "
+"native format; a dual destination that is not a regular directory or whose path "
+"contains ``..`` or a symlink; or an NPY destination reached through a symlink."
+msgstr ""
+"Las columnas de variables difieren de las de ``fit`` en número, nombre u orden; el "
+"formato nativo no es compatible; el destino dual no es un directorio regular o su ruta "
+"contiene ``..`` o un enlace simbólico; o se llega al destino NPY a través de un enlace "
+"simbólico."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:253
+msgid ""
+"The column check runs before the transformer and before anything is written. Column "
+"labels are compared as values, so a model fitted on integer labels rejects the same "
+"data read from CSV with string headers. Correlated BIE without a ``transformer`` "
+"accepts any column order. A saved state that does not record the column names is not "
+"checked."
+msgstr ""
+"La comprobación de columnas se ejecuta antes del transformador y antes de escribir "
+"nada. Las etiquetas de columna se comparan como valores, así que un modelo ajustado con"
+" etiquetas enteras rechaza los mismos datos leídos de un CSV con cabeceras de texto. "
+"BIE correlacionado sin ``transformer`` acepta cualquier orden de columnas. No se "
+"comprueban los estados guardados que no registran los nombres de columna."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:522
+msgid ""
+"Since version 1.4.3, the built-in encoders do not use the other rows supplied to "
+"``transform``, with one exception: :doc:`TINTO <tinto>` builds a base raster from the "
+"current cohort when ``blur=True``, ``submatrix=False`` and the deprecated "
+"``train_m=True``. In that case a row's encoded image can depend on which other rows are"
+" transformed alongside it, and an inductive evaluation has to account for that "
+"dependence. A custom ``transformer`` that learns from the rows passed to ``transform`` "
+"has the same effect."
+msgstr ""
+"Desde la versión 1.4.3, los codificadores incorporados no usan las demás filas "
+"entregadas a ``transform``, con una excepción: :doc:`TINTO <tinto>` construye un raster"
+" base a partir de la cohorte actual cuando ``blur=True``, ``submatrix=False`` y el "
+"obsoleto ``train_m=True``. En ese caso, la imagen de una fila puede depender de qué "
+"otras filas se transformen junto a ella, y una evaluación inductiva debe tener en "
+"cuenta esa dependencia. Un ``transformer`` propio que aprenda de las filas entregadas a"
+" ``transform`` tiene el mismo efecto."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:530
+msgid ""
+"Since version 1.4.3, :doc:`FeatureWrap <featureWrap>` learns its internal encoding "
+"during ``fit`` only."
+msgstr ""
+"Desde la versión 1.4.3, :doc:`FeatureWrap <featureWrap>` aprende su codificación "
+"interna sólo durante ``fit``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:934
+msgid ""
+"**dim** (int or None, required) Side of a square canvas. :doc:`DeepInsight "
+"<deepInsight>` and :doc:`Fotomics <fotomics>` set the canvas from ``image_size`` and "
+"pass ``None`` when it is a rectangle."
+msgstr ""
+"**dim** (int o None, obligatorio) Lado de un lienzo cuadrado. :doc:`DeepInsight "
+"<deepInsight>` y :doc:`Fotomics <fotomics>` fijan el lienzo a partir de ``image_size`` "
+"y pasan ``None`` cuando es un rectángulo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:969
+msgid "**_image_dim** : int or None Side of a square canvas, or ``None`` for a rectangular one."
+msgstr "**_image_dim** : int o None Lado de un lienzo cuadrado, o ``None`` si es rectangular."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:997
+msgid ""
+"``DataFrame`` with the weight of each feature, or ``None`` when no relocation was "
+"applied and ``group_method`` is not ``\"rev\"``."
+msgstr ""
+"``DataFrame`` con el peso de cada variable, o ``None`` cuando no se ha aplicado "
+"reubicación y ``group_method`` no es ``\"rev\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/baseclasses.rst:1017
+msgid ""
+"It is ``None`` when no relocation was applied and ``group_method`` is not ``\"rev\"``, "
+"or when a saved state does not record how the weights were computed."
+msgstr ""
+"Es ``None`` cuando no se ha aplicado reubicación y ``group_method`` no es ``\"rev\"``, "
+"o cuando un estado guardado no registra cómo se calcularon los pesos."

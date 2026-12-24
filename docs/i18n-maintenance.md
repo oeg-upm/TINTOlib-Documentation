@@ -118,7 +118,7 @@ Abra `http://127.0.0.1:8765/en/index.html`. Guarde las comprobaciones en
 `$out/html-qa.log` y las capturas, si procede, en `$out/qa/`. Compruebe lo
 siguiente antes de cerrar la revisión.
 
-- Las rutas HTML de los dos árboles coinciden. Se esperan 38 documentos más
+- Las rutas HTML de los dos árboles coinciden. Se esperan 40 documentos más
   `genindex.html` y `search.html` por idioma.
 - La portada, Installation, Quickstart, Clusters, una estrategia, API, User
   Guide, Publications y búsqueda contienen prosa española en el árbol ES.
@@ -138,7 +138,7 @@ siguiente antes de cerrar la revisión.
   `#id1` a `#id4` en integración. Compruebe los equivalentes en ES, los IDs
   de la API, los enlaces locales y la unicidad de IDs dentro de cada página.
 - Compare la secuencia de bloques de código de las dos ediciones, incluidas las
-  87 muestras Python, la terminal, los ejemplos de salida y BibTeX.
+  105 muestras Python, la terminal, los ejemplos de salida y BibTeX.
   Compruebe también las cifras, fórmulas, activos originales y los resultados
   del índice de búsqueda de cada idioma. Los ejemplos de producto y el
   linkcheck externo requieren sus propias autorizaciones y evidencias.
@@ -218,43 +218,45 @@ páginas. Los encabezados de metadatos de los PO quedan fuera de ese recuento.
 
 | Dominio | Total | Traducidos | Idénticos | Pendientes o fuzzy |
 |---|---:|---:|---:|---:|
-| `api` | 132 | 80 | 52 | 0 |
-| `bargraph` | 143 | 109 | 34 | 0 |
-| `baseclasses` | 289 | 205 | 84 | 0 |
-| `bie` | 145 | 109 | 36 | 0 |
-| `changelog` | 25 | 21 | 4 | 0 |
-| `clusters` | 274 | 186 | 88 | 0 |
-| `clusters_agglomerative_knn` | 126 | 88 | 38 | 0 |
-| `clusters_factor_analysis` | 125 | 87 | 38 | 0 |
-| `clusters_gaussian_mixture` | 144 | 99 | 45 | 0 |
-| `clusters_kde` | 134 | 92 | 42 | 0 |
-| `clusters_kmeans` | 149 | 100 | 49 | 0 |
-| `clusters_kmedoids` | 147 | 100 | 47 | 0 |
-| `clusters_mixmethod` | 159 | 104 | 55 | 0 |
-| `combination` | 135 | 104 | 31 | 0 |
+| `api` | 133 | 81 | 52 | 0 |
+| `bargraph` | 145 | 111 | 34 | 0 |
+| `baseclasses` | 293 | 209 | 84 | 0 |
+| `bie` | 147 | 111 | 36 | 0 |
+| `changelog` | 47 | 42 | 5 | 0 |
+| `clusters` | 296 | 195 | 101 | 0 |
+| `clusters_agglomerative_knn` | 130 | 90 | 40 | 0 |
+| `clusters_factor_analysis` | 129 | 89 | 40 | 0 |
+| `clusters_gaussian_mixture` | 148 | 101 | 47 | 0 |
+| `clusters_kde` | 138 | 94 | 44 | 0 |
+| `clusters_kmeans` | 153 | 102 | 51 | 0 |
+| `clusters_kmedoids` | 151 | 102 | 49 | 0 |
+| `clusters_mixmethod` | 164 | 107 | 57 | 0 |
+| `combination` | 137 | 106 | 31 | 0 |
 | `contributing` | 5 | 5 | 0 | 0 |
-| `deepInsight` | 218 | 155 | 63 | 0 |
+| `custom_encoders` | 18 | 18 | 0 | 0 |
+| `deepInsight` | 244 | 176 | 68 | 0 |
 | `direct_encoding` | 23 | 18 | 5 | 0 |
-| `distancematrix` | 126 | 97 | 29 | 0 |
-| `featureWrap` | 119 | 91 | 28 | 0 |
-| `fotomics` | 220 | 153 | 67 | 0 |
-| `igtd` | 218 | 155 | 63 | 0 |
-| `image_conversion` | 271 | 196 | 75 | 0 |
-| `image_export` | 120 | 84 | 36 | 0 |
-| `index` | 60 | 51 | 9 | 0 |
-| `installation` | 140 | 83 | 57 | 0 |
+| `distancematrix` | 128 | 99 | 29 | 0 |
+| `featureWrap` | 130 | 101 | 29 | 0 |
+| `fotomics` | 246 | 174 | 72 | 0 |
+| `igtd` | 253 | 177 | 76 | 0 |
+| `image_conversion` | 274 | 198 | 76 | 0 |
+| `image_export` | 123 | 87 | 36 | 0 |
+| `index` | 61 | 52 | 9 | 0 |
+| `installation` | 143 | 93 | 50 | 0 |
 | `instance_centric_encoding` | 41 | 33 | 8 | 0 |
-| `learned_feature_layouts` | 72 | 57 | 15 | 0 |
+| `learned_feature_layouts` | 71 | 56 | 15 | 0 |
+| `migration_1_4_3` | 107 | 87 | 20 | 0 |
 | `model_inspection` | 126 | 86 | 40 | 0 |
 | `encoder_members` | 141 | 84 | 57 | 0 |
-| `model_integration` | 34 | 34 | 0 | 0 |
+| `model_integration` | 58 | 52 | 6 | 0 |
 | `publications` | 32 | 21 | 11 | 0 |
 | `quickstart` | 37 | 32 | 5 | 0 |
 | `raster_scaling` | 199 | 154 | 45 | 0 |
-| `refined` | 156 | 110 | 46 | 0 |
+| `refined` | 176 | 117 | 59 | 0 |
 | `resources` | 44 | 38 | 6 | 0 |
 | `sphinx` | 2 | 2 | 0 | 0 |
-| `supertml` | 186 | 137 | 49 | 0 |
-| `tinto` | 212 | 141 | 71 | 0 |
+| `supertml` | 202 | 152 | 50 | 0 |
+| `tinto` | 240 | 165 | 75 | 0 |
 | `user_guide` | 195 | 142 | 53 | 0 |
-| **Total** | 5124 | 3643 | 1481 | 0 |
+| **Total** | 5530 | 3959 | 1571 | 0 |

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 18:06+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -40,23 +40,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:12
 msgid "Encoding mechanism"
 msgstr "Mecanismo de codificación"
-
-#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:14
-msgid ""
-"A fitted ``StandardScaler`` preprocesses features. The selected strategy then "
-"produces distances, probabilities, densities, factor scores, or a combination across "
-"channels. The encoder applies fitted intensity scaling and pads each vector to a "
-"square raster. Standalone k-means and k-medoids reorder the representation using "
-"proximity between centroids or medoids. ``mixMethod`` uses one channel per selected "
-"strategy in list order and fills unused channels with zeros."
-msgstr ""
-"Un ``StandardScaler`` ajustado preprocesa las variables. La estrategia seleccionada "
-"produce distancias, probabilidades, densidades, puntuaciones factoriales o una "
-"combinación por canales. El codificador aplica el escalado de intensidad ajustado y "
-"rellena cada vector hasta obtener un raster cuadrado. K-means y k-medoids por "
-"separado reordenan la representación según la proximidad entre centroides o medoides."
-" ``mixMethod`` usa un canal por estrategia seleccionada en el orden de la lista y "
-"rellena de ceros los canales sin uso."
 
 #: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:23
 msgid "Input requirements"
@@ -389,18 +372,10 @@ msgstr "Todas"
 msgid "``normalize``"
 msgstr "``normalize``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:86
-msgid "Supplying any non-None value emits FutureWarning."
-msgstr "Proporcionar cualquier valor distinto de None emite FutureWarning."
-
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:87
 msgid "``None``"
 msgstr "``None``"
-
-#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:88
-msgid "Deprecated compatibility parameter. Clusters always uses its fitted StandardScaler."
-msgstr "Parámetro obsoleto de compatibilidad. Clusters siempre usa su StandardScaler ajustado."
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:90
@@ -455,20 +430,6 @@ msgstr "Entero positivo, ``'auto'`` o una lista de enteros candidatos donde se a
 #: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:102
 msgid "``None`` → 16"
 msgstr "``None`` → 16"
-
-#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:103
-msgid ""
-"Number of clusters or latent components used to represent the data. The image side is"
-" computed from the square root of this value, rounded up when necessary. It can also "
-"be ``'auto'`` or a list of candidate integers for automatic selection based on SSIM "
-"stability. Automatic selection is not available for ``aggloKNN``, and ``kde`` does "
-"not use this parameter."
-msgstr ""
-"Número de grupos o componentes latentes con los que se representan los datos. El lado"
-" de la imagen se calcula a partir de la raíz cuadrada de este valor, redondeada hacia"
-" arriba cuando es necesario. También puede ser ``'auto'`` o una lista de enteros "
-"candidatos para la selección automática basada en la estabilidad SSIM. La selección "
-"automática no está disponible para ``aggloKNN``, y ``kde`` no usa este parámetro."
 
 #. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:104
@@ -1018,19 +979,6 @@ msgstr ""
 "Consulte :doc:`clusters_kde` para ver el ejemplo y la tabla de parámetros específicos"
 " de la estrategia."
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:343
-msgid ""
-"``algorithm=\"kde\"`` estimates one density per feature and evaluates it for each "
-"observation. The raster size depends on the number of input features. Configure "
-"``bandwidth``, ``kernel`` and ``metric``. Use a positive numeric bandwidth. This "
-"strategy does not use a cluster count and is unavailable as a MixMethod channel."
-msgstr ""
-"``algorithm=\"kde\"`` estima una densidad por variable y la evalúa para cada "
-"observación. El tamaño del raster depende del número de variables de entrada. "
-"Configure ``bandwidth``, ``kernel`` y ``metric``. Use un ancho de banda numérico "
-"positivo. Esta estrategia prescinde del número de grupos y no está disponible como "
-"canal de MixMethod."
-
 #: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:352
 msgid "Factor Analysis"
 msgstr "Análisis factorial"
@@ -1253,14 +1201,6 @@ msgstr ""
 msgid "Fit again after changing the configuration."
 msgstr "Ajuste de nuevo después de cambiar la configuración."
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:656
-msgid ""
-"The seven strategies, their intensity scaling and the export data types are the same "
-"as in version 1.4.1. Fitting again is not required."
-msgstr ""
-"Las siete estrategias, su escalado de intensidad y los tipos de dato de exportación "
-"son los mismos que en la versión 1.4.1. No es necesario volver a ajustar."
-
 #: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:658
 msgid ""
 "The checks on ``format=\"both\"`` destinations and the state properties are common to"
@@ -1273,24 +1213,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:661
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
-
-#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:663
-msgid ""
-"The ``float64`` export retains raster values after fitted latent and intensity "
-"transformations and before clipping and rounding. Holdout values may fall outside [0,"
-" 255]. These arrays encode transformed values and padding. Recovery of the original "
-"tabular variables is outside the raster export contract. The default ``uint8`` arrays"
-" contain the quantized PNG raster values. Keep the seed, training cohort, component "
-"selection and channel order fixed when comparing outputs."
-msgstr ""
-"La exportación ``float64`` conserva los valores del raster después de las "
-"transformaciones latentes y de intensidad ajustadas, y antes de recortar y redondear."
-" Los valores de las particiones reservadas pueden quedar fuera de [0, 255]. Estos "
-"arrays codifican los valores transformados y el relleno. Recuperar las variables "
-"tabulares originales queda fuera del contrato de exportación del raster. Los arrays "
-"``uint8`` predeterminados contienen los valores cuantizados del raster PNG. Mantenga "
-"fijos la semilla, la cohorte de entrenamiento, la selección de componentes y el orden"
-" de los canales al comparar salidas."
 
 #: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:672
 msgid "Blog & Tutorials"
@@ -1413,14 +1335,6 @@ msgid ""
 msgstr ""
 "`Repositorio de reproducibilidad de CLUSTERS, v1.0.0 "
 "<https://github.com/DCY1117/CLUSTERS/tree/v1.0.0>`__."
-
-#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-section.inc:11
-msgid ""
-"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/clusters.py>`__."
-msgstr ""
-"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/clusters.py>`__."
 
 #. Identical by design: Official bibliographic record
 #: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-software-apa.inc:3
@@ -1574,17 +1488,6 @@ msgstr ""
 msgid "Notes"
 msgstr "Notas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:443
-msgid ""
-"This override validates the state before updating attributes. Older states without "
-"``npy_dtype`` use ``\"uint8\"``. A fitted legacy state missing its fitted scaler "
-"requires retraining. The call writes no files."
-msgstr ""
-"Esta sobrescritura valida el estado antes de actualizar los atributos. Los estados "
-"anteriores sin ``npy_dtype`` usan ``\"uint8\"``. Un estado histórico ajustado que "
-"carezca de su escalador ajustado requiere volver a entrenar. La llamada no escribe "
-"archivos."
-
 #: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:448
 #: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:502
 msgid "Examples"
@@ -1737,10 +1640,6 @@ msgstr "``include_padding``"
 msgid "``bool``. **Default** ``False``."
 msgstr "``bool``. **Valor predeterminado** ``False``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:535
-msgid "Add the zero-filled cells that complete the square."
-msgstr "Añade las celdas de relleno con ceros que completan el cuadrado."
-
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:537
 msgid "``include_empty_channels``"
@@ -1788,3 +1687,255 @@ msgstr ""
 "escalado de intensidad, aprendidos en TRAIN. Es un diccionario con una entrada por "
 "canal activo. Un canal con ancho de banda RBF nulo no tiene límites aprendidos. "
 "``intensity_bounds_`` es ``None`` cuando ningún canal activo los tiene."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:14
+msgid ""
+"A fitted ``StandardScaler`` preprocesses features. The selected strategy then produces "
+"distances, probabilities, densities, factor scores, or a combination across channels. "
+"The encoder applies fitted intensity scaling and places each vector on a raster, by "
+"default the smallest square that holds it, filling the remaining cells with zeros. "
+"Standalone k-means and k-medoids reorder the representation using proximity between "
+"centroids or medoids. ``mixMethod`` uses one channel per selected strategy in list "
+"order and fills unused channels with zeros."
+msgstr ""
+"Un ``StandardScaler`` ajustado preprocesa las variables. Después, la estrategia "
+"seleccionada produce distancias, probabilidades, densidades, puntuaciones factoriales o"
+" una combinación por canales. El codificador aplica el escalado de intensidad ajustado "
+"y coloca cada vector en un raster, de forma predeterminada el cuadrado más pequeño que "
+"lo contiene, rellenando con ceros las celdas restantes. K-means y k-medoids por "
+"separado reordenan la representación según la proximidad entre centroides o medoides. "
+"``mixMethod`` usa un canal por cada estrategia seleccionada, en el orden de la lista, y"
+" rellena con ceros los canales sin usar."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:60
+msgid "``normalize`` is **deprecated**."
+msgstr "``normalize`` está **obsoleto**."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:76
+msgid ""
+"``normalize`` is deprecated and will be removed in a future version. It is accepted for"
+" now and has no effect, and passing ``True`` or ``False`` emits a ``FutureWarning``. "
+"Omit it in new code and update existing code before the parameter is removed."
+msgstr ""
+"``normalize`` está obsoleto y se eliminará en una versión futura. De momento se acepta "
+"y no tiene efecto, y pasar ``True`` o ``False`` emite un ``FutureWarning``. Omítalo en "
+"el código nuevo y actualice el existente antes de que se elimine el parámetro."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:78
+msgid ""
+"``problem=\"supervised\"`` is deprecated and will be removed in a future version. It is"
+" accepted for now and emits a ``FutureWarning``. Use ``problem=\"classification\"`` in "
+"new code and update existing code before the old value is removed. The problem CSV "
+"takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``."
+msgstr ""
+"``problem=\"supervised\"`` está obsoleto y se eliminará en una versión futura. De "
+"momento se acepta y emite un ``FutureWarning``. Use ``problem=\"classification\"`` en "
+"el código nuevo y actualice el existente antes de que se elimine el valor antiguo. El "
+"CSV del problema toma su nombre de este valor, así que ``supervised.csv`` pasa a ser "
+"``classification.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:90
+msgid "See :ref:`deprecated-parameters-1-4-3`."
+msgstr "Consulte :ref:`deprecated-parameters-1-4-3`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:119
+msgid ""
+"Number of clusters or latent components used to represent the data. With the default "
+"``image_size``, the canvas is the smallest square that holds one cell per cluster or "
+"component. It can also be ``'auto'`` or a list of candidate integers for automatic "
+"selection based on SSIM stability. Automatic selection is not available for "
+"``aggloKNN``, and ``kde`` does not use this parameter."
+msgstr ""
+"Número de clusters o de componentes latentes que representan los datos. Con el "
+"``image_size`` predeterminado, el lienzo es el cuadrado más pequeño que contiene una "
+"celda por cluster o componente. También puede ser ``'auto'`` o una lista de enteros "
+"candidatos para la selección automática basada en la estabilidad de SSIM. La selección "
+"automática no está disponible para ``aggloKNN``, y ``kde`` no usa este parámetro."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:181
+msgid "``image_size``"
+msgstr "``image_size``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:182
+msgid ""
+"Keyword-only; ``\"default\"``, ``\"squared\"``, ``\"auto\"`` or a tuple ``(height, "
+"width)`` of positive integers"
+msgstr ""
+"Sólo por nombre; ``\"default\"``, ``\"squared\"``, ``\"auto\"`` o una tupla ``(height, "
+"width)`` de enteros positivos"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:183
+msgid "``\"default\"`` → ``\"squared\"``"
+msgstr "``\"default\"`` → ``\"squared\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:184
+msgid ""
+"Canvas in pixels, decided in ``fit``. It must hold one cell per cluster, per feature in"
+" ``kde`` or per fitted component in ``factor``, or ``fit`` raises ``ValueError``. "
+"``\"squared\"`` is the smallest square that holds them. ``\"auto\"`` is the smallest "
+"area with ``height <= width <= 2 * height``, ties to the squarest one. A single integer"
+" raises ``TypeError``. It does not change how ``n_clusters=\"auto\"`` or a list picks "
+"the number of clusters."
+msgstr ""
+"Lienzo en píxeles, decidido en ``fit``. Debe contener una celda por cluster, por "
+"variable en ``kde`` o por componente ajustado en ``factor``, o ``fit`` produce "
+"``ValueError``. ``\"squared\"`` es el cuadrado más pequeño que los contiene. "
+"``\"auto\"`` es la menor área con ``height <= width <= 2 * height``; en caso de empate,"
+" la más cuadrada. Un único entero produce ``TypeError``. No cambia la forma en que "
+"``n_clusters=\"auto\"`` o una lista eligen el número de clusters."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:187
+msgid "**Deprecated.** Supplying any non-None value emits ``FutureWarning``."
+msgstr "**Obsoleto.** Pasar cualquier valor distinto de None emite ``FutureWarning``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:189
+msgid ""
+"Deprecated since 1.3.3; omit it. It has no effect, because Clusters always uses its "
+"fitted StandardScaler."
+msgstr ""
+"Obsoleto desde la 1.3.3; omítalo. No tiene efecto, porque Clusters usa siempre su "
+"StandardScaler ajustado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:192
+msgid ""
+"``\"auto\"`` can produce a rectangle. A network that needs square inputs, or the patch "
+"size of a Vision Transformer, may not accept it. It is geometry only and optimizes no "
+"metric. See :ref:`choose-image-size`."
+msgstr ""
+"``\"auto\"`` puede producir un rectángulo. Una red que necesite entradas cuadradas, o "
+"el tamaño de parche de un Vision Transformer, puede no admitirlo. Es pura geometría y "
+"no optimiza ninguna métrica. Consulte :ref:`choose-image-size`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:197
+msgid "Cells"
+msgstr "Celdas"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:198
+msgid "``\"squared\"``"
+msgstr "``\"squared\"``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:199
+msgid "``\"auto\"``"
+msgstr "``\"auto\"``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:200
+msgid "10"
+msgstr "10"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:201
+msgid "4 × 4"
+msgstr "4 × 4"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:202
+msgid "3 × 4"
+msgstr "3 × 4"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:203
+msgid "30"
+msgstr "30"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:204
+msgid "6 × 6"
+msgstr "6 × 6"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:205
+msgid "5 × 6"
+msgstr "5 × 6"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:206
+msgid "50"
+msgstr "50"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:207
+msgid "8 × 8"
+msgstr "8 × 8"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:208
+msgid "5 × 10"
+msgstr "5 × 10"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:387
+msgid ""
+"``algorithm=\"kde\"`` estimates one density per feature and evaluates it for each "
+"observation. The default raster size depends on the number of input features. Configure"
+" ``bandwidth``, ``kernel`` and ``metric``. Use a positive numeric bandwidth. This "
+"strategy does not use a cluster count and is unavailable as a MixMethod channel."
+msgstr ""
+"``algorithm=\"kde\"`` estima una densidad por variable y la evalúa para cada "
+"observación. El tamaño predeterminado del raster depende del número de variables de "
+"entrada. Configure ``bandwidth``, ``kernel`` y ``metric``. Use un ancho de banda "
+"numérico positivo. Esta estrategia no usa un número de clusters y no está disponible "
+"como canal de MixMethod."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:487
+msgid ""
+"This override validates the state before updating attributes. Older states without "
+"``npy_dtype`` use ``\"uint8\"``. A fitted legacy state missing its fitted scaler "
+"requires retraining. States without ``format`` load with ``\"png\"``; set ``format`` "
+"after loading if you relied on another value. The call writes no files."
+msgstr ""
+"Este método redefinido valida el estado antes de actualizar los atributos. Los estados "
+"antiguos sin ``npy_dtype`` usan ``\"uint8\"``. Un estado ajustado antiguo al que le "
+"falte su escalador ajustado requiere volver a entrenar. Los estados sin ``format`` se "
+"cargan con ``\"png\"``; asigne ``format`` después de cargar si dependía de otro valor. "
+"La llamada no escribe archivos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:581
+msgid "Add the zero-filled cells that complete the canvas."
+msgstr "Añade las celdas rellenas con ceros que completan el lienzo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:685
+msgid "Historical comparison between versions 1.4.1 and 1.4.2."
+msgstr "Comparación histórica entre las versiones 1.4.1 y 1.4.2."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:704
+msgid ""
+"In that release, the seven strategies, their intensity scaling and the export data "
+"types were the same as in version 1.4.1, and fitting again was not required."
+msgstr ""
+"En aquella versión, las siete estrategias, su escalado de intensidad y los tipos de "
+"dato exportados eran los mismos que en la versión 1.4.1, y no hacía falta volver a "
+"ajustar."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:711
+msgid ""
+"The ``float64`` export retains raster values after fitted latent and intensity "
+"transformations and before clipping and rounding. Holdout values may fall outside [0, "
+"255]. These arrays encode transformed values and padding. Recovery of the original "
+"tabular variables is outside the raster export contract. The default ``uint8`` arrays "
+"contain the quantized PNG raster values. Keep the seed, training cohort, component "
+"selection and channel order fixed when comparing outputs. ``transform`` requires the "
+"columns of ``fit``, with the same names and order. Saved states that do not record the "
+"column names are not checked."
+msgstr ""
+"La exportación ``float64`` conserva los valores del raster posteriores a las "
+"transformaciones latentes y de intensidad ajustadas y anteriores al recorte y al "
+"redondeo. Los valores de holdout pueden quedar fuera de [0, 255]. Estos arrays "
+"codifican valores transformados y relleno. Recuperar las variables tabulares originales"
+" queda fuera del contrato de la exportación raster. Los arrays ``uint8`` "
+"predeterminados contienen los valores cuantizados del raster PNG. Mantenga fijos la "
+"semilla, la cohorte de entrenamiento, la selección de componentes y el orden de los "
+"canales al comparar resultados. ``transform`` exige las columnas de ``fit``, con los "
+"mismos nombres y en el mismo orden. No se comprueban los estados guardados que no "
+"registran los nombres de columna."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters.rst:11
+msgid ""
+"`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/clusters.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/clusters.py>`__."

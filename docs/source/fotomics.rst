@@ -20,7 +20,7 @@ and negative infinity is represented as NaN through this step.
 Input requirements
 ------------------
 
-Use a numeric pandas DataFrame or string CSV path with matching feature names and order. The target is last for classification and regression. Supply only features for unsupervised encoding. Supply ``image_dim``, finite inputs and enough variation for the fitted LogScaler and Fourier coordinates. Keep the same columns across splits.
+Use a numeric pandas DataFrame or string CSV path with matching feature names and order. The target is last for classification and regression. Supply only features for unsupervised encoding. Provide finite inputs and enough variation for the fitted LogScaler and Fourier coordinates. Keep the same columns across splits.
 
 Synthetic image examples
 ------------------------
@@ -48,10 +48,34 @@ See :doc:`baseclasses` for fitted state and :ref:`native-image-export` for the f
 Class signature
 ---------------
 
-.. py:class:: TINTOlib.fotomics.Fotomics(image_dim, problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=False, outliers=True, min_percentile=10, max_percentile=90, outliers_treatment='zero', assignment_method='bin_digitize', relocate=None, algorithm_opt=_DEFAULT_ALGORITHM_OPT, group_method='avg', zoom=1, format='png', cmap='gray', random_seed=1, *, png_clip=None, relocate_metric=None)
+.. py:class:: TINTOlib.fotomics.Fotomics(image_dim=UNSET, problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=False, outliers=True, min_percentile=10, max_percentile=90, outliers_treatment='zero', assignment_method='bin_digitize', relocate=_OMITTED_RELOCATE, algorithm_opt=_DEFAULT_ALGORITHM_OPT, group_method='avg', zoom=1, format='png', cmap='gray', random_seed=1, *, png_clip=None, relocate_metric=None, image_size='default')
+
+   ``image_dim`` and ``algorithm_opt`` are **deprecated**. In this signature, ``UNSET`` and the names that start with an underscore mean that the argument is omitted.
 
 Hyperparameters & Configuration
 -------------------------------
+
+.. warning::
+
+   ``image_dim`` is deprecated and will be removed in a future version. Both forms work for now, and the old one emits a ``FutureWarning``. Use ``image_size`` in new code and update existing code before the old parameter is removed.
+
+   ``algorithm_opt`` and Boolean values of ``relocate`` are also deprecated, since 1.4.2, and will be removed in a future version. They are accepted for now and emit a ``FutureWarning``. Use ``relocate=None``, ``"lsa"`` or ``"greedy"``.
+
+   ``problem="supervised"`` is deprecated and will be removed in a future version. It is accepted for now and emits a ``FutureWarning``. Use ``problem="classification"`` in new code and update existing code before the old value is removed. The problem CSV takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``.
+
+.. code-block:: python
+
+   # Before (deprecated)
+   encoder = Fotomics(8, relocate=False)
+   encoder = Fotomics(image_dim=8, relocate=True, algorithm_opt="greedy")
+   encoder = Fotomics(problem="supervised")
+
+   # After
+   encoder = Fotomics(image_size=(8, 8), relocate=None)
+   encoder = Fotomics(image_size=(8, 8), relocate="greedy")
+   encoder = Fotomics(problem="classification")
+
+``image_dim=n``, also as the first positional argument, and ``image_size=(n, n)`` give the same result. Passing both raises ``ValueError``. ``algorithm_opt="greedy"`` without relocation has no exact substitute; see :ref:`relocation-migration`. See also :ref:`deprecated-parameters-1-4-3`.
 
 .. list-table::
    :header-rows: 1
@@ -61,10 +85,10 @@ Hyperparameters & Configuration
      - Type and allowed values
      - Default
      - Description and effects
-   * - ``image_dim``
-     - Positive integer
-     - Required
-     - Order size for a square matrix image.
+   * - ``image_size``
+     - Keyword-only; ``"default"`` or a tuple ``(height, width)`` of positive integers
+     - ``"default"`` → ``(20, 20)``
+     - Canvas in pixels before ``zoom``; rectangles are allowed. A single integer raises ``TypeError``; for a square canvas write ``(n, n)``.
    * - ``problem``
      - str or ``None``: ``"classification"``, ``"regression"``, ``"unsupervised"``
      - ``None`` → ``"classification"``
@@ -99,12 +123,8 @@ Hyperparameters & Configuration
      - Technique to map features to pixels.
    * - ``relocate``
      - ``None``, ``"lsa"``, ``"greedy"``. Boolean values are deprecated.
-     - ``None``
-     - Moves colliding features to free pixels. ``"greedy"`` runs Native Greedy Assignment (based on Brown et al.) and needs the ``greedy`` extra. See :ref:`feature-relocation`.
-   * - ``algorithm_opt``
-     - ``"lsa"``, ``"greedy"``. Deprecated.
-     - ``_DEFAULT_ALGORITHM_OPT`` → ``"lsa"``
-     - Selects the solver of the initial assignment. Passing it emits a ``FutureWarning``. See :ref:`relocation-migration`.
+     - Omitted → ``"lsa"`` when admissible
+     - Moves colliding features to free pixels. Pass ``None`` to keep the original method. ``"greedy"`` runs Native Greedy Assignment (based on Brown et al.) and needs the ``greedy`` extra. See :ref:`feature-relocation`.
    * - ``group_method``
      - ['avg', 'rev']
      - ``'avg'``
@@ -128,11 +148,45 @@ Hyperparameters & Configuration
    * - ``png_clip``
      - Keyword-only; ``None``, ``"auto"`` or a tuple ``(lo, hi)`` of finite numbers with ``lo < hi``
      - ``None``
-     - Fixed scale for the PNG only. ``None`` scales each image separately. See :ref:`png-clipping`.
+     - Fixed scale for the PNG only. ``None`` scales each image separately. ``None`` and ``"auto"`` gave similar accuracy in our tests. Use ``"auto"`` when absolute intensity matters or isolated outliers are expected. Consider ``None`` when all features may drift together. See :ref:`png-clipping`.
    * - ``relocate_metric``
      - Keyword-only; ``None``, ``"manhattan"``, ``"euclidean"``, ``"sqeuclidean"``, ``"chebyshev"`` or ``("minkowski", p)`` with ``1 <= p <= 64``
      - ``None``
-     - Cost of moving a feature during ``fit``. ``None`` uses the default cost of the method. Any other value requires an active ``relocate``.
+     - Cost of moving a feature during ``fit``. ``None`` uses the default cost of the method. Any other value needs relocation: with ``relocate`` omitted it asks for ``"lsa"``, and with ``relocate=None`` it raises ``ValueError``.
+   * - ``image_dim``
+     - **Deprecated.** Positive integer; also the first positional argument
+     - Omitted
+     - Replaced by ``image_size=(n, n)``. Deprecated since 1.4.3.
+   * - ``algorithm_opt``
+     - **Deprecated.** ``"lsa"``, ``"greedy"``
+     - ``_DEFAULT_ALGORITHM_OPT`` → ``"lsa"``
+     - Selects the solver of the initial assignment. Passing it emits a ``FutureWarning``. Replaced by ``relocate``, with the exception described in :ref:`relocation-migration`. Deprecated since 1.4.2.
+
+Defaults changed in 1.4.3
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :class: wide-reference
+
+   * - Parameter
+     - 1.4.2
+     - 1.4.3
+     - To reproduce the 1.4.2 images
+   * - ``relocate``
+     - ``None``
+     - ``"lsa"`` when the configuration and the data allow it
+     - ``relocate=None``
+   * - Canvas size
+     - ``image_dim`` was required
+     - ``image_size`` defaults to ``(20, 20)``
+     - Pass the same side as ``image_size=(n, n)``
+
+**Relocation.** Relocation improved development-set performance in most of our comparisons (97 of 132), but not in every dataset or architecture. The comparisons used 20x20, PCA and no blur; Fotomics was evaluated with MinMax scaling and ``outliers_treatment='max/min'``, not with its defaults (LogScaler and ``'zero'``).
+
+In Fotomics, only features that share a pixel move. Omitting ``relocate`` and passing ``None`` are different: ``None`` keeps the original method, and an explicit ``"lsa"`` or ``"greedy"`` behaves as in 1.4.2, errors included. When ``relocate`` is omitted and ``"lsa"`` is not admissible, Fotomics behaves as with ``None``, without an error or a warning. :ref:`relocation-default-1-4-3` lists those cases.
+
+The choice is made at every ``fit``. Before ``fit``, the attribute ``relocate`` is ``None`` when the argument is omitted (``"lsa"`` if ``relocate_metric`` is given); after ``fit`` it holds what was applied. No automatic cost limit applies to the assignment; ``relocate=None`` avoids its cost.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -150,7 +204,7 @@ No exact published encoder configuration is established here.
 When to change these parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use percentiles in increasing order within 0 to 100. Outlier treatment acts on Fourier coordinates during fitting and differs from clipping raster intensities. Inspect collisions with ``layout_statistics_`` before choosing relocation or relevance-weighted grouping.
+Use percentiles in increasing order within 0 to 100. Outlier treatment acts on Fourier coordinates during fitting and differs from clipping raster intensities. Inspect collisions with ``layout_statistics_``. Relocation is applied by default when it is admissible; pass ``relocate=None`` to study shared pixels and relevance-weighted grouping.
 
 Outlier options
 ~~~~~~~~~~~~~~~
@@ -178,6 +232,7 @@ Collision options
 
 Two parameters decide what happens when several features share a pixel. ``layout_statistics_`` shows whether there are any after ``fit``:
 
+* Omitted, the default: ``"lsa"`` when admissible, and otherwise the behavior of ``None``. When relocation is applied, no pixel is shared, so ``group_method`` has no effect.
 * ``relocate=None`` keeps the features together, and ``group_method`` combines their values.
 * ``"lsa"`` finds an assignment with the lowest total cost. Use it as the first option. Its running time grows quickly with the number of features and free pixels.
 * ``"greedy"`` improves an initial assignment step by step. The result may not have the lowest cost. It needs the ``greedy`` extra and its search order depends on ``random_seed``. Consider it when ``"lsa"`` takes too long.
@@ -271,7 +326,7 @@ Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier ver
      - ``dict`` with the shape of the grid and the collision rule.
      - :ref:`inspect-geometry`
    * - :py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`
-     - ``DataFrame`` with the weight of each feature, or ``None`` without relocation or ``group_method="rev"``.
+     - ``DataFrame`` with the weight of each feature, or ``None`` when no relocation was applied and ``group_method`` is not ``"rev"``.
      - :ref:`inspect-relevance`
 
 .. _fotomics-basic-usage:
@@ -296,7 +351,7 @@ Use a small numeric TRAIN cohort and a separate validation cohort. This seeded e
    train, validation = data.iloc[:24], data.iloc[24:]
    root = Path(mkdtemp(prefix="fotomics-"))
 
-   encoder = Fotomics(image_dim=8, format="both", random_seed=42)
+   encoder = Fotomics(image_size=(8, 8), format="both", random_seed=42)
    encoder.fit(train)
    encoder.transform(train, str(root / "train"))
    encoder.transform(validation, str(root / "validation"))
@@ -308,7 +363,7 @@ Reuse the cohorts and output root above. Fit the alternative configuration on TR
 
 .. code-block:: python
 
-   alternative = Fotomics(image_dim=8, outliers=False, assignment_method="bin_digitize", format="npy", random_seed=42)
+   alternative = Fotomics(image_size=(8, 8), outliers=False, assignment_method="bin_digitize", format="npy", random_seed=42)
    alternative.fit(train)
    alternative.transform(validation, str(root / "alternative"))
 
@@ -319,6 +374,8 @@ Expect an HW ``(8, 8)`` scalar array with this configuration. The mapping encode
 
 Implementation improvements in 1.4.2
 ------------------------------------
+
+Historical comparison between versions 1.4.1 and 1.4.2. The defaults that it mentions are those of 1.4.2.
 
 .. list-table::
    :header-rows: 1
@@ -335,7 +392,7 @@ Implementation improvements in 1.4.2
    * - Capacity
      - With more features than pixels, ``"lsa"`` returned remaining collisions and ``"greedy"`` failed inside its dependency.
      - ``fit`` raises ``ValueError`` before running a solver.
-     - Increase ``image_dim``.
+     - Use a larger canvas.
    * - Greedy solver
      - It used the external ``asymmetric-greedy-search`` package.
      - TINTOlib includes Native Greedy Assignment (based on Brown et al.) and needs only Numba.
@@ -353,7 +410,7 @@ Implementation improvements in 1.4.2
      - ``fitted_state_``, ``coordinates_`` and layout queries expose them directly.
      - Read-only. The encoding does not change.
 
-The Fourier coordinates and the initial pixel assignment are the same as before.
+The Fourier coordinates and the initial pixel assignment were not changed in that release.
 The corrected cost belonged to the TINTOlib relocation step, which is an
 extension of the published method. Saved encoders keep their stored positions.
 
@@ -362,7 +419,7 @@ The checks on ``format="both"`` destinations and the state properties are common
 Limitations and reproducibility
 -------------------------------
 
-The LogScaler uses TRAIN minima and a fitted log maximum. Since version 1.4.1 it saturates finite low logarithm arguments at one. This handles that specific lower-domain case and leaves non-finite input handling outside the contract.
+The LogScaler uses TRAIN minima and a fitted log maximum. Since version 1.4.1 it saturates finite low logarithm arguments at one. This handles that specific lower-domain case and leaves non-finite input handling outside the contract. ``transform`` requires the columns of ``fit``, with the same names and order.
 
 References
 ----------
@@ -383,7 +440,7 @@ References
 
 `Original Fotomics repository <https://github.com/VafaeeLab/Fotomics-Imagification>`__.
 
-`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/fotomics.py>`__.
+`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.3/TINTOlib/fotomics.py>`__.
 
 **Cite TINTOlib**
 

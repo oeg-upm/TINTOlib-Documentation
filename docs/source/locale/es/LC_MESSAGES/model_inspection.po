@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 16:49+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -29,16 +29,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:4
 msgid "Model Inspection and Spatial Attribution"
 msgstr "Inspección del modelo y atribución espacial"
-
-#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:9
-msgid ""
-"Version 1.4.2 adds read-only access to what an encoder learned and to where it draws "
-"each feature. Use it to check a layout, to interpret a raster or to relate a model's "
-"explanation to the original columns."
-msgstr ""
-"La versión 1.4.2 añade acceso de sólo lectura a lo que aprendió un codificador y a "
-"dónde dibuja cada variable. Úselo para comprobar una disposición, interpretar un "
-"raster o relacionar la explicación de un modelo con las columnas originales."
 
 #: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:17
 msgid "Question"
@@ -438,10 +428,6 @@ msgstr ""
 msgid "FeatureWrap"
 msgstr "FeatureWrap"
 
-#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:149
-msgid "None. Its layout depends on the rows passed to ``transform``."
-msgstr "Ninguna. Su disposición depende de las filas que recibe ``transform``."
-
 #: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:151
 msgid ""
 "``intensity_bounds_`` is a tuple in :ref:`IGTD <igtd-intensity-scale>` and a "
@@ -736,16 +722,6 @@ msgstr ""
 " con subclases propias y con TINTO si usa desenfoque, t-SNE o ``submatrix=False``. El"
 " método no existe en los otros siete codificadores."
 
-#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:368
-msgid ""
-"**No fixed layout.** FeatureWrap and SuperTML with variable font do not have one area"
-" per feature that holds for every observation. Their ``layout_status`` is "
-"``\"not_applicable\"``."
-msgstr ""
-"**Sin disposición fija.** FeatureWrap y SuperTML con tamaño de letra variable no "
-"tienen un área por variable que sea válida para todas las observaciones. Su "
-"``layout_status`` es ``\"not_applicable\"``."
-
 #: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:371
 msgid ""
 "**Before fitting.** The properties raise ``RuntimeError`` before ``fit`` and after a "
@@ -804,3 +780,28 @@ msgstr ""
 "Valores de píxel, precisión y tipos de dato en la versión 1.4.1. Describe la escala "
 "anterior de IGTD, dependiente del lote, que la versión 1.4.2 sustituye por límites "
 "aprendidos en TRAIN."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:9
+msgid ""
+"Since version 1.4.2, TINTOlib gives read-only access to what an encoder learned and to "
+"where it draws each feature. Use it to check a layout, to interpret a raster or to "
+"relate a model's explanation to the original columns."
+msgstr ""
+"Desde la versión 1.4.2, TINTOlib da acceso de sólo lectura a lo que ha aprendido un "
+"codificador y a dónde dibuja cada variable. Úselo para comprobar una disposición, "
+"interpretar un raster o relacionar la explicación de un modelo con las columnas "
+"originales."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:149
+msgid "None. Its bit-packed layout is not exposed."
+msgstr "Ninguna. No expone su disposición empaquetada en bits."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:368
+msgid ""
+"**No layout to query.** FeatureWrap does not expose its bit-packed layout, and SuperTML"
+" with variable font does not have one area per feature that holds for every "
+"observation. Their ``layout_status`` is ``\"not_applicable\"``."
+msgstr ""
+"**Sin disposición que consultar.** FeatureWrap no expone su disposición empaquetada en "
+"bits, y SuperTML con fuente variable no tiene un área por variable que valga para todas"
+" las observaciones. Su ``layout_status`` es ``\"not_applicable\"``."

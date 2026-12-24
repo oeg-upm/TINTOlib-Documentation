@@ -13,7 +13,7 @@ project = 'TINTOlib'
 copyright = 'Manuel Castillo-Cara'
 author = 'Manuel Castillo-Cara'
 
-release = '1.4.2'
+release = '1.4.3'
 version = '1.4'
 
 # English is canonical. Sphinx also accepts -D language=en or -D language=es.
@@ -42,16 +42,16 @@ html_theme_options = {
         'font-stack--headings': '"Latin Modern Roman", "STIX Two Text", Georgia, serif',
         'font-stack--monospace': 'ui-monospace, SFMono-Regular, Consolas, monospace',
         'font-size--normal': '1rem',
-        'sidebar-item-font-size': 'calc(0.875rem + 0.5pt)',
-        'sidebar-search-input-font-size': 'calc(0.875rem + 0.5pt)',
-        'toc-font-size': 'calc(0.875rem + 0.5pt)',
-        'toc-font-size--mobile': 'calc(0.875rem + 0.5pt)',
-        'code-font-size': 'calc(0.875rem + 0.5pt)',
-        'api-font-size': 'calc(0.875rem + 0.5pt)',
-        'sidebar-caption-font-size': 'calc(var(--font-size--small--2) + 0.5pt)',
-        'toc-title-font-size': 'calc(var(--font-size--small--4) + 0.5pt)',
-        'admonition-font-size': 'calc(0.8125rem + 0.5pt)',
-        'admonition-title-font-size': 'calc(0.8125rem + 0.5pt)',
+        'sidebar-item-font-size': 'calc(0.875rem + 1pt)',
+        'sidebar-search-input-font-size': 'calc(0.875rem + 1pt)',
+        'toc-font-size': 'calc(0.875rem + 1pt)',
+        'toc-font-size--mobile': 'calc(0.875rem + 1pt)',
+        'code-font-size': 'calc(0.875rem + 1pt)',
+        'api-font-size': 'calc(0.875rem + 1pt)',
+        'sidebar-caption-font-size': 'calc(var(--font-size--small--2) + 1pt)',
+        'toc-title-font-size': 'calc(var(--font-size--small--4) + 1pt)',
+        'admonition-font-size': 'calc(0.8125rem + 1pt)',
+        'admonition-title-font-size': 'calc(0.8125rem + 1pt)',
         'color-card-border': '#9b7c88',
         'color-table-border': '#b3a5ab',
     },

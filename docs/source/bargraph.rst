@@ -39,6 +39,18 @@ Class signature
 Hyperparameters & Configuration
 -------------------------------
 
+.. warning::
+
+   ``problem="supervised"`` is deprecated and will be removed in a future version. It is accepted for now and emits a ``FutureWarning``. Use ``problem="classification"`` in new code and update existing code before the old value is removed. The problem CSV takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``.
+
+.. code-block:: python
+
+   # Before (deprecated)
+   encoder = BarGraph(problem="supervised")
+
+   # After
+   encoder = BarGraph(problem="classification")
+
 .. list-table::
    :header-rows: 1
    :class: wide-reference
@@ -62,15 +74,15 @@ Hyperparameters & Configuration
    * - ``pixel_width``
      - integer > 0
      - ``1``
-     - The width of each bar in pixels.
+     - The width of each bar in pixels. Booleans and non-integers raise ``TypeError``, and values below 1 raise ``ValueError``.
    * - ``gap``
      - integer >= 0
      - ``0``
-     - The gap between bars in pixels.
+     - The gap between bars in pixels. Booleans and non-integers raise ``TypeError``, and negative values raise ``ValueError``.
    * - ``zoom``
      - Positive integer
      - ``1``
-     - Multiplication factor determining the size of the saved image relative to the original size.
+     - Multiplication factor determining the size of the saved image relative to the original size. Booleans and non-integers raise ``TypeError``, and values below 1 raise ``ValueError``.
    * - ``format``
      - Keyword-only str; ``"png"``, ``"npy"``, ``"both"``
      - ``"png"``
@@ -104,7 +116,7 @@ Bar geometry and clipping
 With ``F`` features, the side of the image is ``pixel_width * F + gap * (F + 1)`` before zoom:
 
 * ``pixel_width`` widens each bar and also makes the image taller, so the heights have more levels. It sets the margin above and below the bars.
-* ``gap`` separates the bars. ``0`` joins them, so two similar neighbors look like one wide bar. The constructor does not reject a negative value, which is not a valid geometry.
+* ``gap`` separates the bars. ``0`` joins them, so two similar neighbors look like one wide bar. A negative value raises ``ValueError``.
 * ``zoom`` repeats pixels after drawing. It enlarges the image without adding height levels.
 * ``clip_bars=False`` keeps the drawing of earlier versions. Values outside 0 to 1 can leave the bar area.
 * ``clip_bars=True`` limits each height to that area. Use it when validation data can exceed the TRAIN range. Values below 0 and equal to 0 then look the same, and so do values above 1 and equal to 1.
@@ -255,6 +267,8 @@ The grayscale side before zoom is ``pixel_width * F + gap * (F + 1)``. The basic
 Implementation improvements in 1.4.2
 ------------------------------------
 
+Historical comparison between versions 1.4.1 and 1.4.2.
+
 .. list-table::
    :header-rows: 1
    :class: wide-reference
@@ -276,14 +290,14 @@ Implementation improvements in 1.4.2
      - ``get_feature_regions()`` and ``spatial_metadata_`` describe it.
      - Read-only. The encoding does not change.
 
-The bar construction is unchanged. ``clip_bars`` is a TINTOlib option.
+The bar construction was unchanged in that release. ``clip_bars`` is a TINTOlib option.
 
 The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
 
 Limitations and reproducibility
 -------------------------------
 
-Small feature counts or incompatible spacing can leave little vertical room for bars. Preserve feature order when comparing the same bar positions across splits. With ``clip_bars=False``, a validation value below the TRAIN minimum can light almost a full column, because a negative height wraps around. ``clip_bars=True`` draws no bar in that case and raises ``ValueError`` for non-finite values.
+Small feature counts or incompatible spacing can leave little vertical room for bars. ``transform`` requires the columns of ``fit``, with the same names and in the same order, and raises ``ValueError`` before writing anything otherwise. With ``clip_bars=False``, a validation value below the TRAIN minimum can light almost a full column, because a negative height wraps around. ``clip_bars=True`` draws no bar in that case and raises ``ValueError`` for non-finite values.
 
 References
 ----------
@@ -302,7 +316,7 @@ References
 
 `Research code for the three encodings <https://github.com/anuraganands/Non-image-data-classification-with-CNN>`__.
 
-`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/barGraph.py>`__.
+`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.3/TINTOlib/barGraph.py>`__.
 
 **Cite TINTOlib**
 

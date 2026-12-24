@@ -6,7 +6,7 @@ Model Inspection and Spatial Attribution
 .. meta::
    :description: Inspect fitted TINTOlib encoders, find the pixels of each tabular feature and project attribution maps onto features.
 
-Version 1.4.2 adds read-only access to what an encoder learned and to where it
+Since version 1.4.2, TINTOlib gives read-only access to what an encoder learned and to where it
 draws each feature. Use it to check a layout, to interpret a raster or to relate
 a model's explanation to the original columns.
 
@@ -75,7 +75,7 @@ features on TRAIN and reads its state.
    validation = pd.DataFrame({"a": [5.0], "b": [2.5], "c": [4.5], "d": [5.0]})
 
    encoder = TINTO(
-       problem="unsupervised", pixels=6, zoom=2, relocate="lsa",
+       problem="unsupervised", image_size=(6, 6), zoom=2, relocate="lsa",
        format="npy", random_seed=42,
    )
    encoder.fit(train)
@@ -146,7 +146,7 @@ Each encoder adds its own keys:
    * - Clusters
      - ``entity_coordinates``, ``algorithm``, ``n_entities_by_channel``, ``cluster_order``, ``rbf_bandwidths``
    * - FeatureWrap
-     - None. Its layout depends on the rows passed to ``transform``.
+     - None. Its bit-packed layout is not exposed.
 
 ``intensity_bounds_`` is a tuple in :ref:`IGTD <igtd-intensity-scale>` and a
 dictionary per channel in :ref:`Clusters <clusters-inspection>`. In the other
@@ -365,8 +365,9 @@ Limits and migration
 * **Available encoders.** ``project_attributions`` raises ``NotImplementedError``
   for custom subclasses, for TINTO with blur, t-SNE or ``submatrix=False``, and
   the method does not exist in the other seven encoders.
-* **No fixed layout.** FeatureWrap and SuperTML with variable font do not have one
-  area per feature that holds for every observation. Their ``layout_status`` is
+* **No layout to query.** FeatureWrap does not expose its bit-packed layout, and
+  SuperTML with variable font does not have one area per feature that holds for
+  every observation. Their ``layout_status`` is
   ``"not_applicable"``.
 * **Before fitting.** The properties raise ``RuntimeError`` before ``fit`` and
   after a failed fit. They cannot be assigned.

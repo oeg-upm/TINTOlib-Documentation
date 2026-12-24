@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 16:49+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -356,3 +356,150 @@ msgstr ""
 "sólo TRAIN y reutilice la escala en las particiones posteriores. Consulte :ref:`io-"
 "load-image`, :ref:`io-load-images` y :ref:`scale-transform` para conocer todas las "
 "opciones de carga y escalado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:21
+msgid "Choose image_size for a CNN or a ViT"
+msgstr "Elegir image_size para una CNN o un ViT"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:23
+msgid ""
+"``image_size`` sets the canvas as ``(height, width)`` in pixels before ``zoom``. It is "
+"keyword-only, the shape is decided in ``fit`` and ``transform`` does not change it. A "
+"single integer raises ``TypeError``."
+msgstr ""
+"``image_size`` fija el lienzo como ``(height, width)`` en píxeles antes de ``zoom``. "
+"Sólo se pasa por nombre, la forma se decide en ``fit`` y ``transform`` no la cambia. Un"
+" único entero produce ``TypeError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:31
+msgid "Encoder"
+msgstr "Codificador"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:32
+msgid "Default"
+msgstr "Predeterminado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:33
+msgid "Accepted values"
+msgstr "Valores admitidos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:34
+msgid "IGTD and REFINED"
+msgstr "IGTD y REFINED"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:35
+msgid "``\"squared\"``, by number of features"
+msgstr "``\"squared\"``, según el número de variables"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:36
+msgid "``\"default\"``, ``\"squared\"``, ``\"auto\"`` or ``(height, width)``"
+msgstr "``\"default\"``, ``\"squared\"``, ``\"auto\"`` o ``(height, width)``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:37
+msgid "Clusters"
+msgstr "Clusters"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:38
+msgid ""
+"``\"squared\"``, by number of clusters. ``kde`` counts features and ``factor`` its "
+"fitted components."
+msgstr ""
+"``\"squared\"``, según el número de clusters. ``kde`` cuenta variables y ``factor`` sus"
+" componentes ajustados."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:40
+msgid "TINTO, DeepInsight and Fotomics"
+msgstr "TINTO, DeepInsight y Fotomics"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:41
+msgid "``(20, 20)``"
+msgstr "``(20, 20)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:42
+msgid "``\"default\"`` or ``(height, width)``"
+msgstr "``\"default\"`` o ``(height, width)``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:43
+msgid "SuperTML"
+msgstr "SuperTML"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:44
+msgid "``(224, 224)``"
+msgstr "``(224, 224)``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:46
+msgid "FeatureWrap"
+msgstr "FeatureWrap"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:47
+msgid "``(8, 8)``"
+msgstr "``(8, 8)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:50
+msgid ""
+"BIE, BarGraph, DistanceMatrix and Combination have no ``image_size``. Their size "
+"depends on the data and on their own parameters."
+msgstr ""
+"BIE, BarGraph, DistanceMatrix y Combination no tienen ``image_size``. Su tamaño depende"
+" de los datos y de sus propios parámetros."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:53
+msgid ""
+"``\"squared\"`` is the smallest square that holds all the items, of side "
+"``ceil(sqrt(n))``. ``\"auto\"`` is the smallest area with ``height <= width <= 2 * "
+"height``, ties to the squarest one. It may be rectangular, it uses geometry only and it"
+" optimizes no metric."
+msgstr ""
+"``\"squared\"`` es el cuadrado más pequeño que contiene todos los elementos, de lado "
+"``ceil(sqrt(n))``. ``\"auto\"`` es la menor área con ``height <= width <= 2 * height``;"
+" en caso de empate, la más cuadrada. Puede ser rectangular, sólo usa geometría y no "
+"optimiza ninguna métrica."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:58
+msgid "Match the canvas to the model:"
+msgstr "Ajuste el lienzo al modelo:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:60
+msgid ""
+"A network with fixed dense layers needs the size that it was built for. A network with "
+"adaptive pooling accepts other sizes, but each pooling step must leave at least one "
+"pixel. A small ``\"squared\"`` canvas, such as 3 by 3, cannot be halved twice."
+msgstr ""
+"Una red con capas densas fijas necesita el tamaño para el que se construyó. Una red con"
+" pooling adaptativo admite otros tamaños, pero cada paso de pooling debe dejar al menos"
+" un píxel. Un lienzo ``\"squared\"`` pequeño, como 3 por 3, no se puede reducir a la "
+"mitad dos veces."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:64
+msgid ""
+"A ViT needs a height and a width that are multiples of the patch side. Set such an "
+"``image_size``, or pad the batch when you load it."
+msgstr ""
+"Un ViT necesita una altura y una anchura que sean múltiplos del lado del parche. Fije "
+"un ``image_size`` así o rellene el lote al cargarlo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:66
+msgid ""
+"If the network needs square inputs, avoid ``\"auto\"`` or check the shape that it "
+"produced in ``spatial_metadata_``."
+msgstr ""
+"Si la red necesita entradas cuadradas, evite ``\"auto\"`` o compruebe en "
+"``spatial_metadata_`` la forma que ha producido."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:69
+msgid ""
+"An explicit canvas must hold all the items. In IGTD, REFINED, Clusters and FeatureWrap,"
+" ``fit`` raises ``ValueError`` otherwise, as SuperTML equal font does for its cells. In"
+" TINTO, DeepInsight and Fotomics, only an explicit ``relocate`` requires one pixel per "
+"feature."
+msgstr ""
+"Un lienzo explícito debe contener todos los elementos. En IGTD, REFINED, Clusters y "
+"FeatureWrap, ``fit`` produce ``ValueError`` en caso contrario, como hace el modo de "
+"fuente igual de SuperTML con sus celdas. En TINTO, DeepInsight y Fotomics, sólo un "
+"``relocate`` explícito exige un píxel por variable."

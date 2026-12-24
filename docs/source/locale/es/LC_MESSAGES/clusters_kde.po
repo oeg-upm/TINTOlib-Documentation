@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 14:43+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -401,14 +401,6 @@ msgstr ""
 "una sola variable, y en una dimensión las tres miden la misma distancia. Conserve el "
 "valor predeterminado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:120
-msgid ""
-"The side of the image is the square root of the number of features, rounded up. There"
-" is no random component."
-msgstr ""
-"El lado de la imagen es la raíz cuadrada del número de variables, redondeada hacia "
-"arriba. No hay componente aleatoria."
-
 #: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:122
 msgid ""
 "``format`` and ``npy_dtype`` change only the exported files. ``\"uint8\"`` stores the"
@@ -719,15 +711,6 @@ msgstr ""
 "estructura esperada de la codificación. Consulte :doc:`clusters` para conocer la "
 "persistencia y los errores de estado ajustado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:247
-msgid ""
-"Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. The"
-" encoding of this strategy is the same as in 1.4.1. See :ref:`clusters-inspection`."
-msgstr ""
-"Cada celda se puede identificar con ``entity_coordinates_``, disponible desde la "
-"versión 1.4.2. La codificación de esta estrategia es la misma que en 1.4.1. Consulte "
-":ref:`clusters-inspection`."
-
 #: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:250
 msgid "Blog & Tutorials"
 msgstr "Blog y tutoriales"
@@ -802,14 +785,6 @@ msgstr ""
 "`Repositorio de reproducibilidad de CLUSTERS, v1.0.0 "
 "<https://github.com/DCY1117/CLUSTERS/tree/v1.0.0>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-section.inc:11
-msgid ""
-"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/clusters.py>`__."
-msgstr ""
-"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/clusters.py>`__."
-
 #. Identical by design: Official bibliographic record
 #: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-software-apa.inc:3
 msgid ""
@@ -878,3 +853,55 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:272
 msgid "Basis of the kernel density estimate that scikit-learn fits to each feature."
 msgstr "Base de la estimación de densidad por kernel que scikit-learn ajusta a cada variable."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:84
+msgid "``image_size``"
+msgstr "``image_size``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:85
+msgid ""
+"Keyword-only; ``\"default\"``, ``\"squared\"``, ``\"auto\"`` or a tuple ``(height, "
+"width)`` of positive integers"
+msgstr ""
+"Sólo por nombre; ``\"default\"``, ``\"squared\"``, ``\"auto\"`` o una tupla ``(height, "
+"width)`` de enteros positivos"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:86
+msgid "``\"default\"`` → ``\"squared\"``"
+msgstr "``\"default\"`` → ``\"squared\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:87
+msgid ""
+"Canvas in pixels, decided in ``fit``. It must hold one cell per input feature. See "
+":doc:`clusters`."
+msgstr ""
+"Lienzo en píxeles, decidido en ``fit``. Debe contener una celda por variable de "
+"entrada. Consulte :doc:`clusters`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:124
+msgid ""
+"With the default ``image_size``, the side of the image is the square root of the number"
+" of features, rounded up. There is no random component."
+msgstr ""
+"Con el ``image_size`` predeterminado, el lado de la imagen es la raíz cuadrada del "
+"número de variables, redondeada hacia arriba. No hay componente aleatorio."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:251
+msgid ""
+"Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. That "
+"version did not change the encoding of this strategy with respect to 1.4.1. See :ref"
+":`clusters-inspection`."
+msgstr ""
+"Cada celda se puede identificar con ``entity_coordinates_``, añadido en la versión "
+"1.4.2. Aquella versión no cambió la codificación de esta estrategia respecto a la "
+"1.4.1. Consulte :ref:`clusters-inspection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kde.rst:11
+msgid ""
+"`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/clusters.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/clusters.py>`__."

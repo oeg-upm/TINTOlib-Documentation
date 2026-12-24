@@ -4,7 +4,7 @@ From Tabular Data to Synthetic Images
 =====================================
 
 .. meta::
-   :description: TINTOlib 1.4.2 documentation for tabular-to-images encoding, numerical raster export and model inspection.
+   :description: TINTOlib 1.4.3 documentation for tabular-to-images encoding, numerical raster export and model inspection.
    :keywords: tabular-to-images, synthetic images, encoded images, tabular data, computer vision, deep learning, hybrid neural networks
 
 .. image:: /_static/branding/tintolib.svg
@@ -31,6 +31,9 @@ TINTOlib provides twelve Python encoder classes across three families.
 Each synthetic image represents an input observation. The library supports
 classification, regression and unsupervised workflows. Check each method's
 input requirements when choosing an encoder.
+
+Version 1.4.3 changes some defaults and deprecates some parameters. If you
+are updating from 1.4.2, read :doc:`migration_1_4_3`.
 
 .. figure:: /_static/branding/encoding-workflow.svg
    :alt: Tabular data splits into a TINTOlib encoding branch followed by a CNN or ViT, and a feature-vector branch followed by an MLP. Both branches enter fusion before prediction.
@@ -162,6 +165,7 @@ Participating Institutions
    Raster I/O and conversion <image_conversion>
    Raster scaling <raster_scaling>
    Base classes <baseclasses>
+   custom_encoders
 
 .. toctree::
    :hidden:
@@ -177,4 +181,5 @@ Participating Institutions
    :maxdepth: 1
 
    changelog
+   migration_1_4_3
    contributing

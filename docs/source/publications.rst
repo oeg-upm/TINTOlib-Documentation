@@ -144,7 +144,7 @@ Additional preprint record: `https://doi.org/10.13140/RG.2.2.33026.85441 <https:
 
 `CLUSTERS reproducibility repository, v1.0.0 <https://github.com/DCY1117/CLUSTERS/tree/v1.0.0>`__.
 
-`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/clusters.py>`__.
+`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.3/TINTOlib/clusters.py>`__.
 
 .. include:: _includes/references/clusters-software-apa.inc
 

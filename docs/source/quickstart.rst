@@ -8,9 +8,11 @@ example with a fixed seed and a validation split.
 1. Prepare the environment
 --------------------------
 
-Follow :ref:`installation` for TINTOlib 1.4.2 and the optional PyTorch
+Follow :ref:`installation` for TINTOlib 1.4.3 and the optional PyTorch
 installation. The encoder uses the core dependencies. PyTorch is needed
-only for the model steps below.
+only for the model steps below. To update code written for 1.4.2, see
+:doc:`migration_1_4_3` and the :ref:`deprecated parameters
+<deprecated-parameters-1-4-3>`.
 
 2. Create and split tabular data
 --------------------------------
@@ -56,7 +58,7 @@ row indices because export indices are local positions within each split.
    validation_dir = root / "validation"
 
    encoder = TINTO(
-       problem="classification", pixels=16, algorithm="PCA",
+       problem="classification", image_size=(16, 16), algorithm="PCA",
        blur=False, zoom=1, format="both", random_seed=seed,
    )
    encoder.fit(train)
@@ -65,7 +67,9 @@ row indices because export indices are local positions within each split.
 
 This configuration applies the fitted preprocessor and feature layout to
 both splits. Fitting on TRAIN keeps validation observations out of the
-layout and preprocessing fit. Some other encoder modes use
+layout and preprocessing fit. With the default ``relocate``, this
+configuration gives every feature its own pixel. Only the deprecated
+``train_m=True`` of TINTO uses
 :ref:`transform-cohort statistics <fitted-state-and-transform-cohorts>`.
 Dual export uses separate new destinations and writes raster paths
 relative to the split directory. ``resolve()`` gives the canonical path
@@ -233,14 +237,14 @@ objective. These examples reuse the training and validation tables above.
 
 .. code-block:: python
 
-   regression = TINTO(problem="regression", pixels=16, format="npy", random_seed=seed)
+   regression = TINTO(problem="regression", image_size=(16, 16), format="npy", random_seed=seed)
    regression.fit(train[columns].assign(response=train[columns[0]] + 0.25))
    regression.transform(
        validation[columns].assign(response=validation[columns[0]] + 0.25),
        str(root / "regression_validation"),
    )
 
-   unsupervised = TINTO(problem="unsupervised", pixels=16, format="npy", random_seed=seed)
+   unsupervised = TINTO(problem="unsupervised", image_size=(16, 16), format="npy", random_seed=seed)
    unsupervised.fit(train[columns])
    unsupervised.transform(validation[columns], str(root / "unsupervised_validation"))
 

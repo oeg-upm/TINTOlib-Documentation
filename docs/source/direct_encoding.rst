@@ -3,7 +3,7 @@ Direct Encoding
 
 These tabular-to-images methods use predefined visual constructions for
 feature values, signed differences, bit vectors or text. Some perform
-fitted preprocessing or use information from the transform cohort.
+fitted preprocessing, which they learn on TRAIN.
 
 .. list-table::
    :header-rows: 1
@@ -21,7 +21,7 @@ fitted preprocessing or use information from the transform cohort.
    * - :doc:`SuperTML <supertml>`
      - Feature values rendered as text at fixed or variable font sizes.
 
-FeatureWrap fits internal encoding steps on each transform cohort.
+FeatureWrap learns its internal encoding steps on TRAIN.
 SuperTML's variable-font mode learns feature importance and requires
 targets. For original-order binary rows, see :doc:`classic BIE <bie>`
 in Learned Feature Layouts.

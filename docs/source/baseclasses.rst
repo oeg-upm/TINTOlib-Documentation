@@ -101,6 +101,11 @@ AbstractImageMethod parameters
   The type of problem, defining how the images are grouped.
   Use ``classification``, ``unsupervised``, or ``regression``.
   An explicit ``None`` resolves to ``"classification"``.
+
+.. warning::
+
+   ``problem="supervised"`` is deprecated and will be removed in a future version. It is accepted for now and emits a ``FutureWarning``. Use ``problem="classification"`` in new code and update existing code before the old value is removed. The problem CSV takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``.
+
 - **verbose** (bool or None, required)
   Whether to show execution details in the terminal. An explicit ``None``
   resolves to ``False``.
@@ -235,13 +240,21 @@ AbstractImageMethod methods
       Unsupported data input type, nonnumeric columns or missing values.
 
    ``ValueError``
-      Unsupported native format, or a dual destination that is not a
-      regular directory or whose path contains ``..`` or a symlink.
+      The feature columns differ from those of ``fit`` in number, name or
+      order; unsupported native format; a dual destination that is not a
+      regular directory or whose path contains ``..`` or a symlink; or an
+      NPY destination reached through a symlink.
 
    ``FileExistsError``
       Dual destination is a nonempty directory.
 
    .. rubric:: Notes
+
+   The column check runs before the transformer and before anything is
+   written. Column labels are compared as values, so a model fitted on
+   integer labels rejects the same data read from CSV with string headers.
+   Correlated BIE without a ``transformer`` accepts any column order. A
+   saved state that does not record the column names is not checked.
 
    Writes rasters and the problem CSV. Dual export also writes a manifest
    and uses best-effort filesystem rollback. Some methods write a
@@ -506,14 +519,16 @@ The encoder also learns any method-specific state, such as a feature-to-pixel
 layout, during fitting. ``transform`` reapplies that common preprocessing
 and reuses the fitted encoder state.
 
-Some encoders also compute quantities from the feature rows supplied to each
-``transform``. :doc:`FeatureWrap <featureWrap>` refits its internal
-scaling, binning and one-hot encoding, and :doc:`TINTO <tinto>` builds a base
+Since version 1.4.3, the built-in encoders do not use the other rows supplied
+to ``transform``, with one exception: :doc:`TINTO <tinto>` builds a base
 raster from the current cohort when ``blur=True``, ``submatrix=False``
-and ``train_m=True``. These operations use features. A row's encoded image
-can therefore depend on which other rows are transformed alongside it. In
-an inductive evaluation, account for that dependence when comparing splits
-or assessing whether the evaluation reflects single-observation inference.
+and the deprecated ``train_m=True``. In that case a row's encoded image can
+depend on which other rows are transformed alongside it, and an inductive
+evaluation has to account for that dependence. A custom ``transformer`` that
+learns from the rows passed to ``transform`` has the same effect.
+
+Since version 1.4.3, :doc:`FeatureWrap <featureWrap>` learns its internal
+encoding during ``fit`` only.
 
 Since version 1.4.2, :doc:`IGTD <igtd>` uses the intensity bounds learned on
 TRAIN instead of the extrema of each cohort. See :ref:`igtd-intensity-scale`.
@@ -916,8 +931,10 @@ coordinates and then assign them to pixels. Inherits from ``MappingMethod``.
 ParamImageMethod parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- **dim** (int, required)
-  Image dimension (square).
+- **dim** (int or None, required)
+  Side of a square canvas. :doc:`DeepInsight <deepInsight>` and
+  :doc:`Fotomics <fotomics>` set the canvas from ``image_size`` and pass
+  ``None`` when it is a rectangle.
 - **problem** (str or None, signature default None)
   ``None`` resolves to ``"classification"``.
 - **transformer** : transformer or None, default=None
@@ -949,8 +966,8 @@ ParamImageMethod attributes
 
 These attributes store the configuration. A name that starts with an underscore is internal and can change between versions. To read what the encoder has learned, use the public properties.
 
-- **_image_dim** : int
-  Image dimension.
+- **_image_dim** : int or None
+  Side of a square canvas, or ``None`` for a rectangular one.
 - **_assignment_method** : str
 - **_relocate** : None or str
 - **_algorithm_opt** : str
@@ -977,7 +994,7 @@ ParamImageMethod properties
      - Value and conditions
      - Example or guide
    * - :py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`
-     - ``DataFrame`` with the weight of each feature, or ``None`` without relocation or ``group_method="rev"``.
+     - ``DataFrame`` with the weight of each feature, or ``None`` when no relocation was applied and ``group_method`` is not ``"rev"``.
      - :ref:`inspect-relevance`
 
 .. py:property:: TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_
@@ -997,8 +1014,9 @@ ParamImageMethod properties
 
    .. rubric:: Notes
 
-   It is ``None`` when neither relocation nor ``group_method="rev"`` is used, or
-   when a saved state does not record how the weights were computed.
+   It is ``None`` when no relocation was applied and ``group_method`` is not
+   ``"rev"``, or when a saved state does not record how the weights were
+   computed.
 
    .. rubric:: See also
 

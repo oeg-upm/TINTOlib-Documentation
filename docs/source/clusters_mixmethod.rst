@@ -105,6 +105,10 @@ Hyperparameters & Configuration
      - str: ['uint8', 'float64']
      - ``'uint8'``
      - Keyword-only NPY dtype. The float64 option stores raster values before quantization and requires NPY or dual export.
+   * - ``image_size``
+     - Keyword-only; ``"default"``, ``"squared"``, ``"auto"`` or a tuple ``(height, width)`` of positive integers
+     - ``"default"`` → ``"squared"``
+     - Canvas in pixels, decided in ``fit``. It must hold one cell per cluster or component; all channels share it. See :doc:`clusters`.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -133,7 +137,7 @@ Options of each channel
 
 An option applies to every selected strategy that uses it. The constructor raises ``ValueError`` if none does:
 
-* ``n_clusters`` sets how many values describe each observation. The side of the image is its square root, rounded up. A perfect square such as 16 or 25 leaves no empty cells. A larger number gives more detail and takes longer to fit.
+* ``n_clusters`` sets how many values describe each observation. With the default ``image_size``, the side of the image is its square root, rounded up, and a perfect square such as 16 or 25 leaves no empty cells. A larger number gives more detail and takes longer to fit.
 * ``n_clusters="auto"`` or a list of integers compares candidates through the three-channel images. With ``factor``, the number must be smaller than the number of features. See :ref:`clusters-auto-selection`.
 * ``metric`` applies to ``aggloKNN`` and ``kmedoids``, and both share it. Only ``euclidean`` and ``manhattan`` are valid here. ``cosine`` and ``chebyshev`` are available only in the separate strategies.
 * ``RBFMethod`` applies to ``kmeans`` and ``kmedoids``. Each channel learns its own bandwidth.
@@ -267,7 +271,9 @@ Limitations and reproducibility
 
 Record the training cohort, strategy parameters, allowed random seed and dependency versions. The examples describe expected encoding structure. See :doc:`clusters` for persistence and fitted-state errors.
 
-Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. The encoding of this strategy is the same as in 1.4.1. See :ref:`clusters-inspection`.
+**Known limitation.** With ``ensamMethod=["factor"]`` and fewer TRAIN observations than ``n_clusters``, the canvas can be larger than in 1.4.2, with more padding and no loss of information.
+
+Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. That version did not change the encoding of this strategy with respect to 1.4.1. See :ref:`clusters-inspection`.
 
 Blog & Tutorials
 ----------------

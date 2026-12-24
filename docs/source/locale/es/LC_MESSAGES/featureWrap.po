@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 14:43+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -41,45 +41,9 @@ msgstr ""
 "``AbstractImageMethod`` y requiere columnas numéricas. Codifique las categorías de "
 "texto como variables numéricas antes de pasarlas al codificador."
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:13
-msgid ""
-"During each ``transform``, FeatureWrap fits an internal ``MinMaxScaler``, a uniform "
-"``KBinsDiscretizer``, and a ``OneHotEncoder`` to the supplied cohort, feature by "
-"feature. The one-hot categories are the configured bin indices. This internal step "
-"also runs during ``fit_transform`` and is independent of the common ``transformer``, "
-"which is fitted during ``fit`` when configured. Consequently, a feature value can "
-"fall into different bins in different splits, or when other rows are added to or "
-"removed from the same transformation call. Comparisons across splits should account "
-"for this cohort dependence, especially when an inductive evaluation requires a fixed "
-"transformation for each unseen observation."
-msgstr ""
-"En cada ``transform``, FeatureWrap ajusta un ``MinMaxScaler`` interno, un "
-"``KBinsDiscretizer`` uniforme y un ``OneHotEncoder`` a la cohorte suministrada, "
-"variable por variable. Las categorías one-hot son los índices de intervalo "
-"configurados. Este paso interno también se ejecuta durante ``fit_transform`` y es "
-"independiente del ``transformer`` común, que se ajusta durante ``fit`` si está "
-"configurado. Por tanto, el valor de una variable puede caer en intervalos distintos "
-"según la partición o si se añaden o quitan otras filas en la misma llamada de "
-"transformación. Las comparaciones entre particiones deben tener en cuenta esta "
-"dependencia de la cohorte, en particular si la evaluación inductiva requiere una "
-"transformación fija para cada observación nueva."
-
 #: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:26
 msgid "Input requirements"
 msgstr "Requisitos de entrada"
-
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:28
-msgid ""
-"Use a numeric pandas DataFrame or string CSV path with matching feature names and "
-"order. The target is last for classification and regression. Supply only features for"
-" unsupervised encoding. Supply numeric columns. The implementation uses each "
-"transform cohort to fit its internal scaling, discretization and one-hot encoding."
-msgstr ""
-"Use un DataFrame numérico de pandas o una ruta CSV en forma de cadena, con los mismos"
-" nombres y el mismo orden de variables. El objetivo va al final para clasificación y "
-"regresión. Para codificación no supervisada, proporcione sólo variables. Proporcione "
-"columnas numéricas. La implementación utiliza cada cohorte de transformación para "
-"ajustar su escalado interno, su discretización y su codificación one-hot."
 
 #: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:31
 msgid "Synthetic image examples"
@@ -120,16 +84,6 @@ msgid ""
 msgstr ""
 "Antes de ``fit`` lanzan ``RuntimeError``. Un codificador guardado con una versión "
 "anterior puede carecer de parte de la información. Consulte :ref:`inspection-limits`."
-
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:165
-msgid ""
-"FeatureWrap offers ``fitted_state_`` and ``intensity_bounds_`` but no feature areas, "
-"because the position of a bit depends on the rows passed to ``transform``. Its "
-"``layout_status`` is ``\"not_applicable\"``."
-msgstr ""
-"FeatureWrap ofrece ``fitted_state_`` e ``intensity_bounds_``, pero no áreas por "
-"variable, porque la posición de un bit depende de las filas que recibe ``transform``."
-" Su ``layout_status`` es ``\"not_applicable\"``."
 
 #: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:158
 msgid "Properties"
@@ -351,19 +305,6 @@ msgstr "Muestra los detalles de ejecución en el terminal."
 msgid "``size``"
 msgstr "``size``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:77
-msgid "tuple of two positive integers"
-msgstr "tupla de dos enteros positivos"
-
-#. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:78
-msgid "``(8, 8)``"
-msgstr "``(8, 8)``"
-
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:79
-msgid "The width and height of the final image, in pixels (rows x columns)."
-msgstr "Anchura y altura de la imagen final, en píxeles (filas × columnas)."
-
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:80
 msgid "``bins``"
@@ -444,85 +385,13 @@ msgstr ""
 msgid "Published configuration / research context"
 msgstr "Configuración publicada y contexto de investigación"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:104
-msgid ""
-"The benchmark used ``size=[8, 8]`` for qsar-biodeg and credit-approval_cleaned and "
-"``size=[9, 9]`` for student_performance_por. Source: `qsar-biodeg "
-"<https://github.com/manwestc/TINTOlib-"
-"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
-"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
-"/TINTOlib-"
-"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
-" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
-"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
-"/credit-approval_cleaned.json>`_. The paths label qsar-biodeg and credit-"
-"approval_cleaned as binary tasks and student_performance_por as regression."
-msgstr ""
-"El estudio comparativo usó ``size=[8, 8]`` para qsar-biodeg y credit-"
-"approval_cleaned, y ``size=[9, 9]`` para student_performance_por. Fuentes: `qsar-"
-"biodeg <https://github.com/manwestc/TINTOlib-"
-"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
-"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
-"/TINTOlib-"
-"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
-" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
-"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
-"/credit-approval_cleaned.json>`_. Las rutas identifican qsar-biodeg y credit-"
-"approval_cleaned como tareas binarias, y student_performance_por como regresión."
-
 #: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:107
 msgid "When to change these parameters"
 msgstr "Cuándo cambiar estos parámetros"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:109
-msgid ""
-"Increase the target size or reduce the bins if the concatenated encoding exceeds the "
-"available bit capacity. Preserve feature order and account for the per-cohort "
-"quantization."
-msgstr ""
-"Aumente el tamaño de destino o reduzca el número de intervalos si la codificación "
-"concatenada supera la capacidad de bits disponible. Conserve el orden de las "
-"variables y tenga en cuenta la cuantización por cohorte."
-
 #: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:112
 msgid "Capacity and precision"
 msgstr "Capacidad y precisión"
-
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:114
-msgid ""
-"Each feature takes ``bins`` bits and each pixel holds 8. With ``F`` features the "
-"image needs ``size[0] * size[1] * 8 >= F * bins``. Otherwise ``transform`` raises an "
-"error:"
-msgstr ""
-"Cada variable ocupa ``bins`` bits y cada píxel contiene 8. Con ``F`` variables la "
-"imagen necesita ``size[0] * size[1] * 8 >= F * bins``. En otro caso ``transform`` "
-"lanza un error:"
-
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:116
-msgid ""
-"``bins`` is the number of equal-width intervals per feature. More intervals "
-"distinguish closer values and use more bits. Fewer intervals allow a smaller image "
-"and merge more values."
-msgstr ""
-"``bins`` es el número de intervalos de igual anchura por variable. Más intervalos "
-"distinguen valores más próximos y usan más bits. Menos intervalos permiten una imagen"
-" menor y agrupan más valores."
-
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:117
-msgid ""
-"``size`` sets the rows and columns. Bits that are left over are filled with zeros, so"
-" a size far above the need adds a black area."
-msgstr ""
-"``size`` fija las filas y las columnas. Los bits sobrantes se rellenan con ceros, por"
-" lo que un tamaño muy superior al necesario añade una zona negra."
-
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:118
-msgid ""
-"``transformer`` acts before the internal scaling, which is fitted again on the rows "
-"of each ``transform``. It does not fix the intervals learned on TRAIN."
-msgstr ""
-"``transformer`` actúa antes del escalado interno, que se ajusta de nuevo con las "
-"filas de cada ``transform``. No fija los intervalos aprendidos en TRAIN."
 
 #: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:119
 msgid "``zoom`` repeats each cell. It does not add capacity."
@@ -627,14 +496,6 @@ msgstr "``fitted_state_`` indica el transformador y por qué no hay una disposic
 msgid "Read-only. The encoding does not change."
 msgstr "Sólo lectura. La codificación no cambia."
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:245
-msgid ""
-"The binary encoding is unchanged. The internal scaling, binning and one-hot steps are"
-" still fitted on each ``transform`` cohort."
-msgstr ""
-"La codificación binaria no cambia. El escalado interno, la discretización y la "
-"codificación one-hot se siguen ajustando en cada cohorte de ``transform``."
-
 #: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:247
 msgid ""
 "The checks on ``format=\"both\"`` destinations and the state properties are common to"
@@ -647,15 +508,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:250
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
-
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:252
-msgid ""
-"Identical observations can be encoded differently when their transform cohort "
-"changes. Assess that dependency explicitly in split-based comparisons."
-msgstr ""
-"Las observaciones idénticas se pueden codificar de manera distinta al cambiar la "
-"cohorte de transformación. Evalúe explícitamente esa dependencia al comparar "
-"particiones."
 
 #: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:255
 msgid "References"
@@ -692,14 +544,6 @@ msgstr ""
 "`Software relacionado de transformación de datos tabulares en imágenes sintéticas: "
 "TINTO <https://github.com/oeg-upm/TINTO>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:273
-msgid ""
-"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/featureWrap.py>`__."
-msgstr ""
-"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/featureWrap.py>`__."
-
 #: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:275
 msgid "**Cite TINTOlib**"
 msgstr "**Cómo citar TINTOlib**"
@@ -728,3 +572,241 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:281
 msgid "**BibTeX**"
 msgstr "**BibTeX**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:13
+msgid ""
+"``fit`` learns one encoding per column from the TRAIN data only: its scale, its "
+"interval limits or category vocabulary, and its encoded width. ``transform`` applies "
+"that state, so the image of an observation does not depend on the other rows of the "
+"batch. The common ``transformer``, when configured, is also fitted during ``fit`` and "
+"acts before this step. Up to version 1.4.2, the internal scaling, binning and one-hot "
+"steps were fitted again on the rows of each ``transform`` call."
+msgstr ""
+"``fit`` aprende una codificación por columna sólo con los datos de TRAIN: su escala, "
+"sus límites de intervalo o su vocabulario de categorías, y su anchura codificada. "
+"``transform`` aplica ese estado, así que la imagen de una observación no depende de las"
+" demás filas del lote. El ``transformer`` común, si se configura, también se ajusta "
+"durante ``fit`` y actúa antes de este paso. Hasta la versión 1.4.2, los pasos internos "
+"de escalado, discretización y one-hot se volvían a ajustar con las filas de cada "
+"llamada a ``transform``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:23
+msgid ""
+"Fit again the FeatureWrap models saved with version 1.4.2 or earlier. They have no "
+"TRAIN limits: they load, but ``transform`` raises ``RuntimeError`` until they are "
+"fitted again on the original TRAIN data. ``fit_transform`` on the same data gives the "
+"1.4.2 images, but ``transform`` on new data can differ, and the batch-dependent result "
+"of 1.4.2 cannot be reproduced."
+msgstr ""
+"Vuelva a ajustar los modelos de FeatureWrap guardados con la versión 1.4.2 o "
+"anteriores. No tienen límites de TRAIN: se cargan, pero ``transform`` produce "
+"``RuntimeError`` hasta que se ajusten de nuevo con los datos originales de TRAIN. "
+"``fit_transform`` sobre los mismos datos da las imágenes de la 1.4.2, pero "
+"``transform`` sobre datos nuevos puede diferir, y el resultado dependiente del lote de "
+"la 1.4.2 no se puede reproducir."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:28
+msgid ""
+"Use a numeric pandas DataFrame or string CSV path with matching feature names and "
+"order. The target is last for classification and regression. Supply only features for "
+"unsupervised encoding. Supply numeric columns with finite values. A value outside the "
+"TRAIN range falls in the nearest extreme interval, and a column that is constant in "
+"TRAIN always falls in the first interval. A category that was not seen in TRAIN, which "
+"only a user ``transformer`` can produce, raises ``ValueError``."
+msgstr ""
+"Use un DataFrame numérico de pandas o una ruta CSV en forma de cadena, con los mismos "
+"nombres y el mismo orden de variables. El objetivo va al final para clasificación y "
+"regresión. Para codificación no supervisada, proporcione sólo variables. Proporcione "
+"columnas numéricas con valores finitos. Un valor fuera del rango de TRAIN cae en el "
+"intervalo extremo más cercano, y una columna constante en TRAIN cae siempre en el "
+"primer intervalo. Una categoría que no se haya visto en TRAIN, que sólo puede producir "
+"un ``transformer`` del usuario, produce ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:53
+msgid ""
+"``size`` is **deprecated**. In this signature, ``UNSET`` means that the argument is "
+"omitted."
+msgstr ""
+"``size`` está **obsoleto**. En esta firma, ``UNSET`` significa que el argumento se "
+"omite."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:60
+msgid ""
+"``size`` is deprecated and will be removed in a future version. Both forms work for "
+"now, and the old one emits a ``FutureWarning``. Use ``image_size`` in new code and "
+"update existing code before the old parameter is removed."
+msgstr ""
+"``size`` está obsoleto y se eliminará en una versión futura. De momento funcionan las "
+"dos formas, pero la antigua emite un ``FutureWarning``. Use ``image_size`` en el código"
+" nuevo y actualice el existente antes de que se elimine el parámetro antiguo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:62
+msgid ""
+"``problem=\"supervised\"`` is deprecated and will be removed in a future version. It is"
+" accepted for now and emits a ``FutureWarning``. Use ``problem=\"classification\"`` in "
+"new code and update existing code before the old value is removed. The problem CSV "
+"takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``."
+msgstr ""
+"``problem=\"supervised\"`` está obsoleto y se eliminará en una versión futura. De "
+"momento se acepta y emite un ``FutureWarning``. Use ``problem=\"classification\"`` en "
+"el código nuevo y actualice el existente antes de que se elimine el valor antiguo. El "
+"CSV del problema toma su nombre de este valor, así que ``supervised.csv`` pasa a ser "
+"``classification.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:74
+msgid ""
+"``size=(a, b)`` and ``image_size=(a, b)`` give the same result. Passing both raises "
+"``ValueError``. See :ref:`deprecated-parameters-1-4-3`."
+msgstr ""
+"``size=(a, b)`` e ``image_size=(a, b)`` dan el mismo resultado. Pasar ambos produce "
+"``ValueError``. Consulte :ref:`deprecated-parameters-1-4-3`."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:96
+msgid "``image_size``"
+msgstr "``image_size``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:97
+msgid "Keyword-only; ``\"default\"`` or a tuple ``(height, width)`` of positive integers"
+msgstr "Sólo por nombre; ``\"default\"`` o una tupla ``(height, width)`` de enteros positivos"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:98
+msgid "``\"default\"`` → ``(8, 8)``"
+msgstr "``\"default\"`` → ``(8, 8)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:99
+msgid ""
+"Image size in pixels before ``zoom``; rectangles are allowed. ``height * width * 8`` "
+"must be at least the number of encoded bits. A single integer raises ``TypeError``; for"
+" a square image write ``(n, n)``."
+msgstr ""
+"Tamaño de la imagen en píxeles antes de ``zoom``; se admiten rectángulos. ``height * "
+"width * 8`` debe ser al menos el número de bits codificados. Un único entero produce "
+"``TypeError``; para una imagen cuadrada escriba ``(n, n)``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:113
+msgid "**Deprecated.** Tuple of two positive integers"
+msgstr "**Obsoleto.** Tupla de dos enteros positivos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:114
+msgid "Omitted"
+msgstr "Omitido"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:115
+msgid "Replaced by ``image_size=(rows, columns)``. Deprecated since 1.4.3."
+msgstr "Se sustituye por ``image_size=(rows, columns)``. Obsoleto desde la 1.4.3."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:117
+msgid "The attribute ``size`` stays readable as ``(rows, columns)``, square or not."
+msgstr ""
+"El atributo ``size`` se sigue pudiendo leer como ``(rows, columns)``, sea o no "
+"cuadrada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:130
+msgid ""
+"The benchmark used an 8 by 8 image for qsar-biodeg and credit-approval_cleaned and a 9 "
+"by 9 image for student_performance_por. Source: `qsar-biodeg "
+"<https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/qsar-"
+"biodeg.json>`_ · `student_performance_por <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_. The paths label qsar-biodeg and credit-"
+"approval_cleaned as binary tasks and student_performance_por as regression."
+msgstr ""
+"El benchmark usó una imagen de 8 por 8 para qsar-biodeg y credit-approval_cleaned, y de"
+" 9 por 9 para student_performance_por. Fuente: `qsar-biodeg "
+"<https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/qsar-"
+"biodeg.json>`_ · `student_performance_por <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_. Las rutas etiquetan qsar-biodeg y credit-"
+"approval_cleaned como tareas binarias y student_performance_por como regresión."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:135
+msgid ""
+"Increase ``image_size`` or reduce the bins if the concatenated encoding exceeds the "
+"available bit capacity. ``transform`` requires the columns of ``fit``, with the same "
+"names and in the same order."
+msgstr ""
+"Aumente ``image_size`` o reduzca los intervalos si la codificación concatenada supera "
+"la capacidad de bits disponible. ``transform`` exige las columnas de ``fit``, con los "
+"mismos nombres y en el mismo orden."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:140
+msgid ""
+"Each numeric feature takes ``bins`` bits and each pixel holds 8. With ``F`` numeric "
+"features the image needs ``height * width * 8 >= F * bins``. Otherwise ``fit`` raises "
+"``ValueError``:"
+msgstr ""
+"Cada variable numérica ocupa ``bins`` bits y cada píxel contiene 8. Con ``F`` variables"
+" numéricas, la imagen necesita ``height * width * 8 >= F * bins``. En caso contrario, "
+"``fit`` produce ``ValueError``:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:142
+msgid ""
+"``bins`` is the number of equal-width intervals per feature. More intervals distinguish"
+" closer values and use more bits. Fewer intervals allow a smaller image and merge more "
+"values. Changing ``bins`` after ``fit`` has no effect until the next ``fit``."
+msgstr ""
+"``bins`` es el número de intervalos de igual anchura por variable. Con más intervalos "
+"se distinguen valores más próximos y se usan más bits. Con menos intervalos basta una "
+"imagen menor y se juntan más valores. Cambiar ``bins`` después de ``fit`` no tiene "
+"efecto hasta el siguiente ``fit``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:143
+msgid ""
+"``image_size`` sets the rows and columns. Bits that are left over are filled with "
+"zeros, so a size far above the need adds a black area."
+msgstr ""
+"``image_size`` fija las filas y las columnas. Los bits sobrantes se rellenan con ceros,"
+" así que un tamaño muy superior al necesario añade una zona negra."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:144
+msgid "``transformer`` acts before the internal scaling. Both are fitted on TRAIN."
+msgstr "``transformer`` actúa antes del escalado interno. Ambos se ajustan con TRAIN."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:191
+msgid ""
+"FeatureWrap offers ``fitted_state_`` and ``intensity_bounds_`` but no feature areas, "
+"because it does not expose its bit-packed layout. Its ``layout_status`` is "
+"``\"not_applicable\"``, with the reason ``\"bit_packed_layout_not_exposed\"``."
+msgstr ""
+"FeatureWrap ofrece ``fitted_state_`` e ``intensity_bounds_``, pero no áreas de "
+"variables, porque no expone su disposición empaquetada en bits. Su ``layout_status`` es"
+" ``\"not_applicable\"``, con el motivo ``\"bit_packed_layout_not_exposed\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:254
+msgid "Historical comparison between versions 1.4.1 and 1.4.2."
+msgstr "Comparación histórica entre las versiones 1.4.1 y 1.4.2."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:273
+msgid ""
+"The binary encoding was unchanged in that release, which still fitted the internal "
+"scaling, binning and one-hot steps on each ``transform`` cohort."
+msgstr ""
+"La codificación binaria no cambió en aquella versión, que todavía ajustaba los pasos "
+"internos de escalado, discretización y one-hot con cada cohorte de ``transform``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:280
+msgid ""
+"After a given ``fit``, an observation is encoded in the same way in any batch. The "
+"intervals depend on the TRAIN data, on ``bins`` and on the ``transformer``, and values "
+"beyond the TRAIN limits cannot be told apart from those in the extreme intervals."
+msgstr ""
+"Tras un ``fit`` determinado, una observación se codifica igual en cualquier lote. Los "
+"intervalos dependen de los datos de TRAIN, de ``bins`` y del ``transformer``, y los "
+"valores más allá de los límites de TRAIN no se distinguen de los de los intervalos "
+"extremos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:301
+msgid ""
+"`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/featureWrap.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/featureWrap.py>`__."

@@ -10,22 +10,22 @@ bits into pixel values from 0 to 255. The public API validates input through
 ``AbstractImageMethod`` and requires numeric columns. Encode any text
 categories as numeric features before passing them to the encoder.
 
-During each ``transform``, FeatureWrap fits an internal
-``MinMaxScaler``, a uniform ``KBinsDiscretizer``, and a
-``OneHotEncoder`` to the supplied cohort, feature by feature. The
-one-hot categories are the configured bin indices. This internal step also
-runs during ``fit_transform`` and is independent of the common
-``transformer``, which is fitted during ``fit`` when configured.
-Consequently, a feature value can fall into different bins in different
-splits, or when other rows are added to or removed from the same
-transformation call. Comparisons across splits should account for this
-cohort dependence, especially when an inductive evaluation requires a
-fixed transformation for each unseen observation.
+``fit`` learns one encoding per column from the TRAIN data only: its scale,
+its interval limits or category vocabulary, and its encoded width.
+``transform`` applies that state, so the image of an observation does not
+depend on the other rows of the batch. The common ``transformer``, when
+configured, is also fitted during ``fit`` and acts before this step. Up to
+version 1.4.2, the internal scaling, binning and one-hot steps were fitted
+again on the rows of each ``transform`` call.
+
+.. warning::
+
+   Fit again the FeatureWrap models saved with version 1.4.2 or earlier. They have no TRAIN limits: they load, but ``transform`` raises ``RuntimeError`` until they are fitted again on the original TRAIN data. ``fit_transform`` on the same data gives the 1.4.2 images, but ``transform`` on new data can differ, and the batch-dependent result of 1.4.2 cannot be reproduced.
 
 Input requirements
 ------------------
 
-Use a numeric pandas DataFrame or string CSV path with matching feature names and order. The target is last for classification and regression. Supply only features for unsupervised encoding. Supply numeric columns. The implementation uses each transform cohort to fit its internal scaling, discretization and one-hot encoding.
+Use a numeric pandas DataFrame or string CSV path with matching feature names and order. The target is last for classification and regression. Supply only features for unsupervised encoding. Supply numeric columns with finite values. A value outside the TRAIN range falls in the nearest extreme interval, and a column that is constant in TRAIN always falls in the first interval. A category that was not seen in TRAIN, which only a user ``transformer`` can produce, raises ``ValueError``.
 
 Synthetic image examples
 ------------------------
@@ -48,10 +48,30 @@ Import FeatureWrap
 Class signature
 ---------------
 
-.. py:class:: TINTOlib.featureWrap.FeatureWrap(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, size=(8, 8), bins=10, zoom=1, *, format='png')
+.. py:class:: TINTOlib.featureWrap.FeatureWrap(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, size=UNSET, bins=10, zoom=1, *, format='png', image_size='default')
+
+   ``size`` is **deprecated**. In this signature, ``UNSET`` means that the argument is omitted.
 
 Hyperparameters & Configuration
 -------------------------------
+
+.. warning::
+
+   ``size`` is deprecated and will be removed in a future version. Both forms work for now, and the old one emits a ``FutureWarning``. Use ``image_size`` in new code and update existing code before the old parameter is removed.
+
+   ``problem="supervised"`` is deprecated and will be removed in a future version. It is accepted for now and emits a ``FutureWarning``. Use ``problem="classification"`` in new code and update existing code before the old value is removed. The problem CSV takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``.
+
+.. code-block:: python
+
+   # Before (deprecated)
+   encoder = FeatureWrap(size=(8, 8))
+   encoder = FeatureWrap(problem="supervised")
+
+   # After
+   encoder = FeatureWrap(image_size=(8, 8))
+   encoder = FeatureWrap(problem="classification")
+
+``size=(a, b)`` and ``image_size=(a, b)`` give the same result. Passing both raises ``ValueError``. See :ref:`deprecated-parameters-1-4-3`.
 
 .. list-table::
    :header-rows: 1
@@ -73,10 +93,10 @@ Hyperparameters & Configuration
      - bool or ``None``
      - ``None`` → ``False``
      - Show execution details in the terminal.
-   * - ``size``
-     - tuple of two positive integers
-     - ``(8, 8)``
-     - The width and height of the final image, in pixels (rows x columns).
+   * - ``image_size``
+     - Keyword-only; ``"default"`` or a tuple ``(height, width)`` of positive integers
+     - ``"default"`` → ``(8, 8)``
+     - Image size in pixels before ``zoom``; rectangles are allowed. ``height * width * 8`` must be at least the number of encoded bits. A single integer raises ``TypeError``; for a square image write ``(n, n)``.
    * - ``bins``
      - integer > 1
      - ``10``
@@ -89,6 +109,12 @@ Hyperparameters & Configuration
      - Keyword-only str; ``"png"``, ``"npy"``, ``"both"``
      - ``"png"``
      - Selects native export. See :ref:`native-image-export` for layouts and destination requirements.
+   * - ``size``
+     - **Deprecated.** Tuple of two positive integers
+     - Omitted
+     - Replaced by ``image_size=(rows, columns)``. Deprecated since 1.4.3.
+
+The attribute ``size`` stays readable as ``(rows, columns)``, square or not.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -101,21 +127,21 @@ Start with ten bins and an 8-by-8 raster for the six-feature teaching input.
 Published configuration / research context
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The benchmark used ``size=[8, 8]`` for qsar-biodeg and credit-approval_cleaned and ``size=[9, 9]`` for student_performance_por. Source: `qsar-biodeg <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_ · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/credit-approval_cleaned.json>`_. The paths label qsar-biodeg and credit-approval_cleaned as binary tasks and student_performance_por as regression.
+The benchmark used an 8 by 8 image for qsar-biodeg and credit-approval_cleaned and a 9 by 9 image for student_performance_por. Source: `qsar-biodeg <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_ · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/credit-approval_cleaned.json>`_. The paths label qsar-biodeg and credit-approval_cleaned as binary tasks and student_performance_por as regression.
 
 When to change these parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Increase the target size or reduce the bins if the concatenated encoding exceeds the available bit capacity. Preserve feature order and account for the per-cohort quantization.
+Increase ``image_size`` or reduce the bins if the concatenated encoding exceeds the available bit capacity. ``transform`` requires the columns of ``fit``, with the same names and in the same order.
 
 Capacity and precision
 ~~~~~~~~~~~~~~~~~~~~~~
 
-Each feature takes ``bins`` bits and each pixel holds 8. With ``F`` features the image needs ``size[0] * size[1] * 8 >= F * bins``. Otherwise ``transform`` raises an error:
+Each numeric feature takes ``bins`` bits and each pixel holds 8. With ``F`` numeric features the image needs ``height * width * 8 >= F * bins``. Otherwise ``fit`` raises ``ValueError``:
 
-* ``bins`` is the number of equal-width intervals per feature. More intervals distinguish closer values and use more bits. Fewer intervals allow a smaller image and merge more values.
-* ``size`` sets the rows and columns. Bits that are left over are filled with zeros, so a size far above the need adds a black area.
-* ``transformer`` acts before the internal scaling, which is fitted again on the rows of each ``transform``. It does not fix the intervals learned on TRAIN.
+* ``bins`` is the number of equal-width intervals per feature. More intervals distinguish closer values and use more bits. Fewer intervals allow a smaller image and merge more values. Changing ``bins`` after ``fit`` has no effect until the next ``fit``.
+* ``image_size`` sets the rows and columns. Bits that are left over are filled with zeros, so a size far above the need adds a black area.
+* ``transformer`` acts before the internal scaling. Both are fitted on TRAIN.
 * ``zoom`` repeats each cell. It does not add capacity.
 
 .. _featurewrap-members:
@@ -162,7 +188,7 @@ full description. :doc:`encoder_members` compares the twelve encoders.
 
 Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version can lack part of the information. See :ref:`inspection-limits`.
 
-FeatureWrap offers ``fitted_state_`` and ``intensity_bounds_`` but no feature areas, because the position of a bit depends on the rows passed to ``transform``. Its ``layout_status`` is ``"not_applicable"``.
+FeatureWrap offers ``fitted_state_`` and ``intensity_bounds_`` but no feature areas, because it does not expose its bit-packed layout. Its ``layout_status`` is ``"not_applicable"``, with the reason ``"bit_packed_layout_not_exposed"``.
 
 .. list-table::
    :header-rows: 1
@@ -201,7 +227,7 @@ Use a small numeric TRAIN cohort and a separate validation cohort. This seeded e
    train, validation = data.iloc[:24], data.iloc[24:]
    root = Path(mkdtemp(prefix="featureWrap-"))
 
-   encoder = FeatureWrap(size=(8, 8), bins=10, zoom=1, format="both")
+   encoder = FeatureWrap(image_size=(8, 8), bins=10, zoom=1, format="both")
    encoder.fit(train)
    encoder.transform(train, str(root / "train"))
    encoder.transform(validation, str(root / "validation"))
@@ -213,7 +239,7 @@ Reuse the cohorts and output root above. Fit the alternative configuration on TR
 
 .. code-block:: python
 
-   alternative = FeatureWrap(size=(9, 9), bins=12, zoom=1, format="npy")
+   alternative = FeatureWrap(image_size=(9, 9), bins=12, zoom=1, format="npy")
    alternative.fit(train)
    alternative.transform(validation, str(root / "alternative"))
 
@@ -224,6 +250,8 @@ Expect an 8-by-8 grayscale visualization in the basic example. PNG rendering use
 
 Implementation improvements in 1.4.2
 ------------------------------------
+
+Historical comparison between versions 1.4.1 and 1.4.2.
 
 .. list-table::
    :header-rows: 1
@@ -242,14 +270,14 @@ Implementation improvements in 1.4.2
      - ``fitted_state_`` reports the transformer and why no layout is available.
      - Read-only. The encoding does not change.
 
-The binary encoding is unchanged. The internal scaling, binning and one-hot steps are still fitted on each ``transform`` cohort.
+The binary encoding was unchanged in that release, which still fitted the internal scaling, binning and one-hot steps on each ``transform`` cohort.
 
 The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
 
 Limitations and reproducibility
 -------------------------------
 
-Identical observations can be encoded differently when their transform cohort changes. Assess that dependency explicitly in split-based comparisons.
+After a given ``fit``, an observation is encoded in the same way in any batch. The intervals depend on the TRAIN data, on ``bins`` and on the ``transformer``, and values beyond the TRAIN limits cannot be told apart from those in the extreme intervals.
 
 References
 ----------
@@ -270,7 +298,7 @@ References
 
 `Related tabular-to-images software: TINTO <https://github.com/oeg-upm/TINTO>`__.
 
-`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/featureWrap.py>`__.
+`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.3/TINTOlib/featureWrap.py>`__.
 
 **Cite TINTOlib**
 
