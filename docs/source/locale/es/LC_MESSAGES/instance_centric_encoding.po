@@ -19,33 +19,33 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:57
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:72
 msgid "K-means"
 msgstr "K-means"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:57
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:72
 msgid "K-medoids"
 msgstr "K-medoids"
 
-#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:57
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:72
 msgid "Gaussian Mixture"
 msgstr "Mezcla gaussiana"
 
-#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:57
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:72
 msgid "Agglomerative Clustering + KNN"
 msgstr "Agrupamiento aglomerativo + KNN"
 
-#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:57
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:72
 msgid "Kernel Density Estimation"
 msgstr "Estimación de densidad por núcleos"
 
-#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:57
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:72
 msgid "Factor Analysis"
 msgstr "Análisis factorial"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:57
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:72
 msgid "MixMethod"
 msgstr "MixMethod"
 
@@ -182,3 +182,71 @@ msgstr ""
 msgid ":doc:`Clusters <clusters>`"
 msgstr ":doc:`Clusters <clusters>`"
 
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:58
+msgid "Read the learned cells"
+msgstr "Leer las celdas aprendidas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:60
+msgid ""
+"``entity_coordinates_`` lists the cell of each centroid, medoid, component, feature "
+"density or factor, and ``intensity_bounds_`` gives the intensity bounds learned per "
+"channel. See :ref:`clusters-inspection`."
+msgstr ""
+"``entity_coordinates_`` indica la celda de cada centroide, medoide, componente, "
+"densidad de variable o factor, e ``intensity_bounds_`` proporciona los límites de "
+"intensidad aprendidos por canal. Consulte :ref:`clusters-inspection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:65
+msgid "Blog & Tutorials"
+msgstr "Blog y tutoriales"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:67
+msgid ""
+"`Part 1 - From Clusters to Pixels: Unsupervised Synthetic Image Generation in "
+"TINTOlib <https://www.manuelcastillo.eu/blog/2026/07/20-clusters-to-pixels-"
+"unsupervised-synthetic-images/>`__. Foundations of the Clusters strategies and how to"
+" choose one."
+msgstr ""
+"`Part 1 - From Clusters to Pixels: Unsupervised Synthetic Image Generation in "
+"TINTOlib <https://www.manuelcastillo.eu/blog/2026/07/20-clusters-to-pixels-"
+"unsupervised-synthetic-images/>`__. Fundamentos de las estrategias de Clusters y "
+"criterios para elegir una."
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:68
+msgid ""
+"`Part 2 — Distance-Based Encodings in TINTOlib: k-Means, k-Medoids and aggloKNN "
+"<https://www.manuelcastillo.eu/blog/2026/07/24-distance-based-encodings-kmeans-"
+"kmedoids-aggloknn/>`__. Explains the k-means, k-medoids and aggloKNN encodings."
+msgstr ""
+"`Part 2 — Distance-Based Encodings in TINTOlib: k-Means, k-Medoids and aggloKNN "
+"<https://www.manuelcastillo.eu/blog/2026/07/24-distance-based-encodings-kmeans-"
+"kmedoids-aggloknn/>`__. Explica las codificaciones k-means, k-medoids y aggloKNN."
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:69
+msgid ""
+"`Part 3 — Probabilities, Densities and Latent Factors in TINTOlib: gaussianMix, KDE "
+"and Factor Analysis <https://www.manuelcastillo.eu/blog/2026/08/06-probabilities-"
+"densities-latent-factors-gaussianmix-kde-factor/>`__. Explains mixture probabilities,"
+" feature densities and latent factor scores."
+msgstr ""
+"`Part 3 — Probabilities, Densities and Latent Factors in TINTOlib: gaussianMix, KDE "
+"and Factor Analysis <https://www.manuelcastillo.eu/blog/2026/08/06-probabilities-"
+"densities-latent-factors-gaussianmix-kde-factor/>`__. Explica las probabilidades de "
+"mezcla, las densidades de las variables y las puntuaciones de factores latentes."
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:70
+msgid ""
+"`Part 4 — RGB Fusion and Structural Stability in TINTOlib: mixMethod and SSIM-Based "
+"Automatic Selection <https://www.manuelcastillo.eu/blog/2026/08/08-rgb-fusion-"
+"structural-stability-mixmethod-ssim/>`__. Explains channel fusion and the SSIM "
+"criterion behind ``n_clusters=\"auto\"``."
+msgstr ""
+"`Part 4 — RGB Fusion and Structural Stability in TINTOlib: mixMethod and SSIM-Based "
+"Automatic Selection <https://www.manuelcastillo.eu/blog/2026/08/08-rgb-fusion-"
+"structural-stability-mixmethod-ssim/>`__. Explica la fusión de canales y el criterio "
+"SSIM de ``n_clusters=\"auto\"``."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:72
+msgid "Clusters"
+msgstr "Clusters"

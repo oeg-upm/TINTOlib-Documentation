@@ -37,7 +37,7 @@ See :doc:`baseclasses` for fitted state and :ref:`native-image-export` for the f
 Class signature
 ---------------
 
-.. py:class:: TINTOlib.tinto.TINTO(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, pixels=20, algorithm='PCA', blur=False, submatrix=True, amplification=np.pi, distance=2, steps=4, option='mean', times=4, train_m=True, zoom=1, format='png', cmap='binary', random_seed=1)
+.. py:class:: TINTOlib.tinto.TINTO(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, pixels=20, algorithm='PCA', blur=False, submatrix=True, amplification=np.pi, distance=2, steps=4, option='mean', times=4, train_m=True, zoom=1, format='png', cmap='binary', random_seed=1, *, png_clip=None, relocate=None, relocate_metric=None)
 
 Hyperparameters & Configuration
 -------------------------------
@@ -118,6 +118,18 @@ Hyperparameters & Configuration
      - integer
      - ``1``
      - Seed for reproducibility.
+   * - ``png_clip``
+     - Keyword-only; ``None``, ``"auto"`` or a tuple ``(lo, hi)`` of finite numbers with ``lo < hi``
+     - ``None``
+     - Fixed scale for the PNG only. ``None`` scales each image separately. See :ref:`png-clipping`.
+   * - ``relocate``
+     - Keyword-only; ``None``, ``"lsa"``, ``"greedy"``
+     - ``None``
+     - Gives every feature its own pixel. Requires ``algorithm='PCA'`` and ``submatrix=True``. ``"greedy"`` runs Native Greedy Assignment (based on Brown et al.) and needs the ``greedy`` extra. See :ref:`feature-relocation`.
+   * - ``relocate_metric``
+     - Keyword-only; ``None``, ``"manhattan"``, ``"euclidean"``, ``"sqeuclidean"``, ``"chebyshev"`` or ``("minkowski", p)`` with ``1 <= p <= 64``
+     - ``None``
+     - Cost of moving a feature during ``fit``. ``None`` uses the default cost of the method. Any other value requires an active ``relocate``.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -137,10 +149,124 @@ When to change these parameters
 
 With blur enabled, compare the mean and maximum overlap rules on validation. Larger grids or zoom increase storage. The t-SNE route uses perplexity 50 and doubles the transposed fitting inputs once per ``times``; it needs more than 50 resulting feature rows.
 
-Functions
----------
+If several features fall on the same pixel, set ``relocate="lsa"``. Without relocation or blur, the last feature written determines that pixel.
 
-Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
+Projection algorithms
+~~~~~~~~~~~~~~~~~~~~~
+
+``algorithm`` turns each feature into a point, which is then placed on the grid:
+
+* ``PCA`` projects the features onto two principal components. It is linear and fast, and it is the only option compatible with ``relocate`` and ``project_attributions``. Use it as the starting point.
+* ``t-SNE`` gives priority to local neighborhoods, so the distance between separate groups has little meaning. It is slower and depends on ``random_seed``. ``times`` doubles the rows of features that many times and averages the positions of the copies. With ``F`` features, ``F * 2**times`` must be at least 51. Each extra unit doubles the size of the problem.
+
+Blur options
+~~~~~~~~~~~~
+
+``blur=False`` writes each value in its own pixel. ``blur=True`` also spreads it over the pixels around it, so one pixel can combine several features and ``project_attributions`` is not available. ``amplification``, ``distance``, ``steps`` and ``option`` have no effect without blur.
+
+* ``submatrix=True`` draws a disk of radius ``distance * steps`` pixels around each feature. The image of an observation depends only on that observation and the fitted state. Use positive integers for ``distance`` and ``steps``. A zero in ``distance``, ``steps`` or ``amplification`` turns the blur off.
+* ``submatrix=False`` keeps an earlier drawing path. It swaps the rows and columns of the image and multiplies ``distance`` by the side of the image, so the default ``distance=2`` already reaches every pixel. It is not compatible with ``relocate``. Use it only to reproduce earlier images.
+* ``train_m`` applies only with ``submatrix=False``. ``True`` starts every image from a base raster built with the rows passed to ``transform``, so an image depends on the other rows. In 1.4.2, ``train_m=False`` makes ``transform`` fail in this path. Keep the default.
+* ``distance`` and ``steps`` widen the blurred area as they grow. In a small grid the disks overlap and hide the position of each feature.
+* ``amplification`` raises the intensity of the surrounding pixels. That intensity decreases with the square of the radius and never exceeds the value of the feature.
+* ``option="mean"`` averages the values that reach a pixel, which softens the overlaps. ``option="maximum"`` keeps the largest, so a high value stays visible next to low ones.
+
+Relocation options
+~~~~~~~~~~~~~~~~~~
+
+``relocate`` decides what happens when several features fall on the same pixel. Both solvers need PCA, ``submatrix=True``, at least as many pixels as features and unique column names:
+
+* ``None`` keeps the shared pixel. Without blur, only the last feature written remains visible.
+* ``"lsa"`` finds an assignment with the lowest total cost. Use it as the first option. Its running time grows quickly with the number of features and free pixels.
+* ``"greedy"`` improves an initial assignment step by step. The result may not have the lowest cost. It needs the ``greedy`` extra and its search order depends on ``random_seed``. Consider it when ``"lsa"`` takes too long.
+* ``relocate_metric`` sets the cost of a move. ``"manhattan"`` adds the row and column displacements. ``"euclidean"`` is the straight-line distance. ``"sqeuclidean"`` squares it, so one long move costs more than several short ones. ``"chebyshev"`` counts only the larger displacement. ``("minkowski", p)`` equals Manhattan with ``p=1`` and Euclidean with ``p=2``, and approaches Chebyshev as ``p`` grows.
+
+The default cost is the squared Euclidean distance. See :ref:`feature-relocation` for the full contract.
+
+.. _tinto-members:
+
+Methods
+-------
+
+.. raw:: html
+
+   <span id="properties-methods"></span>
+   <span id="functions"></span>
+
+Call the methods with parentheses. The table shortens the signatures, and each name links to the full one.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 37 29
+   :class: api-page
+
+   * - Method
+     - Result or effect
+     - Example or guide
+   * - :py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`
+     - Learns from TRAIN and updates the encoder. Writes no files.
+     - :ref:`tinto-basic-usage`
+   * - :py:meth:`transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`
+     - Writes the images and their CSV. Does not fit again.
+     - :ref:`tinto-basic-usage`
+   * - :py:meth:`fit_transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`
+     - Learns from TRAIN and writes its images in one call.
+     - :ref:`native-image-export`
+   * - :py:meth:`saveHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`
+     - Writes the configuration and the learned state to a pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+   * - :py:meth:`loadHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`
+     - Replaces the state of the encoder with that of a trusted pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+   * - :py:meth:`get_feature_coordinates(feature) <TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`
+     - Pixel of one feature.
+     - :ref:`inspect-geometry`
+   * - :py:meth:`get_pixel_features(row, column) <TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`
+     - Features at one pixel.
+     - :ref:`inspect-geometry`
+   * - :py:meth:`get_image_mapping(image, ...) <TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`
+     - Relates the values of one raster to the features.
+     - :ref:`inspect-raster-mapping`
+   * - :py:meth:`project_attributions(heatmap, ...) <TINTOlib.mappingMethod.MappingMethod.project_attributions>`
+     - Adds an attribution map you supply per feature. Requires PCA, ``submatrix=True`` and no blur.
+     - :ref:`inspect-attribution`
+
+Properties
+----------
+
+Read the properties after ``fit``, without parentheses. Each name links to its
+full description. :doc:`encoder_members` compares the twelve encoders.
+
+Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version can lack part of the information. See :ref:`inspection-limits`.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 33 38 29
+   :class: api-page
+
+   * - Property
+     - Value and conditions
+     - Example or guide
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`
+     - ``dict``. Copy of the learned state.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`
+     - ``None``. This encoder learns no intensity bounds.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`
+     - ``DataFrame`` with the pixel of each feature.
+     - :ref:`inspect-geometry`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`
+     - ``tuple`` with the names of the TRAIN features, in order.
+     - :ref:`inspect-geometry`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`
+     - ``dict`` with occupied pixels, collisions and occupancy.
+     - :ref:`inspect-geometry`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`
+     - ``dict`` with the shape of the grid and the collision rule.
+     - :ref:`inspect-geometry`
+
+.. _tinto-basic-usage:
 
 Basic usage
 -----------
@@ -183,10 +309,44 @@ Expected output
 
 A ``(16, 16)`` HW scalar NPY array is expected per observation. Binary is the default PNG colormap. The mapping encoder writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points to PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` records the feature grid. See :ref:`native-image-export` for classification, regression and unsupervised organization.
 
+Implementation improvements in 1.4.2
+------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :class: wide-reference
+
+   * - Aspect
+     - Version 1.4.1
+     - Version 1.4.2
+     - Effect on use
+   * - Feature collisions
+     - Features projected onto the same pixel shared it, and the last value written remained.
+     - ``relocate`` assigns each feature a different pixel from its PCA position.
+     - Optional. ``None`` keeps the earlier layout. Fit again on TRAIN to use it.
+   * - PNG scale
+     - Each PNG was scaled to its own minimum and maximum.
+     - ``png_clip`` can fix one scale for all images.
+     - Optional. The default and the NPY values stay the same.
+   * - State inspection
+     - Feature positions were available in ``features_positions.csv``.
+     - ``fitted_state_``, ``coordinates_`` and layout queries expose them directly.
+     - Read-only. The encoding does not change.
+
+The PCA and t-SNE projections and the blurring operation are unchanged.
+Relocation is a TINTOlib extension and is not part of the TINTO publications.
+
+The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
+
 Limitations and reproducibility
 -------------------------------
 
-The combination ``blur=True, submatrix=False, train_m=True`` can use other rows in the transform cohort to construct the base raster. This is a feature-cohort dependency. ``relocate`` is outside the native TINTO 1.4.1 API.
+The combination ``blur=True, submatrix=False, train_m=True`` can use other rows in the transform cohort to construct the base raster. This is a feature-cohort dependency, and it remains in version 1.4.2. ``relocate`` accepts only the listed names; a Boolean raises ``TypeError``. With active relocation, ``transform`` requires the same columns in the same order, and changing ``relocate`` after fitting requires another ``fit``.
+
+Blog & Tutorials
+----------------
+
+* `TINTO vs REFINED vs IGTD: Comparing Tabular-to-Image Methods in TINTOlib <https://www.manuelcastillo.eu/blog/2026/06/27-tinto-vs-refined-vs-igtd-comparison/>`__. Compares how the three methods place features. It predates version 1.4.2 and its IGTD intensity scale.
 
 References
 ----------
@@ -207,7 +367,7 @@ The SoftwareX paper introduces the TINTO software. The Information Fusion articl
 
 `Original TINTO repository <https://github.com/oeg-upm/TINTO>`__.
 
-`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/TINTOlib/tinto.py>`__.
+`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/tinto.py>`__.
 
 **Cite TINTOlib**
 
@@ -220,3 +380,26 @@ The SoftwareX paper introduces the TINTO software. The Information Fusion articl
 .. include:: _includes/references/tinto-bibtex.inc
 
 .. include:: _includes/references/tintolib-bibtex.inc
+
+Additional references
+---------------------
+
+.. include:: /_includes/references/additional-jolliffe.inc
+
+Explains the principal component projection, computed with scikit-learn, that gives each feature its two-dimensional position.
+
+.. include:: /_includes/references/additional-tsne.inc
+
+Defines t-SNE, the alternative projection computed with scikit-learn.
+
+.. include:: /_includes/references/additional-crouse.inc
+
+Describes the modified Jonker–Volgenant algorithm that SciPy uses in ``linear_sum_assignment``. ``relocate="lsa"`` calls that function on the cost matrix built by TINTOlib.
+
+.. include:: /_includes/references/additional-brown17.inc
+
+Methodological basis of Native Greedy Assignment (based on Brown et al.), the solver behind ``relocate="greedy"``. TINTOlib uses its own implementation with its own tie, refresh and seed rules, so it does not reproduce the published algorithm exactly.
+
+.. include:: /_includes/references/additional-brown16.inc
+
+Earlier work by the same group that introduces the assignment heuristic. It is cited for the heuristic, not for its protein-alignment application.

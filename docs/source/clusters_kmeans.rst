@@ -69,7 +69,7 @@ Hyperparameters & Configuration
    * - ``n_clusters``
      - Positive integer; ``'auto'`` or a list of candidate integers where supported
      - ``None`` → 16
-     - Number of clusters or latent components used to represent the data. The image side is computed from the square root of this value, rounded up when necessary. It can also be ``'auto'`` or a list of candidate integers for automatic selection based on SSIM stability. This option is not available for ``kde`` or ``aggloKNN``.
+     - Number of clusters or latent components used to represent the data. The image side is its square root, rounded up. ``'auto'`` or a list of integers selects it automatically.
    * - ``random_seed``
      - Integer
      - ``None`` → 1
@@ -112,10 +112,106 @@ When to change these parameters
 
 Use at least as many training observations as centroids. Enable RBF to express proximity as similarity. The bandwidth comes from the fitted distances; zero bandwidth maps zero distances to one and other distances to zero before intensity scaling.
 
-Functions
----------
+Clustering options
+~~~~~~~~~~~~~~~~~~
+
+These options change the learned centroids:
+
+* ``n_clusters`` sets how many values describe each observation. The side of the image is its square root, rounded up. A perfect square such as 16 or 25 leaves no empty cells. A larger number gives more detail and takes longer to fit.
+* ``n_clusters="auto"`` or a list of integers compares several numbers during ``fit``. It fits six seeds per candidate and measures how stable the images are, not how well a model predicts. See :ref:`clusters-auto-selection`.
+* ``algorithmMethod="lloyd"`` computes every distance in each iteration. It is the default. ``"elkan"`` skips distances that cannot change the result and uses more memory. Both minimize the same objective, so the choice mainly affects the running time.
+* ``n_init`` is the number of starts with different centroids. The best result is kept. ``"auto"`` uses one start with the k-means++ initialization of scikit-learn. More starts reduce the dependence on the seed and take proportionally longer.
+* ``max_iter`` limits the iterations of each start. Increase it if scikit-learn warns that it did not converge.
+* ``random_seed`` sets the initial centroids. Another seed can give other groups.
+
+Distance or similarity
+~~~~~~~~~~~~~~~~~~~~~~
+
+``RBFMethod`` changes the drawn value without changing the centroids:
+
+* ``RBFMethod=False`` draws the distance to each centroid. A near centroid gives a low value.
+* ``RBFMethod=True`` draws a similarity that decreases with the distance, so a near centroid gives a high value. The bandwidth is the mean distance measured on TRAIN. If that mean is zero, ``intensity_bounds_`` is ``None``.
+
+K-means always uses the Euclidean distance and does not admit ``metric``. The cells follow the proximity between centroids.
+
+``format`` and ``npy_dtype`` change only the exported files. ``"uint8"`` stores the same levels as the PNG and ``"float64"`` the values before quantization. See :ref:`native-export-parameters`.
+
+.. _clusters-kmeans-members:
+
+Methods
+-------
+
+.. raw:: html
+
+   <span id="properties-methods"></span>
+   <span id="functions"></span>
+
+Call the methods with parentheses. The table shortens the signatures, and each name links to the full one.
 
 Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 37 29
+   :class: api-page
+
+   * - Method
+     - Result or effect
+     - Example or guide
+   * - :py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`
+     - Learns from TRAIN and updates the encoder. Writes no files.
+     - :ref:`clusters-kmeans-basic-usage`
+   * - :py:meth:`transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`
+     - Writes the images and their CSV. Does not fit again.
+     - :ref:`clusters-kmeans-basic-usage`
+   * - :py:meth:`fit_transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`
+     - Learns from TRAIN and writes its images in one call.
+     - :ref:`native-image-export`
+   * - :py:meth:`saveHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`
+     - Writes the configuration and the learned state to a pickle.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+   * - :py:meth:`loadHyperparameters(filename) <TINTOlib.clusters.Clusters.loadHyperparameters>`
+     - Replaces the state of the encoder with that of a trusted pickle.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+   * - :py:meth:`get_entity_coordinates(...) <TINTOlib.clusters.Clusters.get_entity_coordinates>`
+     - Same table as ``entity_coordinates_``, with optional padding cells and unused channels.
+     - :ref:`clusters-inspection`
+   * - :py:meth:`createImage(x, y, folder) <TINTOlib.clusters.Clusters.createImage>`
+     - Writes images from values that the strategy has already transformed.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+
+Properties
+----------
+
+Read the properties after ``fit``, without parentheses. Each name links to its
+full description. :doc:`encoder_members` compares the twelve encoders.
+
+Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version can lack part of the information. See :ref:`inspection-limits`.
+
+After fitting, ``entity_coordinates_`` returns one row per centroid. ``intensity_bounds_`` is ``None`` if RBF is active and its bandwidth is zero. :ref:`clusters-members` lists the members shared by the seven strategies.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 33 38 29
+   :class: api-page
+
+   * - Property
+     - Value and conditions
+     - Example or guide
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`
+     - ``dict``. Includes ``cluster_order``, the centroid drawn in each cell, and ``rbf_bandwidths``.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`
+     - ``dict`` with the minimum and maximum distance or similarity to each centroid on TRAIN. ``None`` if RBF is active and its bandwidth is zero, or if the saved state lacks them.
+     - :ref:`clusters-inspection`
+   * - :py:attr:`~TINTOlib.clusters.Clusters.entity_coordinates_`
+     - ``DataFrame`` with one row per centroid. ``entity_type`` is ``"centroid"``, an average point that need not be an observation.
+     - :ref:`clusters-inspection`
+   * - :py:attr:`~TINTOlib.clusters.Clusters.spatial_metadata_`
+     - ``dict`` with the shape of the grid and its channels.
+     - :ref:`clusters-inspection`
+
+.. _clusters-kmeans-basic-usage:
 
 Basic usage
 -----------
@@ -163,6 +259,14 @@ Limitations and reproducibility
 
 Record the training cohort, strategy parameters, allowed random seed and dependency versions. The examples describe expected encoding structure. See :doc:`clusters` for persistence and fitted-state errors.
 
+Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. The encoding of this strategy is the same as in 1.4.1. See :ref:`clusters-inspection`.
+
+Blog & Tutorials
+----------------
+
+* `Part 2 — Distance-Based Encodings in TINTOlib: k-Means, k-Medoids and aggloKNN <https://www.manuelcastillo.eu/blog/2026/07/24-distance-based-encodings-kmeans-kmedoids-aggloknn/>`__. Explains the k-means, k-medoids and aggloKNN encodings.
+* `Part 4 — RGB Fusion and Structural Stability in TINTOlib: mixMethod and SSIM-Based Automatic Selection <https://www.manuelcastillo.eu/blog/2026/08/08-rgb-fusion-structural-stability-mixmethod-ssim/>`__. Explains channel fusion and the SSIM criterion behind ``n_clusters="auto"``.
+
 References
 ----------
 
@@ -175,3 +279,14 @@ References
 .. include:: _includes/references/clusters-section.inc
 
 See :doc:`clusters` for the shared class API and :doc:`instance_centric_encoding` for the family overview.
+
+Additional references
+---------------------
+
+.. include:: /_includes/references/additional-lloyd.inc
+
+Describes the iterative algorithm selected by default with ``algorithmMethod="lloyd"`` and computed with scikit-learn.
+
+.. include:: /_includes/references/additional-ssim.inc
+
+Defines SSIM, the index used to compare images across seeds when ``n_clusters`` is selected automatically.

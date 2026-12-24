@@ -83,6 +83,8 @@ channels to the selected implementation.
 
    Maintainer-supplied illustration of a ViT workflow on synthetic images.
 
+.. _model-hybrid:
+
 Hybrid Neural Networks
 ----------------------
 
@@ -110,6 +112,16 @@ TINTOlib provides the encoding and raster utilities. Model architectures
 and layer dimensions are selected in the downstream framework.
 See :ref:`tutorials-and-courses` for code examples and
 :doc:`publications` for research context.
+
+Relate a model back to its features
+-----------------------------------
+
+If an explanation method gives one signed value per raster cell,
+``project_attributions`` can add those values per tabular feature for the
+mapping encoders. The map must be aligned with the encoder grid. See
+:ref:`inspect-attribution` for an example and its limits.
+
+.. _model-forward-demos:
 
 PyTorch forward demonstrations
 ------------------------------
@@ -186,3 +198,14 @@ observation as its raster and contains features only.
 For regression, replace the two-logit heads with a single linear output
 and train against continuous targets using a regression loss. These
 forward demonstrations do not measure predictive performance.
+
+Blog & Tutorials
+----------------
+
+* `Introduction to TINTOlib: Unlocking the Power of Vision Architectures for Tabular Data <https://www.manuelcastillo.eu/blog/2026/05/01-introduction-to-tintolib-tabular-to-image/>`__. Conceptual introduction to the library and to vision models for tabular data.
+* `Improving Deep Learning by Exploiting Synthetic Images — Part I: Why Tabular Data Needs Spatial Representations <https://www.manuelcastillo.eu/blog/2026/06/03-improving-deep-learning-exploiting-synthetic-images-part-1/>`__. Reasons for giving tabular features a spatial arrangement.
+* `Improving Deep Learning by Exploiting Synthetic Images — Part II: From Synthetic Images to Hybrid Neural Networks <https://www.manuelcastillo.eu/blog/2026/06/04-from-synthetic-images-to-hybrid-neural-networks/>`__. How encoded images feed networks with a visual and a tabular branch.
+* `Hands-on Hybrid Neural Networks with TINTOlib — Part I: From Tabular Data to CNNs, ViTs and Hybrid Models <https://www.manuelcastillo.eu/blog/2026/10/28-tintolib-hands-on-hybrid-networks-part-1/>`__. Notebook walkthrough of CNN, ViT and hybrid models, run before version 1.4.2.
+* `Hands-on Hybrid Neural Networks with TINTOlib — Part II: Reliable Evaluation and Explainability <https://www.manuelcastillo.eu/blog/2026/10/28-tintolib-hands-on-hybrid-networks-part-2/>`__. Evaluation and explainability of those models. Its results belong to its own protocol, and it predates ``project_attributions``.
+* `Beyond PNG: Native Numerical Image Export with TINTOlib <https://www.manuelcastillo.eu/blog/2026/12/13-tintolib-native-image-export/>`__. Native NPY and dual export in version 1.4.1, when seven encoders supported them. Since version 1.4.2 all twelve do.
+* `Understanding Pixel Values, Precision and Data Types in TINTOlib <https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. Pixel values, precision and data types in version 1.4.1. It describes the earlier batch-dependent IGTD scale, which version 1.4.2 replaces with bounds learned on TRAIN.

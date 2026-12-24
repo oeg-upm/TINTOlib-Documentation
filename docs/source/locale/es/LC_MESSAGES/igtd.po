@@ -92,6 +92,276 @@ msgstr ""
 msgid "Class signature"
 msgstr "Firma de la clase"
 
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:225
+msgid ""
+"Read the properties after ``fit``, without parentheses. Each name links to its full "
+"description. :doc:`encoder_members` compares the twelve encoders."
+msgstr ""
+"Lea las propiedades después de ``fit``, sin paréntesis. Cada nombre enlaza con su "
+"descripción completa. :doc:`encoder_members` compara los doce codificadores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:228
+msgid ""
+"Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version "
+"can lack part of the information. See :ref:`inspection-limits`."
+msgstr ""
+"Antes de ``fit`` lanzan ``RuntimeError``. Un codificador guardado con una versión "
+"anterior puede carecer de parte de la información. Consulte :ref:`inspection-limits`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:223
+msgid "Properties"
+msgstr "Propiedades"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:235
+msgid "Property"
+msgstr "Propiedad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:236
+msgid "Value and conditions"
+msgstr "Valor y condiciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:193
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:237
+msgid "Example or guide"
+msgstr "Ejemplo o guía"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:238
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:239
+msgid "``dict``. Copy of the learned state."
+msgstr "``dict``. Copia del estado aprendido."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:240
+msgid ":ref:`inspect-fitted-state`"
+msgstr ":ref:`inspect-fitted-state`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:241
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:242
+msgid ""
+"``tuple`` ``(lo, hi)`` learned on TRAIN. ``None`` in an encoder saved without its "
+"range, which must be fitted again."
+msgstr ""
+"``tuple`` ``(lo, hi)`` aprendida en TRAIN. ``None`` en un codificador guardado sin su"
+" rango, que debe ajustarse de nuevo."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:243
+msgid ":ref:`igtd-intensity-scale`"
+msgstr ":ref:`igtd-intensity-scale`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:244
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:245
+msgid "``DataFrame`` with the pixel of each feature."
+msgstr "``DataFrame`` con el píxel de cada variable."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:211
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:214
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:246
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:249
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:252
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:255
+msgid ":ref:`inspect-geometry`"
+msgstr ":ref:`inspect-geometry`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:247
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:248
+msgid "``tuple`` with the names of the TRAIN features, in order."
+msgstr "``tuple`` con los nombres de las variables de TRAIN, en orden."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:250
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:251
+msgid "``dict`` with occupied pixels, collisions and occupancy."
+msgstr "``dict`` con los píxeles ocupados, las colisiones y la ocupación."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:253
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:254
+msgid "``dict`` with the shape of the grid and the collision rule."
+msgstr "``dict`` con las dimensiones de la cuadrícula y la regla de colisión."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:177
+msgid "Methods"
+msgstr "Métodos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:184
+msgid ""
+"Call the methods with parentheses. The table shortens the signatures, and each name "
+"links to the full one."
+msgstr ""
+"Llame a los métodos con paréntesis. La tabla abrevia las firmas, y cada nombre enlaza"
+" con la completa."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:191
+msgid "Method"
+msgstr "Método"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:192
+msgid "Result or effect"
+msgstr "Resultado o efecto"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:194
+msgid ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+msgstr ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:195
+msgid "Learns from TRAIN and updates the encoder. Writes no files."
+msgstr "Aprende de TRAIN y actualiza el codificador. No escribe archivos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:196
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:199
+msgid ":ref:`igtd-basic-usage`"
+msgstr ":ref:`igtd-basic-usage`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:197
+msgid ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+msgstr ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:198
+msgid "Writes the images and their CSV. Does not fit again."
+msgstr "Escribe las imágenes y su CSV. No ajusta de nuevo."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:200
+msgid ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+msgstr ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:201
+msgid "Learns from TRAIN and writes its images in one call."
+msgstr "Aprende de TRAIN y escribe sus imágenes en una sola llamada."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:202
+msgid ":ref:`native-image-export`"
+msgstr ":ref:`native-image-export`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:203
+msgid ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+msgstr ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:204
+msgid "Writes the configuration and the learned state to a pickle."
+msgstr "Escribe la configuración y el estado aprendido en un pickle."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:205
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:208
+msgid ":ref:`Save and load <base-encoder-lifecycle-example>`"
+msgstr ":ref:`Guardar y cargar <base-encoder-lifecycle-example>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:206
+msgid ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+msgstr ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:207
+msgid "Replaces the state of the encoder with that of a trusted pickle."
+msgstr "Sustituye el estado del codificador por el de un pickle de confianza."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:209
+msgid ""
+":py:meth:`get_feature_coordinates(feature) "
+"<TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`"
+msgstr ""
+":py:meth:`get_feature_coordinates(feature) "
+"<TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:210
+msgid "Pixel of one feature."
+msgstr "Píxel de una variable."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:212
+msgid ""
+":py:meth:`get_pixel_features(row, column) "
+"<TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`"
+msgstr ""
+":py:meth:`get_pixel_features(row, column) "
+"<TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:213
+msgid "Features at one pixel."
+msgstr "Variables de un píxel."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:215
+msgid ""
+":py:meth:`get_image_mapping(image, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`"
+msgstr ""
+":py:meth:`get_image_mapping(image, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:216
+msgid "Relates the values of one raster to the features."
+msgstr "Relaciona los valores de un raster con las variables."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:217
+msgid ":ref:`inspect-raster-mapping`"
+msgstr ":ref:`inspect-raster-mapping`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:218
+msgid ""
+":py:meth:`project_attributions(heatmap, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.project_attributions>`"
+msgstr ""
+":py:meth:`project_attributions(heatmap, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.project_attributions>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:219
+msgid "Adds an attribution map you supply per feature."
+msgstr "Suma por variable un mapa de atribución que usted proporciona."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:220
+msgid ":ref:`inspect-attribution`"
+msgstr ":ref:`inspect-attribution`"
+
 #: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:47
 msgid "Hyperparameters & Configuration"
 msgstr "Hiperparámetros y configuración"
@@ -175,8 +445,8 @@ msgid "``scale``"
 msgstr "``scale``"
 
 #: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:70
-msgid "Two positive integer dimensions"
-msgstr "Dos dimensiones enteras positivas"
+msgid "List or tuple of two positive integers"
+msgstr "Lista o tupla de dos enteros positivos"
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:71
@@ -395,15 +665,42 @@ msgstr "``random_seed``"
 msgid "Seed for reproducibility."
 msgstr "Semilla para garantizar la reproducibilidad."
 
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:117
+msgid "``png_clip``"
+msgstr "``png_clip``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:118
+msgid ""
+"Keyword-only; ``None``, ``\"auto\"`` or a tuple ``(lo, hi)`` of finite numbers with "
+"``lo < hi``"
+msgstr ""
+"Sólo por nombre: ``None``, ``\"auto\"`` o una tupla ``(lo, hi)`` de números finitos "
+"con ``lo < hi``"
+
 #: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:119
+msgid "``_DEFAULT_PNG_CLIP`` → ``\"auto\"`` for PNG and dual export, ``None`` for NPY"
+msgstr "``_DEFAULT_PNG_CLIP`` → ``\"auto\"`` con PNG y exportación doble, ``None`` con NPY"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:120
+msgid ""
+"Fixed scale for the PNG only. ``\"auto\"`` uses 0 to 255. ``None`` scales each PNG "
+"separately and does not change the values computed by ``transform``. See :ref:`png-"
+"clipping`."
+msgstr ""
+"Escala fija sólo para el PNG. ``\"auto\"`` usa de 0 a 255. ``None`` escala cada PNG "
+"por separado y no cambia los valores que calcula ``transform``. Consulte :ref:`png-"
+"clipping`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:123
 msgid "Parameter selection and recommended configurations"
 msgstr "Selección de parámetros y configuraciones recomendadas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:122
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:126
 msgid "Recommended starting configuration"
 msgstr "Configuración inicial recomendada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:124
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:128
 msgid ""
 "A 3-by-3 grid holds six features with a short optimization budget. Pearson, Euclidean"
 " raster distance and squared error are the encoder defaults."
@@ -412,11 +709,11 @@ msgstr ""
 "pequeño. Pearson, distancia euclídea en el raster y error cuadrático son los valores "
 "predeterminados del codificador."
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:127
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:131
 msgid "Published configuration / research context"
 msgstr "Configuración publicada y contexto de investigación"
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:129
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:133
 msgid ""
 "The benchmark used ``fea_dist_method=\"Euclidean\", image_dist_method=\"Euclidean\", "
 "error=\"abs\", max_step=30000, val_step=500`` in the three generation JSONs. These "
@@ -445,11 +742,11 @@ msgstr ""
 "/credit-approval_cleaned.json>`_. Las rutas identifican qsar-biodeg y credit-"
 "approval_cleaned como tareas binarias, y student_performance_por como regresión."
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:132
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:136
 msgid "When to change these parameters"
 msgstr "Cuándo cambiar estos parámetros"
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:134
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:138
 msgid ""
 "Increase the grid when its capacity is below the feature count. Increase the step "
 "budget for larger runs and inspect convergence. ``val_step`` and ``min_gain`` control"
@@ -460,11 +757,11 @@ msgstr ""
 "y ``min_gain`` controlan la comprobación de estancamiento, y ``switch_t`` regula el "
 "umbral de intercambio."
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:137
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:141
 msgid "Feature-distance methods"
 msgstr "Métodos de distancia entre variables"
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:139
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:143
 msgid ""
 "``fea_dist_method`` determines how relationships between columns are represented "
 "before IGTD optimizes their pixel positions:"
@@ -472,77 +769,283 @@ msgstr ""
 "``fea_dist_method`` determina cómo se representan las relaciones entre columnas antes"
 " de que IGTD optimice sus posiciones de píxel:"
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:141
-msgid "``Pearson`` and ``Spearman`` use linear and rank correlation, respectively."
-msgstr "``Pearson`` y ``Spearman`` usan correlación lineal y de rangos, respectivamente."
-
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:142
-msgid ""
-"``set`` uses the Jaccard index and is intended for binary features without all-zero "
-"columns."
-msgstr ""
-"``set`` usa el índice de Jaccard y está pensado para variables binarias sin columnas "
-"compuestas sólo de ceros."
-
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:143
-msgid "``Euclidean`` uses the Euclidean distance between feature vectors."
-msgstr "``Euclidean`` usa la distancia euclídea entre vectores de variables."
-
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:144
-msgid ""
-"``Wasserstein`` compares the empirical distributions of pairs of features using the "
-"Wasserstein distance."
-msgstr ""
-"``Wasserstein`` compara las distribuciones empíricas de pares de variables mediante "
-"la distancia de Wasserstein."
-
 #: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:145
-msgid "``Jensen`` uses the Jensen-Shannon distance between feature vectors."
-msgstr "``Jensen`` usa la distancia de Jensen-Shannon entre vectores de variables."
+msgid ""
+"``Pearson`` uses one minus the linear correlation. Features that grow together are "
+"placed close, and features with a strong negative correlation are placed far apart. "
+"It is the default. A constant column has no defined correlation."
+msgstr ""
+"``Pearson`` usa uno menos la correlación lineal. Coloca cerca las variables que "
+"crecen juntas y lejos las que tienen una correlación negativa fuerte. Es el valor "
+"predeterminado. Una columna constante no tiene correlación definida."
 
 #: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:146
 msgid ""
-"``Geodesic`` embeds the features with Isomap and measures Euclidean distance in the "
-"resulting three-dimensional manifold representation."
+"``Spearman`` uses one minus the rank correlation. Choose it when the relationship is "
+"monotonic but not linear, or when outliers distort Pearson. It has the same limit "
+"with constant columns."
 msgstr ""
-"``Geodesic`` incrusta las variables mediante Isomap y mide la distancia euclídea en "
-"la representación tridimensional resultante de la variedad."
+"``Spearman`` usa uno menos la correlación de rangos. Elíjalo cuando la relación sea "
+"monótona pero no lineal, o cuando los valores atípicos distorsionen Pearson. Tiene el"
+" mismo límite con columnas constantes."
 
 #: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:147
 msgid ""
-"``Tropical`` uses tropical distance, which is based on the range of coordinate-wise "
-"differences between two feature vectors."
+"``set`` uses one minus the Jaccard index. That is the share of rows in which only one"
+" of the two features is active, among those in which at least one is. It is intended "
+"for binary features without all-zero columns."
 msgstr ""
-"``Tropical`` usa la distancia tropical, basada en el rango de las diferencias entre "
-"las coordenadas de dos vectores de variables."
+"``set`` usa uno menos el índice de Jaccard. Es la proporción de filas en las que sólo"
+" una de las dos variables está activa, entre las que tienen activa al menos una. Está"
+" pensado para variables binarias sin columnas compuestas sólo de ceros."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:148
+msgid ""
+"``Euclidean`` compares the values row by row, so it also reflects differences in "
+"level and spread. It depends on the transformer."
+msgstr ""
+"``Euclidean`` compara los valores fila a fila, por lo que también refleja las "
+"diferencias de nivel y de dispersión. Depende del transformador."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:149
+msgid ""
+"``Wasserstein`` compares the distributions of the two features and ignores which row "
+"each value comes from. Two features with the same values in a different order have "
+"distance zero."
+msgstr ""
+"``Wasserstein`` compara las distribuciones de las dos variables y no tiene en cuenta "
+"de qué fila procede cada valor. Dos variables con los mismos valores en distinto "
+"orden tienen distancia cero."
 
 #: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:150
-msgid "Functions"
-msgstr "Funciones"
+msgid ""
+"``Jensen`` uses the Jensen-Shannon distance after treating each column as a "
+"probability vector over the rows. It needs nonnegative values with a positive sum, "
+"which the default ``MinMaxScaler`` provides for nonconstant columns."
+msgstr ""
+"``Jensen`` usa la distancia de Jensen-Shannon tras tratar cada columna como un vector"
+" de probabilidad sobre las filas. Necesita valores no negativos con suma positiva, "
+"que el ``MinMaxScaler`` predeterminado proporciona para columnas no constantes."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:151
+msgid ""
+"``Geodesic`` embeds the features with Isomap in three dimensions and measures the "
+"Euclidean distance there. It follows curved structures through a graph of five "
+"neighbors, so it needs at least six features."
+msgstr ""
+"``Geodesic`` incrusta las variables en tres dimensiones mediante Isomap y mide allí "
+"la distancia euclídea. Sigue estructuras curvas a través de un grafo de cinco "
+"vecinos, por lo que necesita al menos seis variables."
 
 #: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:152
 msgid ""
-"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
-"split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
-" for one fit-and-export call. These methods return ``None``. For fitted state, see "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+"``Tropical`` uses the range of the row-by-row differences between two features. Two "
+"features that differ only by a constant have distance zero. A single extreme row can "
+"determine the result."
 msgstr ""
-"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` en TRAIN, "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` para escribir "
-"una partición y "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` para "
-"ajustar y exportar en una sola llamada. Estos métodos devuelven ``None``. Para el "
-"estado ajustado, consulte "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+"``Tropical`` usa el rango de las diferencias fila a fila entre dos variables. Dos "
+"variables que sólo difieren en una constante tienen distancia cero. Una única fila "
+"extrema puede determinar el resultado."
 
 #: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:155
+msgid "Pixel distance and error"
+msgstr "Distancia entre píxeles y error"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:157
+msgid ""
+"IGTD compares the ranking of the feature distances with the ranking of the pixel "
+"distances. Only the order of the pixel distances matters:"
+msgstr ""
+"IGTD compara el orden de las distancias entre variables con el orden de las "
+"distancias entre píxeles. De las distancias entre píxeles sólo importa el orden:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:159
+msgid ""
+"``image_dist_method=\"Euclidean\"`` ranks a diagonal neighbor (1.41) as nearer than a"
+" pixel two cells away in the same row (2)."
+msgstr ""
+"``image_dist_method=\"Euclidean\"`` considera un vecino en diagonal (1,41) más "
+"cercano que un píxel situado a dos celdas en la misma fila (2)."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:160
+msgid ""
+"``image_dist_method=\"Manhattan\"`` ties both at 2, because it adds the row and "
+"column steps."
+msgstr ""
+"``image_dist_method=\"Manhattan\"`` los empata a 2, porque suma los pasos en filas y "
+"en columnas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:161
+msgid ""
+"``error=\"squared\"`` penalizes a few large rank differences more. ``error=\"abs\"`` "
+"weighs all differences in proportion and is less sensitive to them. The values of the"
+" two objectives cannot be compared."
+msgstr ""
+"``error=\"squared\"`` penaliza más unas pocas diferencias grandes de rango. "
+"``error=\"abs\"`` pondera todas las diferencias en proporción y es menos sensible a "
+"ellas. Los valores de los dos objetivos no se pueden comparar."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:164
+msgid "Optimization settings"
+msgstr "Ajustes de la optimización"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:166
+msgid ""
+"Each step takes one feature and compares swapping it with every other feature. The "
+"final layout is the one with the lowest error found:"
+msgstr ""
+"Cada paso toma una variable y compara su intercambio con todas las demás. La "
+"disposición final es la de menor error encontrada:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:168
+msgid ""
+"``max_step`` is the maximum number of steps. More steps allow a lower error and take "
+"longer."
+msgstr ""
+"``max_step`` es el número máximo de pasos. Más pasos permiten un error menor y tardan"
+" más."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:169
+msgid ""
+"``val_step`` is the number of recent steps used to detect stagnation, and "
+"``min_gain`` the relative improvement they must reach. A larger ``val_step`` or a "
+"smaller ``min_gain`` stops later."
+msgstr ""
+"``val_step`` es el número de pasos recientes con el que se detecta el estancamiento, "
+"y ``min_gain`` la mejora relativa que deben alcanzar. Un ``val_step`` mayor o un "
+"``min_gain`` menor retrasan la parada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:170
+msgid ""
+"``switch_t`` is the largest relative change of the error accepted in a swap. ``0`` "
+"rejects swaps that increase the error. A negative value demands an improvement. A "
+"positive value admits some worse swaps, which can help to leave a local minimum."
+msgstr ""
+"``switch_t`` es el mayor cambio relativo del error que se acepta en un intercambio. "
+"``0`` rechaza los que aumentan el error. Un valor negativo exige una mejora. Un valor"
+" positivo admite algunos intercambios peores, lo que puede ayudar a salir de un "
+"mínimo local."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:171
+msgid ""
+"``random_seed`` decides which feature comes next when several have waited equally "
+"long, so different seeds can end in different layouts."
+msgstr ""
+"``random_seed`` decide qué variable sigue cuando varias llevan el mismo tiempo "
+"esperando, por lo que semillas distintas pueden acabar en disposiciones distintas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:172
+msgid ""
+"``scale`` sets the rows and columns. The features fill the grid row by row and the "
+"remaining cells stay empty."
+msgstr ""
+"``scale`` fija las filas y las columnas. Las variables llenan la cuadrícula fila a "
+"fila y las celdas restantes quedan vacías."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:260
+msgid "Intensity scale learned on TRAIN"
+msgstr "Escala de intensidad aprendida en TRAIN"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:262
+msgid ""
+"``fit`` applies the transformer to TRAIN and stores the smallest and largest "
+"resulting values, ``lo`` and ``hi``. ``transform`` uses those two values for every "
+"observation:"
+msgstr ""
+"``fit`` aplica el transformador a TRAIN y guarda los valores resultantes menor y "
+"mayor, ``lo`` y ``hi``. ``transform`` usa esos dos valores para todas las "
+"observaciones:"
+
+#. Identical by design: Name, identifier, or original source text
+#, python-brace-format
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:266
+msgid "v = 255 - \\frac{x - lo}{hi - lo} \\cdot 255"
+msgstr "v = 255 - \\frac{x - lo}{hi - lo} \\cdot 255"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:270
+msgid ""
+"A larger feature value gives a darker pixel. Cells without a feature are 255. A "
+"feature equal to ``lo`` is also 255, so use ``coordinates_`` to tell them apart."
+msgstr ""
+"Un valor mayor de la variable da un píxel más oscuro. Las celdas sin variable valen "
+"255. Una variable igual a ``lo`` también vale 255, así que use ``coordinates_`` para "
+"distinguirlas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:273
+msgid ""
+"The same value 0.5 gives 127.5 or 255 with the earlier batch scale, depending on the "
+"other rows. With bounds learned on TRAIN it always gives 127.5. Values outside the "
+"TRAIN range stay outside 0 to 255 in the NPY and saturate in the PNG."
+msgstr ""
+"Con la escala anterior por lote, el mismo valor 0,5 da 127,5 o 255 según las demás "
+"filas. Con los límites aprendidos en TRAIN siempre da 127,5. Los valores fuera del "
+"rango de TRAIN quedan fuera de 0 a 255 en el NPY y se saturan en el PNG."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:277
+msgid ""
+"Conceptual comparison with ``lo = 0`` and ``hi = 1``. The numbers follow from the "
+"formula and are not results of an experiment."
+msgstr ""
+"Comparación conceptual con ``lo = 0`` y ``hi = 1``. Los números se obtienen de la "
+"fórmula y no son resultados de un experimento."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:280
+msgid ""
+"New data can lie outside the TRAIN range. The NPY then holds values below 0 or above "
+"255, and the default PNG draws them as black or white."
+msgstr ""
+"Los datos nuevos pueden quedar fuera del rango de TRAIN. En ese caso el NPY contiene "
+"valores menores que 0 o mayores que 255, y el PNG predeterminado los dibuja en negro "
+"o blanco."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:283
+msgid ""
+"The example fits five features on TRAIN and encodes the same validation row alone and"
+" together with another row."
+msgstr ""
+"El ejemplo ajusta cinco variables en TRAIN y codifica la misma fila de validación "
+"sola y junto con otra fila."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:323
+msgid "Expected output:"
+msgstr "Salida esperada:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:332
+msgid ""
+"The first row is encoded in the same way in both calls. The second row has ``a = "
+"12``, above the TRAIN maximum of 10, so its value is below 0."
+msgstr ""
+"La primera fila se codifica igual en ambas llamadas. La segunda tiene ``a = 12``, por"
+" encima del máximo de TRAIN, que es 10, por lo que su valor es menor que 0."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:335
+msgid ""
+"This guarantee covers IGTD's own scaling. If you supply a transformer that learns "
+"from the rows passed to ``transform``, the encoding can still depend on the batch."
+msgstr ""
+"Esta garantía cubre el escalado propio de IGTD. Si proporciona un transformador que "
+"aprende de las filas que recibe ``transform``, la codificación puede seguir "
+"dependiendo del lote."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:339
+msgid ""
+"``fit`` requires finite numeric data that are not all equal after the transformer. It"
+" accepts ``float32``, ``float64`` and integers between ``-2**53`` and ``2**53``, and "
+"raises ``ValueError`` for other ranges or for more features than cells. ``zoom`` must"
+" be an integer. A NumPy array for ``scale`` or a value such as ``zoom=1.0`` can pass "
+"``fit`` and fail in ``transform``."
+msgstr ""
+"``fit`` requiere datos numéricos finitos que no sean todos iguales tras el "
+"transformador. Admite ``float32``, ``float64`` y enteros entre ``-2**53`` y "
+"``2**53``, y lanza ``ValueError`` con otros rangos o con más variables que celdas. "
+"``zoom`` debe ser un entero. Un array de NumPy en ``scale`` o un valor como "
+"``zoom=1.0`` pueden superar ``fit`` y fallar en ``transform``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:348
 msgid "Basic usage"
 msgstr "Uso básico"
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:157
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:350
 msgid ""
 "Use a small numeric TRAIN cohort and a separate validation cohort. This seeded "
 "example is illustrative."
@@ -550,11 +1053,11 @@ msgstr ""
 "Use una cohorte numérica pequeña de TRAIN y otra separada de validación. Este ejemplo"
 " con semilla fija es ilustrativo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:180
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:373
 msgid "Advanced usage"
 msgstr "Uso avanzado"
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:182
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:375
 msgid ""
 "Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN "
 "before exporting validation."
@@ -562,11 +1065,11 @@ msgstr ""
 "Reutilice las cohortes y la raíz de salida anteriores. Ajuste la configuración "
 "alternativa en TRAIN antes de exportar validación."
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:191
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:384
 msgid "Expected output"
 msgstr "Salida esperada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:193
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:386
 msgid ""
 "With ``scale=[3, 3]`` and ``zoom=1``, each numerical raster has HW shape ``(3, 3)``. "
 "The mapping encoder writes ``float64`` NPY and Matplotlib PNG. In dual mode the "
@@ -581,35 +1084,221 @@ msgstr ""
 ":ref:`native-image-export` para la organización de clasificación, regresión y "
 "aprendizaje no supervisado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:196
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:389
+msgid "Implementation improvements in 1.4.2"
+msgstr "Mejoras de implementación en 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:395
+msgid "Aspect"
+msgstr "Aspecto"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:396
+msgid "Version 1.4.1"
+msgstr "Versión 1.4.1"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:397
+msgid "Version 1.4.2"
+msgstr "Versión 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:398
+msgid "Effect on use"
+msgstr "Efecto en el uso"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:399
+msgid "Intensity scale"
+msgstr "Escala de intensidad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:400
+msgid "The minimum and maximum came from the rows in each ``transform`` call."
+msgstr "El mínimo y el máximo procedían de las filas de cada llamada a ``transform``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:401
+msgid "The range is learned once on TRAIN and reused."
+msgstr "El rango se aprende una vez en TRAIN y se reutiliza."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:402
+msgid ""
+"A row no longer depends on the others through this scale. Values for new data can "
+"differ from 1.4.1."
+msgstr ""
+"Una fila ya no depende de las demás a través de esta escala. Los valores de datos "
+"nuevos pueden diferir de los de 1.4.1."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:403
+msgid "PNG scale"
+msgstr "Escala del PNG"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:404
+msgid "Each PNG was scaled again to its own minimum and maximum."
+msgstr "Cada PNG se volvía a escalar a su propio mínimo y máximo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:405
+msgid "PNG files use a fixed 0 to 255 scale by default."
+msgstr "Los archivos PNG usan de forma predeterminada una escala fija de 0 a 255."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:406
+msgid ""
+"Colors are comparable between images. ``png_clip=None`` restores only the per-image "
+"drawing."
+msgstr ""
+"Los colores son comparables entre imágenes. ``png_clip=None`` sólo restablece el "
+"dibujo por imagen."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:407
+msgid "Layout optimizer"
+msgstr "Optimizador de la disposición"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:408
+msgid ""
+"The absolute and squared errors used two copies of the algorithm and updated row "
+"errors one by one."
+msgstr ""
+"Los errores absoluto y cuadrático usaban dos copias del algoritmo y actualizaban uno "
+"a uno los errores por fila."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:409
+msgid ""
+"Both share one routine that updates only the affected row errors with array "
+"operations. Grid positions are generated directly."
+msgstr ""
+"Ambos comparten una rutina que sólo actualiza los errores de las filas afectadas "
+"mediante operaciones con arrays. Las posiciones de la cuadrícula se generan "
+"directamente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:410
+msgid ""
+"Less repeated computation per swap. No speed measurement is published. The distance "
+"convention and the layout geometry are kept."
+msgstr ""
+"Menos cálculo repetido por intercambio. No se publica ninguna medición de velocidad. "
+"Se conservan la convención de distancia y la geometría de la disposición."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:411
+msgid "Saved encoders"
+msgstr "Codificadores guardados"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:412
+msgid "No intensity range was stored."
+msgstr "No se guardaba ningún rango de intensidad."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:413
+msgid "An encoder saved without a range can be loaded and inspected."
+msgstr "Un codificador guardado sin rango se puede cargar e inspeccionar."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:414
+msgid ""
+"``transform`` raises ``RuntimeError`` until it is fitted again on the original TRAIN "
+"data."
+msgstr ""
+"``transform`` lanza ``RuntimeError`` hasta que se ajuste de nuevo con los datos TRAIN"
+" originales."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:415
+msgid "State inspection"
+msgstr "Inspección del estado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:416
+msgid "Feature positions were available in ``features_positions.csv``."
+msgstr "Las posiciones de las variables estaban disponibles en ``features_positions.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:417
+msgid "``fitted_state_``, ``coordinates_`` and layout queries expose them directly."
+msgstr ""
+"``fitted_state_``, ``coordinates_`` y las consultas de la disposición las "
+"proporcionan directamente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:418
+msgid "Read-only. The encoding does not change."
+msgstr "Sólo lectura. La codificación no cambia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:420
+msgid ""
+"The batch-dependent scale belonged to the TINTOlib adaptation, not to the original "
+"IGTD method. The fixed 0 to 255 gray scale with a white background follows the "
+"authors' published code. Learning the range on TRAIN is a TINTOlib adaptation for "
+"encoding new data. Javier López contributed the changes to the layout optimizer."
+msgstr ""
+"La escala dependiente del lote pertenecía a la adaptación de TINTOlib, no al método "
+"IGTD original. La escala de grises fija de 0 a 255 con fondo blanco sigue el código "
+"publicado por los autores. Aprender el rango en TRAIN es una adaptación de TINTOlib "
+"para codificar datos nuevos. Javier López contribuyó los cambios del optimizador de "
+"la disposición."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:426
+msgid ""
+"There is no option to restore the earlier batch scale. To reproduce an experiment "
+"that used it, install the version recorded with that experiment."
+msgstr ""
+"No hay ninguna opción para recuperar la escala anterior por lote. Para reproducir un "
+"experimento que la utilizó, instale la versión registrada en ese experimento."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:429
+msgid ""
+"The checks on ``format=\"both\"`` destinations and the state properties are common to"
+" all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`."
+msgstr ""
+"Las comprobaciones del destino con ``format=\"both\"`` y las propiedades de estado "
+"son comunes a todos los codificadores. Consulte :ref:`dual-export-destination` y "
+":doc:`model_inspection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:432
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:198
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:434
 msgid ""
-"The feature mapping is fitted on TRAIN. Raster intensity uses the extrema of each "
-"transform cohort, so splitting the same observations into different batches can "
-"change their encoded values. In the exported scalar raster, larger preprocessed "
-"values map towards 0 and unoccupied cells are filled with 255. An input cohort with "
-"zero global range cannot yield meaningful intensity scaling."
+"The feature mapping and the intensity range are fitted on TRAIN. Optimization depends"
+" on ``random_seed`` and on the iteration budget. An encoder built for PNG keeps "
+"``png_clip=\"auto\"``, so changing ``encoder.format`` to ``\"npy\"`` afterwards "
+"raises ``ValueError``. Build it with ``format=\"npy\"`` or set ``encoder.png_clip = "
+"None``."
 msgstr ""
-"La asignación de variables se ajusta en TRAIN. La intensidad del raster usa los "
-"extremos de cada cohorte de transformación. Dividir las mismas observaciones en lotes"
-" distintos puede cambiar sus valores codificados. En el raster escalar exportado, los"
-" valores preprocesados mayores se asignan hacia 0 y las celdas sin ocupar se rellenan"
-" con 255. Una cohorte de entrada con rango global nulo no permite un escalado de "
-"intensidad interpretable."
+"La asignación de variables y el rango de intensidad se ajustan en TRAIN. La "
+"optimización depende de ``random_seed`` y del número de iteraciones permitido. Un "
+"codificador construido para PNG conserva ``png_clip=\"auto\"``, por lo que cambiar "
+"después ``encoder.format`` a ``\"npy\"`` lanza ``ValueError``. Constrúyalo con "
+"``format=\"npy\"`` o asigne ``encoder.png_clip = None``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:204
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:441
+msgid "Blog & Tutorials"
+msgstr "Blog y tutoriales"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:443
+msgid ""
+"`TINTO vs REFINED vs IGTD: Comparing Tabular-to-Image Methods in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/06/27-tinto-vs-refined-vs-igtd-"
+"comparison/>`__. Compares how the three methods place features. It predates version "
+"1.4.2 and its IGTD intensity scale."
+msgstr ""
+"`TINTO vs REFINED vs IGTD: Comparing Tabular-to-Image Methods in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/06/27-tinto-vs-refined-vs-igtd-"
+"comparison/>`__. Compara cómo sitúan las variables los tres métodos. Es anterior a la"
+" versión 1.4.2 y a su escala de intensidad de IGTD."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:444
+msgid ""
+"`Understanding Pixel Values, Precision and Data Types in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. "
+"Pixel values, precision and data types in version 1.4.1. It describes the earlier "
+"batch-dependent IGTD scale, which version 1.4.2 replaces with bounds learned on "
+"TRAIN."
+msgstr ""
+"`Understanding Pixel Values, Precision and Data Types in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. "
+"Valores de píxel, precisión y tipos de dato en la versión 1.4.1. Describe la escala "
+"anterior de IGTD, dependiente del lote, que la versión 1.4.2 sustituye por límites "
+"aprendidos en TRAIN."
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:447
 msgid "References"
 msgstr "Referencias"
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:212
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:455
 msgid "**Original publications**"
 msgstr "**Publicaciones originales**"
 
 #. Identical by design: Official bibliographic record
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:216
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:459
 msgid ""
 "Zhu, Y., Brettin, T., Xia, F., Partin, A., Shukla, M., Yoo, H., Evrard, Y. A., "
 "Doroshow, J. H., & Stevens, R. L. (2021). Converting tabular data into images for "
@@ -623,28 +1312,28 @@ msgstr ""
 "Article 11325. `https://doi.org/10.1038/s41598-021-90923-y "
 "<https://doi.org/10.1038/s41598-021-90923-y>`__"
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:218
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:461
 msgid "**Reference code**"
 msgstr "**Código de referencia**"
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:220
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:463
 msgid "`Original IGTD repository <https://github.com/zhuyitan/igtd>`__."
 msgstr "`Repositorio original de IGTD <https://github.com/zhuyitan/igtd>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:222
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:465
 msgid ""
-"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/igtd.py>`__."
+"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/igtd.py>`__."
 msgstr ""
-"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/igtd.py>`__."
+"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/igtd.py>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:224
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:467
 msgid "**Cite TINTOlib**"
 msgstr "**Cómo citar TINTOlib**"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:226
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:469
 msgid ":ref:`primary-software-citation`"
 msgstr ":ref:`primary-software-citation`"
 
@@ -664,7 +1353,29 @@ msgstr ""
 "<https://doi.org/10.1016/j.softx.2025.102444>`__"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:230
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:473
 msgid "**BibTeX**"
 msgstr "**BibTeX**"
 
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:491
+msgid "Additional references"
+msgstr "Referencias adicionales"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-isomap.inc:3
+msgid ""
+"Tenenbaum, J. B., de Silva, V., & Langford, J. C. (2000). A global geometric "
+"framework for nonlinear dimensionality reduction. *Science, 290*\\ (5500), 2319–2323."
+" `https://doi.org/10.1126/science.290.5500.2319 "
+"<https://doi.org/10.1126/science.290.5500.2319>`__"
+msgstr ""
+"Tenenbaum, J. B., de Silva, V., & Langford, J. C. (2000). A global geometric "
+"framework for nonlinear dimensionality reduction. *Science, 290*\\ (5500), 2319–2323."
+" `https://doi.org/10.1126/science.290.5500.2319 "
+"<https://doi.org/10.1126/science.290.5500.2319>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/igtd.rst:495
+msgid "Defines Isomap, computed with scikit-learn only when ``fea_dist_method=\"Geodesic\"``."
+msgstr ""
+"Define Isomap, que se calcula con scikit-learn sólo cuando "
+"``fea_dist_method=\"Geodesic\"``."

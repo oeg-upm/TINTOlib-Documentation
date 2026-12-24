@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="568" viewBox="0 0 600 568" role="img" aria-labelledby="t d" xml:lang="es">
+<title id="t">Reubicación de variables en colisión</title>
+<desc id="d">Las variables A, B y C comparten píxel. A permanece, B se mueve un píxel y C una fila y una columna. Ese movimiento cuesta 2, 2, 1,41 o 1 según la métrica.</desc>
+<rect x="1" y="1" width="598" height="566" rx="14" fill="#ffffff" stroke="#cbc1c8" stroke-width="1.5"/>
+<text x="148" y="44" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#770334">Colisión</text>
+<text x="452" y="44" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#53725a">Tras la reubicación</text>
+<rect x="40" y="64" width="54" height="54" rx="0" fill="#eeeff8" stroke="#aeb6d9" stroke-width="1.5"/>
+<text x="67" y="98" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#770334">ABC</text>
+<rect x="94" y="64" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="148" y="64" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="202" y="64" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="40" y="118" width="54" height="54" rx="0" fill="#eeeff8" stroke="#aeb6d9" stroke-width="1.5"/>
+<text x="67" y="152" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#565a90">D</text>
+<rect x="94" y="118" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="148" y="118" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="202" y="118" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="40" y="172" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="94" y="172" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="148" y="172" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="202" y="172" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="40" y="226" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="94" y="226" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="148" y="226" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="202" y="226" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<path d="M268 172H323" stroke="#584755" stroke-width="2.5" fill="none"/><path d="M321 165L332 172L321 179Z" fill="#584755"/>
+<rect x="344" y="64" width="54" height="54" rx="0" fill="#eeeff8" stroke="#aeb6d9" stroke-width="1.5"/>
+<text x="371" y="98" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#770334">A</text>
+<rect x="398" y="64" width="54" height="54" rx="0" fill="#eeeff8" stroke="#aeb6d9" stroke-width="1.5"/>
+<text x="425" y="98" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#565a90">B</text>
+<rect x="452" y="64" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="506" y="64" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="344" y="118" width="54" height="54" rx="0" fill="#eeeff8" stroke="#aeb6d9" stroke-width="1.5"/>
+<text x="371" y="152" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#565a90">D</text>
+<rect x="398" y="118" width="54" height="54" rx="0" fill="#eeeff8" stroke="#aeb6d9" stroke-width="1.5"/>
+<text x="425" y="152" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#565a90">C</text>
+<rect x="452" y="118" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="506" y="118" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="344" y="172" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="398" y="172" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="452" y="172" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="506" y="172" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="344" y="226" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="398" y="226" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="452" y="226" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<rect x="506" y="226" width="54" height="54" rx="0" fill="#ffffff" stroke="#aeb6d9" stroke-width="1.5"/>
+<text x="300" y="316" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#30282f">A es la más relevante y no se mueve. B y C sí.</text>
+<rect x="20" y="340" width="560" height="208" rx="10" fill="#eeeff8" stroke="#aeb6d9" stroke-width="1.5"/>
+<text x="40" y="372" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#565a90">Desplazamiento de C: una fila y una columna</text>
+<text x="40" y="408" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="400" text-anchor="start" fill="#30282f">manhattan</text>
+<text x="300" y="408" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#30282f">2</text>
+<text x="40" y="438" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="400" text-anchor="start" fill="#30282f">sqeuclidean</text>
+<text x="300" y="438" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#30282f">2</text>
+<text x="40" y="468" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="400" text-anchor="start" fill="#30282f">euclidean</text>
+<text x="300" y="468" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#30282f">1,41</text>
+<text x="40" y="498" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="400" text-anchor="start" fill="#30282f">chebyshev</text>
+<text x="300" y="498" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#30282f">1</text>
+<text x="40" y="532" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#584755">La relevancia multiplica después esta distancia.</text>
+</svg>

@@ -116,6 +116,286 @@ msgstr ""
 msgid "Class signature"
 msgstr "Firma de la clase"
 
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:225
+msgid ""
+"Read the properties after ``fit``, without parentheses. Each name links to its full "
+"description. :doc:`encoder_members` compares the twelve encoders."
+msgstr ""
+"Lea las propiedades después de ``fit``, sin paréntesis. Cada nombre enlaza con su "
+"descripción completa. :doc:`encoder_members` compara los doce codificadores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:228
+msgid ""
+"Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version "
+"can lack part of the information. See :ref:`inspection-limits`."
+msgstr ""
+"Antes de ``fit`` lanzan ``RuntimeError``. Un codificador guardado con una versión "
+"anterior puede carecer de parte de la información. Consulte :ref:`inspection-limits`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:223
+msgid "Properties"
+msgstr "Propiedades"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:235
+msgid "Property"
+msgstr "Propiedad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:236
+msgid "Value and conditions"
+msgstr "Valor y condiciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:193
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:237
+msgid "Example or guide"
+msgstr "Ejemplo o guía"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:238
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:239
+msgid "``dict``. Copy of the learned state."
+msgstr "``dict``. Copia del estado aprendido."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:240
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:243
+msgid ":ref:`inspect-fitted-state`"
+msgstr ":ref:`inspect-fitted-state`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:241
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:242
+msgid "``None``. This encoder learns no intensity bounds."
+msgstr "``None``. Este codificador no aprende límites de intensidad."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:244
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:245
+msgid "``DataFrame`` with the pixel of each feature."
+msgstr "``DataFrame`` con el píxel de cada variable."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:211
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:214
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:246
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:249
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:252
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:255
+msgid ":ref:`inspect-geometry`"
+msgstr ":ref:`inspect-geometry`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:247
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:248
+msgid "``tuple`` with the names of the TRAIN features, in order."
+msgstr "``tuple`` con los nombres de las variables de TRAIN, en orden."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:250
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:251
+msgid "``dict`` with occupied pixels, collisions and occupancy."
+msgstr "``dict`` con los píxeles ocupados, las colisiones y la ocupación."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:253
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:254
+msgid "``dict`` with the shape of the grid and the collision rule."
+msgstr "``dict`` con las dimensiones de la cuadrícula y la regla de colisión."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:256
+msgid ":py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`"
+msgstr ":py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:257
+msgid ""
+"``DataFrame`` with the weight of each feature, or ``None`` without relocation or "
+"``group_method=\"rev\"``."
+msgstr ""
+"``DataFrame`` con el peso de cada variable, o ``None`` si no se usa reubicación ni "
+"``group_method=\"rev\"``."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:258
+msgid ":ref:`inspect-relevance`"
+msgstr ":ref:`inspect-relevance`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:177
+msgid "Methods"
+msgstr "Métodos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:184
+msgid ""
+"Call the methods with parentheses. The table shortens the signatures, and each name "
+"links to the full one."
+msgstr ""
+"Llame a los métodos con paréntesis. La tabla abrevia las firmas, y cada nombre enlaza"
+" con la completa."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:191
+msgid "Method"
+msgstr "Método"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:192
+msgid "Result or effect"
+msgstr "Resultado o efecto"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:194
+msgid ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+msgstr ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:195
+msgid "Learns from TRAIN and updates the encoder. Writes no files."
+msgstr "Aprende de TRAIN y actualiza el codificador. No escribe archivos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:196
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:199
+msgid ":ref:`deepinsight-basic-usage`"
+msgstr ":ref:`deepinsight-basic-usage`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:197
+msgid ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+msgstr ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:198
+msgid "Writes the images and their CSV. Does not fit again."
+msgstr "Escribe las imágenes y su CSV. No ajusta de nuevo."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:200
+msgid ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+msgstr ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:201
+msgid "Learns from TRAIN and writes its images in one call."
+msgstr "Aprende de TRAIN y escribe sus imágenes en una sola llamada."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:202
+msgid ":ref:`native-image-export`"
+msgstr ":ref:`native-image-export`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:203
+msgid ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+msgstr ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:204
+msgid "Writes the configuration and the learned state to a pickle."
+msgstr "Escribe la configuración y el estado aprendido en un pickle."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:205
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:208
+msgid ":ref:`Save and load <base-encoder-lifecycle-example>`"
+msgstr ":ref:`Guardar y cargar <base-encoder-lifecycle-example>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:206
+msgid ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+msgstr ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:207
+msgid "Replaces the state of the encoder with that of a trusted pickle."
+msgstr "Sustituye el estado del codificador por el de un pickle de confianza."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:209
+msgid ""
+":py:meth:`get_feature_coordinates(feature) "
+"<TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`"
+msgstr ""
+":py:meth:`get_feature_coordinates(feature) "
+"<TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:210
+msgid "Pixel of one feature."
+msgstr "Píxel de una variable."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:212
+msgid ""
+":py:meth:`get_pixel_features(row, column) "
+"<TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`"
+msgstr ""
+":py:meth:`get_pixel_features(row, column) "
+"<TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:213
+msgid "Features at one pixel."
+msgstr "Variables de un píxel."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:215
+msgid ""
+":py:meth:`get_image_mapping(image, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`"
+msgstr ""
+":py:meth:`get_image_mapping(image, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:216
+msgid "Relates the values of one raster to the features."
+msgstr "Relaciona los valores de un raster con las variables."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:217
+msgid ":ref:`inspect-raster-mapping`"
+msgstr ":ref:`inspect-raster-mapping`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:218
+msgid ""
+":py:meth:`project_attributions(heatmap, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.project_attributions>`"
+msgstr ""
+":py:meth:`project_attributions(heatmap, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.project_attributions>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:219
+msgid "Adds an attribution map you supply per feature."
+msgstr "Suma por variable un mapa de atribución que usted proporciona."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:220
+msgid ":ref:`inspect-attribution`"
+msgstr ":ref:`inspect-attribution`"
+
 #: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:45
 msgid "Hyperparameters & Configuration"
 msgstr "Hiperparámetros y configuración"
@@ -256,23 +536,26 @@ msgstr "Técnica para asignar variables a píxeles."
 msgid "``relocate``"
 msgstr "``relocate``"
 
-#. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:80
-msgid "bool"
-msgstr "bool"
+msgid "``None``, ``\"lsa\"``, ``\"greedy\"``. Boolean values are deprecated."
+msgstr "``None``, ``\"lsa\"``, ``\"greedy\"``. Los valores booleanos están obsoletos."
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:81
-msgid "``False``"
-msgstr "``False``"
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:109
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:113
+msgid "``None``"
+msgstr "``None``"
 
 #: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:82
 msgid ""
-"Relocate features so that each pixel can represent a single feature (only if "
-"algorithm_rd is 'PCA')."
+"Moves colliding features to free pixels. Requires ``algorithm_rd='PCA'``. "
+"``\"greedy\"`` runs Native Greedy Assignment (based on Brown et al.) and needs the "
+"``greedy`` extra. See :ref:`feature-relocation`."
 msgstr ""
-"Reubica las variables para que cada píxel represente una sola (sólo si algorithm_rd "
-"es 'PCA')."
+"Mueve las variables en colisión a píxeles libres. Requiere ``algorithm_rd='PCA'``. "
+"``\"greedy\"`` ejecuta la asignación voraz nativa (basada en Brown et al.) y necesita"
+" el extra ``greedy``. Consulte :ref:`feature-relocation`."
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:83
@@ -280,17 +563,21 @@ msgid "``algorithm_opt``"
 msgstr "``algorithm_opt``"
 
 #: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:84
-msgid "['lsa', 'greedy']. The greedy backend requires the ``greedy`` extra."
-msgstr "['lsa', 'greedy']. El backend voraz requiere el extra ``greedy``."
+msgid "``\"lsa\"``, ``\"greedy\"``. Deprecated."
+msgstr "``\"lsa\"``, ``\"greedy\"``. Obsoleto."
 
-#. Identical by design: Literal or cross-reference
+#. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:85
-msgid "``'lsa'``"
-msgstr "``'lsa'``"
+msgid "``_DEFAULT_ALGORITHM_OPT`` → ``\"lsa\"``"
+msgstr "``_DEFAULT_ALGORITHM_OPT`` → ``\"lsa\"``"
 
 #: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:86
-msgid "Optimization algorithm applied in the pixel assignment stage."
-msgstr "Algoritmo de optimización aplicado en la etapa de asignación de píxeles."
+msgid ""
+"Selects the solver of the initial assignment. Passing it emits a ``FutureWarning``. "
+"See :ref:`relocation-migration`."
+msgstr ""
+"Selecciona el algoritmo de la asignación inicial. Indicarlo emite un "
+"``FutureWarning``. Consulte :ref:`relocation-migration`."
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:87
@@ -385,15 +672,57 @@ msgstr "entero"
 msgid "Seed for reproducibility."
 msgstr "Semilla para garantizar la reproducibilidad."
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:109
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:107
+msgid "``png_clip``"
+msgstr "``png_clip``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:108
+msgid ""
+"Keyword-only; ``None``, ``\"auto\"`` or a tuple ``(lo, hi)`` of finite numbers with "
+"``lo < hi``"
+msgstr ""
+"Sólo por nombre: ``None``, ``\"auto\"`` o una tupla ``(lo, hi)`` de números finitos "
+"con ``lo < hi``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:110
+msgid ""
+"Fixed scale for the PNG only. ``None`` scales each image separately. See :ref:`png-"
+"clipping`."
+msgstr ""
+"Escala fija sólo para el PNG. ``None`` escala cada imagen por separado. Consulte :ref"
+":`png-clipping`."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:111
+msgid "``relocate_metric``"
+msgstr "``relocate_metric``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:112
+msgid ""
+"Keyword-only; ``None``, ``\"manhattan\"``, ``\"euclidean\"``, ``\"sqeuclidean\"``, "
+"``\"chebyshev\"`` or ``(\"minkowski\", p)`` with ``1 <= p <= 64``"
+msgstr ""
+"Sólo por nombre: ``None``, ``\"manhattan\"``, ``\"euclidean\"``, ``\"sqeuclidean\"``,"
+" ``\"chebyshev\"`` o ``(\"minkowski\", p)`` con ``1 <= p <= 64``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:114
+msgid ""
+"Cost of moving a feature during ``fit``. ``None`` uses the default cost of the "
+"method. Any other value requires an active ``relocate``."
+msgstr ""
+"Coste de mover una variable durante ``fit``. ``None`` usa el coste predeterminado del"
+" método. Cualquier otro valor requiere ``relocate`` activo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:117
 msgid "Parameter selection and recommended configurations"
 msgstr "Selección de parámetros y configuraciones recomendadas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:112
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:120
 msgid "Recommended starting configuration"
 msgstr "Configuración inicial recomendada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:114
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:122
 msgid ""
 "Use PCA, the default bin assignment and average grouping to keep geometry and "
 "collision handling easy to interpret."
@@ -401,36 +730,36 @@ msgstr ""
 "Use PCA, la asignación por intervalos predeterminada y la agrupación por media para "
 "facilitar la interpretación de la geometría y el tratamiento de las colisiones."
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:117
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:125
 msgid "Published configuration / research context"
 msgstr "Configuración publicada y contexto de investigación"
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:119
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:127
 msgid "No exact published encoder configuration is established here."
 msgstr "Aquí no se establece una configuración de codificador publicada exacta."
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:122
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:130
 msgid "When to change these parameters"
 msgstr "Cuándo cambiar estos parámetros"
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:124
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:132
 msgid ""
 "Increase the grid if too many features share cells. PCA supports relevance-based "
-"relocation and weighted grouping. ``algorithm_opt=\"greedy\"`` requires the optional "
-"backend. The base assigner allowlist applies even if a relevance name is mentioned in"
-" a subclass check."
+"relocation and weighted grouping. ``relocate=\"greedy\"`` requires the ``greedy`` "
+"extra. The base assigner allowlist applies even if a relevance name is mentioned in a"
+" subclass check."
 msgstr ""
 "Amplíe la cuadrícula si demasiadas variables comparten celdas. PCA admite la "
-"reubicación según relevancia y la agrupación ponderada. ``algorithm_opt=\"greedy\"`` "
-"requiere el backend opcional. Se aplica la lista de valores admitidos por el "
+"reubicación según relevancia y la agrupación ponderada. ``relocate=\"greedy\"`` "
+"requiere el extra ``greedy``. Se aplica la lista de valores admitidos por el "
 "asignador base incluso si la comprobación de una subclase menciona un nombre "
 "relacionado con la relevancia."
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:127
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:135
 msgid "PCA relevance options"
 msgstr "Opciones de relevancia de PCA"
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:129
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:137
 msgid ""
 "With ``algorithm_rd='PCA'``, the absolute loadings of the first principal component "
 "are scaled and used as feature relevance scores. Two parameters can use these scores:"
@@ -439,7 +768,7 @@ msgstr ""
 "principal y se usan como puntuaciones de relevancia de las variables. Dos parámetros "
 "pueden usar esas puntuaciones:"
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:131
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:139
 msgid ""
 "``group_method='rev'`` computes a relevance-weighted average when multiple features "
 "occupy the same pixel."
@@ -447,42 +776,190 @@ msgstr ""
 "``group_method='rev'`` calcula una media ponderada por relevancia cuando varias "
 "variables ocupan el mismo píxel."
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:132
-msgid ""
-"``relocate=True`` uses feature relevance in the assignment cost when relocating "
-"colliding features. The assignment algorithm is selected with ``algorithm_opt``."
-msgstr ""
-"``relocate=True`` usa la relevancia de las variables en el coste de asignación al "
-"reubicar las que coinciden. El algoritmo de asignación se selecciona con "
-"``algorithm_opt``."
-
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:135
-msgid "Functions"
-msgstr "Funciones"
-
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:137
-msgid ""
-"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
-"split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
-" for one fit-and-export call. These methods return ``None``. For fitted state, see "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
-msgstr ""
-"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` en TRAIN, "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` para escribir "
-"una partición y "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` para "
-"ajustar y exportar en una sola llamada. Estos métodos devuelven ``None``. Para el "
-"estado ajustado, consulte "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
-
 #: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:140
+msgid ""
+"``relocate=\"lsa\"`` or ``relocate=\"greedy\"`` keeps the most relevant feature of "
+"each collision in place and multiplies the cost of moving the others by their "
+"relevance."
+msgstr ""
+"``relocate=\"lsa\"`` o ``relocate=\"greedy\"`` mantiene en su sitio la variable más "
+"relevante de cada colisión y multiplica por la relevancia el coste de mover las "
+"demás."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:143
+msgid "Projection algorithms"
+msgstr "Algoritmos de proyección"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:145
+msgid ""
+"``algorithm_rd`` gives each feature two coordinates. The method then rotates the "
+"points to fit the smallest rectangle that contains them:"
+msgstr ""
+"``algorithm_rd`` da dos coordenadas a cada variable. El método gira después los "
+"puntos para ajustarlos al menor rectángulo que los contiene:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:147
+msgid ""
+"``PCA`` is linear and fast, and it is the only option that provides relevance scores."
+" ``relocate`` and ``group_method=\"rev\"`` require it."
+msgstr ""
+"``PCA`` es lineal y rápido, y es la única opción que proporciona puntuaciones de "
+"relevancia. ``relocate`` y ``group_method=\"rev\"`` lo requieren."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:148
+msgid ""
+"``t-SNE`` uses the cosine distance and gives priority to local neighborhoods. Its "
+"perplexity equals ``image_dim``, which must therefore be smaller than the number of "
+"features. It is slower and depends on ``random_seed``."
+msgstr ""
+"``t-SNE`` usa la distancia coseno y da prioridad a los vecindarios locales. Su "
+"perplejidad es igual a ``image_dim``, que por tanto debe ser menor que el número de "
+"variables. Es más lento y depende de ``random_seed``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:149
+msgid ""
+"``KPCA`` applies PCA with an RBF kernel, which can separate nonlinear relationships "
+"between features. It keeps the default kernel width and does not provide relevance "
+"scores."
+msgstr ""
+"``KPCA`` aplica PCA con un kernel RBF, que puede separar relaciones no lineales entre"
+" variables. Conserva la anchura predeterminada del kernel y no proporciona "
+"puntuaciones de relevancia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:152
+msgid "Assignment methods"
+msgstr "Métodos de asignación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:154
+msgid ""
+"``assignment_method`` turns the coordinates of each feature into a pixel. The first "
+"three methods can place several features on the same pixel:"
+msgstr ""
+"``assignment_method`` convierte las coordenadas de cada variable en un píxel. Los "
+"tres primeros métodos pueden colocar varias variables en el mismo píxel:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:156
+msgid ""
+"``bin`` divides each axis into cells of equal width. It preserves relative distances "
+"up to the size of a cell."
+msgstr ""
+"``bin`` divide cada eje en celdas de igual anchura. Conserva las distancias relativas"
+" salvo por el tamaño de la celda."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:157
+msgid ""
+"``bin_digitize`` places the cell edges so that only the largest coordinate reaches "
+"the last row or column. The other features share a grid with one row and one column "
+"fewer."
+msgstr ""
+"``bin_digitize`` coloca los bordes de las celdas de modo que sólo la coordenada mayor"
+" alcanza la última fila o columna. Las demás variables comparten una cuadrícula con "
+"una fila y una columna menos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:158
+msgid ""
+"``quantile_transform`` replaces each coordinate with its rank on that axis. It "
+"spreads crowded features and reduces collisions, but the distances between pixels no "
+"longer reflect the projection."
+msgstr ""
+"``quantile_transform`` sustituye cada coordenada por su rango en ese eje. Separa las "
+"variables amontonadas y reduce las colisiones, pero las distancias entre píxeles "
+"dejan de reflejar la proyección."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:159
+msgid ""
+"``pixel_centroids_assigner`` assigns each feature to the center of a pixel with the "
+"lowest total squared distance. Each feature gets its own pixel if there are enough. "
+"Otherwise it first groups the features into as many clusters as pixels. It is the "
+"most expensive method on large grids and the only one that uses ``algorithm_opt``."
+msgstr ""
+"``pixel_centroids_assigner`` asigna cada variable al centro de un píxel con la menor "
+"distancia cuadrática total. Cada variable recibe su propio píxel si hay suficientes. "
+"En otro caso agrupa antes las variables en tantos grupos como píxeles. Es el método "
+"más costoso en cuadrículas grandes y el único que usa ``algorithm_opt``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:162
+msgid "Collision options"
+msgstr "Opciones ante colisiones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:164
+msgid ""
+"Two parameters decide what happens when several features share a pixel. "
+"``layout_statistics_`` shows whether there are any after ``fit``:"
+msgstr ""
+"Dos parámetros deciden qué ocurre cuando varias variables comparten un píxel. "
+"``layout_statistics_`` muestra si las hay después de ``fit``:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:166
+msgid ""
+"``relocate=None`` keeps the features together, and ``group_method`` combines their "
+"values."
+msgstr ""
+"``relocate=None`` mantiene juntas las variables, y ``group_method`` combina sus "
+"valores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:167
+msgid ""
+"``\"lsa\"`` finds an assignment with the lowest total cost. Use it as the first "
+"option. Its running time grows quickly with the number of features and free pixels."
+msgstr ""
+"``\"lsa\"`` encuentra una asignación de coste total mínimo. Úselo como primera "
+"opción. Su tiempo de ejecución crece con rapidez al aumentar las variables y los "
+"píxeles libres."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:168
+msgid ""
+"``\"greedy\"`` improves an initial assignment step by step. The result may not have "
+"the lowest cost. It needs the ``greedy`` extra and its search order depends on "
+"``random_seed``. Consider it when ``\"lsa\"`` takes too long."
+msgstr ""
+"``\"greedy\"`` mejora paso a paso una asignación inicial. El resultado puede no ser "
+"el de menor coste. Necesita el extra ``greedy`` y su orden de búsqueda depende de "
+"``random_seed``. Valórelo cuando ``\"lsa\"`` tarde demasiado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:169
+msgid ""
+"``group_method=\"avg\"`` draws the arithmetic mean. ``group_method=\"rev\"`` draws a "
+"mean weighted by relevance, so the most relevant features dominate the pixel. It "
+"requires ``algorithm_rd=\"PCA\"``, as relocation does."
+msgstr ""
+"``group_method=\"avg\"`` dibuja la media aritmética. ``group_method=\"rev\"`` dibuja "
+"una media ponderada por relevancia, por lo que las variables más relevantes dominan "
+"el píxel. Requiere ``algorithm_rd=\"PCA\"``, igual que la reubicación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:170
+msgid ""
+"``relocate_metric`` sets the cost of a move. ``\"manhattan\"`` adds the row and "
+"column displacements. ``\"euclidean\"`` is the straight-line distance. "
+"``\"sqeuclidean\"`` squares it, so one long move costs more than several short ones. "
+"``\"chebyshev\"`` counts only the larger displacement. ``(\"minkowski\", p)`` equals "
+"Manhattan with ``p=1`` and Euclidean with ``p=2``, and approaches Chebyshev as ``p`` "
+"grows."
+msgstr ""
+"``relocate_metric`` fija el coste de cada movimiento. ``\"manhattan\"`` suma los "
+"desplazamientos en filas y en columnas. ``\"euclidean\"`` es la distancia en línea "
+"recta. ``\"sqeuclidean\"`` la eleva al cuadrado, por lo que un movimiento largo "
+"cuesta más que varios cortos. ``\"chebyshev\"`` sólo cuenta el mayor de los dos "
+"desplazamientos. ``(\"minkowski\", p)`` equivale a Manhattan con ``p=1`` y a la "
+"euclídea con ``p=2``, y se aproxima a Chebyshev cuando ``p`` crece."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:172
+msgid ""
+"Relocation moves only the colliding features and needs at least as many pixels as "
+"features. The default cost is the Manhattan distance multiplied by the relevance. See"
+" :ref:`feature-relocation` and, for Boolean ``relocate`` and ``algorithm_opt``, :ref"
+":`relocation-migration`."
+msgstr ""
+"La reubicación sólo mueve las variables en colisión y necesita al menos tantos "
+"píxeles como variables. El coste predeterminado es la distancia Manhattan "
+"multiplicada por la relevancia. Consulte :ref:`feature-relocation` y, para "
+"``relocate`` booleano y ``algorithm_opt``, :ref:`relocation-migration`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:263
 msgid "Basic usage"
 msgstr "Uso básico"
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:142
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:265
 msgid ""
 "Use a small numeric TRAIN cohort and a separate validation cohort. This seeded "
 "example is illustrative."
@@ -490,11 +967,11 @@ msgstr ""
 "Use una cohorte numérica pequeña de TRAIN y otra separada de validación. Este ejemplo"
 " con semilla fija es ilustrativo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:165
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:288
 msgid "Advanced usage"
 msgstr "Uso avanzado"
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:167
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:290
 msgid ""
 "Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN "
 "before exporting validation."
@@ -502,11 +979,11 @@ msgstr ""
 "Reutilice las cohortes y la raíz de salida anteriores. Ajuste la configuración "
 "alternativa en TRAIN antes de exportar validación."
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:176
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:299
 msgid "Expected output"
 msgstr "Salida esperada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:178
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:301
 msgid ""
 "Expect an HW ``(8, 8)`` scalar array with this configuration. The mapping encoder "
 "writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points"
@@ -521,11 +998,165 @@ msgstr ""
 ":`native-image-export` para la organización de clasificación, regresión y aprendizaje"
 " no supervisado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:181
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:304
+msgid "Implementation improvements in 1.4.2"
+msgstr "Mejoras de implementación en 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:310
+msgid "Aspect"
+msgstr "Aspecto"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:311
+msgid "Version 1.4.1"
+msgstr "Versión 1.4.1"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:312
+msgid "Version 1.4.2"
+msgstr "Versión 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:313
+msgid "Effect on use"
+msgstr "Efecto en el uso"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:314
+msgid "Relocation cost"
+msgstr "Coste de la reubicación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:315
+msgid "The feature index was used as the weight by mistake."
+msgstr "Se usaba por error el índice de la variable como peso."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:316
+msgid "The Manhattan distance is multiplied by the relevance of the feature."
+msgstr "La distancia Manhattan se multiplica por la relevancia de la variable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:317
+msgid ""
+"New fits with collisions can give a different layout with either solver. Fits without"
+" collisions or relocation are not affected."
+msgstr ""
+"Los ajustes nuevos con colisiones pueden dar una disposición distinta con ambos "
+"algoritmos. Los ajustes sin colisiones o sin reubicación no se ven afectados."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:318
+msgid "Capacity"
+msgstr "Capacidad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:319
+msgid ""
+"With more features than pixels, ``\"lsa\"`` returned remaining collisions and "
+"``\"greedy\"`` failed inside its dependency."
+msgstr ""
+"Con más variables que píxeles, ``\"lsa\"`` devolvía colisiones restantes y "
+"``\"greedy\"`` fallaba dentro de su dependencia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:320
+msgid "``fit`` raises ``ValueError`` before running a solver."
+msgstr "``fit`` lanza ``ValueError`` antes de ejecutar un algoritmo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:321
+msgid "Increase ``image_dim``."
+msgstr "Aumente ``image_dim``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:322
+msgid "Greedy solver"
+msgstr "Algoritmo voraz"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:323
+msgid "It used the external ``asymmetric-greedy-search`` package."
+msgstr "Usaba el paquete externo ``asymmetric-greedy-search``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:324
+msgid ""
+"TINTOlib includes Native Greedy Assignment (based on Brown et al.) and needs only "
+"Numba."
+msgstr ""
+"TINTOlib incluye la asignación voraz nativa (basada en Brown et al.) y sólo necesita "
+"Numba."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:325
+msgid ""
+"``random_seed`` now controls its order. Layouts can differ from 1.4.1 after fitting "
+"again."
+msgstr ""
+"``random_seed`` controla ahora su orden. Las disposiciones pueden diferir de las de "
+"1.4.1 al ajustar de nuevo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:326
+msgid "Relocation options"
+msgstr "Opciones de reubicación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:327
+msgid "Boolean ``relocate`` combined with ``algorithm_opt``."
+msgstr "``relocate`` booleano combinado con ``algorithm_opt``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:328
+msgid "``relocate`` names the solver, and ``relocate_metric`` selects the cost."
+msgstr "``relocate`` indica el algoritmo y ``relocate_metric`` selecciona el coste."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:329
+msgid "See :ref:`relocation-migration` to update existing calls."
+msgstr "Consulte :ref:`relocation-migration` para actualizar las llamadas existentes."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:330
+msgid "PNG scale"
+msgstr "Escala del PNG"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:331
+msgid "Each PNG was scaled to its own minimum and maximum."
+msgstr "Cada PNG se escalaba a su propio mínimo y máximo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:332
+msgid "``png_clip`` can fix one scale for all images."
+msgstr "``png_clip`` puede fijar una escala para todas las imágenes."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:333
+msgid "Optional. The default and the NPY values stay the same."
+msgstr "Opcional. El valor predeterminado y los valores NPY no cambian."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:334
+msgid "State inspection"
+msgstr "Inspección del estado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:335
+msgid "Feature positions were available in ``features_positions.csv``."
+msgstr "Las posiciones de las variables estaban disponibles en ``features_positions.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:336
+msgid "``fitted_state_``, ``coordinates_`` and layout queries expose them directly."
+msgstr ""
+"``fitted_state_``, ``coordinates_`` y las consultas de la disposición las "
+"proporcionan directamente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:337
+msgid "Read-only. The encoding does not change."
+msgstr "Sólo lectura. La codificación no cambia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:339
+msgid ""
+"The projection, the bounding rectangle and the initial pixel assignment are the same "
+"as before. The corrected cost belonged to the TINTOlib relocation step, which is an "
+"extension of the published method. Saved encoders keep their stored positions."
+msgstr ""
+"La proyección, el rectángulo delimitador y la asignación inicial de píxeles son los "
+"mismos que antes. El coste corregido pertenecía al paso de reubicación de TINTOlib, "
+"que es una extensión del método publicado. Los codificadores guardados conservan sus "
+"posiciones."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:344
+msgid ""
+"The checks on ``format=\"both\"`` destinations and the state properties are common to"
+" all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`."
+msgstr ""
+"Las comprobaciones del destino con ``format=\"both\"`` y las propiedades de estado "
+"son comunes a todos los codificadores. Consulte :ref:`dual-export-destination` y "
+":doc:`model_inspection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:347
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:183
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:349
 msgid ""
 "Dimensionality reduction and binning depend on the fitting data and the software "
 "versions. Relocation requires adequate grid capacity. The recommended settings do not"
@@ -536,16 +1167,16 @@ msgstr ""
 "cuadrícula tenga capacidad suficiente. Los ajustes recomendados no presuponen mejoras"
 " predictivas."
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:186
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:352
 msgid "References"
 msgstr "Referencias"
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:194
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:360
 msgid "**Original publications**"
 msgstr "**Publicaciones originales**"
 
 #. Identical by design: Official bibliographic record
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:198
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:364
 msgid ""
 "Sharma, A., Vans, E., Shigemizu, D., Boroevich, K. A., & Tsunoda, T. (2019). "
 "DeepInsight: A methodology to transform a non-image data to an image for convolution "
@@ -559,11 +1190,11 @@ msgstr ""
 "`https://doi.org/10.1038/s41598-019-47765-6 "
 "<https://doi.org/10.1038/s41598-019-47765-6>`__"
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:200
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:366
 msgid "**Reference code**"
 msgstr "**Código de referencia**"
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:202
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:368
 msgid ""
 "`Related pyDeepInsight implementation <https://github.com/alok-ai-"
 "lab/pyDeepInsight>`__."
@@ -571,20 +1202,20 @@ msgstr ""
 "`Implementación relacionada pyDeepInsight <https://github.com/alok-ai-"
 "lab/pyDeepInsight>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:204
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:370
 msgid ""
-"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/deepInsight.py>`__."
+"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/deepInsight.py>`__."
 msgstr ""
-"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/deepInsight.py>`__."
+"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/deepInsight.py>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:206
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:372
 msgid "**Cite TINTOlib**"
 msgstr "**Cómo citar TINTOlib**"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:208
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:374
 msgid ":ref:`primary-software-citation`"
 msgstr ":ref:`primary-software-citation`"
 
@@ -604,7 +1235,157 @@ msgstr ""
 "<https://doi.org/10.1016/j.softx.2025.102444>`__"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:212
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:378
 msgid "**BibTeX**"
 msgstr "**BibTeX**"
 
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:396
+msgid "Additional references"
+msgstr "Referencias adicionales"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-jolliffe.inc:3
+msgid ""
+"Jolliffe, I. T., & Cadima, J. (2016). Principal component analysis: A review and "
+"recent developments. *Philosophical Transactions of the Royal Society A: "
+"Mathematical, Physical and Engineering Sciences, 374*\\ (2065), Article 20150202. "
+"`https://doi.org/10.1098/rsta.2015.0202 <https://doi.org/10.1098/rsta.2015.0202>`__"
+msgstr ""
+"Jolliffe, I. T., & Cadima, J. (2016). Principal component analysis: A review and "
+"recent developments. *Philosophical Transactions of the Royal Society A: "
+"Mathematical, Physical and Engineering Sciences, 374*\\ (2065), Article 20150202. "
+"`https://doi.org/10.1098/rsta.2015.0202 <https://doi.org/10.1098/rsta.2015.0202>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:400
+msgid ""
+"Explains the principal component projection, computed with scikit-learn, that gives "
+"each feature its two-dimensional position."
+msgstr ""
+"Explica la proyección por componentes principales, calculada con scikit-learn, que da"
+" a cada variable su posición bidimensional."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-tsne.inc:3
+msgid ""
+"van der Maaten, L., & Hinton, G. (2008). Visualizing data using t-SNE. *Journal of "
+"Machine Learning Research, 9*\\ (86), 2579–2605. "
+"`https://www.jmlr.org/papers/v9/vandermaaten08a.html "
+"<https://www.jmlr.org/papers/v9/vandermaaten08a.html>`__"
+msgstr ""
+"van der Maaten, L., & Hinton, G. (2008). Visualizing data using t-SNE. *Journal of "
+"Machine Learning Research, 9*\\ (86), 2579–2605. "
+"`https://www.jmlr.org/papers/v9/vandermaaten08a.html "
+"<https://www.jmlr.org/papers/v9/vandermaaten08a.html>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:404
+msgid "Defines t-SNE, the alternative projection computed with scikit-learn."
+msgstr "Define t-SNE, la proyección alternativa calculada con scikit-learn."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-kpca.inc:3
+msgid ""
+"Schölkopf, B., Smola, A., & Müller, K.-R. (1998). Nonlinear component analysis as a "
+"kernel eigenvalue problem. *Neural Computation, 10*\\ (5), 1299–1319. "
+"`https://doi.org/10.1162/089976698300017467 "
+"<https://doi.org/10.1162/089976698300017467>`__"
+msgstr ""
+"Schölkopf, B., Smola, A., & Müller, K.-R. (1998). Nonlinear component analysis as a "
+"kernel eigenvalue problem. *Neural Computation, 10*\\ (5), 1299–1319. "
+"`https://doi.org/10.1162/089976698300017467 "
+"<https://doi.org/10.1162/089976698300017467>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:408
+msgid ""
+"Defines kernel PCA, selected with ``algorithm_rd=\"KPCA\"`` and computed with scikit-"
+"learn using an RBF kernel."
+msgstr ""
+"Define PCA con kernel, que se selecciona con ``algorithm_rd=\"KPCA\"`` y se calcula "
+"con scikit-learn mediante un kernel RBF."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-qhull.inc:3
+msgid ""
+"Barber, C. B., Dobkin, D. P., & Huhdanpaa, H. (1996). The quickhull algorithm for "
+"convex hulls. *ACM Transactions on Mathematical Software, 22*\\ (4), 469–483. "
+"`https://doi.org/10.1145/235815.235821 <https://doi.org/10.1145/235815.235821>`__"
+msgstr ""
+"Barber, C. B., Dobkin, D. P., & Huhdanpaa, H. (1996). The quickhull algorithm for "
+"convex hulls. *ACM Transactions on Mathematical Software, 22*\\ (4), 469–483. "
+"`https://doi.org/10.1145/235815.235821 <https://doi.org/10.1145/235815.235821>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:412
+msgid ""
+"Describes the algorithm in SciPy's ``ConvexHull``. TINTOlib uses the hull to find the"
+" minimum-area rectangle around the projected features."
+msgstr ""
+"Describe el algoritmo de ``ConvexHull`` en SciPy. TINTOlib usa la envolvente para "
+"encontrar el rectángulo de área mínima que contiene las variables proyectadas."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-crouse.inc:3
+msgid ""
+"Crouse, D. F. (2016). On implementing 2D rectangular assignment algorithms. *IEEE "
+"Transactions on Aerospace and Electronic Systems, 52*\\ (4), 1679–1696. "
+"`https://doi.org/10.1109/TAES.2016.140952 "
+"<https://doi.org/10.1109/TAES.2016.140952>`__"
+msgstr ""
+"Crouse, D. F. (2016). On implementing 2D rectangular assignment algorithms. *IEEE "
+"Transactions on Aerospace and Electronic Systems, 52*\\ (4), 1679–1696. "
+"`https://doi.org/10.1109/TAES.2016.140952 "
+"<https://doi.org/10.1109/TAES.2016.140952>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:416
+msgid ""
+"Describes the modified Jonker–Volgenant algorithm that SciPy uses in "
+"``linear_sum_assignment``. ``relocate=\"lsa\"`` calls that function on the cost "
+"matrix built by TINTOlib."
+msgstr ""
+"Describe el algoritmo de Jonker–Volgenant modificado que SciPy usa en "
+"``linear_sum_assignment``. ``relocate=\"lsa\"`` llama a esa función con la matriz de "
+"costes construida por TINTOlib."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-brown17.inc:3
+msgid ""
+"Brown, P., Yang, Y., Zhou, Y., & Pullan, W. (2017). A heuristic for the time "
+"constrained asymmetric linear sum assignment problem. *Journal of Combinatorial "
+"Optimization, 33*\\ (2), 551–566. `https://doi.org/10.1007/s10878-015-9979-2 "
+"<https://doi.org/10.1007/s10878-015-9979-2>`__"
+msgstr ""
+"Brown, P., Yang, Y., Zhou, Y., & Pullan, W. (2017). A heuristic for the time "
+"constrained asymmetric linear sum assignment problem. *Journal of Combinatorial "
+"Optimization, 33*\\ (2), 551–566. `https://doi.org/10.1007/s10878-015-9979-2 "
+"<https://doi.org/10.1007/s10878-015-9979-2>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:420
+msgid ""
+"Methodological basis of Native Greedy Assignment (based on Brown et al.), the solver "
+"behind ``relocate=\"greedy\"``. TINTOlib uses its own implementation with its own "
+"tie, refresh and seed rules, so it does not reproduce the published algorithm "
+"exactly."
+msgstr ""
+"Base metodológica de la asignación voraz nativa (basada en Brown et al.), el "
+"algoritmo de ``relocate=\"greedy\"``. TINTOlib usa su propia implementación, con "
+"reglas propias para los empates, la actualización y la semilla, por lo que no "
+"reproduce exactamente el algoritmo publicado."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-brown16.inc:3
+msgid ""
+"Brown, P., Pullan, W., Yang, Y., & Zhou, Y. (2016). Fast and accurate non-sequential "
+"protein structure alignment using a new asymmetric linear sum assignment heuristic. "
+"*Bioinformatics, 32*\\ (3), 370–377. `https://doi.org/10.1093/bioinformatics/btv580 "
+"<https://doi.org/10.1093/bioinformatics/btv580>`__"
+msgstr ""
+"Brown, P., Pullan, W., Yang, Y., & Zhou, Y. (2016). Fast and accurate non-sequential "
+"protein structure alignment using a new asymmetric linear sum assignment heuristic. "
+"*Bioinformatics, 32*\\ (3), 370–377. `https://doi.org/10.1093/bioinformatics/btv580 "
+"<https://doi.org/10.1093/bioinformatics/btv580>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/deepInsight.rst:424
+msgid ""
+"Earlier work by the same group that introduces the assignment heuristic. It is cited "
+"for the heuristic, not for its protein-alignment application."
+msgstr ""
+"Trabajo anterior del mismo grupo que presenta la heurística de asignación. Se cita "
+"por la heurística, no por su aplicación al alineamiento de proteínas."

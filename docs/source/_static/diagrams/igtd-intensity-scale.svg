@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="528" viewBox="0 0 600 528" role="img" aria-labelledby="t d" xml:lang="en">
+<title id="t">IGTD intensity scale before and after version 1.4.2</title>
+<desc id="d">With the batch range, the value 0.5 gives 127.5 or 255. With the range learned on TRAIN it always gives 127.5, and values outside the range stay outside 0 to 255 in the NPY file.</desc>
+<rect x="1" y="1" width="598" height="526" rx="14" fill="#ffffff" stroke="#cbc1c8" stroke-width="1.5"/>
+<rect x="20" y="20" width="560" height="206" rx="10" fill="#eeeff8" stroke="#aeb6d9" stroke-width="1.5"/>
+<text x="40" y="52" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#565a90">Version 1.4.1: range of each batch</text>
+<text x="40" y="86" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#584755">Rows in the batch</text>
+<text x="290" y="86" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#584755">Range</text>
+<text x="410" y="86" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#584755">Value for 0.5</text>
+<text x="40" y="126" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#30282f">0, 0.5, 1</text>
+<text x="290" y="126" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#30282f">0 to 1</text>
+<rect x="410" y="102" width="34" height="34" rx="4" fill="#808080" stroke="#584755" stroke-width="1.5"/>
+<text x="458" y="126" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#30282f">127.5</text>
+<text x="40" y="180" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#30282f">0.5, 0.75, 1</text>
+<text x="290" y="180" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#30282f">0.5 to 1</text>
+<rect x="410" y="156" width="34" height="34" rx="4" fill="#ffffff" stroke="#584755" stroke-width="1.5"/>
+<text x="458" y="180" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#30282f">255</text>
+<text x="40" y="212" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#584755">The same value changes with the other rows.</text>
+<rect x="20" y="246" width="560" height="262" rx="10" fill="#eaf4ed" stroke="#53725a" stroke-width="1.5"/>
+<text x="40" y="278" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#53725a">Version 1.4.2: range learned on TRAIN, 0 to 1</text>
+<text x="40" y="312" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#584755">Value</text>
+<text x="290" y="312" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#584755">NPY</text>
+<text x="410" y="312" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#584755">Default PNG</text>
+<text x="40" y="352" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#30282f">0.5</text>
+<text x="290" y="352" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#30282f">127.5</text>
+<rect x="410" y="328" width="34" height="34" rx="4" fill="#808080" stroke="#584755" stroke-width="1.5"/>
+<text x="458" y="352" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#30282f">mid gray</text>
+<text x="40" y="404" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#30282f">1.2</text>
+<text x="290" y="404" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#30282f">−51</text>
+<rect x="410" y="380" width="34" height="34" rx="4" fill="#000000" stroke="#584755" stroke-width="1.5"/>
+<text x="458" y="404" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#30282f">black</text>
+<text x="40" y="456" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#30282f">−0.2</text>
+<text x="290" y="456" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#30282f">306</text>
+<rect x="410" y="432" width="34" height="34" rx="4" fill="#ffffff" stroke="#584755" stroke-width="1.5"/>
+<text x="458" y="456" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#30282f">white</text>
+<text x="40" y="494" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#584755">0.5 gives 127.5 in every batch.</text>
+</svg>

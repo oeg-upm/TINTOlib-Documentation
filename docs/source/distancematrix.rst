@@ -38,7 +38,7 @@ Import DistanceMatrix
 Class signature
 ---------------
 
-.. py:class:: TINTOlib.distanceMatrix.DistanceMatrix(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, zoom=1)
+.. py:class:: TINTOlib.distanceMatrix.DistanceMatrix(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, zoom=1, *, format='png')
 
 Hyperparameters & Configuration
 -------------------------------
@@ -67,6 +67,10 @@ Hyperparameters & Configuration
      - Positive integer
      - ``1``
      - Multiplication factor determining the size of the saved image relative to the original size.
+   * - ``format``
+     - Keyword-only str; ``"png"``, ``"npy"``, ``"both"``
+     - ``"png"``
+     - Selects native export. See :ref:`native-image-export` for layouts and destination requirements.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -86,10 +90,116 @@ When to change these parameters
 
 Choose zoom to enlarge display cells. Use no preprocessing only when raw feature units and ranges are suitable for pairwise comparison.
 
-Functions
----------
+Preprocessing and size
+~~~~~~~~~~~~~~~~~~~~~~
+
+The image has one row and one column per feature. No option changes the differences themselves:
+
+* The default ``transformer`` puts all features on the TRAIN range from 0 to 1, so no feature dominates because of its units.
+* ``transformer=None`` subtracts the original values. A feature with large values then determines the range of the image.
+* ``zoom`` repeats each cell. The side becomes ``F * zoom`` and the information stays the same.
+
+.. _distancematrix-members:
+
+Methods
+-------
+
+.. raw:: html
+
+   <span id="properties-methods"></span>
+
+Call the methods with parentheses. The table shortens the signatures, and each name links to the full one.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 37 29
+   :class: api-page
+
+   * - Method
+     - Result or effect
+     - Example or guide
+   * - :py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`
+     - Learns from TRAIN and updates the encoder. Writes no files.
+     - :ref:`distancematrix-basic-usage`
+   * - :py:meth:`transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`
+     - Writes the images and their CSV. Does not fit again.
+     - :ref:`distancematrix-basic-usage`
+   * - :py:meth:`fit_transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`
+     - Learns from TRAIN and writes its images in one call.
+     - :ref:`native-image-export`
+   * - :py:meth:`saveHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`
+     - Writes the configuration and the learned state to a pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+   * - :py:meth:`loadHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`
+     - Replaces the state of the encoder with that of a trusted pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+   * - :py:meth:`get_feature_regions() <TINTOlib.distanceMatrix.DistanceMatrix.get_feature_regions>`
+     - Area associated with each feature.
+     - :ref:`inspect-regions`
+
+Properties
+----------
+
+Read the properties after ``fit``, without parentheses. Each name links to its
+full description. :doc:`encoder_members` compares the twelve encoders.
+
+Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version can lack part of the information. See :ref:`inspection-limits`.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 33 38 29
+   :class: api-page
+
+   * - Property
+     - Value and conditions
+     - Example or guide
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`
+     - ``dict``. Copy of the learned state.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`
+     - ``None``. This encoder learns no intensity bounds.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.distanceMatrix.DistanceMatrix.spatial_metadata_`
+     - ``dict`` with the shape of the grid and its settings.
+     - :ref:`inspect-regions`
+
+Detailed reference
+------------------
+
+.. raw:: html
+
+   <span id="functions"></span>
 
 Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
+
+.. py:method:: TINTOlib.distanceMatrix.DistanceMatrix.get_feature_regions()
+
+   Return the raster area associated with each feature.
+
+   .. rubric:: Returns
+
+   A new ``pandas.DataFrame`` with two rows per feature, one for its raster row and one for its raster column.
+
+   .. rubric:: Raises
+
+   ``RuntimeError``
+      The encoder is not fitted, or a loaded state lacks the information.
+
+   .. rubric:: Notes
+
+   Each cell belongs to a pair of features, so the areas overlap and no feature owns a cell exclusively.
+
+   .. rubric:: See also
+
+   :ref:`inspect-geometry`.
+
+.. py:property:: TINTOlib.distanceMatrix.DistanceMatrix.spatial_metadata_
+
+   Read-only dictionary with the logical and exported shapes, the layout, the
+   channels and the settings that define the areas. It has the same
+   requirements as ``get_feature_regions()``.
+
+.. _distancematrix-basic-usage:
 
 Basic usage
 -----------
@@ -111,7 +221,7 @@ Use a small numeric TRAIN cohort and a separate validation cohort. This seeded e
    train, validation = data.iloc[:24], data.iloc[24:]
    root = Path(mkdtemp(prefix="distancematrix-"))
 
-   encoder = DistanceMatrix(zoom=1)
+   encoder = DistanceMatrix(zoom=1, format="both")
    encoder.fit(train)
    encoder.transform(train, str(root / "train"))
    encoder.transform(validation, str(root / "validation"))
@@ -123,19 +233,43 @@ Reuse the cohorts and output root above. Fit the alternative configuration on TR
 
 .. code-block:: python
 
-   alternative = DistanceMatrix(zoom=2, transformer=None)
+   alternative = DistanceMatrix(zoom=2, transformer=None, format="npy")
    alternative.fit(train)
    alternative.transform(validation, str(root / "alternative"))
 
 Expected output
 ---------------
 
-The grayscale HW side is ``F * zoom``; the basic example gives ``(6, 6)``. Native export is PNG. The classification CSV contains the relative PNG paths and targets, without a dual manifest or feature-position CSV. Use :ref:`image-conversion` to decode those PNG files as NPY. Decoded pixels are ``uint8``. See :ref:`native-image-export` for classification, regression and unsupervised organization.
+The grayscale HW side is ``F * zoom``; the basic example gives ``(6, 6)``. The NPY is ``float64`` with values from 0 to 1. The PNG multiplies them by 255 and drops the decimals. The basic example writes PNG and NPY files and the alternative writes only NPY. In dual mode the classification CSV points to PNG and ``image_exports.csv`` pairs the formats. There is no feature-position CSV. See :ref:`native-image-export` for classification, regression and unsupervised organization.
+
+Implementation improvements in 1.4.2
+------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :class: wide-reference
+
+   * - Aspect
+     - Version 1.4.1
+     - Version 1.4.2
+     - Effect on use
+   * - Native export
+     - Only PNG. An NPY had to be decoded from it.
+     - ``format`` adds NPY and dual export with the ``float64`` values before quantization.
+     - Optional. PNG remains the default.
+   * - State inspection
+     - The area of each feature had to be derived from the parameters.
+     - ``get_feature_regions()`` and ``spatial_metadata_`` describe it.
+     - Read-only. The encoding does not change.
+
+The signed differences and their normalization per observation are unchanged.
+
+The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
 
 Limitations and reproducibility
 -------------------------------
 
-Reversing the feature order of a pair reverses the signed difference. Min–max normalization is performed separately per observation, so absolute magnitudes are not comparable across rasters.
+Reversing the feature order of a pair reverses the signed difference. Min–max normalization is performed separately per observation, so absolute magnitudes are not comparable across rasters. If all features of an observation are equal, the range is zero. NPY and dual export raise ``ValueError`` in that case, and the PNG-only result depends on the platform.
 
 References
 ----------
@@ -154,7 +288,7 @@ References
 
 `Research code for the three encodings <https://github.com/anuraganands/Non-image-data-classification-with-CNN>`__.
 
-`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/TINTOlib/distanceMatrix.py>`__.
+`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/distanceMatrix.py>`__.
 
 **Cite TINTOlib**
 

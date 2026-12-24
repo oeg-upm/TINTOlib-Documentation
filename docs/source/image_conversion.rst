@@ -7,6 +7,65 @@ Import the following functions from ``TINTOlib.utils.image_io``.
 They operate on encoded rasters. The native format support for each
 synthetic image encoder is listed under :ref:`native-image-export`.
 
+.. _io-choose-operation:
+
+Choose the right operation
+--------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 23 35 16
+   :class: io-guide
+
+   * - What you need
+     - Function
+     - Result and caution
+     - Example
+   * - **One file.** Keep the pixels of a PNG
+     - :ref:`png_to_npy <io-png-to-npy>`
+     - ``uint8`` array with the decoded pixels. It does not recover the encoder values behind them.
+     - :ref:`One file <io-conversion-example>`
+   * - **One file.** Read PNG pixels from 0 to 1
+     - :ref:`png_to_npy <io-png-to-npy>` ``normalized=True``
+     - ``float32`` array divided by 255. Do not divide again when loading.
+     - :ref:`One file <io-conversion-example>`
+   * - **One file.** Return a linear PNG to its scale
+     - :ref:`png_to_npy <io-png-to-npy>` ``bounds=(a, b)``
+     - Approximate ``float64`` values. It needs a grayscale PNG and the bounds used to write it. Quantization has no exact inverse.
+     - :ref:`One file <io-conversion-example>`
+   * - **One file.** Write ``uint8`` pixels to PNG
+     - :ref:`npy_to_png <io-npy-to-png>` ``mode="pixels"``
+     - PNG with the same pixels. It rejects floating-point arrays.
+     - :ref:`One file <io-conversion-example>`
+   * - **One file.** Write float values with a fixed scale
+     - :ref:`npy_to_png <io-npy-to-png>` ``mode="linear"``
+     - Grayscale PNG with 256 levels between ``bounds``. A value outside them raises an error unless you set ``out_of_range="clip"``.
+     - :ref:`One file <io-conversion-example>`
+   * - **One file.** Draw a picture with a colormap
+     - :ref:`npy_to_png <io-npy-to-png>` ``mode="legacy"``
+     - RGBA picture scaled separately for each file. It is for viewing. The values cannot be recovered.
+     - :ref:`One file <io-conversion-example>`
+   * - **A folder.** Convert all its files
+     - :ref:`convert_images <io-convert-images>`
+     - Converted files and a report. The options and cautions are those of the functions above.
+     - :ref:`A folder <io-batch-example>`
+   * - **Arrays.** Save one in memory
+     - :ref:`save_raster <io-save-raster>`
+     - PNG or NPY according to the extension. PNG accepts only ``uint8``, so quantize a float array first.
+     - :ref:`One file <io-conversion-example>`
+   * - **Arrays.** Load one image
+     - :ref:`load_image <io-load-image>`
+     - Array with its original dtype and no scaling, unless you request a layout, channels, dtype or divisor.
+     - :ref:`Loading <io-loading-example>`
+   * - **Arrays.** Load a batch
+     - :ref:`load_images <io-load-images>`
+     - One array in the order of the paths. All images need the same shape and dtype.
+     - :ref:`Loading <io-loading-example>`
+
+A conversion starts from an existing file. To keep the values that an encoder computes before the PNG is drawn, export NPY from the encoder, as in :ref:`native-image-export`.
+
+No function replaces a file unless you set ``overwrite=True``. With ``metadata=True``, the writing functions add a JSON file that describes the dtype, the layout and the scale of the output.
+
 Single-file conversion
 ----------------------
 
@@ -841,3 +900,9 @@ Layouts, channels and input checks
   stacking also check their element count. In-memory arrays passed
   directly to :ref:`raster-scaling` are caller-managed and do not have
   these disk or expansion limits.
+
+Blog & Tutorials
+----------------
+
+* `Beyond PNG: Native Numerical Image Export with TINTOlib <https://www.manuelcastillo.eu/blog/2026/12/13-tintolib-native-image-export/>`__. Native NPY and dual export in version 1.4.1, when seven encoders supported them. Since version 1.4.2 all twelve do.
+* `Understanding Pixel Values, Precision and Data Types in TINTOlib <https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. Pixel values, precision and data types in version 1.4.1. It describes the earlier batch-dependent IGTD scale, which version 1.4.2 replaces with bounds learned on TRAIN.

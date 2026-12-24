@@ -48,7 +48,7 @@ Import FeatureWrap
 Class signature
 ---------------
 
-.. py:class:: TINTOlib.featureWrap.FeatureWrap(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, size=(8, 8), bins=10, zoom=1)
+.. py:class:: TINTOlib.featureWrap.FeatureWrap(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, size=(8, 8), bins=10, zoom=1, *, format='png')
 
 Hyperparameters & Configuration
 -------------------------------
@@ -85,6 +85,10 @@ Hyperparameters & Configuration
      - Positive integer
      - ``1``
      - Multiplication factor determining the size of the saved image relative to the original size.
+   * - ``format``
+     - Keyword-only str; ``"png"``, ``"npy"``, ``"both"``
+     - ``"png"``
+     - Selects native export. See :ref:`native-image-export` for layouts and destination requirements.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -104,10 +108,78 @@ When to change these parameters
 
 Increase the target size or reduce the bins if the concatenated encoding exceeds the available bit capacity. Preserve feature order and account for the per-cohort quantization.
 
-Functions
----------
+Capacity and precision
+~~~~~~~~~~~~~~~~~~~~~~
 
-Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
+Each feature takes ``bins`` bits and each pixel holds 8. With ``F`` features the image needs ``size[0] * size[1] * 8 >= F * bins``. Otherwise ``transform`` raises an error:
+
+* ``bins`` is the number of equal-width intervals per feature. More intervals distinguish closer values and use more bits. Fewer intervals allow a smaller image and merge more values.
+* ``size`` sets the rows and columns. Bits that are left over are filled with zeros, so a size far above the need adds a black area.
+* ``transformer`` acts before the internal scaling, which is fitted again on the rows of each ``transform``. It does not fix the intervals learned on TRAIN.
+* ``zoom`` repeats each cell. It does not add capacity.
+
+.. _featurewrap-members:
+
+Methods
+-------
+
+.. raw:: html
+
+   <span id="properties-methods"></span>
+   <span id="functions"></span>
+
+Call the methods with parentheses. The table shortens the signatures, and each name links to the full one.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 37 29
+   :class: api-page
+
+   * - Method
+     - Result or effect
+     - Example or guide
+   * - :py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`
+     - Learns from TRAIN and updates the encoder. Writes no files.
+     - :ref:`featurewrap-basic-usage`
+   * - :py:meth:`transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`
+     - Writes the images and their CSV. Does not fit again.
+     - :ref:`featurewrap-basic-usage`
+   * - :py:meth:`fit_transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`
+     - Learns from TRAIN and writes its images in one call.
+     - :ref:`native-image-export`
+   * - :py:meth:`saveHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`
+     - Writes the configuration and the learned state to a pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+   * - :py:meth:`loadHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`
+     - Replaces the state of the encoder with that of a trusted pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+
+Properties
+----------
+
+Read the properties after ``fit``, without parentheses. Each name links to its
+full description. :doc:`encoder_members` compares the twelve encoders.
+
+Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version can lack part of the information. See :ref:`inspection-limits`.
+
+FeatureWrap offers ``fitted_state_`` and ``intensity_bounds_`` but no feature areas, because the position of a bit depends on the rows passed to ``transform``. Its ``layout_status`` is ``"not_applicable"``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 33 38 29
+   :class: api-page
+
+   * - Property
+     - Value and conditions
+     - Example or guide
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`
+     - ``dict``. Copy of the learned state. Its ``layout_status`` is ``"not_applicable"``.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`
+     - ``None``. This encoder learns no intensity bounds.
+     - :ref:`inspect-fitted-state`
+
+.. _featurewrap-basic-usage:
 
 Basic usage
 -----------
@@ -129,7 +201,7 @@ Use a small numeric TRAIN cohort and a separate validation cohort. This seeded e
    train, validation = data.iloc[:24], data.iloc[24:]
    root = Path(mkdtemp(prefix="featureWrap-"))
 
-   encoder = FeatureWrap(size=(8, 8), bins=10, zoom=1)
+   encoder = FeatureWrap(size=(8, 8), bins=10, zoom=1, format="both")
    encoder.fit(train)
    encoder.transform(train, str(root / "train"))
    encoder.transform(validation, str(root / "validation"))
@@ -141,14 +213,38 @@ Reuse the cohorts and output root above. Fit the alternative configuration on TR
 
 .. code-block:: python
 
-   alternative = FeatureWrap(size=(9, 9), bins=12, zoom=1)
+   alternative = FeatureWrap(size=(9, 9), bins=12, zoom=1, format="npy")
    alternative.fit(train)
    alternative.transform(validation, str(root / "alternative"))
 
 Expected output
 ---------------
 
-Expect an 8-by-8 grayscale visualization in the basic example. PNG rendering uses Matplotlib and may be decoded as RGBA. Native export is PNG. The classification CSV contains the relative PNG paths and targets, without a dual manifest or feature-position CSV. Use :ref:`image-conversion` to decode those PNG files as NPY. Decoded pixels are ``uint8``. See :ref:`native-image-export` for classification, regression and unsupervised organization.
+Expect an 8-by-8 grayscale visualization in the basic example. PNG rendering uses Matplotlib and may be decoded as RGBA. The NPY is ``uint8`` HW with the packed byte of each cell. The basic example writes PNG and NPY files and the alternative writes only NPY. In dual mode the classification CSV points to PNG and ``image_exports.csv`` pairs the formats. There is no feature-position CSV. See :ref:`native-image-export` for classification, regression and unsupervised organization.
+
+Implementation improvements in 1.4.2
+------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :class: wide-reference
+
+   * - Aspect
+     - Version 1.4.1
+     - Version 1.4.2
+     - Effect on use
+   * - Native export
+     - Only PNG. An NPY had to be decoded from it.
+     - ``format`` adds NPY and dual export with the ``uint8`` bytes before the colormap.
+     - Optional. PNG remains the default.
+   * - State inspection
+     - No public view of the fitted state.
+     - ``fitted_state_`` reports the transformer and why no layout is available.
+     - Read-only. The encoding does not change.
+
+The binary encoding is unchanged. The internal scaling, binning and one-hot steps are still fitted on each ``transform`` cohort.
+
+The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
 
 Limitations and reproducibility
 -------------------------------
@@ -174,7 +270,7 @@ References
 
 `Related tabular-to-images software: TINTO <https://github.com/oeg-upm/TINTO>`__.
 
-`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/TINTOlib/featureWrap.py>`__.
+`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/featureWrap.py>`__.
 
 **Cite TINTOlib**
 

@@ -1,5 +1,7 @@
 /* Furo's color variables live on body in light, dark and automatic mode. */
 body {
+    /* Added once to every size with its own base. Sizes in em take it from their parent. */
+    --tinto-type-step: 0.5pt;
     --tinto-border: var(--color-card-border, var(--color-foreground-border, currentColor));
     --tinto-surface: var(--color-background-secondary, transparent);
 }
@@ -10,30 +12,30 @@ body {
 }
 
 article {
-    --tinto-table-font-size: 0.6667rem;
-    --tinto-code-font-size: 0.625rem;
+    --tinto-table-font-size: calc(0.7083rem + var(--tinto-type-step));
+    --tinto-code-font-size: calc(0.6667rem + var(--tinto-type-step));
     font-family: var(--font-stack--headings);
-    font-size: 0.9167rem;
+    font-size: calc(0.9167rem + var(--tinto-type-step));
     line-height: 1.58;
 }
 
 article h1 {
-    font-size: 1.9rem;
+    font-size: calc(1.9rem + var(--tinto-type-step));
     line-height: 1.15;
 }
 
 article h2 {
-    font-size: 1.43rem;
+    font-size: calc(1.43rem + var(--tinto-type-step));
     line-height: 1.25;
 }
 
 article h3 {
-    font-size: 1.16rem;
+    font-size: calc(1.16rem + var(--tinto-type-step));
     line-height: 1.3;
 }
 
 article figcaption {
-    font-size: 0.92em;
+    font-size: calc(0.92em + 0.08 * var(--tinto-type-step));
 }
 
 article :is(code, pre, .sig) {
@@ -41,7 +43,7 @@ article :is(code, pre, .sig) {
 }
 
 article :is(code, .sig-inline) {
-    font-size: 0.95em;
+    font-size: calc(0.95em + 0.05 * var(--tinto-type-step));
 }
 
 article :is(pre, .sig:not(.sig-inline)) {
@@ -60,7 +62,7 @@ article :is(pre, .sig:not(.sig-inline)) :is(code, .sig-inline) {
 .tinto-intro {
     max-width: 39rem;
     margin: 0.5rem auto 0.8rem;
-    font-size: 1rem;
+    font-size: calc(1rem + var(--tinto-type-step));
     line-height: 1.5;
 }
 
@@ -74,8 +76,17 @@ img.tinto-hero-logo {
 
 .sidebar-brand-text {
     display: block;
+    font-size: calc(1.5rem + var(--tinto-type-step));
     text-align: center;
     font-weight: 700;
+}
+
+.back-to-top {
+    font-size: calc(0.8125rem + var(--tinto-type-step));
+}
+
+footer {
+    font-size: calc(var(--font-size--small) + var(--tinto-type-step));
 }
 
 .sidebar-logo-container {
@@ -95,6 +106,68 @@ img.tinto-flow,
     max-width: 100%;
     height: auto;
     margin-inline: auto;
+}
+
+/* Resource links on the landing page. A plain list of links that wraps on narrow screens. */
+article .tinto-link-bar > ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1rem 0 1.4rem;
+    padding: 0;
+    list-style: none;
+}
+
+article .tinto-link-bar li {
+    margin: 0;
+}
+
+article .tinto-link-bar li > p {
+    margin: 0;
+}
+
+article .tinto-link-bar a {
+    display: block;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--tinto-border);
+    border-radius: 0.4rem;
+    background: var(--tinto-surface);
+    color: var(--color-brand-content);
+    line-height: 1.35;
+    text-decoration: none;
+    transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+article .tinto-link-bar a:is(:hover, :focus-visible) {
+    border-color: var(--color-brand-content);
+    background: var(--color-background-hover, var(--tinto-surface));
+    text-decoration: underline;
+}
+
+/* The first link is the prominent one. Its text uses the page background for contrast. */
+article .tinto-link-bar li:first-child a {
+    border-color: var(--color-brand-content);
+    background: var(--color-brand-content);
+    color: var(--color-background-primary);
+    font-weight: 700;
+}
+
+article .tinto-link-bar li:first-child a:is(:hover, :focus-visible) {
+    background: var(--color-background-primary);
+    color: var(--color-brand-content);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    article .tinto-link-bar a {
+        transition: none;
+    }
+}
+
+@media (max-width: 30rem) {
+    article .tinto-link-bar a {
+        padding: 0.6rem 0.85rem;
+    }
 }
 
 .tinto-grid,
@@ -229,17 +302,18 @@ article table.wide-reference {
     width: 100%;
     min-width: 36rem;
     --tinto-param-column: 20%;
-    --tinto-type-column: 26%;
-    --tinto-default-column: 19%;
-    --tinto-description-column: 35%;
+    --tinto-type-column: 24%;
+    --tinto-default-column: 17%;
+    --tinto-description-column: 39%;
 }
 
 article #clusters table.wide-reference {
     min-width: 43rem;
     --tinto-param-column: 18%;
-    --tinto-type-column: 23%;
-    --tinto-description-column: 25%;
-    --tinto-strategy-column: 15%;
+    --tinto-type-column: 21%;
+    --tinto-default-column: 17%;
+    --tinto-description-column: 30%;
+    --tinto-strategy-column: 14%;
 }
 
 article table.wide-reference > thead > tr > th:nth-child(1) {
@@ -262,10 +336,119 @@ article #clusters table.wide-reference > thead > tr > th:nth-child(5) {
     width: var(--tinto-strategy-column);
 }
 
+/* Tables of members, operations and examples. Column widths come from each page. */
+article table:is(.api-page, .api-purpose, .api-members, .io-guide) {
+    width: 100%;
+    min-width: 34rem;
+    table-layout: fixed;
+}
+
+article table.io-guide {
+    min-width: 40rem;
+}
+
+article table:is(.api-page, .api-purpose, .api-members, .io-guide) :is(th, td) {
+    padding: 0.4rem 0.5rem;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+article table:is(.api-page, .api-purpose, .api-members, .io-guide, .wide-reference) > thead th {
+    text-align: start;
+    vertical-align: bottom;
+}
+
+/* Compatibility matrices. The legend above them explains each symbol. */
+article table.api-compat {
+    width: 100%;
+    min-width: 34rem;
+    table-layout: fixed;
+}
+
+article table.api-compat > thead > tr > th {
+    vertical-align: bottom;
+    overflow-wrap: anywhere;
+}
+
+article table.api-compat > thead > tr > th:first-child {
+    width: 8.25rem;
+}
+
+article table.api-compat > thead p {
+    margin-block: 0.15rem;
+}
+
+article table.api-compat td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Keep the encoder name in view while the table scrolls sideways. */
+article table.api-compat :is(thead > tr > th:first-child, tbody > tr > th) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    text-align: start;
+    background-color: var(--color-background-secondary);
+}
+
+article table.api-compat abbr {
+    color: var(--color-foreground-primary);
+    font-family: var(--font-stack);
+    font-size: 1.25em;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: help;
+}
+
+article .api-legend > ul {
+    margin-block: 0.5rem 1rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--tinto-border);
+    border-radius: 0.4rem;
+    background: var(--tinto-surface);
+    list-style: none;
+}
+
 article .table-wrapper :is(th, td) :is(code, .sig-inline) {
     font-size: inherit;
     white-space: normal;
-    overflow-wrap: normal;
+    overflow-wrap: break-word;
+}
+
+/* Sphinx keeps literals on one line. In a table they can wrap at the marks set by document-links.js. */
+article .table-wrapper :is(th, td) code .pre {
+    white-space: normal;
+}
+
+article .table-wrapper:focus-visible {
+    outline: 2px solid var(--color-brand-content);
+    outline-offset: 2px;
+}
+
+/* Base classes: a band for each signature and a rule for each block of its description. */
+article #base-classes > section > h2 {
+    padding-top: 0.6rem;
+    border-top: 2px solid var(--tinto-border);
+}
+
+article #base-classes dl:is(.py.method, .py.property) {
+    margin-block: 1.4rem;
+}
+
+article #base-classes dl:is(.py.method, .py.property) > dt.sig {
+    padding-block: 0.5rem;
+    border-inline-start: 3px solid var(--color-brand-content);
+    border-radius: 0 0.25rem 0.25rem 0;
+    background: var(--tinto-surface);
+    overflow-wrap: anywhere;
+}
+
+article #base-classes dl:is(.py.method, .py.property) > dd > p.rubric {
+    margin-block: 1rem 0.4rem;
+    padding-bottom: 0.15rem;
+    border-bottom: 1px solid var(--tinto-border);
 }
 
 article .api-parameters dl > dt {
@@ -283,8 +466,8 @@ article .api-parameters dl > dd > p:first-child {
 
 @media (max-width: 48rem) {
     article {
-        --tinto-table-font-size: 0.75rem;
-        --tinto-code-font-size: 0.75rem;
+        --tinto-table-font-size: calc(0.75rem + var(--tinto-type-step));
+        --tinto-code-font-size: calc(0.75rem + var(--tinto-type-step));
     }
 }
 
@@ -298,7 +481,7 @@ article pre {
     flex-wrap: wrap;
     gap: 0.75rem;
     margin: 0.5rem 1rem;
-    font-size: 0.875rem;
+    font-size: calc(0.875rem + var(--tinto-type-step));
 }
 
 article .sd-tab-set {
@@ -309,7 +492,7 @@ article .sd-tab-set {
 
 article .sd-tab-set > label {
     font-family: var(--font-stack);
-    font-size: 0.875rem;
+    font-size: calc(0.875rem + var(--tinto-type-step));
 }
 
 article .sd-tab-set > input:focus-visible + label {
@@ -324,7 +507,7 @@ article .sd-tab-set .sd-tab-content {
 
 @media (max-width: 30rem) {
     #from-tabular-data-to-synthetic-images > h1 {
-        font-size: 1.8rem;
+        font-size: calc(1.8rem + var(--tinto-type-step));
     }
 }
 
@@ -415,7 +598,7 @@ article .apa-references > p {
     border-radius: 0.35rem;
     background: var(--color-background-primary);
     box-shadow: 0 0.2rem 0.5rem rgb(0 0 0 / 18%);
-    font-size: 0.875rem;
+    font-size: calc(0.875rem + var(--tinto-type-step));
 }
 
 .tinto-language-options a {

@@ -1,0 +1,806 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 16:49+0100\n"
+"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst
+msgid ""
+"Inspect fitted TINTOlib encoders, find the pixels of each tabular feature and project"
+" attribution maps onto features."
+msgstr ""
+"Inspeccione codificadores ajustados de TINTOlib, localice los píxeles de cada "
+"variable tabular y proyecte mapas de atribución sobre las variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:4
+msgid "Model Inspection and Spatial Attribution"
+msgstr "Inspección del modelo y atribución espacial"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:9
+msgid ""
+"Version 1.4.2 adds read-only access to what an encoder learned and to where it draws "
+"each feature. Use it to check a layout, to interpret a raster or to relate a model's "
+"explanation to the original columns."
+msgstr ""
+"La versión 1.4.2 añade acceso de sólo lectura a lo que aprendió un codificador y a "
+"dónde dibuja cada variable. Úselo para comprobar una disposición, interpretar un "
+"raster o relacionar la explicación de un modelo con las columnas originales."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:17
+msgid "Question"
+msgstr "Pregunta"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:18
+msgid "Use"
+msgstr "Uso"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:19
+msgid "Available in"
+msgstr "Disponible en"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:20
+msgid ":ref:`What did the encoder learn? <inspect-fitted-state>`"
+msgstr ":ref:`¿Qué aprendió el codificador? <inspect-fitted-state>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:21
+msgid ""
+":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`, "
+":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+msgstr ""
+":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`, "
+":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:22
+msgid "All twelve encoders"
+msgstr "Los doce codificadores"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:23
+msgid ":ref:`Where is each feature? <inspect-geometry>`"
+msgstr ":ref:`¿Dónde está cada variable? <inspect-geometry>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:24
+msgid ""
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`, "
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`, "
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`, "
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`, "
+":py:meth:`get_feature_coordinates() "
+"<TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`, "
+":py:meth:`get_pixel_features() "
+"<TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`"
+msgstr ""
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`, "
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`, "
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`, "
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`, "
+":py:meth:`get_feature_coordinates() "
+"<TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`, "
+":py:meth:`get_pixel_features() "
+"<TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:25
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:37
+msgid "TINTO, IGTD, REFINED, DeepInsight and Fotomics"
+msgstr "TINTO, IGTD, REFINED, DeepInsight y Fotomics"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:26
+msgid ":ref:`What weight does the encoder give each feature? <inspect-relevance>`"
+msgstr ":ref:`¿Qué peso da el codificador a cada variable? <inspect-relevance>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:27
+msgid ":py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`"
+msgstr ":py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:28
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:138
+msgid "DeepInsight and Fotomics"
+msgstr "DeepInsight y Fotomics"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:29
+msgid ":ref:`Which area corresponds to each feature? <inspect-regions>`"
+msgstr ":ref:`¿Qué área corresponde a cada variable? <inspect-regions>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:30
+msgid ":ref:`get_feature_regions() <encoder-queries-index>`"
+msgstr ":ref:`get_feature_regions() <encoder-queries-index>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:31
+msgid "BIE, BarGraph, DistanceMatrix, Combination and SuperTML with equal font"
+msgstr "BIE, BarGraph, DistanceMatrix, Combination y SuperTML con tamaño de letra uniforme"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:32
+msgid ":ref:`Which cell holds each cluster, component or factor? <inspect-entities>`"
+msgstr ":ref:`¿Qué celda contiene cada clúster, componente o factor? <inspect-entities>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:33
+msgid ""
+":py:attr:`~TINTOlib.clusters.Clusters.entity_coordinates_`, "
+":py:meth:`get_entity_coordinates() "
+"<TINTOlib.clusters.Clusters.get_entity_coordinates>`"
+msgstr ""
+":py:attr:`~TINTOlib.clusters.Clusters.entity_coordinates_`, "
+":py:meth:`get_entity_coordinates() "
+"<TINTOlib.clusters.Clusters.get_entity_coordinates>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:34
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:146
+msgid "Clusters"
+msgstr "Clusters"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:35
+msgid ":ref:`Which feature does a raster value belong to? <inspect-raster-mapping>`"
+msgstr ":ref:`¿A qué variable pertenece un valor del raster? <inspect-raster-mapping>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:36
+msgid ""
+":py:meth:`get_image_mapping() "
+"<TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`"
+msgstr ""
+":py:meth:`get_image_mapping() "
+"<TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:38
+msgid ":ref:`How much attribution does each feature receive? <inspect-attribution>`"
+msgstr ":ref:`¿Cuánta atribución recibe cada variable? <inspect-attribution>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:39
+msgid ""
+":py:meth:`project_attributions() "
+"<TINTOlib.mappingMethod.MappingMethod.project_attributions>`"
+msgstr ""
+":py:meth:`project_attributions() "
+"<TINTOlib.mappingMethod.MappingMethod.project_attributions>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:40
+msgid "The same five encoders. TINTO requires PCA, ``submatrix=True`` and no blur."
+msgstr ""
+"Los mismos cinco codificadores. TINTO requiere PCA, ``submatrix=True`` y sin "
+"desenfoque."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:42
+msgid ":ref:`encoder-compatibility` shows the status of each member in each encoder."
+msgstr ":ref:`encoder-compatibility` muestra el estado de cada miembro en cada codificador."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:44
+msgid ""
+"Four steps in order. Read the fitted state, find the pixels of each feature, relate "
+"raster values to features, and add a signed attribution map per feature with the rest"
+" reported as residual."
+msgstr ""
+"Cuatro pasos en orden. Leer el estado ajustado, localizar los píxeles de cada "
+"variable, relacionar los valores del raster con las variables y sumar por variable un"
+" mapa de atribución con signo, con el resto indicado como residuo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:48
+msgid ""
+"Conceptual view of the inspection workflow. The last step starts from an attribution "
+"map that you compute with another tool."
+msgstr ""
+"Vista conceptual del flujo de inspección. El último paso parte de un mapa de "
+"atribución que usted calcula con otra herramienta."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:51
+msgid ""
+"These operations read the fitted encoder. They do not fit it again, change its layout"
+" or write files. Signatures and errors are in :doc:`baseclasses`."
+msgstr ""
+"Estas operaciones leen el codificador ajustado. No lo ajustan de nuevo, no cambian su"
+" disposición y no escriben archivos. Las signaturas y los errores figuran en "
+":doc:`baseclasses`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:57
+msgid "Learned state"
+msgstr "Estado aprendido"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:59
+msgid ""
+"The code blocks on this page run in order. This one fits TINTO with four features on "
+"TRAIN and reads its state."
+msgstr ""
+"Los bloques de código de esta página se ejecutan en orden. Este ajusta TINTO con "
+"cuatro variables en TRAIN y lee su estado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:88
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:176
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:231
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:274
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:322
+msgid "Expected output:"
+msgstr "Salida esperada:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:96
+msgid "TINTO does not learn intensity bounds, so ``intensity_bounds_`` is ``None``."
+msgstr "TINTO no aprende límites de intensidad, por lo que ``intensity_bounds_`` es ``None``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:98
+msgid ""
+"``fitted_state_`` returns a new dictionary on each access. Changing it does not "
+"change the encoder. These keys are present in all twelve encoders:"
+msgstr ""
+"``fitted_state_`` devuelve un diccionario nuevo en cada acceso. Modificarlo no cambia"
+" el codificador. Estas claves están presentes en los doce codificadores:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:104
+msgid "Key"
+msgstr "Clave"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:105
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:339
+msgid "Content"
+msgstr "Contenido"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:106
+msgid "``method``"
+msgstr "``method``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:107
+msgid "Name of the encoder class."
+msgstr "Nombre de la clase del codificador."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:108
+msgid "``transformer_type``"
+msgstr "``transformer_type``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:109
+msgid "Class of the fitted transformer, or ``None``."
+msgstr "Clase del transformador ajustado, o ``None``."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:110
+msgid "``feature_names``"
+msgstr "``feature_names``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:111
+msgid "Names of the TRAIN features, in order."
+msgstr "Nombres de las variables de TRAIN, en orden."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:112
+msgid "``spatial_metadata``"
+msgstr "``spatial_metadata``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:113
+msgid "Description of the grid, or ``None`` when no layout is available."
+msgstr "Descripción de la cuadrícula, o ``None`` cuando no hay una disposición disponible."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:114
+msgid "``grid_shape``"
+msgstr "``grid_shape``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:115
+msgid "Shape before ``zoom``."
+msgstr "Forma antes de ``zoom``."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:116
+msgid "``layout_status``"
+msgstr "``layout_status``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:117
+msgid "``\"available\"``, ``\"unavailable\"`` or ``\"not_applicable\"``."
+msgstr "``\"available\"``, ``\"unavailable\"`` o ``\"not_applicable\"``."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:118
+msgid "``layout_unavailable_reason``"
+msgstr "``layout_unavailable_reason``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:119
+msgid "Reason when the layout is not available, or ``None``."
+msgstr "Motivo por el que la disposición no está disponible, o ``None``."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:120
+msgid "``intensity_bounds``"
+msgstr "``intensity_bounds``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:121
+msgid "Same content as ``intensity_bounds_``."
+msgstr "El mismo contenido que ``intensity_bounds_``."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:122
+msgid "``intensity_bounds_status``"
+msgstr "``intensity_bounds_status``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:123
+msgid "Whether the bounds are available."
+msgstr "Indica si los límites están disponibles."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:125
+msgid "Each encoder adds its own keys:"
+msgstr "Cada codificador añade sus propias claves:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:130
+msgid "Encoder"
+msgstr "Codificador"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:131
+msgid "Additional keys"
+msgstr "Claves adicionales"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:132
+msgid "TINTO"
+msgstr "TINTO"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:133
+msgid "``coordinates``, ``layout_statistics``, ``relocate_fit_mode``"
+msgstr "``coordinates``, ``layout_statistics``, ``relocate_fit_mode``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:134
+msgid "IGTD"
+msgstr "IGTD"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:135
+msgid ""
+"``coordinates``, ``layout_statistics``, ``selected_permutation``, "
+"``best_record_index``, ``objective_value``"
+msgstr ""
+"``coordinates``, ``layout_statistics``, ``selected_permutation``, "
+"``best_record_index``, ``objective_value``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:136
+msgid "REFINED"
+msgstr "REFINED"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:137
+msgid "``coordinates``, ``layout_statistics``"
+msgstr "``coordinates``, ``layout_statistics``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:139
+msgid ""
+"``coordinates``, ``layout_statistics``, ``feature_relevance``, "
+"``feature_relevance_status``"
+msgstr ""
+"``coordinates``, ``layout_statistics``, ``feature_relevance``, "
+"``feature_relevance_status``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:140
+msgid "BIE"
+msgstr "BIE"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:141
+msgid ""
+"``feature_regions``, ``order_source``, ``feature_order_indices``, "
+"``ordered_feature_names``"
+msgstr ""
+"``feature_regions``, ``order_source``, ``feature_order_indices``, "
+"``ordered_feature_names``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:142
+msgid "BarGraph, DistanceMatrix and Combination"
+msgstr "BarGraph, DistanceMatrix y Combination"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:143
+msgid "``feature_regions``"
+msgstr "``feature_regions``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:144
+msgid "SuperTML"
+msgstr "SuperTML"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:145
+msgid ""
+"``feature_regions``, ``variant``, ``grid_columns``, ``feature_importances``, "
+"``feature_importances_source``"
+msgstr ""
+"``feature_regions``, ``variant``, ``grid_columns``, ``feature_importances``, "
+"``feature_importances_source``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:147
+msgid ""
+"``entity_coordinates``, ``algorithm``, ``n_entities_by_channel``, ``cluster_order``, "
+"``rbf_bandwidths``"
+msgstr ""
+"``entity_coordinates``, ``algorithm``, ``n_entities_by_channel``, ``cluster_order``, "
+"``rbf_bandwidths``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:148
+msgid "FeatureWrap"
+msgstr "FeatureWrap"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:149
+msgid "None. Its layout depends on the rows passed to ``transform``."
+msgstr "Ninguna. Su disposición depende de las filas que recibe ``transform``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:151
+msgid ""
+"``intensity_bounds_`` is a tuple in :ref:`IGTD <igtd-intensity-scale>` and a "
+"dictionary per channel in :ref:`Clusters <clusters-inspection>`. In the other ten "
+"encoders it is always ``None``."
+msgstr ""
+"``intensity_bounds_`` es una tupla en :ref:`IGTD <igtd-intensity-scale>` y un "
+"diccionario por canal en :ref:`Clusters <clusters-inspection>`. En los otros diez "
+"codificadores siempre es ``None``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:158
+msgid "Geometry and coordinates"
+msgstr "Geometría y coordenadas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:160
+msgid ""
+"``coordinates_`` has one row per feature. ``row`` and ``column`` refer to the grid "
+"before ``zoom``. ``row_start``, ``row_end``, ``col_start`` and ``col_end`` delimit "
+"the same cell in the exported raster. The end is excluded, as in Python slices."
+msgstr ""
+"``coordinates_`` tiene una fila por variable. ``row`` y ``column`` se refieren a la "
+"cuadrícula antes de ``zoom``. ``row_start``, ``row_end``, ``col_start`` y ``col_end``"
+" delimitan la misma celda en el raster exportado. El extremo final queda excluido, "
+"como en los cortes de Python."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:184
+msgid ""
+"With relocation the four features occupy four pixels, and asking for the pixel of "
+"``a`` returns only ``a``. A pixel without features returns an empty table."
+msgstr ""
+"Con la reubicación las cuatro variables ocupan cuatro píxeles, y la consulta del "
+"píxel de ``a`` devuelve sólo ``a``. Un píxel sin variables devuelve una tabla vacía."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:187
+msgid "``anchor_semantics`` describes what the anchor pixel of a feature contains:"
+msgstr "``anchor_semantics`` describe qué contiene el píxel de anclaje de una variable:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:192
+msgid "Value"
+msgstr "Valor"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:193
+msgid "Meaning"
+msgstr "Significado"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:194
+msgid "``exact_pixel``"
+msgstr "``exact_pixel``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:195
+msgid "The pixel holds this feature only."
+msgstr "El píxel contiene sólo esta variable."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:196
+msgid "``shared_pixel_last_write``"
+msgstr "``shared_pixel_last_write``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:197
+msgid "Several features share the pixel and the last one written remains."
+msgstr "Varias variables comparten el píxel y permanece la última escrita."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:198
+msgid "``shared_pixel_avg``"
+msgstr "``shared_pixel_avg``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:199
+msgid "Several features share the pixel, which holds their average."
+msgstr "Varias variables comparten el píxel, que contiene su media."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:200
+msgid "``shared_pixel_rev``"
+msgstr "``shared_pixel_rev``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:201
+msgid "Several features share the pixel, which holds their relevance-weighted average."
+msgstr "Varias variables comparten el píxel, que contiene su media ponderada por relevancia."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:202
+msgid "``blur_anchor``"
+msgstr "``blur_anchor``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:203
+msgid "The feature also affects neighboring pixels."
+msgstr "La variable también afecta a los píxeles vecinos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:208
+msgid "Feature relevance"
+msgstr "Relevancia de las variables"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:210
+msgid ""
+"DeepInsight and Fotomics also provide ``feature_relevance_``, the weight that the "
+"encoder uses for relocation or for ``group_method=\"rev\"``. It comes from the "
+"projection of TRAIN and does not measure importance for a predictive model."
+msgstr ""
+"DeepInsight y Fotomics también ofrecen ``feature_relevance_``, el peso que usa el "
+"codificador para la reubicación o para ``group_method=\"rev\"``. Procede de la "
+"proyección de TRAIN y no mide la importancia para un modelo predictivo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:217
+msgid "Feature areas"
+msgstr "Áreas de las variables"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:219
+msgid ""
+"The direct encoders and BIE describe areas instead of pixels. The next example reads "
+"the rows of classic BIE."
+msgstr ""
+"Los codificadores directos y BIE describen áreas en lugar de píxeles. El ejemplo "
+"siguiente lee las filas de BIE clásico."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:237
+msgid ""
+"Each feature occupies one raster row. In supervised cBIE the same call returns the "
+"learned order. ``support_semantics`` states how to read each area, because in "
+"DistanceMatrix and in the red channel of Combination a cell depends on two features."
+msgstr ""
+"Cada variable ocupa una fila del raster. En cBIE supervisado la misma llamada "
+"devuelve el orden aprendido. ``support_semantics`` indica cómo interpretar cada área,"
+" porque en DistanceMatrix y en el canal rojo de Combination una celda depende de dos "
+"variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:245
+msgid "Learned entities"
+msgstr "Entidades aprendidas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:247
+msgid ""
+"In Clusters, ``entity_coordinates_`` locates learned entities. A cell represents a "
+"cluster, component or factor computed from all the features, so it cannot be assigned"
+" to one of them. KDE is the exception, with one cell per feature."
+msgstr ""
+"En Clusters, ``entity_coordinates_`` localiza entidades aprendidas. Una celda "
+"representa un clúster, un componente o un factor calculado con todas las variables, "
+"por lo que no se puede asignar a una de ellas. KDE es la excepción, con una celda por"
+" variable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:254
+msgid "Relate raster values to features"
+msgstr "Relacionar los valores del raster con las variables"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:256
+msgid ""
+"``get_image_mapping`` joins a raster you supply with the fitted coordinates. This "
+"block exports the validation row and maps its NPY file."
+msgstr ""
+"``get_image_mapping`` une un raster que usted proporciona con las coordenadas "
+"ajustadas. Este bloque exporta la fila de validación y relaciona su archivo NPY con "
+"las variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:282
+msgid ""
+"The 144 pixels include 16 that belong to a feature, four features in cells of two by "
+"two pixels. The original values come from the row you supply. The method checks the "
+"shape and type of the raster but cannot know whether both belong to the same "
+"observation, which is what ``unverified`` means."
+msgstr ""
+"De los 144 píxeles, 16 pertenecen a una variable: cuatro variables en celdas de dos "
+"por dos píxeles. Los valores originales proceden de la fila que usted proporciona. El"
+" método comprueba la forma y el tipo del raster, pero no puede saber si ambos "
+"pertenecen a la misma observación, que es lo que significa ``unverified``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:287
+msgid ""
+"Use ``representation=\"decoded_png8\"`` for a PNG decoded as ``uint8`` with three or "
+"four channels. Its values are display colors, not feature values. ``max_rows`` limits"
+" the size of the result and must cover the pixels, the features and the coordinates "
+"returned. ``region`` and ``channel`` select a part of the raster."
+msgstr ""
+"Use ``representation=\"decoded_png8\"`` para un PNG decodificado como ``uint8`` con "
+"tres o cuatro canales. Sus valores son colores de visualización, no valores de "
+"variables. ``max_rows`` limita el tamaño del resultado y debe cubrir los píxeles, las"
+" variables y las coordenadas devueltas. ``region`` y ``channel`` seleccionan una "
+"parte del raster."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:295
+msgid "Project an attribution map"
+msgstr "Proyectar un mapa de atribución"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:297
+msgid ""
+"An explanation method for a vision model usually gives one value per pixel. "
+"``project_attributions`` adds those values per feature. TINTOlib does not compute the"
+" map. You supply an array with one signed value per cell, aligned with the encoder "
+"grid."
+msgstr ""
+"Un método de explicación para un modelo de visión suele dar un valor por píxel. "
+"``project_attributions`` suma esos valores por variable. TINTOlib no calcula el mapa."
+" Usted proporciona un array con un valor con signo por celda, alineado con la "
+"cuadrícula del codificador."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:330
+msgid ""
+"Feature ``a`` receives 0.6 and ``b`` receives -0.2. The 0.1 placed on an empty pixel "
+"belongs to no feature and stays in the residual. The features therefore collect 0.8 "
+"of the total absolute attribution of 0.9, about 89%. These values are invented for "
+"the example and do not come from a model."
+msgstr ""
+"La variable ``a`` recibe 0,6 y ``b`` recibe -0,2. El valor 0,1 situado en un píxel "
+"vacío no pertenece a ninguna variable y queda en el residuo. Las variables reúnen, "
+"por tanto, 0,8 de la atribución absoluta total de 0,9, en torno al 89 %. Estos "
+"valores se han inventado para el ejemplo y no proceden de un modelo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:338
+msgid "Part of the result"
+msgstr "Parte del resultado"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:340
+msgid "``features``"
+msgstr "``features``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:341
+msgid ""
+"``signed``, ``positive``, ``negative`` and ``absolute`` totals per feature. "
+"``negative`` is given as a positive amount."
+msgstr ""
+"Totales ``signed``, ``positive``, ``negative`` y ``absolute`` por variable. "
+"``negative`` se expresa como cantidad positiva."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:342
+msgid "``residual``"
+msgstr "``residual``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:343
+msgid "The same totals for pixels without a feature and for shared pixels."
+msgstr "Los mismos totales para los píxeles sin variable y para los píxeles compartidos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:344
+msgid "``diagnostics``"
+msgstr "``diagnostics``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:345
+msgid "Totals, coverage and rounding error, to check that nothing is lost."
+msgstr "Totales, cobertura y error de redondeo, para comprobar que no se pierde nada."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:346
+msgid "``metadata``"
+msgstr "``metadata``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:347
+msgid "Encoder, grid and collision rule used."
+msgstr "Codificador, cuadrícula y regla de colisión utilizados."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:349
+msgid ""
+"If several features share a pixel, its attribution goes to ``ambiguous_anchor``. "
+"``collision=\"uniform\"`` divides it equally among them. That division is a "
+"convention and does not reveal which feature the model used."
+msgstr ""
+"Si varias variables comparten un píxel, su atribución pasa a ``ambiguous_anchor``. "
+"``collision=\"uniform\"`` la divide a partes iguales entre ellas. Esa división es una"
+" convención y no revela qué variable usó el modelo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:353
+msgid ""
+"For maps with the size of the exported raster, use ``space=\"exported\"``. If your "
+"model resized the image, bring the map back to one of the two sizes first."
+msgstr ""
+"Para mapas con el tamaño del raster exportado, use ``space=\"exported\"``. Si su "
+"modelo redimensionó la imagen, devuelva antes el mapa a uno de los dos tamaños."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:359
+msgid "Limits and migration"
+msgstr "Límites y migración"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:361
+msgid ""
+"**Not causal.** The result depends on the explanation method and on the alignment of "
+"the map. TINTOlib checks the shape of the map, not its alignment, and reports "
+"``alignment_verified`` and ``causal_attribution_guaranteed`` as ``False``."
+msgstr ""
+"**No es causal.** El resultado depende del método de explicación y de la alineación "
+"del mapa. TINTOlib comprueba la forma del mapa, no su alineación, e indica "
+"``alignment_verified`` y ``causal_attribution_guaranteed`` como ``False``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:365
+msgid ""
+"**Available encoders.** ``project_attributions`` raises ``NotImplementedError`` for "
+"custom subclasses, for TINTO with blur, t-SNE or ``submatrix=False``, and the method "
+"does not exist in the other seven encoders."
+msgstr ""
+"**Codificadores disponibles.** ``project_attributions`` lanza ``NotImplementedError``"
+" con subclases propias y con TINTO si usa desenfoque, t-SNE o ``submatrix=False``. El"
+" método no existe en los otros siete codificadores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:368
+msgid ""
+"**No fixed layout.** FeatureWrap and SuperTML with variable font do not have one area"
+" per feature that holds for every observation. Their ``layout_status`` is "
+"``\"not_applicable\"``."
+msgstr ""
+"**Sin disposición fija.** FeatureWrap y SuperTML con tamaño de letra variable no "
+"tienen un área por variable que sea válida para todas las observaciones. Su "
+"``layout_status`` es ``\"not_applicable\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:371
+msgid ""
+"**Before fitting.** The properties raise ``RuntimeError`` before ``fit`` and after a "
+"failed fit. They cannot be assigned."
+msgstr ""
+"**Antes del ajuste.** Las propiedades lanzan ``RuntimeError`` antes de ``fit`` y "
+"después de un ajuste fallido. No se les puede asignar un valor."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:373
+msgid ""
+"**Encoders saved with earlier versions.** Information that was not stored is reported"
+" as unavailable and is not reconstructed. Fit again on the original TRAIN data to "
+"obtain it. A saved IGTD without intensity bounds also needs this before "
+"``transform``."
+msgstr ""
+"**Codificadores guardados con versiones anteriores.** La información que no se guardó"
+" se indica como no disponible y no se reconstruye. Ajuste de nuevo con los datos "
+"TRAIN originales para obtenerla. Un IGTD guardado sin límites de intensidad también "
+"lo necesita antes de ``transform``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:377
+msgid ""
+"**Internal attributes.** Replace private attributes or ``_get_features_mapping`` with"
+" the properties on this page."
+msgstr ""
+"**Atributos internos.** Sustituya los atributos privados o ``_get_features_mapping`` "
+"por las propiedades de esta página."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:381
+msgid "Blog & Tutorials"
+msgstr "Blog y tutoriales"
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:383
+msgid ""
+"`Hands-on Hybrid Neural Networks with TINTOlib — Part II: Reliable Evaluation and "
+"Explainability <https://www.manuelcastillo.eu/blog/2026/10/28-tintolib-hands-on-"
+"hybrid-networks-part-2/>`__. Evaluation and explainability of those models. Its "
+"results belong to its own protocol, and it predates ``project_attributions``."
+msgstr ""
+"`Hands-on Hybrid Neural Networks with TINTOlib — Part II: Reliable Evaluation and "
+"Explainability <https://www.manuelcastillo.eu/blog/2026/10/28-tintolib-hands-on-"
+"hybrid-networks-part-2/>`__. Evaluación y explicabilidad de esos modelos. Sus "
+"resultados corresponden a su propio protocolo, y es anterior a "
+"``project_attributions``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:384
+msgid ""
+"`Understanding Pixel Values, Precision and Data Types in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. "
+"Pixel values, precision and data types in version 1.4.1. It describes the earlier "
+"batch-dependent IGTD scale, which version 1.4.2 replaces with bounds learned on "
+"TRAIN."
+msgstr ""
+"`Understanding Pixel Values, Precision and Data Types in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. "
+"Valores de píxel, precisión y tipos de dato en la versión 1.4.1. Describe la escala "
+"anterior de IGTD, dependiente del lote, que la versión 1.4.2 sustituye por límites "
+"aprendidos en TRAIN."

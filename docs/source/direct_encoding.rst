@@ -26,6 +26,11 @@ SuperTML's variable-font mode learns feature importance and requires
 targets. For original-order binary rows, see :doc:`classic BIE <bie>`
 in Learned Feature Layouts.
 
+Since version 1.4.2 the five encoders export PNG, NPY or both. See
+:ref:`native-image-export` for data types and layouts. All except FeatureWrap
+and SuperTML's variable-font mode describe the area of each feature with
+``get_feature_regions()``. See :ref:`inspect-geometry`.
+
 .. _direct-encoding-gallery:
 
 Synthetic image examples

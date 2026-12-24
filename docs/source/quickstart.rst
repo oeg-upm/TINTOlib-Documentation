@@ -8,7 +8,7 @@ example with a fixed seed and a validation split.
 1. Prepare the environment
 --------------------------
 
-Follow :ref:`installation` for TINTOlib 1.4.1 and the optional PyTorch
+Follow :ref:`installation` for TINTOlib 1.4.2 and the optional PyTorch
 installation. The encoder uses the core dependencies. PyTorch is needed
 only for the model steps below.
 
@@ -44,12 +44,14 @@ row indices because export indices are local positions within each split.
    train = train.reset_index(drop=True)
    validation = validation.reset_index(drop=True)
 
+.. _quickstart-fit-export:
+
 3. Fit once and export each split
 ---------------------------------
 
 .. code-block:: python
 
-   root = Path(mkdtemp(prefix="tintolib-quickstart-"))
+   root = Path(mkdtemp(prefix="tintolib-quickstart-")).resolve()
    train_dir = root / "train"
    validation_dir = root / "validation"
 
@@ -66,7 +68,8 @@ both splits. Fitting on TRAIN keeps validation observations out of the
 layout and preprocessing fit. Some other encoder modes use
 :ref:`transform-cohort statistics <fitted-state-and-transform-cohorts>`.
 Dual export uses separate new destinations and writes raster paths
-relative to the split directory.
+relative to the split directory. ``resolve()`` gives the canonical path
+that the :ref:`destination checks <dual-export-destination>` expect.
 
 .. code-block:: text
 
@@ -83,6 +86,8 @@ The classification CSV references PNG files and keeps target and feature
 columns. The manifest pairs PNG with NPY by ``sample_index``.
 The mapping CSV gives fitted feature positions. PNG uses a visualization
 colormap and autoscaling, while NPY contains the scalar raster.
+
+.. _quickstart-load-batch:
 
 4. Load and check the raster batch
 ----------------------------------
@@ -159,6 +164,8 @@ alignment check exclude the target.
    Historical TINTO illustration from a blurred encoding. The tutorial
    uses a separate synthetic dataset and disables blur.
 
+.. _quickstart-train-classifier:
+
 6. Train a small classifier and evaluate on validation
 -------------------------------------------------------
 
@@ -213,6 +220,8 @@ Classification with cBIE
 For the alternative binary encoding workflow, see :doc:`bie`. It includes
 a supervised TRAIN/validation example and classic BIE configuration.
 
+.. _quickstart-regression-unsupervised:
+
 Regression and unsupervised input
 ---------------------------------
 
@@ -237,3 +246,13 @@ objective. These examples reuse the training and validation tables above.
 
 Both write one raster per observation in ``images/`` and the
 corresponding problem CSV. See :ref:`native-image-export` for details.
+
+To see which pixel each feature occupies and how the encoder reached that
+layout, continue with :doc:`model_inspection`.
+
+Blog & Tutorials
+----------------
+
+* `Introduction to TINTOlib: Unlocking the Power of Vision Architectures for Tabular Data <https://www.manuelcastillo.eu/blog/2026/05/01-introduction-to-tintolib-tabular-to-image/>`__. Conceptual introduction to the library and to vision models for tabular data.
+* `What is TINTOlib and why should we transform tabular data into synthetic images? <https://www.manuelcastillo.eu/blog/2026/05/02-what-is-it-tintolib-synthetic-images/>`__. Motivation and basic encoding workflow.
+* `Hands-on Hybrid Neural Networks with TINTOlib — Part I: From Tabular Data to CNNs, ViTs and Hybrid Models <https://www.manuelcastillo.eu/blog/2026/10/28-tintolib-hands-on-hybrid-networks-part-1/>`__. Notebook walkthrough of CNN, ViT and hybrid models, run before version 1.4.2.

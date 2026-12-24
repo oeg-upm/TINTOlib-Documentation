@@ -10,13 +10,12 @@ Installation
 Quick installation
 ##################
 
-TINTOlib 1.4.1 declares Python 3.9 or later and lists Python 3.9 through
+TINTOlib 1.4.2 declares Python 3.9 or later and lists Python 3.9 through
 3.14 in its packaging classifiers. Choose a Python version supported
 by the dependency set and platform you intend to use. The release
-repository reports synthetic validation with CPython 3.14.10 on macOS
-ARM64, including an isolated Open MPI REFINED run. See the tagged
-`compatibility notes
-<https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/README.md#tested-python-314-environments-tintolib-134-140-and-141-synthetic-validation>`_
+repository describes the environments used for synthetic validation of
+earlier versions. See the tagged `compatibility notes
+<https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/README.md#tested-python-314-environments-tintolib-134-140-and-141-synthetic-validation>`_
 for the tested versions and scope. Building this manual with Python 3.15
 does not validate the library on that interpreter.
 
@@ -51,17 +50,26 @@ Create and activate an isolated environment before installing the package.
          python3 -m venv .venv
          source .venv/bin/activate
 
-To install the latest release available on PyPI for the environment:
+To install the distribution recommended for this manual:
+
+.. code-block:: console
+
+   python -m pip install "TINTOlib==1.4.2.post1"
+
+Version 1.4.2.post1 has the same library code and dependencies as 1.4.2. It
+revises only the package description and metadata. To reproduce work that
+records the original distribution, pin that one:
+
+.. code-block:: console
+
+   python -m pip install "TINTOlib==1.4.2"
+
+To install the latest release available on PyPI, which can be newer than the
+one described here:
 
 .. code-block:: console
 
    python -m pip install TINTOlib
-
-To reproduce the package version covered in this manual:
-
-.. code-block:: console
-
-   python -m pip install "TINTOlib==1.4.1"
 
 Choose one of these commands. Pip resolves and installs the core
 dependencies within the declared ranges. The version in the documentation
@@ -74,7 +82,7 @@ Core dependencies
 #################
 
 The following ranges are declared in the
-`v1.4.1 package metadata <https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/pyproject.toml>`_.
+`v1.4.2 package metadata <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/pyproject.toml>`_.
 Install the package to obtain these dependencies automatically.
 
 .. list-table::
@@ -134,12 +142,14 @@ both sets, so choose it once when you need both.
 
 .. code-block:: console
 
-   python -m pip install "TINTOlib[greedy]==1.4.1"
-   python -m pip install "TINTOlib[refined]==1.4.1"
-   python -m pip install "TINTOlib[all]==1.4.1"
+   python -m pip install "TINTOlib[greedy]==1.4.2.post1"
+   python -m pip install "TINTOlib[refined]==1.4.2.post1"
+   python -m pip install "TINTOlib[all]==1.4.2.post1"
 
-* ``greedy`` adds ``asymmetric-greedy-search==0.1.0`` and Numba
-  for parametric greedy pixel assignment. It selects Numba
+* ``greedy`` adds Numba for greedy pixel assignment in TINTO, DeepInsight
+  and Fotomics. The solver itself is part of TINTOlib. Numba is loaded when a
+  greedy assignment runs, and a missing installation raises ``ImportError``
+  at that point. The extra selects Numba
   ``>=0.60,<0.61`` below Python 3.10, ``>=0.62,<0.63`` on Python
   3.10 through 3.13, and ``>=0.68.1,<0.69`` on Python 3.14 or later.
   Supervised cBIE uses its own greedy feature ordering and needs only
@@ -161,7 +171,7 @@ REFINED and the system MPI runtime
 
 MPI is a message-passing standard. Open MPI provides a runtime and an
 ``mpirun`` launcher. ``mpi4py`` supplies the Python bindings.
-REFINED 1.4.1 uses Open MPI launcher options on Linux and macOS and
+REFINED uses Open MPI launcher options on Linux and macOS and
 calls ``mpiexec`` on Windows. The launcher must be on ``PATH``,
 and ``mpi4py`` must be able to load a compatible runtime library
 and ABI for the selected interpreter and architecture.
@@ -188,7 +198,7 @@ skip the pip command in the selected tab.
 
          Get-Command mpiexec
          mpiexec /?
-         python -m pip install "TINTOlib[refined]==1.4.1"
+         python -m pip install "TINTOlib[refined]==1.4.2.post1"
          python -c "from mpi4py import MPI; print(MPI.Get_library_version())"
 
       These checks verify launcher discovery and that the Python bindings
@@ -207,7 +217,7 @@ skip the pip command in the selected tab.
 
          sudo apt update
          sudo apt install openmpi-bin libopenmpi-dev
-         python -m pip install "TINTOlib[refined]==1.4.1"
+         python -m pip install "TINTOlib[refined]==1.4.2.post1"
          mpirun --version
          python -c "from mpi4py import MPI; print(MPI.Get_library_version())"
 
@@ -220,7 +230,7 @@ skip the pip command in the selected tab.
       .. code-block:: bash
 
          brew install open-mpi
-         python -m pip install "TINTOlib[refined]==1.4.1"
+         python -m pip install "TINTOlib[refined]==1.4.2.post1"
          mpirun --version
          python -c "from mpi4py import MPI; print(MPI.Get_library_version())"
 
@@ -328,37 +338,37 @@ Available Methods
      - Hyperparameters
    * - `TINTO <https://github.com/oeg-upm/TINTO>`_
      - ``TINTO()``
-     - `problem`, `transformer`, `verbose`, `pixels`, `algorithm`, `blur`, `submatrix`, `amplification`, `distance`, `steps`, `option`, `times`, `train_m`, `zoom`, `format`, `cmap`, `random_seed`
+     - `problem`, `transformer`, `verbose`, `pixels`, `algorithm`, `blur`, `submatrix`, `amplification`, `distance`, `steps`, `option`, `times`, `train_m`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`, `relocate`, `relocate_metric`
    * - `IGTD <https://github.com/zhuyitan/igtd>`_
      - ``IGTD()``
-     - `problem`, `transformer`, `verbose`, `scale`, `fea_dist_method`, `image_dist_method`, `error`, `max_step`, `val_step`, `switch_t`, `min_gain`, `zoom`, `format`, `cmap`, `random_seed`
+     - `problem`, `transformer`, `verbose`, `scale`, `fea_dist_method`, `image_dist_method`, `error`, `max_step`, `val_step`, `switch_t`, `min_gain`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`
    * - `REFINED <https://github.com/omidbazgirTTU/REFINED>`_
      - ``REFINED()``
-     - `problem`, `transformer`, `verbose`, `hcIterations`, `n_processors`, `zoom`, `format`, `cmap`, `random_seed`
+     - `problem`, `transformer`, `verbose`, `hcIterations`, `n_processors`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`
    * - `BarGraph <https://github.com/anuraganands/Non-image-data-classification-with-CNN/>`_
      - ``BarGraph()``
-     - `problem`, `transformer`, `verbose`, `pixel_width`, `gap`, `zoom`
+     - `problem`, `transformer`, `verbose`, `pixel_width`, `gap`, `zoom`, `format`, `clip_bars`
    * - `DistanceMatrix <https://github.com/anuraganands/Non-image-data-classification-with-CNN/>`_
      - ``DistanceMatrix()``
-     - `problem`, `transformer`, `verbose`, `zoom`
+     - `problem`, `transformer`, `verbose`, `zoom`, `format`
    * - `Combination <https://github.com/anuraganands/Non-image-data-classification-with-CNN/>`_
      - ``Combination()``
-     - `problem`, `transformer`, `verbose`, `zoom`
+     - `problem`, `transformer`, `verbose`, `zoom`, `format`, `clip_bars`
    * - `SuperTML <https://github.com/GilesStrong/SuperTML_HiggsML_Test>`_
      - ``SuperTML()``
-     - `problem`, `transformer`, `verbose`, `pixels`, `feature_importance`, `font_size`, `random_seed`
+     - `problem`, `transformer`, `verbose`, `pixels`, `feature_importance`, `font_size`, `random_seed`, `format`
    * - `FeatureWrap <https://link.springer.com/chapter/10.1007/978-3-319-70139-4_87>`_
      - ``FeatureWrap()``
-     - `problem`, `transformer`, `verbose`, `size`, `bins`, `zoom`
+     - `problem`, `transformer`, `verbose`, `size`, `bins`, `zoom`, `format`
    * - `BIE <https://ieeexplore.ieee.org/document/10278393>`_
      - ``BIE()``
      - `problem`, `transformer`, `verbose`, `precision`, `zoom`, `correlated`, `format`
    * - `Fotomics <https://github.com/VafaeeLab/Fotomics-Imagification>`_
      - ``Fotomics()``
-     - `image_dim`, `problem`, `transformer`, `verbose`, `outliers`, `min_percentile`, `max_percentile`, `outliers_treatment`, `assignment_method`, `relocate`, `algorithm_opt`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`
+     - `image_dim`, `problem`, `transformer`, `verbose`, `outliers`, `min_percentile`, `max_percentile`, `outliers_treatment`, `assignment_method`, `relocate`, `algorithm_opt`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`, `relocate_metric`
    * - `DeepInsight <https://github.com/alok-ai-lab/pyDeepInsight>`_
      - ``DeepInsight()``
-     - `image_dim`, `problem`, `transformer`, `verbose`, `algorithm_rd`, `assignment_method`, `relocate`, `algorithm_opt`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`
+     - `image_dim`, `problem`, `transformer`, `verbose`, `algorithm_rd`, `assignment_method`, `relocate`, `algorithm_opt`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`, `relocate_metric`
    * - :doc:`Clusters <clusters>`
      - ``Clusters()``
      - `problem`, `normalize`, `verbose`, `algorithm`, `n_clusters`, `random_seed`, `n_init`, `max_iter`, `algorithmMethod`, `covariance_type`, `ensamMethod`, `bandwidth`, `kernel`, `metric`, `RBFMethod`, `format`, `npy_dtype`

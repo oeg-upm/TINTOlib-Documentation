@@ -27,8 +27,8 @@ msgstr "DistanceMatrix"
 msgid "Overview"
 msgstr "Introducción"
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:7
 #, python-brace-format
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:7
 msgid ""
 "DistanceMatrix is a synthetic image encoder that arranges signed feature differences "
 "in a grayscale raster. For each preprocessed observation :math:`x`, it computes "
@@ -86,6 +86,188 @@ msgstr "Importación de DistanceMatrix"
 #: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:39
 msgid "Class signature"
 msgstr "Firma de la clase"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:143
+msgid ""
+"Read the properties after ``fit``, without parentheses. Each name links to its full "
+"description. :doc:`encoder_members` compares the twelve encoders."
+msgstr ""
+"Lea las propiedades después de ``fit``, sin paréntesis. Cada nombre enlaza con su "
+"descripción completa. :doc:`encoder_members` compara los doce codificadores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:146
+msgid ""
+"Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version "
+"can lack part of the information. See :ref:`inspection-limits`."
+msgstr ""
+"Antes de ``fit`` lanzan ``RuntimeError``. Un codificador guardado con una versión "
+"anterior puede carecer de parte de la información. Consulte :ref:`inspection-limits`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:141
+msgid "Properties"
+msgstr "Propiedades"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:153
+msgid "Property"
+msgstr "Propiedad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:154
+msgid "Value and conditions"
+msgstr "Valor y condiciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:120
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:155
+msgid "Example or guide"
+msgstr "Ejemplo o guía"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:156
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:157
+msgid "``dict``. Copy of the learned state."
+msgstr "``dict``. Copia del estado aprendido."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:158
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:161
+msgid ":ref:`inspect-fitted-state`"
+msgstr ":ref:`inspect-fitted-state`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:159
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:160
+msgid "``None``. This encoder learns no intensity bounds."
+msgstr "``None``. Este codificador no aprende límites de intensidad."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:162
+msgid ":py:attr:`~TINTOlib.distanceMatrix.DistanceMatrix.spatial_metadata_`"
+msgstr ":py:attr:`~TINTOlib.distanceMatrix.DistanceMatrix.spatial_metadata_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:163
+msgid "``dict`` with the shape of the grid and its settings."
+msgstr "``dict`` con las dimensiones de la cuadrícula y sus ajustes."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:138
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:164
+msgid ":ref:`inspect-regions`"
+msgstr ":ref:`inspect-regions`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:105
+msgid "Methods"
+msgstr "Métodos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:111
+msgid ""
+"Call the methods with parentheses. The table shortens the signatures, and each name "
+"links to the full one."
+msgstr ""
+"Llame a los métodos con paréntesis. La tabla abrevia las firmas, y cada nombre enlaza"
+" con la completa."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:118
+msgid "Method"
+msgstr "Método"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:119
+msgid "Result or effect"
+msgstr "Resultado o efecto"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:121
+msgid ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+msgstr ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:122
+msgid "Learns from TRAIN and updates the encoder. Writes no files."
+msgstr "Aprende de TRAIN y actualiza el codificador. No escribe archivos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:123
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:126
+msgid ":ref:`distancematrix-basic-usage`"
+msgstr ":ref:`distancematrix-basic-usage`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:124
+msgid ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+msgstr ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:125
+msgid "Writes the images and their CSV. Does not fit again."
+msgstr "Escribe las imágenes y su CSV. No ajusta de nuevo."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:127
+msgid ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+msgstr ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:128
+msgid "Learns from TRAIN and writes its images in one call."
+msgstr "Aprende de TRAIN y escribe sus imágenes en una sola llamada."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:129
+msgid ":ref:`native-image-export`"
+msgstr ":ref:`native-image-export`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:130
+msgid ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+msgstr ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:131
+msgid "Writes the configuration and the learned state to a pickle."
+msgstr "Escribe la configuración y el estado aprendido en un pickle."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:132
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:135
+msgid ":ref:`Save and load <base-encoder-lifecycle-example>`"
+msgstr ":ref:`Guardar y cargar <base-encoder-lifecycle-example>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:133
+msgid ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+msgstr ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:134
+msgid "Replaces the state of the encoder with that of a trusted pickle."
+msgstr "Sustituye el estado del codificador por el de un pickle de confianza."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:136
+msgid ""
+":py:meth:`get_feature_regions() "
+"<TINTOlib.distanceMatrix.DistanceMatrix.get_feature_regions>`"
+msgstr ""
+":py:meth:`get_feature_regions() "
+"<TINTOlib.distanceMatrix.DistanceMatrix.get_feature_regions>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:137
+msgid "Area associated with each feature."
+msgstr "Área asociada a cada variable."
 
 #: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:44
 msgid "Hyperparameters & Configuration"
@@ -186,15 +368,37 @@ msgstr ""
 "Factor multiplicativo que determina el tamaño de la imagen guardada respecto de la "
 "original."
 
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:70
+msgid "``format``"
+msgstr "``format``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:71
+msgid "Keyword-only str; ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+msgstr "str, sólo por nombre. Valores: ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+
+#. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:72
+msgid "``\"png\"``"
+msgstr "``\"png\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:73
+msgid ""
+"Selects native export. See :ref:`native-image-export` for layouts and destination "
+"requirements."
+msgstr ""
+"Selecciona la exportación nativa. Consulte :ref:`native-image-export` para conocer "
+"los formatos de ejes y los requisitos de destino."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:76
 msgid "Parameter selection and recommended configurations"
 msgstr "Selección de parámetros y configuraciones recomendadas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:75
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:79
 msgid "Recommended starting configuration"
 msgstr "Configuración inicial recomendada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:77
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:81
 msgid ""
 "Use the fitted default MinMaxScaler and unit zoom for a compact signed-difference "
 "raster."
@@ -202,11 +406,11 @@ msgstr ""
 "Use el MinMaxScaler predeterminado ajustado y zoom unitario para obtener un raster "
 "compacto de diferencias con signo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:80
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:84
 msgid "Published configuration / research context"
 msgstr "Configuración publicada y contexto de investigación"
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:82
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:86
 msgid ""
 "The historical benchmark entry does not establish an optimized zoom. Source: `qsar-"
 "biodeg <https://github.com/manwestc/TINTOlib-"
@@ -228,11 +432,11 @@ msgstr ""
 "benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
 "/credit-approval_cleaned.json>`_."
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:85
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:89
 msgid "When to change these parameters"
 msgstr "Cuándo cambiar estos parámetros"
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:87
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:91
 msgid ""
 "Choose zoom to enlarge display cells. Use no preprocessing only when raw feature "
 "units and ranges are suitable for pairwise comparison."
@@ -241,11 +445,47 @@ msgstr ""
 " sólo si las unidades y los rangos originales de las variables son adecuados para "
 "compararlas por pares."
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:90
-msgid "Functions"
-msgstr "Funciones"
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:94
+msgid "Preprocessing and size"
+msgstr "Preprocesamiento y tamaño"
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:92
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:96
+msgid ""
+"The image has one row and one column per feature. No option changes the differences "
+"themselves:"
+msgstr ""
+"La imagen tiene una fila y una columna por variable. Ninguna opción cambia las "
+"propias diferencias:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:98
+msgid ""
+"The default ``transformer`` puts all features on the TRAIN range from 0 to 1, so no "
+"feature dominates because of its units."
+msgstr ""
+"El ``transformer`` predeterminado lleva todas las variables al rango de 0 a 1 de "
+"TRAIN, por lo que ninguna domina por sus unidades."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:99
+msgid ""
+"``transformer=None`` subtracts the original values. A feature with large values then "
+"determines the range of the image."
+msgstr ""
+"``transformer=None`` resta los valores originales. Una variable con valores grandes "
+"determina entonces el rango de la imagen."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:100
+msgid ""
+"``zoom`` repeats each cell. The side becomes ``F * zoom`` and the information stays "
+"the same."
+msgstr ""
+"``zoom`` repite cada celda. El lado pasa a ser ``F * zoom`` y la información es la "
+"misma."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:167
+msgid "Detailed reference"
+msgstr "Referencia detallada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:173
 msgid ""
 "Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
 ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
@@ -263,11 +503,71 @@ msgstr ""
 ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
 ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:95
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:177
+msgid "Return the raster area associated with each feature."
+msgstr "Devuelve el área del raster asociada a cada variable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:179
+msgid "Returns"
+msgstr "Retornos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:181
+msgid ""
+"A new ``pandas.DataFrame`` with two rows per feature, one for its raster row and one "
+"for its raster column."
+msgstr ""
+"Un ``pandas.DataFrame`` nuevo con dos filas por variable, una para su fila del raster"
+" y otra para su columna."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:183
+msgid "Raises"
+msgstr "Excepciones"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:185
+msgid "``RuntimeError``"
+msgstr "``RuntimeError``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:186
+msgid "The encoder is not fitted, or a loaded state lacks the information."
+msgstr "El codificador no está ajustado o el estado cargado carece de la información."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:188
+msgid "Notes"
+msgstr "Notas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:190
+msgid ""
+"Each cell belongs to a pair of features, so the areas overlap and no feature owns a "
+"cell exclusively."
+msgstr ""
+"Cada celda corresponde a un par de variables, por lo que las áreas se solapan y "
+"ninguna variable posee una celda en exclusiva."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:192
+msgid "See also"
+msgstr "Véase también"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:194
+msgid ":ref:`inspect-geometry`."
+msgstr ":ref:`inspect-geometry`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:198
+msgid ""
+"Read-only dictionary with the logical and exported shapes, the layout, the channels "
+"and the settings that define the areas. It has the same requirements as "
+"``get_feature_regions()``."
+msgstr ""
+"Diccionario de sólo lectura con las formas lógica y exportada, la disposición, los "
+"canales y los ajustes que definen las áreas. Tiene los mismos requisitos que "
+"``get_feature_regions()``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:205
 msgid "Basic usage"
 msgstr "Uso básico"
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:97
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:207
 msgid ""
 "Use a small numeric TRAIN cohort and a separate validation cohort. This seeded "
 "example is illustrative."
@@ -275,11 +575,11 @@ msgstr ""
 "Use una cohorte numérica pequeña de TRAIN y otra separada de validación. Este ejemplo"
 " con semilla fija es ilustrativo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:120
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:230
 msgid "Advanced usage"
 msgstr "Uso avanzado"
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:122
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:232
 msgid ""
 "Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN "
 "before exporting validation."
@@ -287,44 +587,118 @@ msgstr ""
 "Reutilice las cohortes y la raíz de salida anteriores. Ajuste la configuración "
 "alternativa en TRAIN antes de exportar validación."
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:131
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:241
 msgid "Expected output"
 msgstr "Salida esperada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:133
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:243
 msgid ""
-"The grayscale HW side is ``F * zoom``; the basic example gives ``(6, 6)``. Native "
-"export is PNG. The classification CSV contains the relative PNG paths and targets, "
-"without a dual manifest or feature-position CSV. Use :ref:`image-conversion` to "
-"decode those PNG files as NPY. Decoded pixels are ``uint8``. See :ref:`native-image-"
-"export` for classification, regression and unsupervised organization."
+"The grayscale HW side is ``F * zoom``; the basic example gives ``(6, 6)``. The NPY is"
+" ``float64`` with values from 0 to 1. The PNG multiplies them by 255 and drops the "
+"decimals. The basic example writes PNG and NPY files and the alternative writes only "
+"NPY. In dual mode the classification CSV points to PNG and ``image_exports.csv`` "
+"pairs the formats. There is no feature-position CSV. See :ref:`native-image-export` "
+"for classification, regression and unsupervised organization."
 msgstr ""
-"El lado HW en escala de grises es ``F * zoom`` y el ejemplo básico produce ``(6, "
-"6)``. El formato de exportación nativo es PNG. El CSV de clasificación contiene las "
-"rutas relativas de los PNG y los objetivos, sin manifiesto doble ni CSV de posiciones"
-" de variables. Use :ref:`image-conversion` para decodificar esos PNG como NPY. Los "
-"píxeles decodificados son ``uint8``. Consulte :ref:`native-image-export` para la "
-"organización de clasificación, regresión y aprendizaje no supervisado."
+"El lado HW en escala de grises es ``F * zoom``. El ejemplo básico produce ``(6, 6)``."
+" El NPY es ``float64`` con valores de 0 a 1. El PNG los multiplica por 255 y descarta"
+" los decimales. El ejemplo básico escribe archivos PNG y NPY, y la alternativa sólo "
+"NPY. En el modo doble, el CSV de clasificación apunta al PNG e ``image_exports.csv`` "
+"empareja los formatos. No hay CSV de posiciones de variables. Consulte :ref:`native-"
+"image-export` para conocer la organización en clasificación, regresión y aprendizaje "
+"no supervisado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:136
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:246
+msgid "Implementation improvements in 1.4.2"
+msgstr "Mejoras de implementación en 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:252
+msgid "Aspect"
+msgstr "Aspecto"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:253
+msgid "Version 1.4.1"
+msgstr "Versión 1.4.1"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:254
+msgid "Version 1.4.2"
+msgstr "Versión 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:255
+msgid "Effect on use"
+msgstr "Efecto en el uso"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:256
+msgid "Native export"
+msgstr "Exportación nativa"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:257
+msgid "Only PNG. An NPY had to be decoded from it."
+msgstr "Sólo PNG. Para obtener un NPY había que decodificarlo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:258
+msgid "``format`` adds NPY and dual export with the ``float64`` values before quantization."
+msgstr ""
+"``format`` añade la exportación NPY y doble con los valores ``float64`` previos a la "
+"cuantización."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:259
+msgid "Optional. PNG remains the default."
+msgstr "Opcional. PNG sigue siendo el valor predeterminado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:260
+msgid "State inspection"
+msgstr "Inspección del estado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:261
+msgid "The area of each feature had to be derived from the parameters."
+msgstr "Había que deducir el área de cada variable a partir de los parámetros."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:262
+msgid "``get_feature_regions()`` and ``spatial_metadata_`` describe it."
+msgstr "``get_feature_regions()`` y ``spatial_metadata_`` la describen."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:263
+msgid "Read-only. The encoding does not change."
+msgstr "Sólo lectura. La codificación no cambia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:265
+msgid "The signed differences and their normalization per observation are unchanged."
+msgstr "Las diferencias con signo y su normalización por observación no cambian."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:267
+msgid ""
+"The checks on ``format=\"both\"`` destinations and the state properties are common to"
+" all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`."
+msgstr ""
+"Las comprobaciones del destino con ``format=\"both\"`` y las propiedades de estado "
+"son comunes a todos los codificadores. Consulte :ref:`dual-export-destination` y "
+":doc:`model_inspection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:270
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:138
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:272
 msgid ""
 "Reversing the feature order of a pair reverses the signed difference. Min–max "
 "normalization is performed separately per observation, so absolute magnitudes are not"
-" comparable across rasters."
+" comparable across rasters. If all features of an observation are equal, the range is"
+" zero. NPY and dual export raise ``ValueError`` in that case, and the PNG-only result"
+" depends on the platform."
 msgstr ""
 "Invertir el orden de un par de variables invierte la diferencia con signo. La "
 "normalización mín–máx se realiza por separado para cada observación, por lo que las "
-"magnitudes absolutas no son comparables entre rasters."
+"magnitudes absolutas no son comparables entre rasters. Si todas las variables de una "
+"observación son iguales, el rango es cero. En ese caso la exportación NPY y la doble "
+"lanzan ``ValueError``, y el resultado de la exportación sólo PNG depende de la "
+"plataforma."
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:141
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:275
 msgid "References"
 msgstr "Referencias"
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:149
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:283
 msgid "**Original publications**"
 msgstr "**Publicaciones originales**"
 
@@ -341,11 +715,11 @@ msgstr ""
 "`https://doi.org/10.1038/s41598-022-26378-6 "
 "<https://doi.org/10.1038/s41598-022-26378-6>`__"
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:153
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:287
 msgid "**Reference code**"
 msgstr "**Código de referencia**"
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:155
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:289
 msgid ""
 "`Research code for the three encodings <https://github.com/anuraganands/Non-image-"
 "data-classification-with-CNN>`__."
@@ -353,20 +727,20 @@ msgstr ""
 "`Código de investigación de las tres codificaciones <https://github.com/anuraganands"
 "/Non-image-data-classification-with-CNN>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:157
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:291
 msgid ""
-"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/distanceMatrix.py>`__."
+"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/distanceMatrix.py>`__."
 msgstr ""
-"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/distanceMatrix.py>`__."
+"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/distanceMatrix.py>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:159
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:293
 msgid "**Cite TINTOlib**"
 msgstr "**Cómo citar TINTOlib**"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:161
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:295
 msgid ":ref:`primary-software-citation`"
 msgstr ":ref:`primary-software-citation`"
 
@@ -386,7 +760,6 @@ msgstr ""
 "<https://doi.org/10.1016/j.softx.2025.102444>`__"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:165
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:299
 msgid "**BibTeX**"
 msgstr "**BibTeX**"
-

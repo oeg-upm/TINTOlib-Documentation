@@ -19,7 +19,7 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:97
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:235
 msgid "BIE / cBIE"
 msgstr "BIE / cBIE"
 
@@ -49,7 +49,7 @@ msgstr "Mecanismo de disposición"
 
 #. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:14
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:50
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:180
 msgid ":doc:`TINTO <tinto>`"
 msgstr ":doc:`TINTO <tinto>`"
 
@@ -59,7 +59,7 @@ msgstr "Incrustación de variables con desenfoque espacial opcional."
 
 #. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:16
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:59
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:189
 msgid ":doc:`IGTD <igtd>`"
 msgstr ":doc:`IGTD <igtd>`"
 
@@ -71,7 +71,7 @@ msgstr ""
 
 #. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:18
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:68
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:198
 msgid ":doc:`REFINED <refined>`"
 msgstr ":doc:`REFINED <refined>`"
 
@@ -81,7 +81,7 @@ msgstr "Escalamiento multidimensional y búsqueda por ascenso para asignar píxe
 
 #. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:20
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:77
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:207
 msgid ":doc:`DeepInsight <deepInsight>`"
 msgstr ":doc:`DeepInsight <deepInsight>`"
 
@@ -91,7 +91,7 @@ msgstr "Reducción de dimensionalidad y asignación paramétrica de píxeles."
 
 #. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:22
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:86
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:216
 msgid ":doc:`Fotomics <fotomics>`"
 msgstr ":doc:`Fotomics <fotomics>`"
 
@@ -117,19 +117,290 @@ msgid ""
 "Fit on training observations. Pixel collisions or aggregation can affect the encoded "
 "values, depending on the mapping and settings. Some raster operations also depend on "
 "the cohort supplied to transform, as described in :ref:`fitted-state-and-transform-"
-"cohorts`."
+"cohorts`. Use :doc:`model_inspection` to read the learned positions."
 msgstr ""
 "Ajuste el codificador con las observaciones de entrenamiento. Las colisiones entre "
 "píxeles o la agregación pueden afectar a los valores codificados según la asignación "
 "y la configuración. Algunas operaciones sobre el raster también dependen de la "
 "cohorte suministrada para la transformación, como se describe en :ref:`fitted-state-"
-"and-transform-cohorts`."
+"and-transform-cohorts`. Use :doc:`model_inspection` para leer las posiciones "
+"aprendidas."
 
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:36
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:37
+msgid "Pixel collisions and feature relocation"
+msgstr "Colisiones entre píxeles y reubicación de variables"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:39
+msgid ""
+"Two features collide when the method places them on the same pixel. IGTD and REFINED "
+"give every feature its own pixel. TINTO, DeepInsight and Fotomics can produce "
+"collisions, and ``relocate`` moves features to free pixels."
+msgstr ""
+"Dos variables colisionan cuando el método las sitúa en el mismo píxel. IGTD y REFINED"
+" dan a cada variable su propio píxel. TINTO, DeepInsight y Fotomics pueden producir "
+"colisiones, y ``relocate`` mueve variables a píxeles libres."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:43
+msgid ""
+"On the left, features A, B and C share a pixel and D has its own. On the right, A and"
+" D stay and B and C occupy free pixels. A table gives the cost of the same move under"
+" four metrics."
+msgstr ""
+"A la izquierda, las variables A, B y C comparten píxel y D tiene el suyo. A la "
+"derecha, A y D permanecen y B y C ocupan píxeles libres. Una tabla indica el coste "
+"del mismo movimiento con cuatro métricas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:47
+msgid ""
+"Conceptual example of relocation in DeepInsight and Fotomics. The most relevant "
+"feature keeps its pixel and the others move."
+msgstr ""
+"Ejemplo conceptual de reubicación en DeepInsight y Fotomics. La variable más "
+"relevante conserva su píxel y las demás se mueven."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:53
+msgid "Aspect"
+msgstr "Aspecto"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:54
+msgid "TINTO"
+msgstr "TINTO"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:55
+msgid "DeepInsight and Fotomics"
+msgstr "DeepInsight y Fotomics"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:56
+msgid "Requirements"
+msgstr "Requisitos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:57
+msgid ""
+"``algorithm=\"PCA\"`` and ``submatrix=True``, at least two samples and two features, "
+"and unique column names."
+msgstr ""
+"``algorithm=\"PCA\"`` y ``submatrix=True``, al menos dos muestras y dos variables, y "
+"nombres de columna únicos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:58
+msgid "DeepInsight requires ``algorithm_rd=\"PCA\"``."
+msgstr "DeepInsight requiere ``algorithm_rd=\"PCA\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:59
+msgid "Features that move"
+msgstr "Variables que se mueven"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:60
+msgid "Every feature is assigned a pixel from its projected position."
+msgstr "A cada variable se le asigna un píxel a partir de su posición proyectada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:61
+msgid "Only colliding features. The most relevant one in each group stays."
+msgstr "Sólo las variables en colisión. La más relevante de cada grupo permanece."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:62
+msgid "Default cost"
+msgstr "Coste predeterminado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:63
+msgid "Squared Euclidean distance."
+msgstr "Distancia euclídea al cuadrado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:64
+msgid "Manhattan distance multiplied by the feature's relevance."
+msgstr "Distancia Manhattan multiplicada por la relevancia de la variable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:65
+msgid "Capacity"
+msgstr "Capacidad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:66
+msgid "At most ``pixels * pixels`` features."
+msgstr "Como máximo ``pixels * pixels`` variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:67
+msgid "At most ``image_dim * image_dim`` features."
+msgstr "Como máximo ``image_dim * image_dim`` variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:69
+msgid ""
+"If there are more features than pixels, ``fit`` raises ``ValueError`` with the text "
+"``CAPACITY_EXCEEDED``."
+msgstr ""
+"Si hay más variables que píxeles, ``fit`` lanza ``ValueError`` con el texto "
+"``CAPACITY_EXCEEDED``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:72
+msgid ""
+"**Solvers.** ``relocate=\"lsa\"`` finds a minimum-cost assignment for the cost matrix"
+" with SciPy's ``linear_sum_assignment``. ``relocate=\"greedy\"`` runs Native Greedy "
+"Assignment (based on Brown et al.). It starts from a greedy assignment and applies "
+"swaps and moves to free pixels while they reduce the same cost. It is a heuristic "
+"without a guarantee of optimality and requires the ``greedy`` extra. ``random_seed`` "
+"controls its search order without changing NumPy's global generator. With ``None`` "
+"the order can differ in each fit. Without Numba the solver raises ``ImportError`` and"
+" does not switch to ``\"lsa\"``."
+msgstr ""
+"**Algoritmos.** ``relocate=\"lsa\"`` encuentra una asignación de coste mínimo para la"
+" matriz de costes con ``linear_sum_assignment`` de SciPy. ``relocate=\"greedy\"`` "
+"ejecuta la asignación voraz nativa (basada en Brown et al.). Parte de una asignación "
+"voraz y aplica intercambios y movimientos a píxeles libres mientras reducen el mismo "
+"coste. Es una heurística sin garantía de optimalidad y requiere el extra ``greedy``. "
+"``random_seed`` controla su orden de búsqueda sin modificar el generador global de "
+"NumPy. Con ``None`` el orden puede variar en cada ajuste. Sin Numba el algoritmo "
+"lanza ``ImportError`` y no cambia a ``\"lsa\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:82
+msgid ""
+"Native Greedy Assignment is TINTOlib code inspired by the heuristic of Brown et al. "
+"It does not reproduce their algorithm exactly. It replaces the external ``asymmetric-"
+"greedy-search`` package that DeepInsight and Fotomics used up to version 1.4.1, which"
+" is no longer a dependency."
+msgstr ""
+"La asignación voraz nativa es código de TINTOlib inspirado en la heurística de Brown "
+"et al. No reproduce exactamente su algoritmo. Sustituye al paquete externo "
+"``asymmetric-greedy-search`` que DeepInsight y Fotomics usaban hasta la versión 1.4.1"
+" y que ya no es una dependencia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:87
+msgid ""
+"**Displacement cost.** ``relocate_metric`` accepts ``None`` for the default cost, "
+"``\"manhattan\"``, ``\"euclidean\"``, ``\"sqeuclidean\"``, ``\"chebyshev\"`` or "
+"``(\"minkowski\", p)`` with ``1 <= p <= 64``. It changes only the cost of moving a "
+"feature during ``fit``. The projection, the relevance and the drawing stay the same. "
+"Costs from different metrics are not comparable. A metric without an active "
+"``relocate`` raises ``ValueError``."
+msgstr ""
+"**Coste de desplazamiento.** ``relocate_metric`` admite ``None`` para el coste "
+"predeterminado, ``\"manhattan\"``, ``\"euclidean\"``, ``\"sqeuclidean\"``, "
+"``\"chebyshev\"`` o ``(\"minkowski\", p)`` con ``1 <= p <= 64``. Sólo cambia el coste"
+" de mover una variable durante ``fit``. La proyección, la relevancia y el dibujo no "
+"cambian. Los costes de métricas distintas no son comparables. Una métrica sin "
+"``relocate`` activo lanza ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:94
+msgid ""
+"**Ties.** When costs or relevances tie, the order depends on the content of the "
+"transformed TRAIN columns and then on their labels, not on the column position. With "
+"the same coordinates, relevances, costs, solver and seed, reordering the columns "
+"keeps the assignment. The result can still change if the projection itself changes "
+"with the column order."
+msgstr ""
+"**Empates.** Cuando empatan costes o relevancias, el orden depende del contenido de "
+"las columnas de TRAIN transformadas y después de sus etiquetas, no de la posición de "
+"la columna. Con las mismas coordenadas, relevancias, costes, algoritmo y semilla, "
+"reordenar las columnas conserva la asignación. El resultado puede cambiar si la "
+"propia proyección varía con el orden de las columnas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:100
+msgid ""
+"**Saved encoders.** ``transform`` and ``loadHyperparameters`` reuse the stored "
+"positions. A new option takes effect only after another ``fit``."
+msgstr ""
+"**Codificadores guardados.** ``transform`` y ``loadHyperparameters`` reutilizan las "
+"posiciones guardadas. Una opción nueva sólo tiene efecto después de otro ``fit``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:103
+msgid ""
+"The example places five features on a grid of 16 pixels and checks that none of them "
+"collide."
+msgstr ""
+"El ejemplo sitúa cinco variables en una cuadrícula de 16 píxeles y comprueba que "
+"ninguna colisiona."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:124
+msgid "Expected output:"
+msgstr "Salida esperada:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:130
+msgid ""
+"The five features occupy five different pixels. The positions themselves depend on "
+"the projection and can be read from ``encoder.coordinates_``."
+msgstr ""
+"Las cinco variables ocupan cinco píxeles distintos. Las posiciones dependen de la "
+"proyección y se pueden leer en ``encoder.coordinates_``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:136
+msgid "Update calls that use Boolean relocate"
+msgstr "Actualizar llamadas con relocate booleano"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:138
+msgid ""
+"DeepInsight and Fotomics still accept Boolean ``relocate`` and ``algorithm_opt``. A "
+"valid call with either one emits a ``FutureWarning`` in the constructor. No removal "
+"date has been set."
+msgstr ""
+"DeepInsight y Fotomics siguen admitiendo ``relocate`` booleano y ``algorithm_opt``. "
+"Una llamada válida con cualquiera de ellos emite un ``FutureWarning`` en el "
+"constructor. No se ha fijado una fecha de retirada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:145
+msgid "Earlier call"
+msgstr "Llamada anterior"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:146
+msgid "Current call"
+msgstr "Llamada actual"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:147
+msgid "``DeepInsight(image_dim=8, relocate=True)``"
+msgstr "``DeepInsight(image_dim=8, relocate=True)``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:148
+msgid "``DeepInsight(image_dim=8, relocate=\"lsa\")``"
+msgstr "``DeepInsight(image_dim=8, relocate=\"lsa\")``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:149
+msgid "``DeepInsight(image_dim=8, relocate=True, algorithm_opt=\"greedy\")``"
+msgstr "``DeepInsight(image_dim=8, relocate=True, algorithm_opt=\"greedy\")``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:150
+msgid "``DeepInsight(image_dim=8, relocate=\"greedy\")``"
+msgstr "``DeepInsight(image_dim=8, relocate=\"greedy\")``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:151
+msgid "``DeepInsight(image_dim=8, relocate=False)``"
+msgstr "``DeepInsight(image_dim=8, relocate=False)``"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:152
+msgid "``DeepInsight(image_dim=8)``"
+msgstr "``DeepInsight(image_dim=8)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:154
+msgid ""
+"There is one exception. ``algorithm_opt=\"greedy\"`` without relocation selects the "
+"solver of the initial assignment, for example with "
+"``assignment_method=\"pixel_centroids_assigner\"``. Keep it in that case. Replacing "
+"it with ``relocate=\"greedy\"`` would move features again and could change the "
+"layout."
+msgstr ""
+"Hay una excepción. ``algorithm_opt=\"greedy\"`` sin reubicación selecciona el "
+"algoritmo de la asignación inicial, por ejemplo con "
+"``assignment_method=\"pixel_centroids_assigner\"``. Consérvelo en ese caso. "
+"Sustituirlo por ``relocate=\"greedy\"`` volvería a mover variables y podría cambiar "
+"la disposición."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:160
+msgid ""
+"Version 1.4.2 also corrects the relocation cost of both encoders, so fitting again "
+"can give a different layout from 1.4.1 even with an equivalent call."
+msgstr ""
+"La versión 1.4.2 también corrige el coste de reubicación de ambos codificadores, por "
+"lo que un nuevo ajuste puede dar una disposición distinta de la de 1.4.1 incluso con "
+"una llamada equivalente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:166
 msgid "Synthetic image examples"
 msgstr "Ejemplos de imágenes sintéticas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:38
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:168
 msgid ""
 "These illustrations come from the project gallery. Their raster values and "
 "presentation settings may differ from the tutorial examples."
@@ -137,15 +408,15 @@ msgstr ""
 "Estas ilustraciones proceden de la galería del proyecto. Sus valores de raster y su "
 "configuración de presentación pueden diferir de los ejemplos del tutorial."
 
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:45
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:175
 msgid "Synthetic image generated using the TINTO method with maximum blurring."
 msgstr "Imagen sintética generada con TINTO y el máximo desenfoque."
 
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:54
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:184
 msgid "Synthetic image produced by the IGTD method."
 msgstr "Imagen sintética producida con IGTD."
 
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:63
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:193
 msgid ""
 "Example of a synthetic image from the REFINED method, highlighting optimized feature "
 "placement."
@@ -153,7 +424,7 @@ msgstr ""
 "Ejemplo de imagen sintética de REFINED que muestra la colocación optimizada de "
 "variables."
 
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:72
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:202
 msgid ""
 "Image created by the DeepInsight method, visualizing data transformed using "
 "dimensionality reduction and convex hull framing."
@@ -161,7 +432,7 @@ msgstr ""
 "Imagen de DeepInsight que visualiza la transformación mediante reducción de "
 "dimensionalidad y encuadre por envolvente convexa."
 
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:81
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:211
 msgid ""
 "Image created by the Fotomics method, visualizing data transformed using the Fourier "
 "Transform."
@@ -169,7 +440,7 @@ msgstr ""
 "Imagen de Fotomics que visualiza los datos transformados mediante la transformada de "
 "Fourier."
 
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:90
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:220
 msgid ""
 "BIE method image, depicting binary encoded floating-point representations as black "
 "and white pixels."
@@ -178,7 +449,57 @@ msgstr ""
 "blancos y negros."
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:95
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:225
 msgid ":doc:`BIE <bie>`"
 msgstr ":doc:`BIE <bie>`"
 
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:228
+msgid "Blog & Tutorials"
+msgstr "Blog y tutoriales"
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:230
+msgid ""
+"`Improving Deep Learning by Exploiting Synthetic Images — Part I: Why Tabular Data "
+"Needs Spatial Representations <https://www.manuelcastillo.eu/blog/2026/06/03"
+"-improving-deep-learning-exploiting-synthetic-images-part-1/>`__. Reasons for giving "
+"tabular features a spatial arrangement."
+msgstr ""
+"`Improving Deep Learning by Exploiting Synthetic Images — Part I: Why Tabular Data "
+"Needs Spatial Representations <https://www.manuelcastillo.eu/blog/2026/06/03"
+"-improving-deep-learning-exploiting-synthetic-images-part-1/>`__. Razones para dar "
+"una disposición espacial a las variables tabulares."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:231
+msgid ""
+"`Improving Deep Learning by Exploiting Synthetic Images — Part II: From Synthetic "
+"Images to Hybrid Neural Networks <https://www.manuelcastillo.eu/blog/2026/06/04-from-"
+"synthetic-images-to-hybrid-neural-networks/>`__. How encoded images feed networks "
+"with a visual and a tabular branch."
+msgstr ""
+"`Improving Deep Learning by Exploiting Synthetic Images — Part II: From Synthetic "
+"Images to Hybrid Neural Networks <https://www.manuelcastillo.eu/blog/2026/06/04-from-"
+"synthetic-images-to-hybrid-neural-networks/>`__. Cómo alimentan las imágenes "
+"codificadas redes con una rama visual y otra tabular."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:232
+msgid ""
+"`TINTO vs REFINED vs IGTD: Comparing Tabular-to-Image Methods in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/06/27-tinto-vs-refined-vs-igtd-"
+"comparison/>`__. Compares how the three methods place features. It predates version "
+"1.4.2 and its IGTD intensity scale."
+msgstr ""
+"`TINTO vs REFINED vs IGTD: Comparing Tabular-to-Image Methods in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/06/27-tinto-vs-refined-vs-igtd-"
+"comparison/>`__. Compara cómo sitúan las variables los tres métodos. Es anterior a la"
+" versión 1.4.2 y a su escala de intensidad de IGTD."
+
+#: ../../../../TINTOlib-Documentation/docs/source/learned_feature_layouts.rst:233
+msgid ""
+"`From BIE to Correlated BIE in TINTOlib: Floating-Point Encoding and Supervised "
+"Feature Ordering <https://www.manuelcastillo.eu/blog/2026/12/12-tintolib-bie-"
+"cbie/>`__. IEEE-754 encoding and supervised feature order, written for version 1.4.1."
+msgstr ""
+"`From BIE to Correlated BIE in TINTOlib: Floating-Point Encoding and Supervised "
+"Feature Ordering <https://www.manuelcastillo.eu/blog/2026/12/12-tintolib-bie-"
+"cbie/>`__. Codificación IEEE-754 y orden supervisado de las variables, para la "
+"versión 1.4.1."

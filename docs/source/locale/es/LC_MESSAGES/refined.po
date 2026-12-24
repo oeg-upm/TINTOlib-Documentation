@@ -108,6 +108,268 @@ msgstr ""
 msgid "Class signature"
 msgstr "Firma de la clase"
 
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:183
+msgid ""
+"Read the properties after ``fit``, without parentheses. Each name links to its full "
+"description. :doc:`encoder_members` compares the twelve encoders."
+msgstr ""
+"Lea las propiedades después de ``fit``, sin paréntesis. Cada nombre enlaza con su "
+"descripción completa. :doc:`encoder_members` compara los doce codificadores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:186
+msgid ""
+"Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version "
+"can lack part of the information. See :ref:`inspection-limits`."
+msgstr ""
+"Antes de ``fit`` lanzan ``RuntimeError``. Un codificador guardado con una versión "
+"anterior puede carecer de parte de la información. Consulte :ref:`inspection-limits`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:181
+msgid "Properties"
+msgstr "Propiedades"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:193
+msgid "Property"
+msgstr "Propiedad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:194
+msgid "Value and conditions"
+msgstr "Valor y condiciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:151
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:195
+msgid "Example or guide"
+msgstr "Ejemplo o guía"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:196
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:197
+msgid "``dict``. Copy of the learned state."
+msgstr "``dict``. Copia del estado aprendido."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:198
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:201
+msgid ":ref:`inspect-fitted-state`"
+msgstr ":ref:`inspect-fitted-state`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:199
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:200
+msgid "``None``. This encoder learns no intensity bounds."
+msgstr "``None``. Este codificador no aprende límites de intensidad."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:202
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:203
+msgid "``DataFrame`` with the pixel of each feature."
+msgstr "``DataFrame`` con el píxel de cada variable."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:169
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:172
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:204
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:207
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:210
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:213
+msgid ":ref:`inspect-geometry`"
+msgstr ":ref:`inspect-geometry`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:205
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:206
+msgid "``tuple`` with the names of the TRAIN features, in order."
+msgstr "``tuple`` con los nombres de las variables de TRAIN, en orden."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:208
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:209
+msgid "``dict`` with occupied pixels, collisions and occupancy."
+msgstr "``dict`` con los píxeles ocupados, las colisiones y la ocupación."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:211
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:212
+msgid "``dict`` with the shape of the grid and the collision rule."
+msgstr "``dict`` con las dimensiones de la cuadrícula y la regla de colisión."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:135
+msgid "Methods"
+msgstr "Métodos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:142
+msgid ""
+"Call the methods with parentheses. The table shortens the signatures, and each name "
+"links to the full one."
+msgstr ""
+"Llame a los métodos con paréntesis. La tabla abrevia las firmas, y cada nombre enlaza"
+" con la completa."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:149
+msgid "Method"
+msgstr "Método"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:150
+msgid "Result or effect"
+msgstr "Resultado o efecto"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:152
+msgid ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+msgstr ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:153
+msgid "Learns from TRAIN and updates the encoder. Writes no files."
+msgstr "Aprende de TRAIN y actualiza el codificador. No escribe archivos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:154
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:157
+msgid ":ref:`refined-basic-usage`"
+msgstr ":ref:`refined-basic-usage`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:155
+msgid ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+msgstr ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:156
+msgid "Writes the images and their CSV. Does not fit again."
+msgstr "Escribe las imágenes y su CSV. No ajusta de nuevo."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:158
+msgid ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+msgstr ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:159
+msgid "Learns from TRAIN and writes its images in one call."
+msgstr "Aprende de TRAIN y escribe sus imágenes en una sola llamada."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:160
+msgid ":ref:`native-image-export`"
+msgstr ":ref:`native-image-export`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:161
+msgid ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+msgstr ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:162
+msgid "Writes the configuration and the learned state to a pickle."
+msgstr "Escribe la configuración y el estado aprendido en un pickle."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:163
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:166
+msgid ":ref:`Save and load <base-encoder-lifecycle-example>`"
+msgstr ":ref:`Guardar y cargar <base-encoder-lifecycle-example>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:164
+msgid ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+msgstr ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:165
+msgid "Replaces the state of the encoder with that of a trusted pickle."
+msgstr "Sustituye el estado del codificador por el de un pickle de confianza."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:167
+msgid ""
+":py:meth:`get_feature_coordinates(feature) "
+"<TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`"
+msgstr ""
+":py:meth:`get_feature_coordinates(feature) "
+"<TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:168
+msgid "Pixel of one feature."
+msgstr "Píxel de una variable."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:170
+msgid ""
+":py:meth:`get_pixel_features(row, column) "
+"<TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`"
+msgstr ""
+":py:meth:`get_pixel_features(row, column) "
+"<TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:171
+msgid "Features at one pixel."
+msgstr "Variables de un píxel."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:173
+msgid ""
+":py:meth:`get_image_mapping(image, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`"
+msgstr ""
+":py:meth:`get_image_mapping(image, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:174
+msgid "Relates the values of one raster to the features."
+msgstr "Relaciona los valores de un raster con las variables."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:175
+msgid ":ref:`inspect-raster-mapping`"
+msgstr ":ref:`inspect-raster-mapping`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:176
+msgid ""
+":py:meth:`project_attributions(heatmap, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.project_attributions>`"
+msgstr ""
+":py:meth:`project_attributions(heatmap, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.project_attributions>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:177
+msgid "Adds an attribution map you supply per feature."
+msgstr "Suma por variable un mapa de atribución que usted proporciona."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:178
+msgid ":ref:`inspect-attribution`"
+msgstr ":ref:`inspect-attribution`"
+
 #: ../../../../TINTOlib-Documentation/docs/source/refined.rst:52
 msgid "Hyperparameters & Configuration"
 msgstr "Hiperparámetros y configuración"
@@ -296,15 +558,41 @@ msgstr "entero"
 msgid "Seed for reproducibility."
 msgstr "Semilla para garantizar la reproducibilidad."
 
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:98
+msgid "``png_clip``"
+msgstr "``png_clip``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:99
+msgid ""
+"Keyword-only; ``None``, ``\"auto\"`` or a tuple ``(lo, hi)`` of finite numbers with "
+"``lo < hi``"
+msgstr ""
+"Sólo por nombre: ``None``, ``\"auto\"`` o una tupla ``(lo, hi)`` de números finitos "
+"con ``lo < hi``"
+
+#. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/refined.rst:100
+msgid "``None``"
+msgstr "``None``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:101
+msgid ""
+"Fixed scale for the PNG only. ``None`` scales each image separately. See :ref:`png-"
+"clipping`."
+msgstr ""
+"Escala fija sólo para el PNG. ``None`` escala cada imagen por separado. Consulte :ref"
+":`png-clipping`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:104
 msgid "Parameter selection and recommended configurations"
 msgstr "Selección de parámetros y configuraciones recomendadas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:103
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:107
 msgid "Recommended starting configuration"
 msgstr "Configuración inicial recomendada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:105
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:109
 msgid ""
 "Use two MPI processes and a small hill-climbing budget for a teaching run, after "
 "verifying the system MPI runtime."
@@ -312,11 +600,11 @@ msgstr ""
 "Para una ejecución didáctica, use dos procesos MPI y un presupuesto pequeño de "
 "búsqueda por ascenso después de verificar el entorno MPI del sistema."
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:108
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:112
 msgid "Published configuration / research context"
 msgstr "Configuración publicada y contexto de investigación"
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:110
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:114
 msgid ""
 "The benchmark entry records a generation configuration but does not establish an "
 "optimized REFINED process count or hill-climbing budget. Source: `qsar-biodeg "
@@ -340,11 +628,11 @@ msgstr ""
 "benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
 "/credit-approval_cleaned.json>`_."
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:113
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:117
 msgid "When to change these parameters"
 msgstr "Cuándo cambiar estos parámetros"
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:115
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:119
 msgid ""
 "The constructor rejects ``n_processors < 2``. Raise the hill-climbing budget only "
 "when resources permit. Changing ``cmap`` changes PNG rendering; the scalar NPY "
@@ -354,33 +642,62 @@ msgstr ""
 "ascenso sólo si los recursos lo permiten. Cambiar ``cmap`` altera el renderizado PNG "
 "y deja intacta la representación NPY escalar."
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:118
-msgid "Functions"
-msgstr "Funciones"
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:122
+msgid "Optimization settings"
+msgstr "Ajustes de la optimización"
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:120
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:124
 msgid ""
-"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
-"split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
-" for one fit-and-export call. These methods return ``None``. For fitted state, see "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+"REFINED chooses the grid itself: the side is the square root of the number of "
+"features, rounded up. Every feature has its own pixel. The options control the search"
+" for the layout:"
 msgstr ""
-"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` en TRAIN, "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` para escribir "
-"una partición y "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` para "
-"ajustar y exportar en una sola llamada. Estos métodos devuelven ``None``. Para el "
-"estado ajustado, consulte "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+"REFINED elige por sí mismo la cuadrícula: el lado es la raíz cuadrada del número de "
+"variables, redondeada hacia arriba. Cada variable tiene su propio píxel. Las opciones"
+" controlan la búsqueda de la disposición:"
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:123
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:126
+msgid ""
+"``hcIterations`` is the number of passes of the hill climbing. Each pass looks for "
+"better swaps between neighboring pixels. More passes take longer and can stop "
+"improving at a local minimum."
+msgstr ""
+"``hcIterations`` es el número de pasadas de la búsqueda por ascenso. Cada pasada "
+"busca intercambios mejores entre píxeles vecinos. Más pasadas tardan más y pueden "
+"dejar de mejorar en un mínimo local."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:127
+msgid ""
+"``n_processors`` is the number of MPI processes. One coordinates and the others "
+"evaluate swaps, so ``2`` leaves a single process evaluating. It affects the running "
+"time. The MPI runtime must offer that many slots."
+msgstr ""
+"``n_processors`` es el número de procesos MPI. Uno coordina y los demás evalúan "
+"intercambios, por lo que ``2`` deja un único proceso evaluando. Afecta al tiempo de "
+"ejecución. El entorno MPI debe ofrecer ese número de ranuras."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:128
+msgid ""
+"``random_seed`` controls the starting point of the multidimensional scaling, from "
+"which the hill climbing begins. Different seeds can give different layouts."
+msgstr ""
+"``random_seed`` controla el punto de partida del escalamiento multidimensional, desde"
+" el que empieza la búsqueda por ascenso. Semillas distintas pueden dar disposiciones "
+"distintas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:130
+msgid ""
+"``zoom``, ``format``, ``cmap`` and ``png_clip`` change only the exported files. See "
+":ref:`native-export-parameters`."
+msgstr ""
+"``zoom``, ``format``, ``cmap`` y ``png_clip`` sólo cambian los archivos exportados. "
+"Consulte :ref:`native-export-parameters`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:218
 msgid "Basic usage"
 msgstr "Uso básico"
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:125
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:220
 msgid ""
 "Use a small numeric TRAIN cohort and a separate validation cohort. This seeded "
 "example is illustrative."
@@ -388,11 +705,11 @@ msgstr ""
 "Use una cohorte numérica pequeña de TRAIN y otra separada de validación. Este ejemplo"
 " con semilla fija es ilustrativo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:148
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:243
 msgid "Advanced usage"
 msgstr "Uso avanzado"
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:150
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:245
 msgid ""
 "Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN "
 "before exporting validation."
@@ -400,11 +717,11 @@ msgstr ""
 "Reutilice las cohortes y la raíz de salida anteriores. Ajuste la configuración "
 "alternativa en TRAIN antes de exportar validación."
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:159
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:254
 msgid "Expected output"
 msgstr "Salida esperada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:161
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:256
 msgid ""
 "The default PNG colormap is viridis. The six-feature example uses a square of side "
 "``ceil(sqrt(6))``; NPY stores an HW scalar raster. The mapping encoder writes "
@@ -421,11 +738,84 @@ msgstr ""
 ":`native-image-export` para la organización de clasificación, regresión y aprendizaje"
 " no supervisado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:164
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:259
+msgid "Implementation improvements in 1.4.2"
+msgstr "Mejoras de implementación en 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:265
+msgid "Aspect"
+msgstr "Aspecto"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:266
+msgid "Version 1.4.1"
+msgstr "Versión 1.4.1"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:267
+msgid "Version 1.4.2"
+msgstr "Versión 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:268
+msgid "Effect on use"
+msgstr "Efecto en el uso"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:269
+msgid "PNG scale"
+msgstr "Escala del PNG"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:270
+msgid "Each PNG was scaled to its own minimum and maximum."
+msgstr "Cada PNG se escalaba a su propio mínimo y máximo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:271
+msgid "``png_clip`` can fix one scale for all images."
+msgstr "``png_clip`` puede fijar una escala para todas las imágenes."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:272
+msgid "Optional. The default and the NPY values stay the same."
+msgstr "Opcional. El valor predeterminado y los valores NPY no cambian."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:273
+msgid "State inspection"
+msgstr "Inspección del estado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:274
+msgid "Feature positions were available in ``features_positions.csv``."
+msgstr "Las posiciones de las variables estaban disponibles en ``features_positions.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:275
+msgid "``fitted_state_``, ``coordinates_`` and layout queries expose them directly."
+msgstr ""
+"``fitted_state_``, ``coordinates_`` y las consultas de la disposición las "
+"proporcionan directamente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:276
+msgid "Read-only. The encoding does not change."
+msgstr "Sólo lectura. La codificación no cambia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:278
+msgid ""
+"The multidimensional scaling, the hill climbing and the use of MPI are the same as in"
+" version 1.4.1. Fitting again is not required for these options, except to change the"
+" layout itself."
+msgstr ""
+"El escalamiento multidimensional, la búsqueda por ascenso y el uso de MPI son los "
+"mismos que en la versión 1.4.1. Estas opciones no requieren un nuevo ajuste, salvo "
+"para cambiar la propia disposición."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:282
+msgid ""
+"The checks on ``format=\"both\"`` destinations and the state properties are common to"
+" all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`."
+msgstr ""
+"Las comprobaciones del destino con ``format=\"both\"`` y las propiedades de estado "
+"son comunes a todos los codificadores. Consulte :ref:`dual-export-destination` y "
+":doc:`model_inspection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:285
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:166
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:287
 msgid ""
 "Fitting launches an MPI subprocess and uses temporary intermediate files in the "
 "working directory. Use a writable isolated directory and avoid overlapping fits "
@@ -436,16 +826,32 @@ msgstr ""
 "ajustes simultáneos en él. Registre el entorno MPI y las versiones de las "
 "bibliotecas."
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:169
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:290
+msgid "Blog & Tutorials"
+msgstr "Blog y tutoriales"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:292
+msgid ""
+"`TINTO vs REFINED vs IGTD: Comparing Tabular-to-Image Methods in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/06/27-tinto-vs-refined-vs-igtd-"
+"comparison/>`__. Compares how the three methods place features. It predates version "
+"1.4.2 and its IGTD intensity scale."
+msgstr ""
+"`TINTO vs REFINED vs IGTD: Comparing Tabular-to-Image Methods in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/06/27-tinto-vs-refined-vs-igtd-"
+"comparison/>`__. Compara cómo sitúan las variables los tres métodos. Es anterior a la"
+" versión 1.4.2 y a su escala de intensidad de IGTD."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:295
 msgid "References"
 msgstr "Referencias"
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:177
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:303
 msgid "**Original publications**"
 msgstr "**Publicaciones originales**"
 
 #. Identical by design: Official bibliographic record
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:181
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:307
 msgid ""
 "Bazgir, O., Zhang, R., Dhruba, S. R., Rahman, R., Ghosh, S., & Pal, R. (2020). "
 "Representation of features as images with neighborhood dependencies for compatibility"
@@ -459,28 +865,28 @@ msgstr ""
 " `https://doi.org/10.1038/s41467-020-18197-y "
 "<https://doi.org/10.1038/s41467-020-18197-y>`__"
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:183
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:309
 msgid "**Reference code**"
 msgstr "**Código de referencia**"
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:185
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:311
 msgid "`Original REFINED repository <https://github.com/omidbazgirTTU/REFINED>`__."
 msgstr "`Repositorio original de REFINED <https://github.com/omidbazgirTTU/REFINED>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:187
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:313
 msgid ""
-"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/refined.py>`__."
+"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/refined.py>`__."
 msgstr ""
-"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/refined.py>`__."
+"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/refined.py>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:189
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:315
 msgid "**Cite TINTOlib**"
 msgstr "**Cómo citar TINTOlib**"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:191
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:317
 msgid ":ref:`primary-software-citation`"
 msgstr ":ref:`primary-software-citation`"
 
@@ -500,7 +906,30 @@ msgstr ""
 "<https://doi.org/10.1016/j.softx.2025.102444>`__"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:195
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:321
 msgid "**BibTeX**"
 msgstr "**BibTeX**"
 
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:339
+msgid "Additional references"
+msgstr "Referencias adicionales"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-mds.inc:3
+msgid ""
+"Borg, I., & Groenen, P. J. F. (2005). *Modern multidimensional scaling: Theory and "
+"applications* (2nd ed.). Springer. `https://doi.org/10.1007/0-387-28981-X "
+"<https://doi.org/10.1007/0-387-28981-X>`__"
+msgstr ""
+"Borg, I., & Groenen, P. J. F. (2005). *Modern multidimensional scaling: Theory and "
+"applications* (2nd ed.). Springer. `https://doi.org/10.1007/0-387-28981-X "
+"<https://doi.org/10.1007/0-387-28981-X>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:343
+msgid ""
+"Reference for the metric multidimensional scaling computed with scikit-learn for the "
+"initial feature positions. The later hill climbing belongs to REFINED."
+msgstr ""
+"Referencia del escalamiento multidimensional métrico, calculado con scikit-learn, que"
+" da las posiciones iniciales de las variables. La búsqueda posterior por ascenso "
+"pertenece a REFINED."

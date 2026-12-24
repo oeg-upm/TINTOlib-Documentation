@@ -91,10 +91,103 @@ When to change these parameters
 
 Use at least two training observations and at least K for K groups. The connectivity graph uses up to 10 neighbors and the classifier up to 3K, both capped at the training row count minus one and floored at one. Use a fixed integer; this mode does not accept automatic K or a random seed option. Cosine distance requires nonzero vectors.
 
-Functions
----------
+Distance options
+~~~~~~~~~~~~~~~~
+
+``metric`` is used to build the hierarchical groups and to find the neighbors. Each observation is first divided by its norm, so its direction matters more than its size:
+
+* ``euclidean`` is the straight-line distance and the default.
+* ``cosine`` measures the angle between two observations. After the division it orders the pairs as ``euclidean`` does, so both usually give the same groups. It fails with an observation whose values are all zero.
+* ``manhattan`` adds the absolute differences. It can give other groups because it weighs small differences spread over many features more.
+
+Number of groups
+~~~~~~~~~~~~~~~~
+
+``n_clusters`` acts twice, because it also sets the neighborhood of the classifier:
+
+* ``n_clusters`` sets how many values describe each observation. The side of the image is its square root, rounded up. A perfect square such as 16 or 25 leaves no empty cells. A larger number gives more detail and takes longer to fit.
+* The classifier looks at up to ``3 * n_clusters`` neighbors, so a larger number also gives probabilities with finer steps.
+
+This strategy does not admit ``"auto"``, a list of candidates or ``random_seed``. The same TRAIN data give the same groups.
+
+``format`` and ``npy_dtype`` change only the exported files. ``"uint8"`` stores the same levels as the PNG and ``"float64"`` the values before quantization. See :ref:`native-export-parameters`.
+
+.. _clusters-agglomerative-knn-members:
+
+Methods
+-------
+
+.. raw:: html
+
+   <span id="properties-methods"></span>
+   <span id="functions"></span>
+
+Call the methods with parentheses. The table shortens the signatures, and each name links to the full one.
 
 Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 37 29
+   :class: api-page
+
+   * - Method
+     - Result or effect
+     - Example or guide
+   * - :py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`
+     - Learns from TRAIN and updates the encoder. Writes no files.
+     - :ref:`clusters-agglomerative-knn-basic-usage`
+   * - :py:meth:`transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`
+     - Writes the images and their CSV. Does not fit again.
+     - :ref:`clusters-agglomerative-knn-basic-usage`
+   * - :py:meth:`fit_transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`
+     - Learns from TRAIN and writes its images in one call.
+     - :ref:`native-image-export`
+   * - :py:meth:`saveHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`
+     - Writes the configuration and the learned state to a pickle.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+   * - :py:meth:`loadHyperparameters(filename) <TINTOlib.clusters.Clusters.loadHyperparameters>`
+     - Replaces the state of the encoder with that of a trusted pickle.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+   * - :py:meth:`get_entity_coordinates(...) <TINTOlib.clusters.Clusters.get_entity_coordinates>`
+     - Same table as ``entity_coordinates_``, with optional padding cells and unused channels.
+     - :ref:`clusters-inspection`
+   * - :py:meth:`createImage(x, y, folder) <TINTOlib.clusters.Clusters.createImage>`
+     - Writes images from values that the strategy has already transformed.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+
+Properties
+----------
+
+Read the properties after ``fit``, without parentheses. Each name links to its
+full description. :doc:`encoder_members` compares the twelve encoders.
+
+Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version can lack part of the information. See :ref:`inspection-limits`.
+
+After fitting, ``entity_coordinates_`` returns one row per cluster. :ref:`clusters-members` lists the members shared by the seven strategies.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 33 38 29
+   :class: api-page
+
+   * - Property
+     - Value and conditions
+     - Example or guide
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`
+     - ``dict``. Copy of the learned state. ``cluster_order`` and ``rbf_bandwidths`` are ``None`` in this strategy.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`
+     - ``dict`` with the minimum and maximum probability of each group on TRAIN. ``None`` if the saved state lacks them.
+     - :ref:`clusters-inspection`
+   * - :py:attr:`~TINTOlib.clusters.Clusters.entity_coordinates_`
+     - ``DataFrame`` with one row per hierarchical group. ``entity_type`` is ``"agglomerative_knn_cluster"``.
+     - :ref:`clusters-inspection`
+   * - :py:attr:`~TINTOlib.clusters.Clusters.spatial_metadata_`
+     - ``dict`` with the shape of the grid and its channels.
+     - :ref:`clusters-inspection`
+
+.. _clusters-agglomerative-knn-basic-usage:
 
 Basic usage
 -----------
@@ -142,6 +235,13 @@ Limitations and reproducibility
 
 Record the training cohort, strategy parameters, allowed random seed and dependency versions. The examples describe expected encoding structure. See :doc:`clusters` for persistence and fitted-state errors.
 
+Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. The encoding of this strategy is the same as in 1.4.1. See :ref:`clusters-inspection`.
+
+Blog & Tutorials
+----------------
+
+* `Part 2 — Distance-Based Encodings in TINTOlib: k-Means, k-Medoids and aggloKNN <https://www.manuelcastillo.eu/blog/2026/07/24-distance-based-encodings-kmeans-kmedoids-aggloknn/>`__. Explains the k-means, k-medoids and aggloKNN encodings.
+
 References
 ----------
 
@@ -154,3 +254,10 @@ References
 .. include:: _includes/references/clusters-section.inc
 
 See :doc:`clusters` for the shared class API and :doc:`instance_centric_encoding` for the family overview.
+
+Additional references
+---------------------
+
+.. include:: /_includes/references/additional-knn.inc
+
+Basis of the nearest-neighbor classifier that turns cluster labels into the encoded probabilities.

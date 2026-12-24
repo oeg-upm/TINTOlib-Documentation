@@ -119,10 +119,107 @@ When to change these parameters
 
 Supply one to three distinct strategies from ``"kmeans"``, ``"kmedoids"``, ``"gaussianMix"``, ``"aggloKNN"`` and ``"factor"``. Choose parameters for the union of selected channels only. Covariance requires Gaussian Mixture, RBF requires a distance strategy, and metric applies to agglomerative clustering or k-medoids. Combined geometry requires a shared feasible K. An empty list, repeats or KDE raises an error.
 
-Functions
----------
+Channel composition
+~~~~~~~~~~~~~~~~~~~
+
+``ensamMethod`` lists the strategies. The first goes to the red channel, the second to the green and the third to the blue:
+
+* With one or two strategies, the unused channels are filled with zeros. The image always has three channels.
+* All channels share ``n_clusters`` and therefore the grid. The same cell of two channels does not represent the same group.
+* Changing the order moves the information between channels, so it creates a different input for a model.
+
+Options of each channel
+~~~~~~~~~~~~~~~~~~~~~~~
+
+An option applies to every selected strategy that uses it. The constructor raises ``ValueError`` if none does:
+
+* ``n_clusters`` sets how many values describe each observation. The side of the image is its square root, rounded up. A perfect square such as 16 or 25 leaves no empty cells. A larger number gives more detail and takes longer to fit.
+* ``n_clusters="auto"`` or a list of integers compares candidates through the three-channel images. With ``factor``, the number must be smaller than the number of features. See :ref:`clusters-auto-selection`.
+* ``metric`` applies to ``aggloKNN`` and ``kmedoids``, and both share it. Only ``euclidean`` and ``manhattan`` are valid here. ``cosine`` and ``chebyshev`` are available only in the separate strategies.
+* ``RBFMethod`` applies to ``kmeans`` and ``kmedoids``. Each channel learns its own bandwidth.
+* ``algorithmMethod`` applies to ``kmeans`` and ``covariance_type`` to ``gaussianMix``. :doc:`clusters_kmeans` and :doc:`clusters_gaussian_mixture` explain their values.
+* ``n_init`` applies to ``kmeans`` and ``gaussianMix``, and ``max_iter`` also to ``kmedoids``. ``random_seed`` applies to every strategy except ``aggloKNN``.
+
+The cells of each channel keep the order of the fitted model. The proximity order of the separate K-means and K-medoids strategies is not applied.
+
+``format`` and ``npy_dtype`` change only the exported files. ``"uint8"`` stores the same levels as the PNG and ``"float64"`` the values before quantization. See :ref:`native-export-parameters`.
+
+.. _clusters-mixmethod-members:
+
+Methods
+-------
+
+.. raw:: html
+
+   <span id="properties-methods"></span>
+   <span id="functions"></span>
+
+Call the methods with parentheses. The table shortens the signatures, and each name links to the full one.
 
 Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 37 29
+   :class: api-page
+
+   * - Method
+     - Result or effect
+     - Example or guide
+   * - :py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`
+     - Learns from TRAIN and updates the encoder. Writes no files.
+     - :ref:`clusters-mixmethod-basic-usage`
+   * - :py:meth:`transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`
+     - Writes the images and their CSV. Does not fit again.
+     - :ref:`clusters-mixmethod-basic-usage`
+   * - :py:meth:`fit_transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`
+     - Learns from TRAIN and writes its images in one call.
+     - :ref:`native-image-export`
+   * - :py:meth:`saveHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`
+     - Writes the configuration and the learned state to a pickle.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+   * - :py:meth:`loadHyperparameters(filename) <TINTOlib.clusters.Clusters.loadHyperparameters>`
+     - Replaces the state of the encoder with that of a trusted pickle.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+   * - :py:meth:`get_entity_coordinates(...) <TINTOlib.clusters.Clusters.get_entity_coordinates>`
+     - Same table as ``entity_coordinates_``, with optional padding cells and unused channels.
+     - :ref:`clusters-inspection`
+   * - :py:meth:`createImage(x, y, folder) <TINTOlib.clusters.Clusters.createImage>`
+     - Writes images from values that the strategy has already transformed.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+
+Properties
+----------
+
+Read the properties after ``fit``, without parentheses. Each name links to its
+full description. :doc:`encoder_members` compares the twelve encoders.
+
+Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version can lack part of the information. See :ref:`inspection-limits`.
+
+After fitting, ``entity_coordinates_`` returns the entities of each active channel, and ``intensity_bounds_`` their bounds. Use ``get_entity_coordinates(include_empty_channels=True)`` to include the unused RGB channels. :ref:`clusters-members` lists the members shared by the seven strategies.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 33 38 29
+   :class: api-page
+
+   * - Property
+     - Value and conditions
+     - Example or guide
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`
+     - ``dict``. Includes ``n_entities_by_channel`` and, with RBF, the bandwidth of each channel.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`
+     - ``dict`` with one entry per active channel. A channel with a zero RBF bandwidth has no bounds. ``None`` if no channel has them.
+     - :ref:`clusters-inspection`
+   * - :py:attr:`~TINTOlib.clusters.Clusters.entity_coordinates_`
+     - ``DataFrame`` with one row per channel and entity. The same cell of two channels holds different entities.
+     - :ref:`clusters-inspection`
+   * - :py:attr:`~TINTOlib.clusters.Clusters.spatial_metadata_`
+     - ``dict`` with the shape of the grid and the strategy of each RGB channel.
+     - :ref:`clusters-inspection`
+
+.. _clusters-mixmethod-basic-usage:
 
 Basic usage
 -----------
@@ -170,6 +267,14 @@ Limitations and reproducibility
 
 Record the training cohort, strategy parameters, allowed random seed and dependency versions. The examples describe expected encoding structure. See :doc:`clusters` for persistence and fitted-state errors.
 
+Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. The encoding of this strategy is the same as in 1.4.1. See :ref:`clusters-inspection`.
+
+Blog & Tutorials
+----------------
+
+* `Part 4 — RGB Fusion and Structural Stability in TINTOlib: mixMethod and SSIM-Based Automatic Selection <https://www.manuelcastillo.eu/blog/2026/08/08-rgb-fusion-structural-stability-mixmethod-ssim/>`__. Explains channel fusion and the SSIM criterion behind ``n_clusters="auto"``.
+* `Part 1 - From Clusters to Pixels: Unsupervised Synthetic Image Generation in TINTOlib <https://www.manuelcastillo.eu/blog/2026/07/20-clusters-to-pixels-unsupervised-synthetic-images/>`__. Foundations of the Clusters strategies and how to choose one.
+
 References
 ----------
 
@@ -182,3 +287,10 @@ References
 .. include:: _includes/references/clusters-section.inc
 
 See :doc:`clusters` for the shared class API and :doc:`instance_centric_encoding` for the family overview.
+
+Additional references
+---------------------
+
+.. include:: /_includes/references/additional-ssim.inc
+
+Defines SSIM, the index used to compare images across seeds when ``n_clusters`` is selected automatically.

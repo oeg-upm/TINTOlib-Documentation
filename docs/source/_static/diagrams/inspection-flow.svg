@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="572" viewBox="0 0 600 572" role="img" aria-labelledby="t d" xml:lang="en">
+<title id="t">Inspection of a fitted encoder</title>
+<desc id="d">Read the learned state, find the pixel of each feature, relate raster values to features and add an attribution map per feature. Attribution on empty pixels stays in the residual.</desc>
+<rect x="1" y="1" width="598" height="570" rx="14" fill="#ffffff" stroke="#cbc1c8" stroke-width="1.5"/>
+<rect x="24" y="24" width="552" height="78" rx="10" fill="#eeeff8" stroke="#aeb6d9" stroke-width="1.5"/>
+<circle cx="66" cy="63" r="20" fill="#770334"/><text x="66" y="70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="104" y="57" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#30282f">Learned state</text>
+<text x="104" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="400" text-anchor="start" fill="#565a90">fitted_state_</text>
+<path d="M300 102V123" stroke="#584755" stroke-width="2.5" fill="none"/><path d="M293 121L300 132L307 121Z" fill="#584755"/>
+<rect x="24" y="132" width="552" height="78" rx="10" fill="#eeeff8" stroke="#aeb6d9" stroke-width="1.5"/>
+<circle cx="66" cy="171" r="20" fill="#770334"/><text x="66" y="178" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="104" y="165" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#30282f">Pixel of each feature</text>
+<text x="104" y="192" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="400" text-anchor="start" fill="#565a90">coordinates_</text>
+<path d="M300 210V231" stroke="#584755" stroke-width="2.5" fill="none"/><path d="M293 229L300 240L307 229Z" fill="#584755"/>
+<rect x="24" y="240" width="552" height="78" rx="10" fill="#eeeff8" stroke="#aeb6d9" stroke-width="1.5"/>
+<circle cx="66" cy="279" r="20" fill="#770334"/><text x="66" y="286" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="104" y="273" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#30282f">Raster values and features</text>
+<text x="104" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="400" text-anchor="start" fill="#565a90">get_image_mapping</text>
+<path d="M300 318V339" stroke="#584755" stroke-width="2.5" fill="none"/><path d="M293 337L300 348L307 337Z" fill="#584755"/>
+<rect x="24" y="348" width="552" height="78" rx="10" fill="#eaf4ed" stroke="#53725a" stroke-width="1.5"/>
+<circle cx="66" cy="387" r="20" fill="#770334"/><text x="66" y="394" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="104" y="381" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#30282f">Attribution per feature</text>
+<text x="104" y="408" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="400" text-anchor="start" fill="#565a90">project_attributions</text>
+<path d="M160 426V451" stroke="#584755" stroke-width="2.5" fill="none"/><path d="M153 449L160 460L167 449Z" fill="#584755"/>
+<path d="M440 426V451" stroke="#584755" stroke-width="2.5" fill="none"/><path d="M433 449L440 460L447 449Z" fill="#584755"/>
+<rect x="24" y="460" width="264" height="88" rx="10" fill="#ffffff" stroke="#53725a" stroke-width="1.5"/>
+<text x="156.0" y="498.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#53725a">Features</text>
+<text x="156.0" y="526.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#584755">a = 0.6 · b = −0.2</text>
+<rect x="312" y="460" width="264" height="88" rx="10" fill="#ffffff" stroke="#584755" stroke-width="1.5"/>
+<text x="444.0" y="498.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#584755">Residual</text>
+<text x="444.0" y="526.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#584755">empty pixel = 0.1</text>
+</svg>

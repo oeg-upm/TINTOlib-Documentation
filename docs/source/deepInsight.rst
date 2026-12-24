@@ -39,7 +39,7 @@ See :doc:`baseclasses` for fitted state and :ref:`native-image-export` for the f
 Class signature
 ---------------
 
-.. py:class:: TINTOlib.deepInsight.DeepInsight(image_dim, problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, algorithm_rd='PCA', assignment_method='bin', relocate=False, algorithm_opt='lsa', group_method='avg', zoom=1, format='png', cmap='gray', random_seed=1)
+.. py:class:: TINTOlib.deepInsight.DeepInsight(image_dim, problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, algorithm_rd='PCA', assignment_method='bin', relocate=None, algorithm_opt=_DEFAULT_ALGORITHM_OPT, group_method='avg', zoom=1, format='png', cmap='gray', random_seed=1, *, png_clip=None, relocate_metric=None)
 
 Hyperparameters & Configuration
 -------------------------------
@@ -77,13 +77,13 @@ Hyperparameters & Configuration
      - ``'bin'``
      - Technique to map features to pixels.
    * - ``relocate``
-     - bool
-     - ``False``
-     - Relocate features so that each pixel can represent a single feature (only if algorithm_rd is 'PCA').
+     - ``None``, ``"lsa"``, ``"greedy"``. Boolean values are deprecated.
+     - ``None``
+     - Moves colliding features to free pixels. Requires ``algorithm_rd='PCA'``. ``"greedy"`` runs Native Greedy Assignment (based on Brown et al.) and needs the ``greedy`` extra. See :ref:`feature-relocation`.
    * - ``algorithm_opt``
-     - ['lsa', 'greedy']. The greedy backend requires the ``greedy`` extra.
-     - ``'lsa'``
-     - Optimization algorithm applied in the pixel assignment stage.
+     - ``"lsa"``, ``"greedy"``. Deprecated.
+     - ``_DEFAULT_ALGORITHM_OPT`` → ``"lsa"``
+     - Selects the solver of the initial assignment. Passing it emits a ``FutureWarning``. See :ref:`relocation-migration`.
    * - ``group_method``
      - ['avg', 'rev']. ``avg`` uses the arithmetic mean; ``rev`` uses a relevance-weighted mean and requires ``algorithm_rd='PCA'``.
      - ``'avg'``
@@ -104,6 +104,14 @@ Hyperparameters & Configuration
      - integer
      - ``1``
      - Seed for reproducibility.
+   * - ``png_clip``
+     - Keyword-only; ``None``, ``"auto"`` or a tuple ``(lo, hi)`` of finite numbers with ``lo < hi``
+     - ``None``
+     - Fixed scale for the PNG only. ``None`` scales each image separately. See :ref:`png-clipping`.
+   * - ``relocate_metric``
+     - Keyword-only; ``None``, ``"manhattan"``, ``"euclidean"``, ``"sqeuclidean"``, ``"chebyshev"`` or ``("minkowski", p)`` with ``1 <= p <= 64``
+     - ``None``
+     - Cost of moving a feature during ``fit``. ``None`` uses the default cost of the method. Any other value requires an active ``relocate``.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -121,7 +129,7 @@ No exact published encoder configuration is established here.
 When to change these parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Increase the grid if too many features share cells. PCA supports relevance-based relocation and weighted grouping. ``algorithm_opt="greedy"`` requires the optional backend. The base assigner allowlist applies even if a relevance name is mentioned in a subclass check.
+Increase the grid if too many features share cells. PCA supports relevance-based relocation and weighted grouping. ``relocate="greedy"`` requires the ``greedy`` extra. The base assigner allowlist applies even if a relevance name is mentioned in a subclass check.
 
 PCA relevance options
 ~~~~~~~~~~~~~~~~~~~~~
@@ -129,12 +137,127 @@ PCA relevance options
 With ``algorithm_rd='PCA'``, the absolute loadings of the first principal component are scaled and used as feature relevance scores. Two parameters can use these scores:
 
 * ``group_method='rev'`` computes a relevance-weighted average when multiple features occupy the same pixel.
-* ``relocate=True`` uses feature relevance in the assignment cost when relocating colliding features. The assignment algorithm is selected with ``algorithm_opt``.
+* ``relocate="lsa"`` or ``relocate="greedy"`` keeps the most relevant feature of each collision in place and multiplies the cost of moving the others by their relevance.
 
-Functions
----------
+Projection algorithms
+~~~~~~~~~~~~~~~~~~~~~
 
-Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
+``algorithm_rd`` gives each feature two coordinates. The method then rotates the points to fit the smallest rectangle that contains them:
+
+* ``PCA`` is linear and fast, and it is the only option that provides relevance scores. ``relocate`` and ``group_method="rev"`` require it.
+* ``t-SNE`` uses the cosine distance and gives priority to local neighborhoods. Its perplexity equals ``image_dim``, which must therefore be smaller than the number of features. It is slower and depends on ``random_seed``.
+* ``KPCA`` applies PCA with an RBF kernel, which can separate nonlinear relationships between features. It keeps the default kernel width and does not provide relevance scores.
+
+Assignment methods
+~~~~~~~~~~~~~~~~~~
+
+``assignment_method`` turns the coordinates of each feature into a pixel. The first three methods can place several features on the same pixel:
+
+* ``bin`` divides each axis into cells of equal width. It preserves relative distances up to the size of a cell.
+* ``bin_digitize`` places the cell edges so that only the largest coordinate reaches the last row or column. The other features share a grid with one row and one column fewer.
+* ``quantile_transform`` replaces each coordinate with its rank on that axis. It spreads crowded features and reduces collisions, but the distances between pixels no longer reflect the projection.
+* ``pixel_centroids_assigner`` assigns each feature to the center of a pixel with the lowest total squared distance. Each feature gets its own pixel if there are enough. Otherwise it first groups the features into as many clusters as pixels. It is the most expensive method on large grids and the only one that uses ``algorithm_opt``.
+
+Collision options
+~~~~~~~~~~~~~~~~~
+
+Two parameters decide what happens when several features share a pixel. ``layout_statistics_`` shows whether there are any after ``fit``:
+
+* ``relocate=None`` keeps the features together, and ``group_method`` combines their values.
+* ``"lsa"`` finds an assignment with the lowest total cost. Use it as the first option. Its running time grows quickly with the number of features and free pixels.
+* ``"greedy"`` improves an initial assignment step by step. The result may not have the lowest cost. It needs the ``greedy`` extra and its search order depends on ``random_seed``. Consider it when ``"lsa"`` takes too long.
+* ``group_method="avg"`` draws the arithmetic mean. ``group_method="rev"`` draws a mean weighted by relevance, so the most relevant features dominate the pixel. It requires ``algorithm_rd="PCA"``, as relocation does.
+* ``relocate_metric`` sets the cost of a move. ``"manhattan"`` adds the row and column displacements. ``"euclidean"`` is the straight-line distance. ``"sqeuclidean"`` squares it, so one long move costs more than several short ones. ``"chebyshev"`` counts only the larger displacement. ``("minkowski", p)`` equals Manhattan with ``p=1`` and Euclidean with ``p=2``, and approaches Chebyshev as ``p`` grows.
+
+Relocation moves only the colliding features and needs at least as many pixels as features. The default cost is the Manhattan distance multiplied by the relevance. See :ref:`feature-relocation` and, for Boolean ``relocate`` and ``algorithm_opt``, :ref:`relocation-migration`.
+
+.. _deepinsight-members:
+
+Methods
+-------
+
+.. raw:: html
+
+   <span id="properties-methods"></span>
+   <span id="functions"></span>
+
+Call the methods with parentheses. The table shortens the signatures, and each name links to the full one.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 37 29
+   :class: api-page
+
+   * - Method
+     - Result or effect
+     - Example or guide
+   * - :py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`
+     - Learns from TRAIN and updates the encoder. Writes no files.
+     - :ref:`deepinsight-basic-usage`
+   * - :py:meth:`transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`
+     - Writes the images and their CSV. Does not fit again.
+     - :ref:`deepinsight-basic-usage`
+   * - :py:meth:`fit_transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`
+     - Learns from TRAIN and writes its images in one call.
+     - :ref:`native-image-export`
+   * - :py:meth:`saveHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`
+     - Writes the configuration and the learned state to a pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+   * - :py:meth:`loadHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`
+     - Replaces the state of the encoder with that of a trusted pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+   * - :py:meth:`get_feature_coordinates(feature) <TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`
+     - Pixel of one feature.
+     - :ref:`inspect-geometry`
+   * - :py:meth:`get_pixel_features(row, column) <TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`
+     - Features at one pixel.
+     - :ref:`inspect-geometry`
+   * - :py:meth:`get_image_mapping(image, ...) <TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`
+     - Relates the values of one raster to the features.
+     - :ref:`inspect-raster-mapping`
+   * - :py:meth:`project_attributions(heatmap, ...) <TINTOlib.mappingMethod.MappingMethod.project_attributions>`
+     - Adds an attribution map you supply per feature.
+     - :ref:`inspect-attribution`
+
+Properties
+----------
+
+Read the properties after ``fit``, without parentheses. Each name links to its
+full description. :doc:`encoder_members` compares the twelve encoders.
+
+Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version can lack part of the information. See :ref:`inspection-limits`.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 33 38 29
+   :class: api-page
+
+   * - Property
+     - Value and conditions
+     - Example or guide
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`
+     - ``dict``. Copy of the learned state.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`
+     - ``None``. This encoder learns no intensity bounds.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`
+     - ``DataFrame`` with the pixel of each feature.
+     - :ref:`inspect-geometry`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`
+     - ``tuple`` with the names of the TRAIN features, in order.
+     - :ref:`inspect-geometry`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`
+     - ``dict`` with occupied pixels, collisions and occupancy.
+     - :ref:`inspect-geometry`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`
+     - ``dict`` with the shape of the grid and the collision rule.
+     - :ref:`inspect-geometry`
+   * - :py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`
+     - ``DataFrame`` with the weight of each feature, or ``None`` without relocation or ``group_method="rev"``.
+     - :ref:`inspect-relevance`
+
+.. _deepinsight-basic-usage:
 
 Basic usage
 -----------
@@ -168,7 +291,7 @@ Reuse the cohorts and output root above. Fit the alternative configuration on TR
 
 .. code-block:: python
 
-   alternative = DeepInsight(image_dim=8, algorithm_rd="PCA", relocate=True, algorithm_opt="lsa", group_method="rev", format="npy", random_seed=42)
+   alternative = DeepInsight(image_dim=8, algorithm_rd="PCA", relocate="lsa", group_method="rev", format="npy", random_seed=42)
    alternative.fit(train)
    alternative.transform(validation, str(root / "alternative"))
 
@@ -176,6 +299,49 @@ Expected output
 ---------------
 
 Expect an HW ``(8, 8)`` scalar array with this configuration. The mapping encoder writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points to PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` records the feature grid. See :ref:`native-image-export` for classification, regression and unsupervised organization.
+
+Implementation improvements in 1.4.2
+------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :class: wide-reference
+
+   * - Aspect
+     - Version 1.4.1
+     - Version 1.4.2
+     - Effect on use
+   * - Relocation cost
+     - The feature index was used as the weight by mistake.
+     - The Manhattan distance is multiplied by the relevance of the feature.
+     - New fits with collisions can give a different layout with either solver. Fits without collisions or relocation are not affected.
+   * - Capacity
+     - With more features than pixels, ``"lsa"`` returned remaining collisions and ``"greedy"`` failed inside its dependency.
+     - ``fit`` raises ``ValueError`` before running a solver.
+     - Increase ``image_dim``.
+   * - Greedy solver
+     - It used the external ``asymmetric-greedy-search`` package.
+     - TINTOlib includes Native Greedy Assignment (based on Brown et al.) and needs only Numba.
+     - ``random_seed`` now controls its order. Layouts can differ from 1.4.1 after fitting again.
+   * - Relocation options
+     - Boolean ``relocate`` combined with ``algorithm_opt``.
+     - ``relocate`` names the solver, and ``relocate_metric`` selects the cost.
+     - See :ref:`relocation-migration` to update existing calls.
+   * - PNG scale
+     - Each PNG was scaled to its own minimum and maximum.
+     - ``png_clip`` can fix one scale for all images.
+     - Optional. The default and the NPY values stay the same.
+   * - State inspection
+     - Feature positions were available in ``features_positions.csv``.
+     - ``fitted_state_``, ``coordinates_`` and layout queries expose them directly.
+     - Read-only. The encoding does not change.
+
+The projection, the bounding rectangle and the initial pixel assignment are the
+same as before. The corrected cost belonged to the TINTOlib relocation step,
+which is an extension of the published method. Saved encoders keep their stored
+positions.
+
+The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
 
 Limitations and reproducibility
 -------------------------------
@@ -201,7 +367,7 @@ References
 
 `Related pyDeepInsight implementation <https://github.com/alok-ai-lab/pyDeepInsight>`__.
 
-`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/TINTOlib/deepInsight.py>`__.
+`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/deepInsight.py>`__.
 
 **Cite TINTOlib**
 
@@ -225,3 +391,34 @@ References
    }
 
 .. include:: _includes/references/tintolib-bibtex.inc
+
+Additional references
+---------------------
+
+.. include:: /_includes/references/additional-jolliffe.inc
+
+Explains the principal component projection, computed with scikit-learn, that gives each feature its two-dimensional position.
+
+.. include:: /_includes/references/additional-tsne.inc
+
+Defines t-SNE, the alternative projection computed with scikit-learn.
+
+.. include:: /_includes/references/additional-kpca.inc
+
+Defines kernel PCA, selected with ``algorithm_rd="KPCA"`` and computed with scikit-learn using an RBF kernel.
+
+.. include:: /_includes/references/additional-qhull.inc
+
+Describes the algorithm in SciPy's ``ConvexHull``. TINTOlib uses the hull to find the minimum-area rectangle around the projected features.
+
+.. include:: /_includes/references/additional-crouse.inc
+
+Describes the modified Jonker–Volgenant algorithm that SciPy uses in ``linear_sum_assignment``. ``relocate="lsa"`` calls that function on the cost matrix built by TINTOlib.
+
+.. include:: /_includes/references/additional-brown17.inc
+
+Methodological basis of Native Greedy Assignment (based on Brown et al.), the solver behind ``relocate="greedy"``. TINTOlib uses its own implementation with its own tie, refresh and seed rules, so it does not reproduce the published algorithm exactly.
+
+.. include:: /_includes/references/additional-brown16.inc
+
+Earlier work by the same group that introduces the assignment heuristic. It is cited for the heuristic, not for its protein-alignment application.

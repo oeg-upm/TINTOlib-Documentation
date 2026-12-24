@@ -32,11 +32,230 @@ msgstr ""
 " codificados. Los formatos nativos admitidos por cada codificador de imágenes "
 "sintéticas se enumeran en :ref:`native-image-export`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:11
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:13
+msgid "Choose the right operation"
+msgstr "Elija la operación adecuada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:20
+msgid "What you need"
+msgstr "Qué necesita"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:21
+msgid "Function"
+msgstr "Función"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:22
+msgid "Result and caution"
+msgstr "Resultado y precaución"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:23
+msgid "Example"
+msgstr "Ejemplo"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:24
+msgid "**One file.** Keep the pixels of a PNG"
+msgstr "**Un archivo.** Conservar los píxeles de un PNG"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:25
+msgid ":ref:`png_to_npy <io-png-to-npy>`"
+msgstr ":ref:`png_to_npy <io-png-to-npy>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:26
+msgid ""
+"``uint8`` array with the decoded pixels. It does not recover the encoder values "
+"behind them."
+msgstr ""
+"Array ``uint8`` con los píxeles decodificados. No recupera los valores del "
+"codificador de los que proceden."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:27
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:31
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:35
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:39
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:43
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:47
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:55
+msgid ":ref:`One file <io-conversion-example>`"
+msgstr ":ref:`Un archivo <io-conversion-example>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:28
+msgid "**One file.** Read PNG pixels from 0 to 1"
+msgstr "**Un archivo.** Leer los píxeles de un PNG de 0 a 1"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:29
+msgid ":ref:`png_to_npy <io-png-to-npy>` ``normalized=True``"
+msgstr ":ref:`png_to_npy <io-png-to-npy>` ``normalized=True``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:30
+msgid "``float32`` array divided by 255. Do not divide again when loading."
+msgstr "Array ``float32`` dividido por 255. No vuelva a dividir al cargarlo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:32
+msgid "**One file.** Return a linear PNG to its scale"
+msgstr "**Un archivo.** Devolver un PNG lineal a su escala"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:33
+msgid ":ref:`png_to_npy <io-png-to-npy>` ``bounds=(a, b)``"
+msgstr ":ref:`png_to_npy <io-png-to-npy>` ``bounds=(a, b)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:34
+msgid ""
+"Approximate ``float64`` values. It needs a grayscale PNG and the bounds used to write"
+" it. Quantization has no exact inverse."
+msgstr ""
+"Valores ``float64`` aproximados. Necesita un PNG en escala de grises y los límites "
+"con los que se escribió. La cuantización no tiene inversa exacta."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:36
+msgid "**One file.** Write ``uint8`` pixels to PNG"
+msgstr "**Un archivo.** Escribir píxeles ``uint8`` en PNG"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:37
+msgid ":ref:`npy_to_png <io-npy-to-png>` ``mode=\"pixels\"``"
+msgstr ":ref:`npy_to_png <io-npy-to-png>` ``mode=\"pixels\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:38
+msgid "PNG with the same pixels. It rejects floating-point arrays."
+msgstr "PNG con los mismos píxeles. Rechaza los arrays en coma flotante."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:40
+msgid "**One file.** Write float values with a fixed scale"
+msgstr "**Un archivo.** Escribir valores en coma flotante con una escala fija"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:41
+msgid ":ref:`npy_to_png <io-npy-to-png>` ``mode=\"linear\"``"
+msgstr ":ref:`npy_to_png <io-npy-to-png>` ``mode=\"linear\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:42
+msgid ""
+"Grayscale PNG with 256 levels between ``bounds``. A value outside them raises an "
+"error unless you set ``out_of_range=\"clip\"``."
+msgstr ""
+"PNG en escala de grises con 256 niveles entre ``bounds``. Un valor fuera de ellos "
+"lanza un error salvo que indique ``out_of_range=\"clip\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:44
+msgid "**One file.** Draw a picture with a colormap"
+msgstr "**Un archivo.** Dibujar una imagen con un mapa de colores"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:45
+msgid ":ref:`npy_to_png <io-npy-to-png>` ``mode=\"legacy\"``"
+msgstr ":ref:`npy_to_png <io-npy-to-png>` ``mode=\"legacy\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:46
+msgid ""
+"RGBA picture scaled separately for each file. It is for viewing. The values cannot be"
+" recovered."
+msgstr ""
+"Imagen RGBA con una escala distinta para cada archivo. Es para visualizar. Los "
+"valores no se pueden recuperar."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:48
+msgid "**A folder.** Convert all its files"
+msgstr "**Una carpeta.** Convertir todos sus archivos"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:49
+msgid ":ref:`convert_images <io-convert-images>`"
+msgstr ":ref:`convert_images <io-convert-images>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:50
+msgid ""
+"Converted files and a report. The options and cautions are those of the functions "
+"above."
+msgstr ""
+"Archivos convertidos y un informe. Las opciones y precauciones son las de las "
+"funciones anteriores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:51
+msgid ":ref:`A folder <io-batch-example>`"
+msgstr ":ref:`Una carpeta <io-batch-example>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:52
+msgid "**Arrays.** Save one in memory"
+msgstr "**Arrays.** Guardar uno que está en memoria"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:53
+msgid ":ref:`save_raster <io-save-raster>`"
+msgstr ":ref:`save_raster <io-save-raster>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:54
+msgid ""
+"PNG or NPY according to the extension. PNG accepts only ``uint8``, so quantize a "
+"float array first."
+msgstr ""
+"PNG o NPY según la extensión. PNG sólo admite ``uint8``, así que cuantice antes un "
+"array en coma flotante."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:56
+msgid "**Arrays.** Load one image"
+msgstr "**Arrays.** Cargar una imagen"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:57
+msgid ":ref:`load_image <io-load-image>`"
+msgstr ":ref:`load_image <io-load-image>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:58
+msgid ""
+"Array with its original dtype and no scaling, unless you request a layout, channels, "
+"dtype or divisor."
+msgstr ""
+"Array con su tipo de dato original y sin escalar, salvo que pida un formato de ejes, "
+"canales, tipo de dato o divisor."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:59
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:63
+msgid ":ref:`Loading <io-loading-example>`"
+msgstr ":ref:`Carga <io-loading-example>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:60
+msgid "**Arrays.** Load a batch"
+msgstr "**Arrays.** Cargar un lote"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:61
+msgid ":ref:`load_images <io-load-images>`"
+msgstr ":ref:`load_images <io-load-images>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:62
+msgid "One array in the order of the paths. All images need the same shape and dtype."
+msgstr ""
+"Un array en el orden de las rutas. Todas las imágenes necesitan la misma forma y el "
+"mismo tipo de dato."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:65
+msgid ""
+"A conversion starts from an existing file. To keep the values that an encoder "
+"computes before the PNG is drawn, export NPY from the encoder, as in :ref:`native-"
+"image-export`."
+msgstr ""
+"Una conversión parte de un archivo existente. Para conservar los valores que calcula "
+"un codificador antes de dibujar el PNG, exporte NPY desde el codificador, como en "
+":ref:`native-image-export`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:67
+msgid ""
+"No function replaces a file unless you set ``overwrite=True``. With "
+"``metadata=True``, the writing functions add a JSON file that describes the dtype, "
+"the layout and the scale of the output."
+msgstr ""
+"Ninguna función sustituye un archivo salvo que indique ``overwrite=True``. Con "
+"``metadata=True``, las funciones que escriben añaden un archivo JSON que describe el "
+"tipo de dato, el formato de ejes y la escala de la salida."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:70
 msgid "Single-file conversion"
 msgstr "Conversión de un solo archivo"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:13
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:72
 msgid ""
 "Both functions return the destination as a ``pathlib.Path``. Omit ``destination`` to "
 "replace the source extension with the target extension in the same directory. The "
@@ -61,7 +280,7 @@ msgstr ""
 "existentes. Si la publicación falla a mitad de un grupo de archivos, el escritor "
 "intenta restaurar los destinos sustituidos y eliminar los nuevos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:272
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:331
 msgid ""
 "For 8-bit L, RGB and RGBA, the default discrete round trip preserves exact decoded "
 "pixel values, including alpha. PNG compression, chunks and file bytes can differ. "
@@ -80,7 +299,7 @@ msgstr ""
 "variables tabulares originales requeriría invertir el codificador, algo que esta API "
 "no ofrece."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:308
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:367
 msgid ""
 "The grayscale result is HW ``(2, 2)``. The RGBA NPY is CHW ``(4, 2, 2)``; the decoded"
 " PNG is HWC ``(2, 2, 4)``. The following continuation contrasts fixed-bound "
@@ -90,17 +309,17 @@ msgstr ""
 " el PNG decodificado es HWC ``(2, 2, 4)``. En la continuación se contrasta la "
 "cuantización con límites fijos con el renderizado mediante un mapa de colores."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:333
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:392
 msgid "Batch conversion"
 msgstr "Conversión por lotes"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:505
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:564
 msgid "Continue from the two PNG files in ``source`` above. Use a new destination root."
 msgstr ""
 "Continúe a partir de los dos archivos PNG de ``source``. Use una raíz de destino "
 "nueva."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:527
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:586
 msgid ""
 "The destination preflight checks collisions, overwrite policy and symlink ancestors "
 "for output paths, sidecars and manifests. Relative output paths and the default "
@@ -120,19 +339,19 @@ msgstr ""
 "aplican al uso normal del sistema de archivos y no garantizan el aislamiento frente a"
 " cambios externos simultáneos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:537
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:596
 msgid "Explicit saving and loading"
 msgstr "Guardado y carga explícitos"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:801
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:860
 msgid "Continue from the grayscale and opaque RGBA PNGs above."
 msgstr "Continúe con los PNG anteriores en escala de grises y RGBA opaco."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:822
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:881
 msgid "Layouts, channels and input checks"
 msgstr "Formatos de ejes, canales y comprobaciones de entrada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:824
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:883
 msgid ""
 "HW is two-dimensional. HWC and CHW put channels last or first, respectively. NPY "
 "functions infer HW for two dimensions and require an explicit layout for three "
@@ -144,7 +363,7 @@ msgstr ""
 "formato explícito para tres dimensiones, con 1, 3 o 4 canales. El formato de ejes del"
 " PNG decodificado es HW para L y HWC para RGB/RGBA."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:828
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:887
 msgid ""
 "``channels=3`` can repeat a single channel. Otherwise the requested count must match "
 "the available count after any explicit alpha removal. ``drop_opaque_alpha=True`` "
@@ -157,28 +376,28 @@ msgstr ""
 "celdas. Los rasters de color carecen de conversión implícita de luminancia."
 
 #. Identical by design: Public API function name
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:29
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:88
 msgid "png_to_npy"
 msgstr "png_to_npy"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:39
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:151
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:98
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:210
 msgid "``source``"
 msgstr "``source``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:42
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:101
 msgid "Existing regular ``.png`` file. The source remains on disk."
 msgstr "Archivo ordinario ``.png`` existente. El archivo de origen se conserva en disco."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:44
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:157
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:559
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:103
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:216
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:618
 msgid "``destination``"
 msgstr "``destination``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:47
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:106
 msgid ""
 "Uses the source stem with ``.npy`` in the same directory when omitted. The parent "
 "must exist, and the destination must differ from the source."
@@ -188,11 +407,11 @@ msgstr ""
 "del origen."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:51
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:110
 msgid "``normalized``"
 msgstr "``normalized``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:54
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:113
 msgid ""
 "With ``True``, divide decoded pixels by 255 in ``float64`` before casting. Mutually "
 "exclusive with ``bounds``."
@@ -201,13 +420,13 @@ msgstr ""
 "convertir el tipo de dato. Es incompatible con ``bounds``."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:57
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:584
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:684
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:116
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:643
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:743
 msgid "``dtype``"
 msgstr "``dtype``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:60
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:119
 msgid ""
 "Raw pixels require ``uint8``, including when the dtype is explicit. Normalized pixels"
 " default to ``float32``; scalar reconstruction defaults to ``float64``. Either "
@@ -219,12 +438,12 @@ msgstr ""
 "``float32`` o ``float64`` de forma explícita."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:65
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:177
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:124
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:236
 msgid "``bounds``"
 msgstr "``bounds``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:69
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:128
 msgid ""
 "Reconstructs from an 8-bit L PNG using the same finite bounds and finite positive "
 "span as quantization. RGB/RGBA cannot be reconstructed this way. See :ref:`scale-"
@@ -235,12 +454,12 @@ msgstr ""
 "esta manera. Consulte :ref:`scale-from-bounds`."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:73
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:669
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:132
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:728
 msgid "``channels``"
 msgstr "``channels``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:77
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:136
 msgid ""
 "Keeps the channel count after any explicit alpha removal. A request for three "
 "channels can repeat a single channel. Other channel counts must already match."
@@ -250,12 +469,12 @@ msgstr ""
 " de canales debe coincidir con el solicitado."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:81
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:662
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:140
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:721
 msgid "``output_layout``"
 msgstr "``output_layout``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:84
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:143
 msgid ""
 "Keeps the decoded layout unless an HW raster is expanded to three channels, which "
 "defaults to HWC. HW output requires one channel."
@@ -265,12 +484,12 @@ msgstr ""
 "canal."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:87
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:692
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:146
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:751
 msgid "``drop_opaque_alpha``"
 msgstr "``drop_opaque_alpha``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:90
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:149
 msgid ""
 "Removal is allowed only for RGBA ``uint8`` with alpha 255 throughout. Applying it to "
 "grayscale, including a scalar reconstruction, raises an error."
@@ -280,30 +499,30 @@ msgstr ""
 "produce un error."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:94
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:204
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:378
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:591
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:153
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:263
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:437
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:650
 msgid "``metadata``"
 msgstr "``metadata``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:97
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:156
 msgid "Writes ``<destination>.json`` with raster metadata when enabled."
 msgstr ""
 "Escribe ``<destination>.json`` con los metadatos del ráster cuando se activa esta "
 "opción."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:99
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:210
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:372
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:598
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:158
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:269
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:431
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:657
 msgid "``overwrite``"
 msgstr "``overwrite``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:102
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:213
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:601
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:161
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:272
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:660
 msgid ""
 "Protects existing output and requested sidecar. When enabled, eligible regular files "
 "can be replaced."
@@ -312,17 +531,17 @@ msgstr ""
 "se pueden reemplazar los archivos ordinarios compatibles."
 
 #. Identical by design: Public API function name
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:141
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:200
 msgid "npy_to_png"
 msgstr "npy_to_png"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:154
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:213
 msgid "Existing regular ``.npy`` file with supported dtype, layout and finite values."
 msgstr ""
 "Archivo ordinario ``.npy`` existente, con tipo de dato y formato de ejes admitidos y "
 "valores finitos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:160
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:219
 msgid ""
 "Uses the source stem with ``.png`` in the same directory when omitted. The parent "
 "must exist, and the destination must differ from the source."
@@ -332,13 +551,13 @@ msgstr ""
 "del origen."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:164
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:565
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:655
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:223
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:624
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:714
 msgid "``layout``"
 msgstr "``layout``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:167
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:226
 msgid ""
 "Infers HW for 2D only. For 3D supply HWC or CHW, with 1, 3 or 4 channels on the "
 "specified axis."
@@ -347,15 +566,15 @@ msgstr ""
 "especificado."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:170
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:229
 msgid "``mode``"
 msgstr "``mode``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:174
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:233
 msgid "Selects the PNG representation and the permitted options in the table below."
 msgstr "Selecciona la representación PNG y las opciones admitidas de la tabla siguiente."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:181
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:240
 msgid ""
 "Required in linear mode. Use finite bounds with finite positive span. Leave unset in "
 "pixels or legacy mode."
@@ -364,11 +583,11 @@ msgstr ""
 "sin definir en los modos de píxeles y de visualización histórica."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:184
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:243
 msgid "``out_of_range``"
 msgstr "``out_of_range``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:187
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:246
 msgid ""
 "Rejects values outside linear bounds by default. Explicit clipping saturates to the "
 "bounds and is available only in linear mode with ``exact=False``."
@@ -378,22 +597,22 @@ msgstr ""
 " con ``exact=False``."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:191
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:250
 msgid "``cmap``"
 msgstr "``cmap``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:194
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:253
 msgid "Supply a registered colormap name in legacy mode only."
 msgstr ""
 "Proporcione un nombre de mapa de colores registrado sólo en el modo de visualización "
 "histórica."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:196
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:255
 msgid "``exact``"
 msgstr "``exact``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:199
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:258
 msgid ""
 "In linear mode, requires exact numeric round-trip equality in the source float dtype,"
 " or in ``float64`` for a ``uint8`` source. Pixels mode already preserves decoded "
@@ -404,7 +623,7 @@ msgstr ""
 "píxeles ya conserva los valores decodificados. El modo de visualización histórica "
 "requiere ``False``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:207
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:266
 msgid ""
 "Writes ``<destination>.json``, including representation details such as linear bounds"
 " and quantization when applicable."
@@ -412,29 +631,29 @@ msgstr ""
 "Escribe ``<destination>.json`` con los detalles de la representación, incluidos los "
 "límites lineales y la cuantización cuando corresponda."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:254
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:313
 msgid "Mode"
 msgstr "Modo"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:255
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:314
 msgid "Required input and options"
 msgstr "Entrada y opciones requeridas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:256
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:315
 msgid "Output"
 msgstr "Salida"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:257
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:316
 msgid "Pixels"
 msgstr "Píxeles"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:258
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:317
 msgid "``uint8`` HW/HWC/CHW; no bounds or colormap; ``out_of_range=\"error\"``."
 msgstr ""
 "``uint8`` con formato HW/HWC/CHW, sin límites ni mapa de colores y con "
 "``out_of_range=\"error\"``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:259
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:318
 msgid ""
 "8-bit L for a single channel, RGB for three or RGBA for four. Exact decoded pixels; "
 "PNG bytes and chunks can differ."
@@ -442,17 +661,17 @@ msgstr ""
 "L de 8 bits para un canal, RGB para tres o RGBA para cuatro. Los píxeles "
 "decodificados se conservan exactamente. Los bytes y bloques PNG pueden diferir."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:260
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:319
 msgid "Linear"
 msgstr "Lineal"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:261
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:320
 msgid "Scalar HW; explicit bounds, no colormap. See the clipping and exactness options above."
 msgstr ""
 "HW escalar con límites explícitos y sin mapa de colores. Consulte las opciones de "
 "recorte y exactitud anteriores."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:262
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:321
 msgid ""
 "8-bit L with fixed bounds and ties-to-even rounding. In-range scalar reconstruction "
 "error is at most :math:`(b-a)/510` plus floating-point error."
@@ -461,17 +680,17 @@ msgstr ""
 "reconstrucción escalar dentro del intervalo es como máximo :math:`(b-a)/510` más el "
 "error de coma flotante."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:263
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:322
 msgid "Legacy"
 msgstr "Visualización histórica"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:264
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:323
 msgid "Scalar HW; named colormap, no bounds, ``out_of_range=\"error\"`` and ``exact=False``."
 msgstr ""
 "HW escalar con un mapa de colores indicado por nombre, sin límites y con "
 "``out_of_range=\"error\"`` y ``exact=False``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:265
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:324
 msgid ""
 "Visual 8-bit RGBA with per-image autoscaling and a ``UserWarning``. There is no "
 "scalar inverse from the colormap."
@@ -479,11 +698,11 @@ msgstr ""
 "RGBA visual de 8 bits con escalado automático por imagen y un aviso ``UserWarning``. "
 "El mapa de colores no admite una inversa escalar."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:270
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:329
 msgid "Single-file examples"
 msgstr "Ejemplos con un solo archivo"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:280
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:339
 msgid ""
 "An opaque RGBA example starts from a small HW grayscale raster. The first round trip "
 "asserts the expected decoded pixel equality. The second keeps the explicit channel "
@@ -493,7 +712,7 @@ msgstr ""
 "primera conversión de ida y vuelta contiene una aserción de igualdad de los píxeles "
 "decodificados. La segunda conserva el formato de ejes explícito y alfa."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:325
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:384
 msgid ""
 "The expected ``linear.png`` is a ``uint8`` L image of shape ``(2, 2)`` with pixels "
 "``[[0, 128], [191, 255]]``. Ties-to-even rounding maps ``0.5`` to 128. The "
@@ -509,16 +728,16 @@ msgstr ""
 "decodificada ``(2, 2, 4)``."
 
 #. Identical by design: Public API function name
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:338
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:397
 msgid "convert_images"
 msgstr "convert_images"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:348
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:407
 msgid "``source_dir``"
 msgstr "``source_dir``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:351
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:410
 msgid ""
 "Existing directory. Discovery selects the opposite extension to ``target_format`` and"
 " compares extensions case-insensitively."
@@ -527,11 +746,11 @@ msgstr ""
 "``target_format`` y compara las extensiones sin distinguir mayúsculas de minúsculas."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:354
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:413
 msgid "``destination_dir``"
 msgstr "``destination_dir``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:357
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:416
 msgid ""
 "Output root. Required directories are created after preflight as files are written. A"
 " distinct recursive destination cannot be inside the source."
@@ -541,20 +760,20 @@ msgstr ""
 "origen no puede estar dentro de éste."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:361
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:420
 msgid "``target_format``"
 msgstr "``target_format``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:364
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:423
 msgid "Selects the converter and output extension."
 msgstr "Selecciona el conversor y la extensión de salida."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:366
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:425
 msgid "``recursive``"
 msgstr "``recursive``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:369
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:428
 msgid ""
 "Traverse subdirectories and preserve their hierarchy when enabled. Stems are "
 "preserved in either mode."
@@ -562,22 +781,22 @@ msgstr ""
 "Recorre los subdirectorios y conserva su jerarquía cuando se activa. Los nombres base"
 " se conservan en ambos modos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:375
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:434
 msgid "Protects outputs, requested sidecars and the manifest from replacement."
 msgstr ""
 "Protege las salidas, los archivos auxiliares solicitados y el manifiesto frente a la "
 "sobrescritura."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:381
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:440
 msgid "Passes the sidecar option to the selected converter for every file."
 msgstr "Pasa la opción de archivo auxiliar al conversor seleccionado para cada archivo."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:384
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:443
 msgid "``stop_on_error``"
 msgstr "``stop_on_error``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:387
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:446
 msgid ""
 "When enabled, raises on the first ordinary per-file failure. Otherwise records that "
 "failure and continues. Destination security failures always abort."
@@ -587,11 +806,11 @@ msgstr ""
 "siempre interrumpen el lote."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:391
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:450
 msgid "``max_files``"
 msgstr "``max_files``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:394
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:453
 msgid ""
 "No limit when omitted. Raises before conversion if discovery exceeds the limit, "
 "without truncating the plan."
@@ -600,11 +819,11 @@ msgstr ""
 "excepción antes de convertir y sin truncar el plan."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:397
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:456
 msgid "``manifest``"
 msgstr "``manifest``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:401
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:460
 msgid ""
 "``True`` writes ``conversion_report.json`` at the output root. An explicit path is "
 "checked independently and may be outside the root. ``None`` is invalid."
@@ -613,36 +832,36 @@ msgstr ""
 "se comprueba por separado y puede estar fuera de la raíz. ``None`` no es válido."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:405
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:464
 msgid "``**convert_kwargs``"
 msgstr "``**convert_kwargs``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:408
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:467
 msgid "The selected converter uses its own defaults. The allowed names are listed below."
 msgstr ""
 "El conversor seleccionado usa sus propios valores predeterminados. A continuación se "
 "enumeran los nombres admitidos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:455
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:514
 msgid "Target"
 msgstr "Destino"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:451
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:456
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:510
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:515
 msgid "Forwarded options"
 msgstr "Opciones reenviadas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:457
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:516
 msgid "Parameter details"
 msgstr "Detalles de los parámetros"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:458
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:517
 msgid "``\"npy\"``"
 msgstr "``\"npy\"``"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:459
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:518
 msgid ""
 "``normalized``, ``dtype``, ``bounds``, ``channels``, ``output_layout``, "
 "``drop_opaque_alpha``"
@@ -651,87 +870,87 @@ msgstr ""
 "``drop_opaque_alpha``"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:460
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:519
 msgid ":ref:`io-png-to-npy`"
 msgstr ":ref:`io-png-to-npy`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:461
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:520
 msgid "``\"png\"``"
 msgstr "``\"png\"``"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:462
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:521
 msgid "``layout``, ``mode``, ``bounds``, ``out_of_range``, ``cmap``, ``exact``"
 msgstr "``layout``, ``mode``, ``bounds``, ``out_of_range``, ``cmap``, ``exact``"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:463
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:522
 msgid ":ref:`io-npy-to-png`"
 msgstr ":ref:`io-npy-to-png`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:470
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:529
 msgid "Report fields"
 msgstr "Campos del informe"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:471
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:491
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:530
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:550
 msgid "Meaning"
 msgstr "Significado"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:472
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:531
 msgid "``schema_version``"
 msgstr "``schema_version``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:473
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:532
 msgid "Integer ``1``."
 msgstr "Entero ``1``."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:474
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:533
 msgid "``source_dir``, ``destination_dir``"
 msgstr "``source_dir``, ``destination_dir``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:475
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:534
 msgid "Resolved directory paths as strings."
 msgstr "Rutas resueltas de los directorios, como cadenas."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:476
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:535
 msgid "``source_format``, ``target_format``"
 msgstr "``source_format``, ``target_format``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:477
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:536
 msgid "Extension names without the dot."
 msgstr "Extensiones sin el punto."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:478
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:537
 msgid "``recursive``, ``overwrite``, ``metadata``"
 msgstr "``recursive``, ``overwrite``, ``metadata``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:479
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:538
 msgid "Effective Boolean options."
 msgstr "Opciones booleanas efectivas."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:480
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:539
 msgid "``total_discovered``, ``converted_count``, ``error_count``"
 msgstr "``total_discovered``, ``converted_count``, ``error_count``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:481
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:540
 msgid "Planned matching files, successful conversions and recorded failures, respectively."
 msgstr ""
 "Archivos coincidentes del plan, conversiones completadas y fallos registrados, "
 "respectivamente."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:482
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:541
 msgid "``ignored_count``"
 msgstr "``ignored_count``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:483
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:542
 msgid ""
 "Symlink entries and regular files with another extension in scanned directories. "
 "Subdirectories left unvisited in nonrecursive mode are not counted."
@@ -741,68 +960,68 @@ msgstr ""
 "recursivo."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:484
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:543
 msgid "``records``, ``errors``"
 msgstr "``records``, ``errors``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:485
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:544
 msgid "Ordered attempt records, and the subset of records with errors, respectively."
 msgstr ""
 "Registros de los intentos en orden y subconjunto de registros con errores, "
 "respectivamente."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:490
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:549
 msgid "Record fields"
 msgstr "Campos de cada registro"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:492
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:551
 msgid "``index``"
 msgstr "``index``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:493
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:552
 msgid "Zero-based position in the sorted plan."
 msgstr "Posición con base cero en el plan ordenado."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:494
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:553
 msgid "``relative_source``, ``relative_destination``"
 msgstr "``relative_source``, ``relative_destination``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:495
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:554
 msgid "POSIX paths relative to their respective roots."
 msgstr "Rutas POSIX relativas a sus respectivas raíces."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:496
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:555
 msgid "``source``, ``destination``"
 msgstr "``source``, ``destination``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:497
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:556
 msgid "Full path strings for the input and planned output."
 msgstr "Rutas completas, como cadenas, de la entrada y la salida prevista."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:498
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:557
 msgid "``status``"
 msgstr "``status``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:499
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:558
 msgid "``\"ok\"`` or ``\"error\"``."
 msgstr "``\"ok\"`` o ``\"error\"``."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:500
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:559
 msgid "``error_type``, ``error``"
 msgstr "``error_type``, ``error``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:501
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:560
 msgid "Exception class name and message on failure. Both are ``None`` on success."
 msgstr ""
 "Nombre de la clase de excepción y mensaje si hay un fallo. Ambos son ``None`` si se "
 "completa."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:518
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:577
 msgid ""
 "For the two-file example, the expected report has ``total_discovered=2``, "
 "``converted_count=2``, ``error_count=0`` and ``ignored_count=0``. The destination "
@@ -820,16 +1039,16 @@ msgstr ""
 "antes de convertir cualquiera de los archivos."
 
 #. Identical by design: Public API function name
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:542
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:601
 msgid "save_raster"
 msgstr "save_raster"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:552
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:611
 msgid "``raster``"
 msgstr "``raster``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:556
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:615
 msgid ""
 "Supplies HW, HWC or CHW values. The supported dtype applies to the array obtained "
 "from the input."
@@ -837,7 +1056,7 @@ msgstr ""
 "Suministra valores HW, HWC o CHW. El tipo admitido se exige al array obtenido de la "
 "entrada."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:562
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:621
 msgid ""
 "Existing parent directory and ``.npy`` or ``.png`` suffix. PNG requires compatible "
 "``uint8`` pixels."
@@ -845,16 +1064,16 @@ msgstr ""
 "Directorio padre existente y extensión ``.npy`` o ``.png``. PNG requiere píxeles "
 "``uint8`` compatibles."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:568
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:627
 msgid "Infers HW for 2D only. For 3D supply HWC or CHW with 1, 3 or 4 channels."
 msgstr "Sólo infiere HW para 2D. Para 3D, indique HWC o CHW con 1, 3 o 4 canales."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:571
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:630
 msgid "``representation``"
 msgstr "``representation``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:575
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:634
 msgid ""
 "Raw saves supplied values unless cast. Controlled representations require a fitted "
 "scale and scalar HW input."
@@ -864,11 +1083,11 @@ msgstr ""
 "escalar HW."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:578
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:637
 msgid "``scale``"
 msgstr "``scale``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:581
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:640
 msgid ""
 "Required for controlled representations and forbidden for raw output. See :ref"
 ":`scale-transform`."
@@ -876,7 +1095,7 @@ msgstr ""
 "Obligatorio para las representaciones controladas y no admitido en la salida sin "
 "transformación. Consulte :ref:`scale-transform`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:587
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:646
 msgid ""
 "Raw preserves input dtype unless a compatible dtype is requested. F0/F1 resolve to "
 "``float32`` or accept explicit ``float64``; P8 requires ``uint8``. A raw float cannot"
@@ -887,7 +1106,7 @@ msgstr ""
 " explícito. P8 requiere ``uint8``. No se puede convertir directamente un valor en "
 "coma flotante sin cuantizar a ``uint8``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:594
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:653
 msgid ""
 "Writes ``<destination>.json`` with output and source raster properties, plus scale "
 "and diagnostics for controlled representations."
@@ -896,22 +1115,22 @@ msgstr ""
 "además de la escala y los diagnósticos para representaciones controladas."
 
 #. Identical by design: Public API function name
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:639
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:698
 msgid "load_image"
 msgstr "load_image"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:649
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:708
 msgid "``path``"
 msgstr "``path``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:652
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:711
 msgid "Existing regular ``.png`` or ``.npy`` file. Reads without writing an output."
 msgstr ""
 "Archivo ordinario ``.png`` o ``.npy`` existente. Lee sin escribir ningún archivo de "
 "salida."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:658
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:717
 msgid ""
 "PNG fixes HW for L and HWC for color, and an explicit layout must match. NPY infers "
 "HW for 2D and requires explicit HWC or CHW for 3D."
@@ -919,7 +1138,7 @@ msgstr ""
 "PNG fija HW para L y HWC para color. Si se indica un formato de ejes explícito, debe "
 "coincidir. NPY infiere HW para 2D y exige indicar HWC o CHW en 3D."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:665
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:724
 msgid ""
 "Preserves the input layout except that expanding HW to three channels gives HWC. HW "
 "output requires one channel. An explicit CHW request can retain a singleton channel."
@@ -928,7 +1147,7 @@ msgstr ""
 "produce HWC. La salida HW requiere un canal. Una solicitud explícita de CHW permite "
 "conservar la dimensión de canal único."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:673
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:732
 msgid ""
 "Keeps channels after any explicit alpha removal. A single channel can be repeated to "
 "three; otherwise the requested count must match."
@@ -937,17 +1156,17 @@ msgstr ""
 "repetir hasta obtener tres. En los demás casos, el número solicitado debe coincidir."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:677
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:736
 msgid "``divisor``"
 msgstr "``divisor``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:681
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:740
 msgid "No division by default. If supplied, divides in ``float64`` and casts afterward."
 msgstr ""
 "No divide de forma predeterminada. Si se suministra, divide en ``float64`` y "
 "convierte el tipo después."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:687
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:746
 msgid ""
 "With division, defaults to ``float32`` and accepts ``float32`` or ``float64``. "
 "Without division, defaults to the native dtype; a compatible explicit cast is "
@@ -958,7 +1177,7 @@ msgstr ""
 "compatible. Para pasar de coma flotante a ``uint8`` se requiere una cuantización "
 "aparte."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:695
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:754
 msgid ""
 "Only removes alpha from ``uint8`` RGBA with every alpha value equal to 255. This is "
 "checked before casting and division."
@@ -967,11 +1186,11 @@ msgstr ""
 "comprobación se realiza antes de convertir el tipo y dividir."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:698
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:757
 msgid "``padding``"
 msgstr "``padding``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:702
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:761
 msgid ""
 "Adds zero cells at the bottom and right after division or casting. It does not "
 "resample or crop."
@@ -980,11 +1199,11 @@ msgstr ""
 "tipo. No remuestrea ni recorta el área del ráster."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:705
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:764
 msgid "``value_range``"
 msgstr "``value_range``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:709
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:768
 msgid ""
 "Inclusive ``(lo, hi)`` with ``hi >= lo``. Checks final values including padding and "
 "raises on violations without clipping."
@@ -993,16 +1212,16 @@ msgstr ""
 "incluido el relleno, y lanza una excepción si están fuera del rango, sin recortarlos."
 
 #. Identical by design: Public API function name
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:746
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:805
 msgid "load_images"
 msgstr "load_images"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:756
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:815
 msgid "``paths``"
 msgstr "``paths``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:759
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:818
 msgid ""
 "Reads each path in supplied order. All resulting rasters must have identical shapes "
 "and dtypes."
@@ -1011,21 +1230,21 @@ msgstr ""
 " misma forma y el mismo tipo de dato."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:762
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:821
 msgid "``**kwargs``"
 msgstr "``**kwargs``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:765
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:824
 msgid "Applies the same options and defaults independently to every raster."
 msgstr ""
 "Aplica las mismas opciones y valores predeterminados a cada ráster de forma "
 "independiente."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:799
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:858
 msgid "Loading examples"
 msgstr "Ejemplos de carga"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:815
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:874
 msgid ""
 "The expected single grayscale output is ``float32 (1, 3, 2)`` in [0, 1], with a zero-"
 "filled bottom row. Removing fully opaque alpha gives ``uint8 (2, 2, 3)``. The batches"
@@ -1038,7 +1257,7 @@ msgstr ""
 "respectivamente. Apilar los archivos sin transformar en escala de grises y RGBA "
 "fallaría porque sus formas difieren."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:832
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:891
 msgid ""
 "The readers accept 8-bit, single-frame L, RGB and RGBA PNGs. Palette, grayscale plus "
 "alpha, sub-byte, 16-bit, animated and ``tRNS`` PNGs are unsupported. NPY reads "
@@ -1054,7 +1273,7 @@ msgstr ""
 "de ráster admitidos son ``uint8``, ``float32`` y ``float64``. Las formas y tipos no "
 "admitidos, NaN, Inf y las opciones de conversión no válidas provocan errores."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:839
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:898
 msgid ""
 "Disk reads check file size (256 MiB) and cell count (16,777,216 elements including "
 "channels) before loading a payload. Array expansion and batch stacking also check "
@@ -1067,86 +1286,116 @@ msgstr ""
 "Quien llama a :ref:`raster-scaling` gestiona los arrays en memoria que pasa "
 "directamente. Dichos arrays quedan fuera de esos límites de disco o expansión."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:33
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:905
+msgid "Blog & Tutorials"
+msgstr "Blog y tutoriales"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:907
+msgid ""
+"`Beyond PNG: Native Numerical Image Export with TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/13-tintolib-native-image-export/>`__. "
+"Native NPY and dual export in version 1.4.1, when seven encoders supported them. "
+"Since version 1.4.2 all twelve do."
+msgstr ""
+"`Beyond PNG: Native Numerical Image Export with TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/13-tintolib-native-image-export/>`__. "
+"Exportación NPY nativa y doble en la versión 1.4.1, cuando siete codificadores las "
+"admitían. Desde la versión 1.4.2 las admiten los doce."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:908
+msgid ""
+"`Understanding Pixel Values, Precision and Data Types in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. "
+"Pixel values, precision and data types in version 1.4.1. It describes the earlier "
+"batch-dependent IGTD scale, which version 1.4.2 replaces with bounds learned on "
+"TRAIN."
+msgstr ""
+"`Understanding Pixel Values, Precision and Data Types in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. "
+"Valores de píxel, precisión y tipos de dato en la versión 1.4.1. Describe la escala "
+"anterior de IGTD, dependiente del lote, que la versión 1.4.2 sustituye por límites "
+"aprendidos en TRAIN."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:92
 msgid "Decode PNG pixels or reconstruct a scalar raster with explicit bounds."
 msgstr "Decodifica los píxeles PNG o reconstruye un ráster escalar con límites explícitos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:36
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:148
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:345
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:549
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:646
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:753
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:95
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:207
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:404
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:608
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:705
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:812
 msgid "Parameters"
 msgstr "Parámetros"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:40
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:152
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:349
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:355
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:560
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:650
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:99
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:211
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:408
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:414
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:619
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:709
 msgid "Nonempty string or text path-like. **Required**."
 msgstr "Cadena no vacía u objeto de ruta de texto. **Obligatorio**."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:45
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:158
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:104
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:217
 msgid "String, text path-like or ``None``. **Default** ``None``."
 msgstr "Cadena, objeto de ruta de texto o ``None``. **Valor predeterminado** ``None``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:52
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:88
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:95
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:100
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:197
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:205
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:211
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:367
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:373
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:379
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:385
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:592
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:599
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:693
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:111
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:147
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:154
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:159
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:256
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:264
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:270
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:426
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:432
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:438
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:444
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:651
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:658
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:752
 msgid "Boolean. **Default** ``False``."
 msgstr "Booleano. **Valor predeterminado** ``False``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:58
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:585
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:685
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:117
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:644
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:744
 msgid "NumPy dtype specifier or ``None``. **Default** ``None``."
 msgstr "Especificador de tipo de NumPy o ``None``. **Valor predeterminado** ``None``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:66
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:178
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:125
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:237
 msgid "Two-element tuple/list, fitted ``RasterScale`` or ``None``. **Default** ``None``."
 msgstr ""
 "Tupla o lista de dos elementos, ``RasterScale`` ajustado o ``None``. **Valor "
 "predeterminado** ``None``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:74
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:670
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:133
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:729
 msgid "Non-Boolean integer ``1``, ``3``, ``4`` or ``None``. **Default** ``None``."
 msgstr "Entero no booleano ``1``, ``3``, ``4`` o ``None``. **Valor predeterminado** ``None``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:82
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:165
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:566
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:656
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:663
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:141
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:224
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:625
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:715
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:722
 msgid "``\"HW\"``, ``\"HWC\"``, ``\"CHW\"`` or ``None``. **Default** ``None``."
 msgstr "``\"HW\"``, ``\"HWC\"``, ``\"CHW\"`` o ``None``. **Valor predeterminado** ``None``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:106
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:217
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:412
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:605
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:713
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:769
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:165
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:276
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:471
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:664
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:772
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:828
 msgid "Returns"
 msgstr "Retornos"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:107
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:166
 msgid ""
 "``pathlib.Path`` to the NPY file. Default decoded output is ``uint8``, including "
 "alpha, with values in [0, 255] and native HW or HWC layout unless explicitly changed."
@@ -1155,26 +1404,26 @@ msgstr ""
 "``uint8``, incluido alfa, con valores en [0, 255] y formato HW o HWC nativo salvo que"
 " se cambie explícitamente."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:112
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:222
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:418
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:611
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:718
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:774
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:171
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:281
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:477
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:670
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:777
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:833
 msgid "Raises"
 msgstr "Excepciones"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:113
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:223
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:425
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:612
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:719
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:775
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:172
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:282
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:484
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:671
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:778
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:834
 msgid "``ValueError``"
 msgstr "``ValueError``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:114
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:173
 msgid ""
 "Unsupported PNG mode, shape, dtype, channel/layout request or incompatible "
 "normalization and bounds. An unfitted scale raises ``RuntimeError`` when used for "
@@ -1185,31 +1434,31 @@ msgstr ""
 "reconstrucción se lanza ``RuntimeError``."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:118
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:228
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:422
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:616
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:177
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:287
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:481
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:675
 msgid "``FileExistsError``"
 msgstr "``FileExistsError``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:119
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:229
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:617
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:178
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:288
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:676
 msgid "Destination or requested sidecar already exists with overwrite disabled."
 msgstr ""
 "El destino o el archivo auxiliar solicitado ya existe y la sobrescritura está "
 "desactivada."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:123
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:233
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:431
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:621
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:728
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:780
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:182
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:292
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:490
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:680
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:787
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:839
 msgid "Notes"
 msgstr "Notas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:124
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:183
 msgid ""
 "All arguments after ``destination`` are keyword-only. Channel conversion never infers"
 " luminance or silently removes alpha. The conversion does not delete the source. "
@@ -1220,16 +1469,16 @@ msgstr ""
 "no elimina el archivo de origen. Los archivos auxiliares solicitados y las salidas "
 "siguen la política de escritura anterior."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:130
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:241
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:442
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:627
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:735
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:789
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:189
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:300
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:501
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:686
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:794
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:848
 msgid "Examples"
 msgstr "Ejemplos"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:131
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:190
 msgid ""
 "See :ref:`io-conversion-example` for the expected ``gray.npy``, ``rgba.npy`` and "
 "scalar ``reconstructed.npy`` outputs."
@@ -1237,41 +1486,41 @@ msgstr ""
 "Consulte :ref:`io-conversion-example` para ver las salidas esperadas ``gray.npy``, "
 "``rgba.npy`` y ``reconstructed.npy`` escalar."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:135
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:246
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:447
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:633
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:740
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:793
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:194
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:305
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:506
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:692
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:799
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:852
 msgid "See also"
 msgstr "Véase también"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:136
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:195
 msgid ":ref:`io-npy-to-png`, :ref:`io-load-image`."
 msgstr ":ref:`io-npy-to-png`, :ref:`io-load-image`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:145
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:204
 msgid "Write an 8-bit PNG with an explicit representation policy."
 msgstr "Escribe un PNG de 8 bits con un criterio de representación explícito."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:171
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:230
 msgid "``\"pixels\"``, ``\"linear\"`` or ``\"legacy\"``. **Default** ``\"pixels\"``."
 msgstr ""
 "``\"pixels\"``, ``\"linear\"`` o ``\"legacy\"``. **Valor predeterminado** "
 "``\"pixels\"``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:185
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:244
 msgid "``\"error\"`` or ``\"clip\"``. **Default** ``\"error\"``."
 msgstr "``\"error\"`` o ``\"clip\"``. **Valor predeterminado** ``\"error\"``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:192
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:251
 msgid "Named Matplotlib colormap or ``None``. **Default** ``None``."
 msgstr ""
 "Nombre de un mapa de colores de Matplotlib o ``None``. **Valor predeterminado** "
 "``None``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:218
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:277
 msgid ""
 "``pathlib.Path`` to the PNG file. The supported shapes, representations and pixel "
 "modes are compared below."
@@ -1279,7 +1528,7 @@ msgstr ""
 "``pathlib.Path`` al archivo PNG. A continuación se comparan las formas, "
 "representaciones y modos de píxel admitidos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:224
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:283
 msgid ""
 "Incompatible input layout, dtype or mode options; out-of-range values in linear error"
 " mode or failure to meet requested linear exactness."
@@ -1288,7 +1537,7 @@ msgstr ""
 "rango en modo lineal con política de error o incumplimiento de la exactitud lineal "
 "solicitada."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:234
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:293
 msgid ""
 "All arguments after ``destination`` are keyword-only. For singleton HWC/CHW arrays, "
 "request the channel axis explicitly when decoding the resulting L PNG. The conversion"
@@ -1301,7 +1550,7 @@ msgstr ""
 "visualización histórica emite ``UserWarning``. Los archivos auxiliares solicitados y "
 "las salidas siguen la política de escritura anterior."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:242
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:301
 msgid ""
 "See :ref:`io-conversion-example` for pixel-preserving copies and the expected linear "
 "and legacy outputs."
@@ -1310,37 +1559,37 @@ msgstr ""
 " y las salidas esperadas de los modos lineal y de visualización histórica."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:247
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:306
 msgid ":ref:`io-png-to-npy`, :ref:`scale-transform`."
 msgstr ":ref:`io-png-to-npy`, :ref:`scale-transform`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:250
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:309
 msgid "PNG modes"
 msgstr "Modos PNG"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:342
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:401
 msgid "Convert a directory between PNG and NPY and return a report dictionary."
 msgstr "Convierte un directorio entre PNG y NPY y devuelve un diccionario con el informe."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:362
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:421
 msgid "``\"png\"`` or ``\"npy\"``. **Required**."
 msgstr "``\"png\"`` o ``\"npy\"``. **Obligatorio**."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:392
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:451
 msgid "Positive non-Boolean integer or ``None``. **Default** ``None``."
 msgstr "Entero positivo no booleano o ``None``. **Valor predeterminado** ``None``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:398
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:457
 msgid "Boolean or explicit ``.json`` string or text path-like. **Default** ``False``."
 msgstr ""
 "Booleano o ruta ``.json`` explícita, como cadena u objeto de ruta de texto. **Valor "
 "predeterminado** ``False``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:406
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:465
 msgid "Converter-specific keyword options. **No extra options**."
 msgstr "Opciones con nombre específicas del conversor. **Sin opciones adicionales**."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:413
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:472
 msgid ""
 "A dictionary with the fields below. The optional JSON manifest serializes that same "
 "report. If the call aborts, completed conversions remain on disk and a report need "
@@ -1351,21 +1600,21 @@ msgstr ""
 "el informe. Las conversiones que ya se hayan completado permanecen en disco."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:419
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:478
 msgid "``FileNotFoundError``"
 msgstr "``FileNotFoundError``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:420
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:479
 msgid "The source directory does not exist or is not a directory."
 msgstr "El directorio de origen no existe o no es un directorio."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:423
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:482
 msgid "Output, sidecar or manifest already exists with overwrite disabled."
 msgstr ""
 "La salida, el archivo auxiliar o el manifiesto ya existe y la sobrescritura está "
 "desactivada."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:426
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:485
 msgid ""
 "The target format is unsupported, the discovery limit is exceeded, a recursive "
 "destination is nested under a distinct source, or preflight finds a collision or "
@@ -1375,7 +1624,7 @@ msgstr ""
 "recursivo está dentro de un origen distinto, o las comprobaciones previas detectan "
 "una colisión o un fallo de seguridad en el destino."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:432
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:491
 msgid ""
 "All options after the two directories are keyword-only. Forward only options for the "
 "selected converter. Pass ``metadata`` and ``overwrite`` as batch arguments. The batch"
@@ -1394,7 +1643,7 @@ msgstr ""
 " Los directorios de destino se crean cuando hace falta. Si ningún archivo coincide y "
 "no se solicita un manifiesto, el lote puede terminar sin crear su raíz."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:443
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:502
 msgid ""
 "See :ref:`the two-file batch example <io-batch-example>` for expected files and "
 "report counters."
@@ -1403,19 +1652,19 @@ msgstr ""
 "archivos y los recuentos esperados del informe."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:448
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:507
 msgid ":ref:`io-png-to-npy`, :ref:`io-npy-to-png`."
 msgstr ":ref:`io-png-to-npy`, :ref:`io-npy-to-png`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:466
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:525
 msgid "Report schema"
 msgstr "Esquema del informe"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:546
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:605
 msgid "Save an explicit raster and return the output path."
 msgstr "Guarda un ráster explícito y devuelve la ruta de salida."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:553
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:612
 msgid ""
 "Finite nonempty array-like with dtype ``uint8``, ``float32`` or ``float64``. "
 "**Required**."
@@ -1423,7 +1672,7 @@ msgstr ""
 "Objeto no vacío similar a un array, con valores finitos y tipo ``uint8``, ``float32``"
 " o ``float64``. **Obligatorio**."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:572
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:631
 msgid ""
 "``\"raw\"``, ``\"normalized\"``, ``\"clipped\"`` or ``\"quantized\"``. **Default** "
 "``\"raw\"``."
@@ -1431,11 +1680,11 @@ msgstr ""
 "``\"raw\"``, ``\"normalized\"``, ``\"clipped\"`` o ``\"quantized\"``. **Valor "
 "predeterminado** ``\"raw\"``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:579
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:638
 msgid "Fitted ``RasterScale`` or ``None``. **Default** ``None``."
 msgstr "``RasterScale`` ajustado o ``None``. **Valor predeterminado** ``None``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:606
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:665
 msgid ""
 "``pathlib.Path`` to the PNG or NPY output. NPY retains the requested array layout. "
 "PNG stores color channels last and a singleton channel as L."
@@ -1444,7 +1693,7 @@ msgstr ""
 "solicitado para el array. PNG guarda los canales de color al final y un canal único "
 "como L."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:613
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:672
 msgid ""
 "Incompatible dtype, layout, representation, scale or destination suffix, including "
 "floating-point output requested as PNG."
@@ -1452,7 +1701,7 @@ msgstr ""
 "Tipo de dato, formato de ejes, representación, escala o extensión de destino "
 "incompatibles, incluida la solicitud de salida PNG en coma flotante."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:622
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:681
 msgid ""
 "All arguments after ``destination`` are keyword-only. The array is the input; the "
 "function only writes the destination and requested sidecar. Use explicit quantization"
@@ -1462,7 +1711,7 @@ msgstr ""
 "la entrada y la función sólo escribe el destino y el archivo auxiliar solicitado. "
 "Cuantice de forma explícita antes de guardar como PNG un ráster en coma flotante."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:628
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:687
 msgid ""
 ":ref:`io-conversion-example` writes ``gray.png`` as a ``uint8`` HW raster of shape "
 "``(2, 2)`` and ``scalar.npy`` as ``float64`` HW with values in [0, 1]."
@@ -1471,30 +1720,30 @@ msgstr ""
 "``(2, 2)`` y ``scalar.npy`` como HW ``float64`` con valores en [0, 1]."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:634
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:794
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:693
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:853
 msgid ":ref:`io-load-image`, :ref:`scale-transform`."
 msgstr ":ref:`io-load-image`, :ref:`scale-transform`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:643
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:702
 msgid "Load one raster with explicit layout and optional preprocessing."
 msgstr "Carga un ráster con formato de ejes explícito y preprocesamiento opcional."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:678
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:737
 msgid "Finite positive non-Boolean real or ``None``. **Default** ``None``."
 msgstr "Real finito, positivo y no booleano, o ``None``. **Valor predeterminado** ``None``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:699
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:758
 msgid "Two-element tuple/list of nonnegative non-Boolean integers. **Default** ``(0, 0)``."
 msgstr ""
 "Tupla o lista de dos enteros no negativos y no booleanos. **Valor predeterminado** "
 "``(0, 0)``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:706
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:765
 msgid "Two-element tuple/list of finite reals or ``None``. **Default** ``None``."
 msgstr "Tupla o lista de dos reales finitos, o ``None``. **Valor predeterminado** ``None``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:714
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:773
 msgid ""
 "A contiguous ``numpy.ndarray`` in the resolved HW, HWC or CHW layout, with native "
 "dtype by default unless division or casting is requested."
@@ -1503,7 +1752,7 @@ msgstr ""
 " tipo de dato nativo por defecto, salvo que se solicite una división o conversión de "
 "tipo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:720
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:779
 msgid ""
 "Unsupported raster format, invalid shape/layout/channel/range options, or non-finite "
 "arithmetic."
@@ -1512,11 +1761,11 @@ msgstr ""
 " resultados aritméticos no finitos."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:723
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:782
 msgid "``TypeError``"
 msgstr "``TypeError``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:724
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:783
 msgid ""
 "An explicit divisor is Boolean or not a supported real, or a requested channel or "
 "padding count is not a supported integer."
@@ -1524,7 +1773,7 @@ msgstr ""
 "Un divisor explícito es booleano o no es un real admitido, o el número de canales o "
 "de celdas de relleno solicitado no es un entero admitido."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:729
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:788
 msgid ""
 "All arguments after ``path`` are keyword-only. The loader writes no files. Use a "
 "divisor only when justified by the representation. A native float NPY does not "
@@ -1536,30 +1785,30 @@ msgstr ""
 " en coma flotante no tiene necesariamente intensidades en escala de píxeles. La "
 "división de píxeles se aplica una sola vez en el flujo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:736
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:795
 msgid "See :ref:`io-loading-example` for CHW, zero padding and opaque RGBA-to-RGB examples."
 msgstr ""
 "Consulte :ref:`io-loading-example` para ver ejemplos de CHW, relleno con ceros y "
 "conversión de RGBA opaco a RGB."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:741
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:800
 msgid ":ref:`io-load-images`, :ref:`io-save-raster`."
 msgstr ":ref:`io-load-images`, :ref:`io-save-raster`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:750
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:809
 msgid "Load an ordered sequence of rasters as a stacked NumPy batch."
 msgstr "Carga una secuencia ordenada de rásteres como un lote apilado de NumPy."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:757
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:816
 msgid "Nonempty ordered iterable of PNG/NPY paths. **Required**."
 msgstr "Iterable ordenado no vacío de rutas PNG/NPY. **Obligatorio**."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:763
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:822
 msgid "Keyword options to :ref:`io-load-image`. **No extra options**."
 msgstr "Opciones con nombre de :ref:`io-load-image`. **Sin opciones adicionales**."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:770
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:829
 msgid ""
 "A stacked ``numpy.ndarray`` with a leading N axis (NHW, NHWC or NCHW) and the dtype "
 "shared by all loaded arrays."
@@ -1567,7 +1816,7 @@ msgstr ""
 "``numpy.ndarray`` apilado con un eje N al principio (NHW, NHWC o NCHW) y el tipo de "
 "dato común de los arrays cargados."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:776
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:835
 msgid ""
 "An empty iterable, incompatible output shapes or dtypes, or a cumulative output with "
 "more than 16,777,216 elements."
@@ -1575,7 +1824,7 @@ msgstr ""
 "Iterable vacío, formas o tipos de dato de salida incompatibles, o más de 16,777,216 "
 "elementos en la salida acumulada."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:781
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:840
 msgid ""
 "The forwarded names are ``layout``, ``output_layout``, ``channels``, ``divisor``, "
 "``dtype``, ``drop_opaque_alpha``, ``padding`` and ``value_range``. The loader writes "
@@ -1590,7 +1839,6 @@ msgstr ""
 "arrays individuales para apilarlos, de modo que el pico de memoria del proceso puede "
 "superar el tamaño del lote devuelto."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:790
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:849
 msgid "See :ref:`io-loading-example` for expected NCHW and NHWC arrays."
 msgstr "Consulte :ref:`io-loading-example` para las salidas NCHW y NHWC esperadas."
-

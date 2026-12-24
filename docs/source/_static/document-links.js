@@ -55,3 +55,45 @@
         subtree: true, childList: true, attributes: true, attributeFilter: ["href"],
     });
 })();
+
+(() => {
+    const tables = "table:is(.api-page, .api-purpose, .api-members, .io-guide, .wide-reference, .api-compat)";
+
+    // Offer line breaks inside long names. The text and what is copied stay the same.
+    function breakNames(element) {
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        for (const node of nodes) {
+            const parts = node.data.replace(/([A-Za-z0-9][_(]|[A-Za-z][.])(?=[A-Za-z])/g, "$1\u0000").split("\u0000");
+            if (parts.length < 2) continue;
+            const fragment = document.createDocumentFragment();
+            parts.forEach((part, index) => {
+                if (index) fragment.append(document.createElement("wbr"));
+                fragment.append(part);
+            });
+            node.replaceWith(fragment);
+        }
+    }
+
+    document.querySelectorAll(`article ${tables} code, article table.api-compat thead a`).forEach((element) => {
+        if (!element.querySelector("code")) breakNames(element);
+    });
+
+    // Read the meaning of each symbol instead of its shape.
+    document.querySelectorAll("article table.api-compat abbr[title]").forEach((symbol) => {
+        symbol.setAttribute("role", "img");
+        symbol.setAttribute("aria-label", symbol.title);
+    });
+
+    // Let the keyboard scroll the tables that do not fit.
+    const wrappers = document.querySelectorAll("article .table-wrapper");
+    function markScrollable() {
+        wrappers.forEach((wrapper) => {
+            if (wrapper.scrollWidth > wrapper.clientWidth + 1) wrapper.tabIndex = 0;
+            else wrapper.removeAttribute("tabindex");
+        });
+    }
+    markScrollable();
+    window.addEventListener("resize", markScrollable);
+})();
