@@ -5,7 +5,10 @@ Explicit scalar raster scaling
 
 ``RasterScale`` in ``TINTOlib.utils.image_io`` represents frozen
 global scalar bounds. Use it after encoding when a workflow requires an
-explicit shared intensity scale across splits.
+explicit shared intensity scale across splits. It acts on arrays that are
+already encoded. To fix the scale of the PNG files that a mapping encoder
+draws, use :ref:`png-clipping`. IGTD learns its own intensity bounds on
+TRAIN, as described in :ref:`igtd-intensity-scale`.
 
 .. _scale-operations:
 
@@ -20,37 +23,55 @@ explicit fit can replace them.
 
 .. list-table::
    :header-rows: 1
+   :widths: 25 19 15 41
+   :class: io-guide
 
-   * - Operation
+   * - Step
+     - Operation
      - Kind
-     - Result
-   * - :ref:`scale-constructor`
+     - Input and result
+   * - **Create.** Start without bounds
+     - :ref:`scale-constructor`
      - Constructor
-     - New unfitted instance.
-   * - :ref:`scale-bounds`
+     - No input. New instance that needs one of the three following steps.
+   * - **Fit.** TRAIN arrays in memory
+     - :ref:`scale-fit`
+     - Instance method
+     - One raster or a batch. The same instance, with the minimum and maximum of all the cells.
+   * - **Fit.** TRAIN files
+     - :ref:`scale-fit-files`
+     - Instance method
+     - NPY paths, read one by one. The same bounds as with the arrays, without loading them together.
+   * - **Fit.** Bounds you already know
+     - :ref:`scale-from-bounds`
+     - Class method
+     - A pair ``(a, b)``. New instance ready to use, without data.
+   * - **Inspect.** Read the bounds
+     - :ref:`scale-bounds`
      - Read-only property
-     - Fitted pair of Python floats.
-   * - :ref:`scale-fit`
+     - Pair of Python floats. It raises ``RuntimeError`` before the fit.
+   * - **Apply.** Scale any split
+     - :ref:`scale-transform`
      - Instance method
-     - Fitted instance, updated in place.
-   * - :ref:`scale-fit-files`
+     - An array of the same shape. ``"raw"`` keeps the values. ``"normalized"`` takes the bounds to 0 and 1 without a limit. ``"clipped"`` also limits the result to that range. ``"quantized"`` gives ``uint8`` levels for a PNG. ``return_diagnostics=True`` counts the values out of bounds.
+   * - **Return.** Go back to the original scale
+     - :ref:`scale-inverse-transform`
      - Instance method
-     - Fitted instance, updated in place.
-   * - :ref:`scale-from-bounds`
+     - Scaled values and their representation. An approximate array. It does not recover clipped values or undo the rounding.
+   * - **Save.** Store the bounds
+     - :ref:`scale-to-dict`
+     - Instance method
+     - Dictionary that can be written as JSON.
+   * - **Save.** Restore the bounds
+     - :ref:`scale-from-dict`
      - Class method
-     - New fitted instance from explicit bounds.
-   * - :ref:`scale-transform`
-     - Instance method
-     - Array, or array and diagnostics.
-   * - :ref:`scale-inverse-transform`
-     - Instance method
-     - Array on the original scalar scale.
-   * - :ref:`scale-to-dict`
-     - Instance method
-     - JSON-compatible dictionary.
-   * - :ref:`scale-from-dict`
-     - Class method
-     - New fitted instance from serialized state.
+     - That dictionary. New instance with the same bounds.
+
+.. important::
+
+   Fit on TRAIN only. For validation and later data, call ``transform`` with the same instance and do not fit again. This scale is independent of ``png_clip`` and of the bounds that IGTD learns.
+
+:ref:`scale-worked-example` follows these steps with numbers.
 
 Fit on TRAIN
 ------------
@@ -672,3 +693,8 @@ which scales for display per image.
 Load F0 and F1 without a divisor. For P8, use ``divisor=255`` only if
 the model expects unit-range floating-point pixels and the downstream
 pipeline applies no further division. See :ref:`model-integration`.
+
+Blog & Tutorials
+----------------
+
+* `Understanding Pixel Values, Precision and Data Types in TINTOlib <https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. Pixel values, precision and data types in version 1.4.1. It describes the earlier batch-dependent IGTD scale, which version 1.4.2 replaces with bounds learned on TRAIN.

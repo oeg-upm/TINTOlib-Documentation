@@ -105,6 +105,170 @@ msgstr "Importación de FeatureWrap"
 msgid "Class signature"
 msgstr "Firma de la clase"
 
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:160
+msgid ""
+"Read the properties after ``fit``, without parentheses. Each name links to its full "
+"description. :doc:`encoder_members` compares the twelve encoders."
+msgstr ""
+"Lea las propiedades después de ``fit``, sin paréntesis. Cada nombre enlaza con su "
+"descripción completa. :doc:`encoder_members` compara los doce codificadores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:163
+msgid ""
+"Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version "
+"can lack part of the information. See :ref:`inspection-limits`."
+msgstr ""
+"Antes de ``fit`` lanzan ``RuntimeError``. Un codificador guardado con una versión "
+"anterior puede carecer de parte de la información. Consulte :ref:`inspection-limits`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:165
+msgid ""
+"FeatureWrap offers ``fitted_state_`` and ``intensity_bounds_`` but no feature areas, "
+"because the position of a bit depends on the rows passed to ``transform``. Its "
+"``layout_status`` is ``\"not_applicable\"``."
+msgstr ""
+"FeatureWrap ofrece ``fitted_state_`` e ``intensity_bounds_``, pero no áreas por "
+"variable, porque la posición de un bit depende de las filas que recibe ``transform``."
+" Su ``layout_status`` es ``\"not_applicable\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:158
+msgid "Properties"
+msgstr "Propiedades"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:172
+msgid "Property"
+msgstr "Propiedad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:173
+msgid "Value and conditions"
+msgstr "Valor y condiciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:140
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:174
+msgid "Example or guide"
+msgstr "Ejemplo o guía"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:175
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:176
+msgid "``dict``. Copy of the learned state. Its ``layout_status`` is ``\"not_applicable\"``."
+msgstr "``dict``. Copia del estado aprendido. Su ``layout_status`` es ``\"not_applicable\"``."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:177
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:180
+msgid ":ref:`inspect-fitted-state`"
+msgstr ":ref:`inspect-fitted-state`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:178
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:179
+msgid "``None``. This encoder learns no intensity bounds."
+msgstr "``None``. Este codificador no aprende límites de intensidad."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:124
+msgid "Methods"
+msgstr "Métodos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:131
+msgid ""
+"Call the methods with parentheses. The table shortens the signatures, and each name "
+"links to the full one."
+msgstr ""
+"Llame a los métodos con paréntesis. La tabla abrevia las firmas, y cada nombre enlaza"
+" con la completa."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:138
+msgid "Method"
+msgstr "Método"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:139
+msgid "Result or effect"
+msgstr "Resultado o efecto"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:141
+msgid ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+msgstr ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:142
+msgid "Learns from TRAIN and updates the encoder. Writes no files."
+msgstr "Aprende de TRAIN y actualiza el codificador. No escribe archivos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:143
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:146
+msgid ":ref:`featurewrap-basic-usage`"
+msgstr ":ref:`featurewrap-basic-usage`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:144
+msgid ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+msgstr ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:145
+msgid "Writes the images and their CSV. Does not fit again."
+msgstr "Escribe las imágenes y su CSV. No ajusta de nuevo."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:147
+msgid ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+msgstr ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:148
+msgid "Learns from TRAIN and writes its images in one call."
+msgstr "Aprende de TRAIN y escribe sus imágenes en una sola llamada."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:149
+msgid ":ref:`native-image-export`"
+msgstr ":ref:`native-image-export`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:150
+msgid ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+msgstr ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:151
+msgid "Writes the configuration and the learned state to a pickle."
+msgstr "Escribe la configuración y el estado aprendido en un pickle."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:152
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:155
+msgid ":ref:`Save and load <base-encoder-lifecycle-example>`"
+msgstr ":ref:`Guardar y cargar <base-encoder-lifecycle-example>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:153
+msgid ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+msgstr ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:154
+msgid "Replaces the state of the encoder with that of a trusted pickle."
+msgstr "Sustituye el estado del codificador por el de un pickle de confianza."
+
 #: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:54
 msgid "Hyperparameters & Configuration"
 msgstr "Hiperparámetros y configuración"
@@ -240,25 +404,47 @@ msgstr ""
 "Factor multiplicativo que determina el tamaño de la imagen guardada respecto de la "
 "original."
 
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:88
+msgid "``format``"
+msgstr "``format``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:89
+msgid "Keyword-only str; ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+msgstr "str, sólo por nombre. Valores: ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+
+#. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:90
+msgid "``\"png\"``"
+msgstr "``\"png\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:91
+msgid ""
+"Selects native export. See :ref:`native-image-export` for layouts and destination "
+"requirements."
+msgstr ""
+"Selecciona la exportación nativa. Consulte :ref:`native-image-export` para conocer "
+"los formatos de ejes y los requisitos de destino."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:94
 msgid "Parameter selection and recommended configurations"
 msgstr "Selección de parámetros y configuraciones recomendadas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:93
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:97
 msgid "Recommended starting configuration"
 msgstr "Configuración inicial recomendada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:95
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:99
 msgid "Start with ten bins and an 8-by-8 raster for the six-feature teaching input."
 msgstr ""
 "Para la entrada didáctica de seis variables, empiece con diez intervalos y un raster "
 "de 8 por 8."
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:98
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:102
 msgid "Published configuration / research context"
 msgstr "Configuración publicada y contexto de investigación"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:100
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:104
 msgid ""
 "The benchmark used ``size=[8, 8]`` for qsar-biodeg and credit-approval_cleaned and "
 "``size=[9, 9]`` for student_performance_por. Source: `qsar-biodeg "
@@ -284,11 +470,11 @@ msgstr ""
 "/credit-approval_cleaned.json>`_. Las rutas identifican qsar-biodeg y credit-"
 "approval_cleaned como tareas binarias, y student_performance_por como regresión."
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:103
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:107
 msgid "When to change these parameters"
 msgstr "Cuándo cambiar estos parámetros"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:105
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:109
 msgid ""
 "Increase the target size or reduce the bins if the concatenated encoding exceeds the "
 "available bit capacity. Preserve feature order and account for the per-cohort "
@@ -298,33 +484,55 @@ msgstr ""
 "concatenada supera la capacidad de bits disponible. Conserve el orden de las "
 "variables y tenga en cuenta la cuantización por cohorte."
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:108
-msgid "Functions"
-msgstr "Funciones"
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:112
+msgid "Capacity and precision"
+msgstr "Capacidad y precisión"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:110
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:114
 msgid ""
-"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
-"split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
-" for one fit-and-export call. These methods return ``None``. For fitted state, see "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+"Each feature takes ``bins`` bits and each pixel holds 8. With ``F`` features the "
+"image needs ``size[0] * size[1] * 8 >= F * bins``. Otherwise ``transform`` raises an "
+"error:"
 msgstr ""
-"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` en TRAIN, "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` para escribir "
-"una partición y "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` para "
-"ajustar y exportar en una sola llamada. Estos métodos devuelven ``None``. Para el "
-"estado ajustado, consulte "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+"Cada variable ocupa ``bins`` bits y cada píxel contiene 8. Con ``F`` variables la "
+"imagen necesita ``size[0] * size[1] * 8 >= F * bins``. En otro caso ``transform`` "
+"lanza un error:"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:113
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:116
+msgid ""
+"``bins`` is the number of equal-width intervals per feature. More intervals "
+"distinguish closer values and use more bits. Fewer intervals allow a smaller image "
+"and merge more values."
+msgstr ""
+"``bins`` es el número de intervalos de igual anchura por variable. Más intervalos "
+"distinguen valores más próximos y usan más bits. Menos intervalos permiten una imagen"
+" menor y agrupan más valores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:117
+msgid ""
+"``size`` sets the rows and columns. Bits that are left over are filled with zeros, so"
+" a size far above the need adds a black area."
+msgstr ""
+"``size`` fija las filas y las columnas. Los bits sobrantes se rellenan con ceros, por"
+" lo que un tamaño muy superior al necesario añade una zona negra."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:118
+msgid ""
+"``transformer`` acts before the internal scaling, which is fitted again on the rows "
+"of each ``transform``. It does not fix the intervals learned on TRAIN."
+msgstr ""
+"``transformer`` actúa antes del escalado interno, que se ajusta de nuevo con las "
+"filas de cada ``transform``. No fija los intervalos aprendidos en TRAIN."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:119
+msgid "``zoom`` repeats each cell. It does not add capacity."
+msgstr "``zoom`` repite cada celda. No añade capacidad."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:185
 msgid "Basic usage"
 msgstr "Uso básico"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:115
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:187
 msgid ""
 "Use a small numeric TRAIN cohort and a separate validation cohort. This seeded "
 "example is illustrative."
@@ -332,11 +540,11 @@ msgstr ""
 "Use una cohorte numérica pequeña de TRAIN y otra separada de validación. Este ejemplo"
 " con semilla fija es ilustrativo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:138
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:210
 msgid "Advanced usage"
 msgstr "Uso avanzado"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:140
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:212
 msgid ""
 "Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN "
 "before exporting validation."
@@ -344,32 +552,103 @@ msgstr ""
 "Reutilice las cohortes y la raíz de salida anteriores. Ajuste la configuración "
 "alternativa en TRAIN antes de exportar validación."
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:149
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:221
 msgid "Expected output"
 msgstr "Salida esperada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:151
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:223
 msgid ""
 "Expect an 8-by-8 grayscale visualization in the basic example. PNG rendering uses "
-"Matplotlib and may be decoded as RGBA. Native export is PNG. The classification CSV "
-"contains the relative PNG paths and targets, without a dual manifest or feature-"
-"position CSV. Use :ref:`image-conversion` to decode those PNG files as NPY. Decoded "
-"pixels are ``uint8``. See :ref:`native-image-export` for classification, regression "
-"and unsupervised organization."
+"Matplotlib and may be decoded as RGBA. The NPY is ``uint8`` HW with the packed byte "
+"of each cell. The basic example writes PNG and NPY files and the alternative writes "
+"only NPY. In dual mode the classification CSV points to PNG and ``image_exports.csv``"
+" pairs the formats. There is no feature-position CSV. See :ref:`native-image-export` "
+"for classification, regression and unsupervised organization."
 msgstr ""
-"El ejemplo básico produce una visualización en escala de grises de 8 por 8. "
-"Matplotlib renderiza el PNG, que se puede decodificar como RGBA. El formato de "
-"exportación nativo es PNG. El CSV de clasificación contiene las rutas relativas de "
-"los PNG y los objetivos, sin manifiesto doble ni CSV de posiciones de variables. Use "
-":ref:`image-conversion` para decodificar esos PNG como NPY. Los píxeles decodificados"
-" son ``uint8``. Consulte :ref:`native-image-export` para la organización de "
-"clasificación, regresión y aprendizaje no supervisado."
+"El ejemplo básico produce una visualización de 8 por 8 en escala de grises. El PNG se"
+" renderiza con Matplotlib y puede decodificarse como RGBA. El NPY es ``uint8`` HW con"
+" el byte empaquetado de cada celda. El ejemplo básico escribe archivos PNG y NPY, y "
+"la alternativa sólo NPY. En el modo doble, el CSV de clasificación apunta al PNG e "
+"``image_exports.csv`` empareja los formatos. No hay CSV de posiciones de variables. "
+"Consulte :ref:`native-image-export` para conocer la organización en clasificación, "
+"regresión y aprendizaje no supervisado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:154
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:226
+msgid "Implementation improvements in 1.4.2"
+msgstr "Mejoras de implementación en 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:232
+msgid "Aspect"
+msgstr "Aspecto"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:233
+msgid "Version 1.4.1"
+msgstr "Versión 1.4.1"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:234
+msgid "Version 1.4.2"
+msgstr "Versión 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:235
+msgid "Effect on use"
+msgstr "Efecto en el uso"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:236
+msgid "Native export"
+msgstr "Exportación nativa"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:237
+msgid "Only PNG. An NPY had to be decoded from it."
+msgstr "Sólo PNG. Para obtener un NPY había que decodificarlo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:238
+msgid "``format`` adds NPY and dual export with the ``uint8`` bytes before the colormap."
+msgstr ""
+"``format`` añade la exportación NPY y doble con los bytes ``uint8`` previos al mapa "
+"de colores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:239
+msgid "Optional. PNG remains the default."
+msgstr "Opcional. PNG sigue siendo el valor predeterminado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:240
+msgid "State inspection"
+msgstr "Inspección del estado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:241
+msgid "No public view of the fitted state."
+msgstr "El estado ajustado no se podía consultar públicamente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:242
+msgid "``fitted_state_`` reports the transformer and why no layout is available."
+msgstr "``fitted_state_`` indica el transformador y por qué no hay una disposición disponible."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:243
+msgid "Read-only. The encoding does not change."
+msgstr "Sólo lectura. La codificación no cambia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:245
+msgid ""
+"The binary encoding is unchanged. The internal scaling, binning and one-hot steps are"
+" still fitted on each ``transform`` cohort."
+msgstr ""
+"La codificación binaria no cambia. El escalado interno, la discretización y la "
+"codificación one-hot se siguen ajustando en cada cohorte de ``transform``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:247
+msgid ""
+"The checks on ``format=\"both\"`` destinations and the state properties are common to"
+" all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`."
+msgstr ""
+"Las comprobaciones del destino con ``format=\"both\"`` y las propiedades de estado "
+"son comunes a todos los codificadores. Consulte :ref:`dual-export-destination` y "
+":doc:`model_inspection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:250
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:156
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:252
 msgid ""
 "Identical observations can be encoded differently when their transform cohort "
 "changes. Assess that dependency explicitly in split-based comparisons."
@@ -378,16 +657,16 @@ msgstr ""
 "cohorte de transformación. Evalúe explícitamente esa dependencia al comparar "
 "particiones."
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:159
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:255
 msgid "References"
 msgstr "Referencias"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:167
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:263
 msgid "**Related research**"
 msgstr "**Investigación relacionada**"
 
 #. Identical by design: Official bibliographic record
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:171
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:267
 msgid ""
 "Li, Z., Qin, Z., Huang, K., Yang, X., & Ye, S. (2017). Intrusion detection using "
 "convolutional neural networks for representation learning. In D. Liu, S. Xie, Y. Li, "
@@ -403,30 +682,30 @@ msgstr ""
 "858–866). Springer. `https://doi.org/10.1007/978-3-319-70139-4_87 "
 "<https://doi.org/10.1007/978-3-319-70139-4_87>`__"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:173
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:269
 msgid "**Reference code**"
 msgstr "**Código de referencia**"
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:175
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:271
 msgid "`Related tabular-to-images software: TINTO <https://github.com/oeg-upm/TINTO>`__."
 msgstr ""
 "`Software relacionado de transformación de datos tabulares en imágenes sintéticas: "
 "TINTO <https://github.com/oeg-upm/TINTO>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:177
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:273
 msgid ""
-"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/featureWrap.py>`__."
+"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/featureWrap.py>`__."
 msgstr ""
-"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/featureWrap.py>`__."
+"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/featureWrap.py>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:179
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:275
 msgid "**Cite TINTOlib**"
 msgstr "**Cómo citar TINTOlib**"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:181
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:277
 msgid ":ref:`primary-software-citation`"
 msgstr ":ref:`primary-software-citation`"
 
@@ -446,7 +725,6 @@ msgstr ""
 "<https://doi.org/10.1016/j.softx.2025.102444>`__"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:185
+#: ../../../../TINTOlib-Documentation/docs/source/featureWrap.rst:281
 msgid "**BibTeX**"
 msgstr "**BibTeX**"
-

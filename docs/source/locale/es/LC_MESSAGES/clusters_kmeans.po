@@ -193,15 +193,12 @@ msgstr "``None`` → 16"
 #: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:72
 msgid ""
 "Number of clusters or latent components used to represent the data. The image side is"
-" computed from the square root of this value, rounded up when necessary. It can also "
-"be ``'auto'`` or a list of candidate integers for automatic selection based on SSIM "
-"stability. This option is not available for ``kde`` or ``aggloKNN``."
+" its square root, rounded up. ``'auto'`` or a list of integers selects it "
+"automatically."
 msgstr ""
-"Número de grupos o componentes latentes utilizados para representar los datos. El "
-"lado de la imagen se calcula a partir de la raíz cuadrada de ese valor, redondeada "
-"hacia arriba cuando haga falta. También puede ser ``'auto'`` o una lista de enteros "
-"candidatos para selección automática por estabilidad según SSIM. Esta opción no está "
-"disponible para ``kde`` ni ``aggloKNN``."
+"Número de grupos o componentes latentes con los que se representan los datos. El lado"
+" de la imagen es su raíz cuadrada, redondeada hacia arriba. ``'auto'`` o una lista de"
+" enteros lo selecciona automáticamente."
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:73
@@ -385,10 +382,125 @@ msgstr ""
 "de escalar la intensidad."
 
 #: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:116
-msgid "Functions"
-msgstr "Funciones"
+msgid "Clustering options"
+msgstr "Opciones de agrupamiento"
 
 #: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:118
+msgid "These options change the learned centroids:"
+msgstr "Estas opciones cambian los centroides aprendidos:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:120
+msgid ""
+"``n_clusters`` sets how many values describe each observation. The side of the image "
+"is its square root, rounded up. A perfect square such as 16 or 25 leaves no empty "
+"cells. A larger number gives more detail and takes longer to fit."
+msgstr ""
+"``n_clusters`` fija cuántos valores describen cada observación. El lado de la imagen "
+"es su raíz cuadrada, redondeada hacia arriba. Un cuadrado perfecto, como 16 o 25, no "
+"deja celdas vacías. Un número mayor da más detalle y tarda más en ajustarse."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:121
+msgid ""
+"``n_clusters=\"auto\"`` or a list of integers compares several numbers during "
+"``fit``. It fits six seeds per candidate and measures how stable the images are, not "
+"how well a model predicts. See :ref:`clusters-auto-selection`."
+msgstr ""
+"``n_clusters=\"auto\"`` o una lista de enteros compara varios números durante "
+"``fit``. Ajusta seis semillas por candidato y mide la estabilidad de las imágenes, no"
+" la capacidad predictiva de un modelo. Consulte :ref:`clusters-auto-selection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:122
+msgid ""
+"``algorithmMethod=\"lloyd\"`` computes every distance in each iteration. It is the "
+"default. ``\"elkan\"`` skips distances that cannot change the result and uses more "
+"memory. Both minimize the same objective, so the choice mainly affects the running "
+"time."
+msgstr ""
+"``algorithmMethod=\"lloyd\"`` calcula todas las distancias en cada iteración. Es el "
+"valor predeterminado. ``\"elkan\"`` omite distancias que no pueden cambiar el "
+"resultado y usa más memoria. Ambos minimizan el mismo objetivo, por lo que la "
+"elección afecta sobre todo al tiempo de ejecución."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:123
+msgid ""
+"``n_init`` is the number of starts with different centroids. The best result is kept."
+" ``\"auto\"`` uses one start with the k-means++ initialization of scikit-learn. More "
+"starts reduce the dependence on the seed and take proportionally longer."
+msgstr ""
+"``n_init`` es el número de inicios con centroides distintos. Se conserva el mejor "
+"resultado. ``\"auto\"`` usa un inicio con la inicialización k-means++ de scikit-"
+"learn. Más inicios reducen la dependencia de la semilla y tardan proporcionalmente "
+"más."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:124
+msgid ""
+"``max_iter`` limits the iterations of each start. Increase it if scikit-learn warns "
+"that it did not converge."
+msgstr ""
+"``max_iter`` limita las iteraciones de cada inicio. Auméntelo si scikit-learn avisa "
+"de que no ha convergido."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:125
+msgid "``random_seed`` sets the initial centroids. Another seed can give other groups."
+msgstr "``random_seed`` fija los centroides iniciales. Otra semilla puede dar otros grupos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:128
+msgid "Distance or similarity"
+msgstr "Distancia o similitud"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:130
+msgid "``RBFMethod`` changes the drawn value without changing the centroids:"
+msgstr "``RBFMethod`` cambia el valor dibujado sin cambiar los centroides:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:132
+msgid ""
+"``RBFMethod=False`` draws the distance to each centroid. A near centroid gives a low "
+"value."
+msgstr ""
+"``RBFMethod=False`` dibuja la distancia a cada centroide. Un centroide cercano da un "
+"valor bajo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:133
+msgid ""
+"``RBFMethod=True`` draws a similarity that decreases with the distance, so a near "
+"centroid gives a high value. The bandwidth is the mean distance measured on TRAIN. If"
+" that mean is zero, ``intensity_bounds_`` is ``None``."
+msgstr ""
+"``RBFMethod=True`` dibuja una similitud que disminuye con la distancia, por lo que un"
+" centroide cercano da un valor alto. El ancho de banda es la distancia media medida "
+"en TRAIN. Si esa media es cero, ``intensity_bounds_`` es ``None``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:135
+msgid ""
+"K-means always uses the Euclidean distance and does not admit ``metric``. The cells "
+"follow the proximity between centroids."
+msgstr ""
+"K-means usa siempre la distancia euclídea y no admite ``metric``. Las celdas siguen "
+"la proximidad entre centroides."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:137
+msgid ""
+"``format`` and ``npy_dtype`` change only the exported files. ``\"uint8\"`` stores the"
+" same levels as the PNG and ``\"float64\"`` the values before quantization. See :ref"
+":`native-export-parameters`."
+msgstr ""
+"``format`` y ``npy_dtype`` sólo cambian los archivos exportados. ``\"uint8\"`` guarda"
+" los mismos niveles que el PNG y ``\"float64\"`` los valores antes de cuantizar. "
+"Consulte :ref:`native-export-parameters`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:142
+msgid "Methods"
+msgstr "Métodos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:149
+msgid ""
+"Call the methods with parentheses. The table shortens the signatures, and each name "
+"links to the full one."
+msgstr ""
+"Llame a los métodos con paréntesis. La tabla abrevia las firmas, y cada nombre enlaza"
+" con la completa."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:151
 msgid ""
 "Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
 ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
@@ -406,15 +518,233 @@ msgstr ""
 ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
 ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:121
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:158
+msgid "Method"
+msgstr "Método"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:159
+msgid "Result or effect"
+msgstr "Resultado o efecto"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:160
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:200
+msgid "Example or guide"
+msgstr "Ejemplo o guía"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:161
+msgid ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+msgstr ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:162
+msgid "Learns from TRAIN and updates the encoder. Writes no files."
+msgstr "Aprende de TRAIN y actualiza el codificador. No escribe archivos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:163
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:166
+msgid ":ref:`clusters-kmeans-basic-usage`"
+msgstr ":ref:`clusters-kmeans-basic-usage`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:164
+msgid ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+msgstr ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:165
+msgid "Writes the images and their CSV. Does not fit again."
+msgstr "Escribe las imágenes y su CSV. No ajusta de nuevo."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:167
+msgid ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+msgstr ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:168
+msgid "Learns from TRAIN and writes its images in one call."
+msgstr "Aprende de TRAIN y escribe sus imágenes en una sola llamada."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:169
+msgid ":ref:`native-image-export`"
+msgstr ":ref:`native-image-export`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:170
+msgid ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+msgstr ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:171
+msgid "Writes the configuration and the learned state to a pickle."
+msgstr "Escribe la configuración y el estado aprendido en un pickle."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:172
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:175
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:181
+msgid ":ref:`Basic usage <clusters-lifecycle-example>`"
+msgstr ":ref:`Uso básico <clusters-lifecycle-example>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:173
+msgid ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.clusters.Clusters.loadHyperparameters>`"
+msgstr ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.clusters.Clusters.loadHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:174
+msgid "Replaces the state of the encoder with that of a trusted pickle."
+msgstr "Sustituye el estado del codificador por el de un pickle de confianza."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:176
+msgid ""
+":py:meth:`get_entity_coordinates(...) "
+"<TINTOlib.clusters.Clusters.get_entity_coordinates>`"
+msgstr ""
+":py:meth:`get_entity_coordinates(...) "
+"<TINTOlib.clusters.Clusters.get_entity_coordinates>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:177
+msgid ""
+"Same table as ``entity_coordinates_``, with optional padding cells and unused "
+"channels."
+msgstr ""
+"La misma tabla que ``entity_coordinates_``, con celdas de relleno y canales sin usar "
+"opcionales."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:178
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:206
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:209
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:212
+msgid ":ref:`clusters-inspection`"
+msgstr ":ref:`clusters-inspection`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:179
+msgid ":py:meth:`createImage(x, y, folder) <TINTOlib.clusters.Clusters.createImage>`"
+msgstr ":py:meth:`createImage(x, y, folder) <TINTOlib.clusters.Clusters.createImage>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:180
+msgid "Writes images from values that the strategy has already transformed."
+msgstr "Escribe imágenes a partir de valores que la estrategia ya ha transformado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:184
+msgid "Properties"
+msgstr "Propiedades"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:186
+msgid ""
+"Read the properties after ``fit``, without parentheses. Each name links to its full "
+"description. :doc:`encoder_members` compares the twelve encoders."
+msgstr ""
+"Lea las propiedades después de ``fit``, sin paréntesis. Cada nombre enlaza con su "
+"descripción completa. :doc:`encoder_members` compara los doce codificadores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:189
+msgid ""
+"Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version "
+"can lack part of the information. See :ref:`inspection-limits`."
+msgstr ""
+"Antes de ``fit`` lanzan ``RuntimeError``. Un codificador guardado con una versión "
+"anterior puede carecer de parte de la información. Consulte :ref:`inspection-limits`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:191
+msgid ""
+"After fitting, ``entity_coordinates_`` returns one row per centroid. "
+"``intensity_bounds_`` is ``None`` if RBF is active and its bandwidth is zero. :ref"
+":`clusters-members` lists the members shared by the seven strategies."
+msgstr ""
+"Después del ajuste, ``entity_coordinates_`` devuelve una fila por centroide. "
+"``intensity_bounds_`` es ``None`` si RBF está activo y su ancho de banda es cero. "
+":ref:`clusters-members` enumera los miembros comunes a las siete estrategias."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:198
+msgid "Property"
+msgstr "Propiedad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:199
+msgid "Value and conditions"
+msgstr "Valor y condiciones"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:201
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:202
+msgid ""
+"``dict``. Includes ``cluster_order``, the centroid drawn in each cell, and "
+"``rbf_bandwidths``."
+msgstr ""
+"``dict``. Incluye ``cluster_order``, el centroide dibujado en cada celda, y "
+"``rbf_bandwidths``."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:203
+msgid ":ref:`inspect-fitted-state`"
+msgstr ":ref:`inspect-fitted-state`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:204
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:205
+msgid ""
+"``dict`` with the minimum and maximum distance or similarity to each centroid on "
+"TRAIN. ``None`` if RBF is active and its bandwidth is zero, or if the saved state "
+"lacks them."
+msgstr ""
+"``dict`` con la distancia o similitud mínima y máxima a cada centroide en TRAIN. "
+"``None`` si la RBF está activa y su ancho de banda es cero, o si el estado guardado "
+"no los contiene."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:207
+msgid ":py:attr:`~TINTOlib.clusters.Clusters.entity_coordinates_`"
+msgstr ":py:attr:`~TINTOlib.clusters.Clusters.entity_coordinates_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:208
+msgid ""
+"``DataFrame`` with one row per centroid. ``entity_type`` is ``\"centroid\"``, an "
+"average point that need not be an observation."
+msgstr ""
+"``DataFrame`` con una fila por centroide. ``entity_type`` es ``\"centroid\"``, un "
+"punto medio que puede no ser una observación."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:210
+msgid ":py:attr:`~TINTOlib.clusters.Clusters.spatial_metadata_`"
+msgstr ":py:attr:`~TINTOlib.clusters.Clusters.spatial_metadata_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:211
+msgid "``dict`` with the shape of the grid and its channels."
+msgstr "``dict`` con las dimensiones de la cuadrícula y sus canales."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:217
 msgid "Basic usage"
 msgstr "Uso básico"
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:143
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:239
 msgid "Advanced usage"
 msgstr "Uso avanzado"
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:145
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:241
 msgid ""
 "Reuse the TRAIN and validation inputs above to fit an alternative configuration and "
 "inspect prequantization values."
@@ -422,11 +752,11 @@ msgstr ""
 "Reutilice las entradas TRAIN y de validación anteriores para ajustar una "
 "configuración alternativa e inspeccionar los valores antes de cuantizar."
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:157
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:253
 msgid "Expected output"
 msgstr "Salida esperada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:159
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:255
 msgid ""
 "The basic example writes one PNG/NPY pair per row with 2 × 2 HW geometry. The NPY "
 "uses ``uint8``, matching the quantized raster pixel values. Zero padding fills any "
@@ -445,11 +775,11 @@ msgstr ""
 "Son valores del raster latente después del escalado ajustado. Consulte :ref:`native-"
 "image-export` para conocer las convenciones de directorios y CSV."
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:162
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:258
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:164
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:260
 msgid ""
 "Record the training cohort, strategy parameters, allowed random seed and dependency "
 "versions. The examples describe expected encoding structure. See :doc:`clusters` for "
@@ -460,7 +790,42 @@ msgstr ""
 "estructura esperada de la codificación. Consulte :doc:`clusters` para conocer la "
 "persistencia y los errores de estado ajustado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:167
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:262
+msgid ""
+"Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. The"
+" encoding of this strategy is the same as in 1.4.1. See :ref:`clusters-inspection`."
+msgstr ""
+"Cada celda se puede identificar con ``entity_coordinates_``, disponible desde la "
+"versión 1.4.2. La codificación de esta estrategia es la misma que en 1.4.1. Consulte "
+":ref:`clusters-inspection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:265
+msgid "Blog & Tutorials"
+msgstr "Blog y tutoriales"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:267
+msgid ""
+"`Part 2 — Distance-Based Encodings in TINTOlib: k-Means, k-Medoids and aggloKNN "
+"<https://www.manuelcastillo.eu/blog/2026/07/24-distance-based-encodings-kmeans-"
+"kmedoids-aggloknn/>`__. Explains the k-means, k-medoids and aggloKNN encodings."
+msgstr ""
+"`Part 2 — Distance-Based Encodings in TINTOlib: k-Means, k-Medoids and aggloKNN "
+"<https://www.manuelcastillo.eu/blog/2026/07/24-distance-based-encodings-kmeans-"
+"kmedoids-aggloknn/>`__. Explica las codificaciones k-means, k-medoids y aggloKNN."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:268
+msgid ""
+"`Part 4 — RGB Fusion and Structural Stability in TINTOlib: mixMethod and SSIM-Based "
+"Automatic Selection <https://www.manuelcastillo.eu/blog/2026/08/08-rgb-fusion-"
+"structural-stability-mixmethod-ssim/>`__. Explains channel fusion and the SSIM "
+"criterion behind ``n_clusters=\"auto\"``."
+msgstr ""
+"`Part 4 — RGB Fusion and Structural Stability in TINTOlib: mixMethod and SSIM-Based "
+"Automatic Selection <https://www.manuelcastillo.eu/blog/2026/08/08-rgb-fusion-"
+"structural-stability-mixmethod-ssim/>`__. Explica la fusión de canales y el criterio "
+"SSIM de ``n_clusters=\"auto\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:271
 msgid "References"
 msgstr "Referencias"
 
@@ -520,11 +885,11 @@ msgstr ""
 
 #: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-section.inc:11
 msgid ""
-"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/clusters.py>`__."
+"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/clusters.py>`__."
 msgstr ""
-"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/clusters.py>`__."
+"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/clusters.py>`__."
 
 #. Identical by design: Official bibliographic record
 #: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-software-apa.inc:3
@@ -568,7 +933,7 @@ msgstr ""
 msgid "**BibTeX**"
 msgstr "**BibTeX**"
 
-#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:177
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:281
 msgid ""
 "See :doc:`clusters` for the shared class API and :doc:`instance_centric_encoding` for"
 " the family overview."
@@ -576,3 +941,46 @@ msgstr ""
 "Consulte :doc:`clusters` para la API de la clase compartida y "
 ":doc:`instance_centric_encoding` para la introducción a la familia."
 
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:284
+msgid "Additional references"
+msgstr "Referencias adicionales"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-lloyd.inc:3
+msgid ""
+"Lloyd, S. (1982). Least squares quantization in PCM. *IEEE Transactions on "
+"Information Theory, 28*\\ (2), 129–137. `https://doi.org/10.1109/TIT.1982.1056489 "
+"<https://doi.org/10.1109/TIT.1982.1056489>`__"
+msgstr ""
+"Lloyd, S. (1982). Least squares quantization in PCM. *IEEE Transactions on "
+"Information Theory, 28*\\ (2), 129–137. `https://doi.org/10.1109/TIT.1982.1056489 "
+"<https://doi.org/10.1109/TIT.1982.1056489>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:288
+msgid ""
+"Describes the iterative algorithm selected by default with "
+"``algorithmMethod=\"lloyd\"`` and computed with scikit-learn."
+msgstr ""
+"Describe el algoritmo iterativo seleccionado de forma predeterminada con "
+"``algorithmMethod=\"lloyd\"`` y calculado con scikit-learn."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-ssim.inc:3
+msgid ""
+"Wang, Z., Bovik, A. C., Sheikh, H. R., & Simoncelli, E. P. (2004). Image quality "
+"assessment: From error visibility to structural similarity. *IEEE Transactions on "
+"Image Processing, 13*\\ (4), 600–612. `https://doi.org/10.1109/TIP.2003.819861 "
+"<https://doi.org/10.1109/TIP.2003.819861>`__"
+msgstr ""
+"Wang, Z., Bovik, A. C., Sheikh, H. R., & Simoncelli, E. P. (2004). Image quality "
+"assessment: From error visibility to structural similarity. *IEEE Transactions on "
+"Image Processing, 13*\\ (4), 600–612. `https://doi.org/10.1109/TIP.2003.819861 "
+"<https://doi.org/10.1109/TIP.2003.819861>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/clusters_kmeans.rst:292
+msgid ""
+"Defines SSIM, the index used to compare images across seeds when ``n_clusters`` is "
+"selected automatically."
+msgstr ""
+"Define SSIM, el índice con el que se comparan imágenes entre semillas cuando "
+"``n_clusters`` se selecciona automáticamente."

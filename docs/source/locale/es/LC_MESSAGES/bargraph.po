@@ -78,6 +78,184 @@ msgstr "Importación de BarGraph"
 msgid "Class signature"
 msgstr "Firma de la clase"
 
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:153
+msgid ""
+"Read the properties after ``fit``, without parentheses. Each name links to its full "
+"description. :doc:`encoder_members` compares the twelve encoders."
+msgstr ""
+"Lea las propiedades después de ``fit``, sin paréntesis. Cada nombre enlaza con su "
+"descripción completa. :doc:`encoder_members` compara los doce codificadores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:156
+msgid ""
+"Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version "
+"can lack part of the information. See :ref:`inspection-limits`."
+msgstr ""
+"Antes de ``fit`` lanzan ``RuntimeError``. Un codificador guardado con una versión "
+"anterior puede carecer de parte de la información. Consulte :ref:`inspection-limits`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:151
+msgid "Properties"
+msgstr "Propiedades"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:163
+msgid "Property"
+msgstr "Propiedad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:164
+msgid "Value and conditions"
+msgstr "Valor y condiciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:130
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:165
+msgid "Example or guide"
+msgstr "Ejemplo o guía"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:166
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:167
+msgid "``dict``. Copy of the learned state."
+msgstr "``dict``. Copia del estado aprendido."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:168
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:171
+msgid ":ref:`inspect-fitted-state`"
+msgstr ":ref:`inspect-fitted-state`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:169
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:170
+msgid "``None``. This encoder learns no intensity bounds."
+msgstr "``None``. Este codificador no aprende límites de intensidad."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:172
+msgid ":py:attr:`~TINTOlib.barGraph.BarGraph.spatial_metadata_`"
+msgstr ":py:attr:`~TINTOlib.barGraph.BarGraph.spatial_metadata_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:173
+msgid "``dict`` with the shape of the grid and its settings."
+msgstr "``dict`` con las dimensiones de la cuadrícula y sus ajustes."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:148
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:174
+msgid ":ref:`inspect-regions`"
+msgstr ":ref:`inspect-regions`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:115
+msgid "Methods"
+msgstr "Métodos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:121
+msgid ""
+"Call the methods with parentheses. The table shortens the signatures, and each name "
+"links to the full one."
+msgstr ""
+"Llame a los métodos con paréntesis. La tabla abrevia las firmas, y cada nombre enlaza"
+" con la completa."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:128
+msgid "Method"
+msgstr "Método"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:129
+msgid "Result or effect"
+msgstr "Resultado o efecto"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:131
+msgid ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+msgstr ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:132
+msgid "Learns from TRAIN and updates the encoder. Writes no files."
+msgstr "Aprende de TRAIN y actualiza el codificador. No escribe archivos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:133
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:136
+msgid ":ref:`bargraph-basic-usage`"
+msgstr ":ref:`bargraph-basic-usage`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:134
+msgid ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+msgstr ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:135
+msgid "Writes the images and their CSV. Does not fit again."
+msgstr "Escribe las imágenes y su CSV. No ajusta de nuevo."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:137
+msgid ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+msgstr ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:138
+msgid "Learns from TRAIN and writes its images in one call."
+msgstr "Aprende de TRAIN y escribe sus imágenes en una sola llamada."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:139
+msgid ":ref:`native-image-export`"
+msgstr ":ref:`native-image-export`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:140
+msgid ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+msgstr ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:141
+msgid "Writes the configuration and the learned state to a pickle."
+msgstr "Escribe la configuración y el estado aprendido en un pickle."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:142
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:145
+msgid ":ref:`Save and load <base-encoder-lifecycle-example>`"
+msgstr ":ref:`Guardar y cargar <base-encoder-lifecycle-example>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:143
+msgid ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+msgstr ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:144
+msgid "Replaces the state of the encoder with that of a trusted pickle."
+msgstr "Sustituye el estado del codificador por el de un pickle de confianza."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:146
+msgid ":py:meth:`get_feature_regions() <TINTOlib.barGraph.BarGraph.get_feature_regions>`"
+msgstr ":py:meth:`get_feature_regions() <TINTOlib.barGraph.BarGraph.get_feature_regions>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:147
+msgid "Area associated with each feature."
+msgstr "Área asociada a cada variable."
+
 #: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:40
 msgid "Hyperparameters & Configuration"
 msgstr "Hiperparámetros y configuración"
@@ -209,25 +387,69 @@ msgstr ""
 "Factor multiplicativo que determina el tamaño de la imagen guardada respecto de la "
 "original."
 
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:74
+msgid "``format``"
+msgstr "``format``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:75
+msgid "Keyword-only str; ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+msgstr "str, sólo por nombre. Valores: ``\"png\"``, ``\"npy\"``, ``\"both\"``"
+
+#. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:76
+msgid "``\"png\"``"
+msgstr "``\"png\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:77
+msgid ""
+"Selects native export. See :ref:`native-image-export` for layouts and destination "
+"requirements."
+msgstr ""
+"Selecciona la exportación nativa. Consulte :ref:`native-image-export` para conocer "
+"los formatos de ejes y los requisitos de destino."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:78
+msgid "``clip_bars``"
+msgstr "``clip_bars``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:79
+msgid "Keyword-only bool"
+msgstr "bool, sólo por nombre"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:80
+msgid "``False``"
+msgstr "``False``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:81
+msgid ""
+"``True`` limits each bar to the drawing area. ``False`` keeps the earlier drawing. "
+"See the limitations below."
+msgstr ""
+"``True`` limita cada barra al área de dibujo. ``False`` conserva el dibujo anterior. "
+"Consulte las limitaciones más abajo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:84
 msgid "Parameter selection and recommended configurations"
 msgstr "Selección de parámetros y configuraciones recomendadas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:79
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:87
 msgid "Recommended starting configuration"
 msgstr "Configuración inicial recomendada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:81
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:89
 msgid "A one-pixel bar with a one-pixel gap provides space between the six features."
 msgstr ""
 "Una barra de un píxel con una separación de un píxel deja espacio entre las seis "
 "variables."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:84
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:92
 msgid "Published configuration / research context"
 msgstr "Configuración publicada y contexto de investigación"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:86
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:94
 msgid ""
 "The historical benchmark entry does not establish an optimized width, gap or zoom. "
 "Source: `qsar-biodeg <https://github.com/manwestc/TINTOlib-"
@@ -250,11 +472,11 @@ msgstr ""
 "benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
 "/credit-approval_cleaned.json>`_."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:89
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:97
 msgid "When to change these parameters"
 msgstr "Cuándo cambiar estos parámetros"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:91
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:99
 msgid ""
 "Tune bar width and spacing to make magnitudes legible. Zoom enlarges the saved raster"
 " with nearest-neighbor resampling. Use a nonnegative gap for valid geometry."
@@ -263,11 +485,67 @@ msgstr ""
 "El zoom amplía el raster guardado mediante remuestreo por vecino más próximo. Use una"
 " separación no negativa para obtener una geometría válida."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:94
-msgid "Functions"
-msgstr "Funciones"
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:102
+msgid "Bar geometry and clipping"
+msgstr "Geometría y recorte de las barras"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:96
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:104
+msgid ""
+"With ``F`` features, the side of the image is ``pixel_width * F + gap * (F + 1)`` "
+"before zoom:"
+msgstr ""
+"Con ``F`` variables, el lado de la imagen es ``pixel_width * F + gap * (F + 1)`` "
+"antes del zoom:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:106
+msgid ""
+"``pixel_width`` widens each bar and also makes the image taller, so the heights have "
+"more levels. It sets the margin above and below the bars."
+msgstr ""
+"``pixel_width`` ensancha cada barra y también hace más alta la imagen, por lo que las"
+" alturas tienen más niveles. Fija el margen por encima y por debajo de las barras."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:107
+msgid ""
+"``gap`` separates the bars. ``0`` joins them, so two similar neighbors look like one "
+"wide bar. The constructor does not reject a negative value, which is not a valid "
+"geometry."
+msgstr ""
+"``gap`` separa las barras. ``0`` las une, por lo que dos vecinas parecidas parecen "
+"una sola barra ancha. El constructor no rechaza un valor negativo, que no es una "
+"geometría válida."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:108
+msgid ""
+"``zoom`` repeats pixels after drawing. It enlarges the image without adding height "
+"levels."
+msgstr ""
+"``zoom`` repite píxeles después de dibujar. Amplía la imagen sin añadir niveles de "
+"altura."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:109
+msgid ""
+"``clip_bars=False`` keeps the drawing of earlier versions. Values outside 0 to 1 can "
+"leave the bar area."
+msgstr ""
+"``clip_bars=False`` conserva el dibujo de versiones anteriores. Los valores fuera de "
+"0 a 1 pueden salirse del área de las barras."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:110
+msgid ""
+"``clip_bars=True`` limits each height to that area. Use it when validation data can "
+"exceed the TRAIN range. Values below 0 and equal to 0 then look the same, and so do "
+"values above 1 and equal to 1."
+msgstr ""
+"``clip_bars=True`` limita cada altura a esa área. Úselo cuando los datos de "
+"validación puedan superar el rango de TRAIN. Los valores menores que 0 e iguales a 0 "
+"se ven entonces igual, y también los mayores que 1 e iguales a 1."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:177
+msgid "Detailed reference"
+msgstr "Referencia detallada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:183
 msgid ""
 "Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
 ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
@@ -285,11 +563,67 @@ msgstr ""
 ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
 ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:99
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:187
+msgid "Return the raster area associated with each feature."
+msgstr "Devuelve el área del raster asociada a cada variable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:189
+msgid "Returns"
+msgstr "Retornos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:191
+msgid "A new ``pandas.DataFrame`` with one row per feature."
+msgstr "Un ``pandas.DataFrame`` nuevo con una fila por variable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:193
+msgid "Raises"
+msgstr "Excepciones"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:195
+msgid "``RuntimeError``"
+msgstr "``RuntimeError``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:196
+msgid "The encoder is not fitted, or a loaded state lacks the information."
+msgstr "El codificador no está ajustado o el estado cargado carece de la información."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:198
+msgid "Notes"
+msgstr "Notas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:200
+msgid ""
+"The area is the full column available to the bar, not the height drawn for one "
+"observation. With ``clip_bars=False`` a bar can leave that area."
+msgstr ""
+"El área es la columna completa disponible para la barra, no la altura dibujada para "
+"una observación. Con ``clip_bars=False`` una barra puede salir de esa área."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:202
+msgid "See also"
+msgstr "Véase también"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:204
+msgid ":ref:`inspect-geometry`."
+msgstr ":ref:`inspect-geometry`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:208
+msgid ""
+"Read-only dictionary with the logical and exported shapes, the layout, the channels "
+"and the settings that define the areas. It has the same requirements as "
+"``get_feature_regions()``."
+msgstr ""
+"Diccionario de sólo lectura con las formas lógica y exportada, la disposición, los "
+"canales y los ajustes que definen las áreas. Tiene los mismos requisitos que "
+"``get_feature_regions()``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:215
 msgid "Basic usage"
 msgstr "Uso básico"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:101
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:217
 msgid ""
 "Use a small numeric TRAIN cohort and a separate validation cohort. This seeded "
 "example is illustrative."
@@ -297,11 +631,11 @@ msgstr ""
 "Use una cohorte numérica pequeña de TRAIN y otra separada de validación. Este ejemplo"
 " con semilla fija es ilustrativo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:124
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:240
 msgid "Advanced usage"
 msgstr "Uso avanzado"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:126
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:242
 msgid ""
 "Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN "
 "before exporting validation."
@@ -309,45 +643,134 @@ msgstr ""
 "Reutilice las cohortes y la raíz de salida anteriores. Ajuste la configuración "
 "alternativa en TRAIN antes de exportar validación."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:135
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:251
 msgid "Expected output"
 msgstr "Salida esperada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:137
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:253
 msgid ""
 "The grayscale side before zoom is ``pixel_width * F + gap * (F + 1)``. The basic "
-"example gives HW ``(13, 13)`` pixels. Native export is PNG. The classification CSV "
-"contains the relative PNG paths and targets, without a dual manifest or feature-"
-"position CSV. Use :ref:`image-conversion` to decode those PNG files as NPY. Decoded "
-"pixels are ``uint8``. See :ref:`native-image-export` for classification, regression "
-"and unsupervised organization."
+"example gives HW ``(13, 13)`` pixels. The NPY is ``uint8`` with levels 0 and 255 and "
+"matches the PNG. The basic example writes PNG and NPY files and the alternative "
+"writes only NPY. In dual mode the classification CSV points to PNG and "
+"``image_exports.csv`` pairs the formats. There is no feature-position CSV. See :ref"
+":`native-image-export` for classification, regression and unsupervised organization."
 msgstr ""
-"El lado de la imagen en escala de grises antes del zoom es ``pixel_width * F + gap * "
-"(F + 1)``. El ejemplo básico da píxeles HW ``(13, 13)``. El formato de exportación "
-"nativo es PNG. El CSV de clasificación contiene las rutas relativas de los PNG y los "
-"objetivos, sin manifiesto doble ni CSV de posiciones de variables. Use :ref:`image-"
-"conversion` para decodificar esos PNG como NPY. Los píxeles decodificados son "
-"``uint8``. Consulte :ref:`native-image-export` para la organización de clasificación,"
-" regresión y aprendizaje no supervisado."
+"El lado en escala de grises antes del zoom es ``pixel_width * F + gap * (F + 1)``. El"
+" ejemplo básico produce ``(13, 13)`` píxeles HW. El NPY es ``uint8`` con niveles 0 y "
+"255 y coincide con el PNG. El ejemplo básico escribe archivos PNG y NPY, y la "
+"alternativa sólo NPY. En el modo doble, el CSV de clasificación apunta al PNG e "
+"``image_exports.csv`` empareja los formatos. No hay CSV de posiciones de variables. "
+"Consulte :ref:`native-image-export` para conocer la organización en clasificación, "
+"regresión y aprendizaje no supervisado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:140
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:256
+msgid "Implementation improvements in 1.4.2"
+msgstr "Mejoras de implementación en 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:262
+msgid "Aspect"
+msgstr "Aspecto"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:263
+msgid "Version 1.4.1"
+msgstr "Versión 1.4.1"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:264
+msgid "Version 1.4.2"
+msgstr "Versión 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:265
+msgid "Effect on use"
+msgstr "Efecto en el uso"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:266
+msgid "Native export"
+msgstr "Exportación nativa"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:267
+msgid "Only PNG. An NPY had to be decoded from it."
+msgstr "Sólo PNG. Para obtener un NPY había que decodificarlo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:268
+msgid "``format`` adds NPY and dual export with ``uint8`` levels 0 and 255."
+msgstr "``format`` añade la exportación NPY y doble con los niveles ``uint8`` 0 y 255."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:269
+msgid "Optional. PNG remains the default."
+msgstr "Opcional. PNG sigue siendo el valor predeterminado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:270
+msgid "Bars out of range"
+msgstr "Barras fuera de rango"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:271
+msgid "Values below 0 or above 1 after the transformer could draw outside the bar area."
+msgstr ""
+"Los valores menores que 0 o mayores que 1 tras el transformador podían dibujarse "
+"fuera del área de las barras."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:272
+msgid "``clip_bars=True`` limits the heights to that area."
+msgstr "``clip_bars=True`` limita las alturas a esa área."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:273
+msgid "Optional. ``False`` keeps the earlier images."
+msgstr "Opcional. ``False`` conserva las imágenes anteriores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:274
+msgid "State inspection"
+msgstr "Inspección del estado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:275
+msgid "The area of each feature had to be derived from the parameters."
+msgstr "Había que deducir el área de cada variable a partir de los parámetros."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:276
+msgid "``get_feature_regions()`` and ``spatial_metadata_`` describe it."
+msgstr "``get_feature_regions()`` y ``spatial_metadata_`` la describen."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:277
+msgid "Read-only. The encoding does not change."
+msgstr "Sólo lectura. La codificación no cambia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:279
+msgid "The bar construction is unchanged. ``clip_bars`` is a TINTOlib option."
+msgstr "La construcción de las barras no cambia. ``clip_bars`` es una opción de TINTOlib."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:281
+msgid ""
+"The checks on ``format=\"both\"`` destinations and the state properties are common to"
+" all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`."
+msgstr ""
+"Las comprobaciones del destino con ``format=\"both\"`` y las propiedades de estado "
+"son comunes a todos los codificadores. Consulte :ref:`dual-export-destination` y "
+":doc:`model_inspection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:284
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:142
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:286
 msgid ""
 "Small feature counts or incompatible spacing can leave little vertical room for bars."
-" Preserve feature order when comparing the same bar positions across splits."
+" Preserve feature order when comparing the same bar positions across splits. With "
+"``clip_bars=False``, a validation value below the TRAIN minimum can light almost a "
+"full column, because a negative height wraps around. ``clip_bars=True`` draws no bar "
+"in that case and raises ``ValueError`` for non-finite values."
 msgstr ""
 "Un número pequeño de variables o un espaciado incompatible pueden dejar poco espacio "
 "vertical para las barras. Conserve el orden de las variables al comparar las mismas "
-"posiciones de barra entre particiones."
+"posiciones de barra entre particiones. Con ``clip_bars=False``, un valor de "
+"validación inferior al mínimo de TRAIN puede iluminar casi toda la columna, porque "
+"una altura negativa continúa desde el extremo opuesto. ``clip_bars=True`` no dibuja "
+"ninguna barra en ese caso y lanza ``ValueError`` si hay valores no finitos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:145
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:289
 msgid "References"
 msgstr "Referencias"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:153
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:297
 msgid "**Original publications**"
 msgstr "**Publicaciones originales**"
 
@@ -364,11 +787,11 @@ msgstr ""
 "`https://doi.org/10.1038/s41598-022-26378-6 "
 "<https://doi.org/10.1038/s41598-022-26378-6>`__"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:157
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:301
 msgid "**Reference code**"
 msgstr "**Código de referencia**"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:159
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:303
 msgid ""
 "`Research code for the three encodings <https://github.com/anuraganands/Non-image-"
 "data-classification-with-CNN>`__."
@@ -376,20 +799,20 @@ msgstr ""
 "`Código de investigación de las tres codificaciones <https://github.com/anuraganands"
 "/Non-image-data-classification-with-CNN>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:161
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:305
 msgid ""
-"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/barGraph.py>`__."
+"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/barGraph.py>`__."
 msgstr ""
-"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/barGraph.py>`__."
+"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/barGraph.py>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:163
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:307
 msgid "**Cite TINTOlib**"
 msgstr "**Cómo citar TINTOlib**"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:165
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:309
 msgid ":ref:`primary-software-citation`"
 msgstr ":ref:`primary-software-citation`"
 
@@ -409,7 +832,6 @@ msgstr ""
 "<https://doi.org/10.1016/j.softx.2025.102444>`__"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:169
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:313
 msgid "**BibTeX**"
 msgstr "**BibTeX**"
-

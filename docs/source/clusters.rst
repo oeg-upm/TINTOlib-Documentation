@@ -100,7 +100,7 @@ come from the selected channels.
    * - ``n_clusters``
      - Positive integer; ``'auto'`` or a list of candidate integers where supported
      - ``None`` → 16
-     - Number of clusters or latent components used to represent the data. The image side is computed from the square root of this value, rounded up when necessary. It can also be ``'auto'`` or a list of candidate integers for automatic selection based on SSIM stability. This option is not available for ``kde`` or ``aggloKNN``.
+     - Number of clusters or latent components used to represent the data. The image side is computed from the square root of this value, rounded up when necessary. It can also be ``'auto'`` or a list of candidate integers for automatic selection based on SSIM stability. Automatic selection is not available for ``aggloKNN``, and ``kde`` does not use this parameter.
      - ['kmeans', 'gaussianMix', 'aggloKNN', 'mixMethod', 'kmedoids', 'factor']
    * - ``random_seed``
      - Integer
@@ -189,6 +189,94 @@ Change component count, distance, covariance or channel composition
 according to the selected latent quantity and available TRAIN data.
 The notes below distinguish applicable options and the cost of automatic
 component selection.
+
+Choose a strategy
+~~~~~~~~~~~~~~~~~
+
+``algorithm`` decides what a cell of the image measures. Each guide explains its options one by one:
+
+* ``kmeans`` measures the distance to the mean point of each group. It is the default and suits compact groups. See :doc:`clusters_kmeans`.
+* ``kmedoids`` measures the distance to a real TRAIN observation of each group. It admits other distances and is less sensitive to outliers than a mean. See :doc:`clusters_kmedoids`.
+* ``gaussianMix`` gives the probability of each component. Use it for groups that overlap or have different shapes. See :doc:`clusters_gaussian_mixture`.
+* ``aggloKNN`` gives the share of neighbors that belong to each hierarchical group. It has no random component and does not admit automatic selection. See :doc:`clusters_agglomerative_knn`.
+* ``kde`` gives the density of each feature at the observed value. It is the only strategy with one cell per feature, and it does not use ``n_clusters``. See :doc:`clusters_kde`.
+* ``factor`` gives the score of each latent factor, which can be negative before scaling. The number of factors must be smaller than the number of features. See :doc:`clusters_factor_analysis`.
+* ``mixMethod`` combines one to three of the other strategies, except ``kde``, as RGB channels. See :doc:`clusters_mixmethod`.
+
+The constructor raises ``ValueError`` if you set an option that the selected strategy does not use.
+
+.. _clusters-members:
+
+Methods
+-------
+
+.. raw:: html
+
+   <span id="properties-methods"></span>
+
+Call the methods with parentheses. The table shortens the signatures, and each name links to the full one.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 37 29
+   :class: api-page
+
+   * - Method
+     - Result or effect
+     - Example or guide
+   * - :py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`
+     - Learns from TRAIN and updates the encoder. Writes no files.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+   * - :py:meth:`transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`
+     - Writes the images and their CSV. Does not fit again.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+   * - :py:meth:`fit_transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`
+     - Learns from TRAIN and writes its images in one call.
+     - :ref:`native-image-export`
+   * - :py:meth:`saveHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`
+     - Writes the configuration and the learned state to a pickle.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+   * - :py:meth:`loadHyperparameters(filename) <TINTOlib.clusters.Clusters.loadHyperparameters>`
+     - Replaces the state of the encoder with that of a trusted pickle.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+   * - :py:meth:`get_entity_coordinates(...) <TINTOlib.clusters.Clusters.get_entity_coordinates>`
+     - Same table as ``entity_coordinates_``, with optional padding cells and unused channels.
+     - :ref:`clusters-inspection`
+   * - :py:meth:`createImage(x, y, folder) <TINTOlib.clusters.Clusters.createImage>`
+     - Writes images from values that the strategy has already transformed.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+
+Properties
+----------
+
+Read the properties after ``fit``, without parentheses. Each name links to its
+full description. :doc:`encoder_members` compares the twelve encoders.
+
+Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version can lack part of the information. See :ref:`inspection-limits`.
+
+The seven strategies share these members. The page of each strategy says what a
+cell represents.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 33 38 29
+   :class: api-page
+
+   * - Property
+     - Value and conditions
+     - Example or guide
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`
+     - ``dict``. Copy of the learned state, with the strategy and the entities of each channel.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`
+     - ``dict`` with the bounds of each active channel. ``None`` if no channel has them, as with a zero RBF bandwidth.
+     - :ref:`clusters-inspection`
+   * - :py:attr:`~TINTOlib.clusters.Clusters.entity_coordinates_`
+     - ``DataFrame`` with the cell of each learned entity.
+     - :ref:`clusters-inspection`
+   * - :py:attr:`~TINTOlib.clusters.Clusters.spatial_metadata_`
+     - ``dict`` with the shape of the grid and its channels.
+     - :ref:`clusters-inspection`
 
 Algorithm Notes
 ---------------
@@ -305,8 +393,12 @@ The full default set entails 42 candidate fits before the final fit.
 Provide a fixed count or a short feasible list when the cost matters.
 SSIM in this procedure measures representation stability across seeds.
 
-Functions
----------
+Detailed reference
+------------------
+
+.. raw:: html
+
+   <span id="functions"></span>
 
 The shared methods
 :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit`,
@@ -416,6 +508,62 @@ method and load override.
    :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform`,
    :ref:`native-image-export`.
 
+.. _clusters-inspection:
+
+Inspect the learned cells
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Each cell of a Clusters raster represents a learned entity, such as a centroid
+or a factor. Only KDE cells correspond to one input feature.
+
+.. py:property:: TINTOlib.clusters.Clusters.entity_coordinates_
+
+   Read-only ``pandas.DataFrame`` with one row per learned entity in the
+   active channels. It is equivalent to ``get_entity_coordinates()``.
+
+.. py:method:: TINTOlib.clusters.Clusters.get_entity_coordinates(*, include_padding=False, include_empty_channels=False)
+
+   Return the cell of each learned entity.
+
+   .. rubric:: Parameters
+
+   .. container:: api-parameters
+
+      ``include_padding``
+         ``bool``. **Default** ``False``.
+
+         Add the zero-filled cells that complete the square.
+
+      ``include_empty_channels``
+         ``bool``. **Default** ``False``.
+
+         Add the unused RGB channels of MixMethod.
+
+   .. rubric:: Returns
+
+   A new ``pandas.DataFrame``. Its columns include ``channel``,
+   ``cell_status``, ``row``, ``column``, ``entity_id``, ``entity_type`` and
+   ``score_semantics``. ``feature`` has a value only for KDE.
+
+   .. rubric:: Raises
+
+   ``RuntimeError``
+      The encoder is not fitted, or its state is incomplete or inconsistent.
+
+   .. rubric:: See also
+
+   :ref:`inspect-geometry`.
+
+.. py:property:: TINTOlib.clusters.Clusters.spatial_metadata_
+
+   Read-only dictionary with the grid shape, the layout, the NPY data type and
+   the channels.
+
+``intensity_bounds_`` contains the minimum and maximum of each entity before
+intensity scaling, as learned on TRAIN. It is a dictionary with one entry per
+active channel. A channel with a zero RBF bandwidth has no learned bounds.
+``intensity_bounds_`` is ``None`` when no active channel has them.
+
 Basic usage
 -----------
 
@@ -485,6 +633,30 @@ routes. Clusters writes no feature coordinates CSV. Dual export requires
 new or empty destinations. See :ref:`native-image-export` for the
 single-format and dual layouts and rollback behavior.
 
+Implementation improvements in 1.4.2
+------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :class: wide-reference
+
+   * - Aspect
+     - Version 1.4.1
+     - Version 1.4.2
+     - Effect on use
+   * - State inspection
+     - The fitted models had no public view of cells or bounds.
+     - ``entity_coordinates_``, ``spatial_metadata_``, ``intensity_bounds_`` and ``fitted_state_`` describe them.
+     - Read-only. The encoding does not change.
+   * - Changes after fitting
+     - Editing ``algorithm``, ``metric`` or related settings on a fitted encoder went unnoticed.
+     - ``fitted_state_`` and ``intensity_bounds_`` raise ``RuntimeError`` when the settings contradict the fitted model.
+     - Fit again after changing the configuration.
+
+The seven strategies, their intensity scaling and the export data types are the same as in version 1.4.1. Fitting again is not required.
+
+The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
+
 Limitations and reproducibility
 -------------------------------
 
@@ -495,6 +667,15 @@ and padding. Recovery of the original tabular variables is outside the
 raster export contract. The default ``uint8`` arrays contain the
 quantized PNG raster values. Keep the seed, training cohort, component
 selection and channel order fixed when comparing outputs.
+
+Blog & Tutorials
+----------------
+
+* `Part 1 - From Clusters to Pixels: Unsupervised Synthetic Image Generation in TINTOlib <https://www.manuelcastillo.eu/blog/2026/07/20-clusters-to-pixels-unsupervised-synthetic-images/>`__. Foundations of the Clusters strategies and how to choose one.
+* `Part 2 — Distance-Based Encodings in TINTOlib: k-Means, k-Medoids and aggloKNN <https://www.manuelcastillo.eu/blog/2026/07/24-distance-based-encodings-kmeans-kmedoids-aggloknn/>`__. Explains the k-means, k-medoids and aggloKNN encodings.
+* `Part 3 — Probabilities, Densities and Latent Factors in TINTOlib: gaussianMix, KDE and Factor Analysis <https://www.manuelcastillo.eu/blog/2026/08/06-probabilities-densities-latent-factors-gaussianmix-kde-factor/>`__. Explains mixture probabilities, feature densities and latent factor scores.
+* `Part 4 — RGB Fusion and Structural Stability in TINTOlib: mixMethod and SSIM-Based Automatic Selection <https://www.manuelcastillo.eu/blog/2026/08/08-rgb-fusion-structural-stability-mixmethod-ssim/>`__. Explains channel fusion and the SSIM criterion behind ``n_clusters="auto"``.
+* `Understanding Pixel Values, Precision and Data Types in TINTOlib <https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. Pixel values, precision and data types in version 1.4.1. It describes the earlier batch-dependent IGTD scale, which version 1.4.2 replaces with bounds learned on TRAIN.
 
 .. _clusters-citation:
 
@@ -510,3 +691,10 @@ References
 .. include:: _includes/references/clusters-section.inc
 
 See :doc:`instance_centric_encoding` for the strategy guides.
+
+Additional references
+---------------------
+
+.. include:: /_includes/references/additional-ssim.inc
+
+Defines SSIM, the index used to compare images across seeds when ``n_clusters`` is selected automatically.

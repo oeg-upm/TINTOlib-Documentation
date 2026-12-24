@@ -89,6 +89,272 @@ msgstr ""
 msgid "Class signature"
 msgstr "Firma de la clase"
 
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:237
+msgid ""
+"Read the properties after ``fit``, without parentheses. Each name links to its full "
+"description. :doc:`encoder_members` compares the twelve encoders."
+msgstr ""
+"Lea las propiedades después de ``fit``, sin paréntesis. Cada nombre enlaza con su "
+"descripción completa. :doc:`encoder_members` compara los doce codificadores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:240
+msgid ""
+"Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version "
+"can lack part of the information. See :ref:`inspection-limits`."
+msgstr ""
+"Antes de ``fit`` lanzan ``RuntimeError``. Un codificador guardado con una versión "
+"anterior puede carecer de parte de la información. Consulte :ref:`inspection-limits`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:235
+msgid "Properties"
+msgstr "Propiedades"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:247
+msgid "Property"
+msgstr "Propiedad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:248
+msgid "Value and conditions"
+msgstr "Valor y condiciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:205
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:249
+msgid "Example or guide"
+msgstr "Ejemplo o guía"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:250
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:251
+msgid "``dict``. Copy of the learned state."
+msgstr "``dict``. Copia del estado aprendido."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:252
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:255
+msgid ":ref:`inspect-fitted-state`"
+msgstr ":ref:`inspect-fitted-state`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:253
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:254
+msgid "``None``. This encoder learns no intensity bounds."
+msgstr "``None``. Este codificador no aprende límites de intensidad."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:256
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:257
+msgid "``DataFrame`` with the pixel of each feature."
+msgstr "``DataFrame`` con el píxel de cada variable."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:223
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:226
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:258
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:261
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:264
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:267
+msgid ":ref:`inspect-geometry`"
+msgstr ":ref:`inspect-geometry`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:259
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:260
+msgid "``tuple`` with the names of the TRAIN features, in order."
+msgstr "``tuple`` con los nombres de las variables de TRAIN, en orden."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:262
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:263
+msgid "``dict`` with occupied pixels, collisions and occupancy."
+msgstr "``dict`` con los píxeles ocupados, las colisiones y la ocupación."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:265
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:266
+msgid "``dict`` with the shape of the grid and the collision rule."
+msgstr "``dict`` con las dimensiones de la cuadrícula y la regla de colisión."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:189
+msgid "Methods"
+msgstr "Métodos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:196
+msgid ""
+"Call the methods with parentheses. The table shortens the signatures, and each name "
+"links to the full one."
+msgstr ""
+"Llame a los métodos con paréntesis. La tabla abrevia las firmas, y cada nombre enlaza"
+" con la completa."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:203
+msgid "Method"
+msgstr "Método"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:204
+msgid "Result or effect"
+msgstr "Resultado o efecto"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:206
+msgid ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+msgstr ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:207
+msgid "Learns from TRAIN and updates the encoder. Writes no files."
+msgstr "Aprende de TRAIN y actualiza el codificador. No escribe archivos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:208
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:211
+msgid ":ref:`tinto-basic-usage`"
+msgstr ":ref:`tinto-basic-usage`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:209
+msgid ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+msgstr ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:210
+msgid "Writes the images and their CSV. Does not fit again."
+msgstr "Escribe las imágenes y su CSV. No ajusta de nuevo."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:212
+msgid ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+msgstr ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:213
+msgid "Learns from TRAIN and writes its images in one call."
+msgstr "Aprende de TRAIN y escribe sus imágenes en una sola llamada."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:214
+msgid ":ref:`native-image-export`"
+msgstr ":ref:`native-image-export`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:215
+msgid ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+msgstr ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:216
+msgid "Writes the configuration and the learned state to a pickle."
+msgstr "Escribe la configuración y el estado aprendido en un pickle."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:217
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:220
+msgid ":ref:`Save and load <base-encoder-lifecycle-example>`"
+msgstr ":ref:`Guardar y cargar <base-encoder-lifecycle-example>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:218
+msgid ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+msgstr ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:219
+msgid "Replaces the state of the encoder with that of a trusted pickle."
+msgstr "Sustituye el estado del codificador por el de un pickle de confianza."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:221
+msgid ""
+":py:meth:`get_feature_coordinates(feature) "
+"<TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`"
+msgstr ""
+":py:meth:`get_feature_coordinates(feature) "
+"<TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:222
+msgid "Pixel of one feature."
+msgstr "Píxel de una variable."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:224
+msgid ""
+":py:meth:`get_pixel_features(row, column) "
+"<TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`"
+msgstr ""
+":py:meth:`get_pixel_features(row, column) "
+"<TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:225
+msgid "Features at one pixel."
+msgstr "Variables de un píxel."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:227
+msgid ""
+":py:meth:`get_image_mapping(image, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`"
+msgstr ""
+":py:meth:`get_image_mapping(image, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:228
+msgid "Relates the values of one raster to the features."
+msgstr "Relaciona los valores de un raster con las variables."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:229
+msgid ":ref:`inspect-raster-mapping`"
+msgstr ":ref:`inspect-raster-mapping`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:230
+msgid ""
+":py:meth:`project_attributions(heatmap, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.project_attributions>`"
+msgstr ""
+":py:meth:`project_attributions(heatmap, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.project_attributions>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:231
+msgid ""
+"Adds an attribution map you supply per feature. Requires PCA, ``submatrix=True`` and "
+"no blur."
+msgstr ""
+"Suma por variable un mapa de atribución que usted proporciona. Requiere PCA, "
+"``submatrix=True`` y sin desenfoque."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:232
+msgid ":ref:`inspect-attribution`"
+msgstr ":ref:`inspect-attribution`"
+
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:43
 msgid "Hyperparameters & Configuration"
 msgstr "Hiperparámetros y configuración"
@@ -409,15 +675,83 @@ msgstr "``random_seed``"
 msgid "Seed for reproducibility."
 msgstr "Semilla para garantizar la reproducibilidad."
 
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:121
+msgid "``png_clip``"
+msgstr "``png_clip``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:122
+msgid ""
+"Keyword-only; ``None``, ``\"auto\"`` or a tuple ``(lo, hi)`` of finite numbers with "
+"``lo < hi``"
+msgstr ""
+"Sólo por nombre: ``None``, ``\"auto\"`` o una tupla ``(lo, hi)`` de números finitos "
+"con ``lo < hi``"
+
+#. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:123
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:127
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:131
+msgid "``None``"
+msgstr "``None``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:124
+msgid ""
+"Fixed scale for the PNG only. ``None`` scales each image separately. See :ref:`png-"
+"clipping`."
+msgstr ""
+"Escala fija sólo para el PNG. ``None`` escala cada imagen por separado. Consulte :ref"
+":`png-clipping`."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:125
+msgid "``relocate``"
+msgstr "``relocate``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:126
+msgid "Keyword-only; ``None``, ``\"lsa\"``, ``\"greedy\"``"
+msgstr "Sólo por nombre: ``None``, ``\"lsa\"``, ``\"greedy\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:128
+msgid ""
+"Gives every feature its own pixel. Requires ``algorithm='PCA'`` and "
+"``submatrix=True``. ``\"greedy\"`` runs Native Greedy Assignment (based on Brown et "
+"al.) and needs the ``greedy`` extra. See :ref:`feature-relocation`."
+msgstr ""
+"Da a cada variable su propio píxel. Requiere ``algorithm='PCA'`` y "
+"``submatrix=True``. ``\"greedy\"`` ejecuta la asignación voraz nativa (basada en "
+"Brown et al.) y necesita el extra ``greedy``. Consulte :ref:`feature-relocation`."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:129
+msgid "``relocate_metric``"
+msgstr "``relocate_metric``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:130
+msgid ""
+"Keyword-only; ``None``, ``\"manhattan\"``, ``\"euclidean\"``, ``\"sqeuclidean\"``, "
+"``\"chebyshev\"`` or ``(\"minkowski\", p)`` with ``1 <= p <= 64``"
+msgstr ""
+"Sólo por nombre: ``None``, ``\"manhattan\"``, ``\"euclidean\"``, ``\"sqeuclidean\"``,"
+" ``\"chebyshev\"`` o ``(\"minkowski\", p)`` con ``1 <= p <= 64``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:132
+msgid ""
+"Cost of moving a feature during ``fit``. ``None`` uses the default cost of the "
+"method. Any other value requires an active ``relocate``."
+msgstr ""
+"Coste de mover una variable durante ``fit``. ``None`` usa el coste predeterminado del"
+" método. Cualquier otro valor requiere ``relocate`` activo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:135
 msgid "Parameter selection and recommended configurations"
 msgstr "Selección de parámetros y configuraciones recomendadas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:126
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:138
 msgid "Recommended starting configuration"
 msgstr "Configuración inicial recomendada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:128
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:140
 msgid ""
 "PCA with blur disabled makes the fitted layout easy to inspect and avoids the cohort-"
 "dependent blur path."
@@ -425,11 +759,11 @@ msgstr ""
 "PCA con el desenfoque desactivado facilita la inspección de la disposición ajustada y"
 " evita la ruta de desenfoque que depende de la cohorte."
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:131
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:143
 msgid "Published configuration / research context"
 msgstr "Configuración publicada y contexto de investigación"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:133
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:145
 msgid ""
 "The published benchmark JSONs use ``blur=True, option=\"maximum\", pixels=20`` for "
 "the TINTO_blur entry. The PCA quickstart disables blur for a compact teaching "
@@ -456,11 +790,11 @@ msgstr ""
 "/credit-approval_cleaned.json>`_. Las rutas identifican qsar-biodeg y credit-"
 "approval_cleaned como tareas binarias, y student_performance_por como regresión."
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:136
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:148
 msgid "When to change these parameters"
 msgstr "Cuándo cambiar estos parámetros"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:138
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:150
 msgid ""
 "With blur enabled, compare the mean and maximum overlap rules on validation. Larger "
 "grids or zoom increase storage. The t-SNE route uses perplexity 50 and doubles the "
@@ -473,33 +807,196 @@ msgstr ""
 "transpuestas una vez por cada ``times``. Requiere más de 50 filas de variables "
 "resultantes."
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:141
-msgid "Functions"
-msgstr "Funciones"
-
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:143
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:152
 msgid ""
-"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
-"split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
-" for one fit-and-export call. These methods return ``None``. For fitted state, see "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+"If several features fall on the same pixel, set ``relocate=\"lsa\"``. Without "
+"relocation or blur, the last feature written determines that pixel."
 msgstr ""
-"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` en TRAIN, "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` para escribir "
-"una partición y "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` para "
-"ajustar y exportar en una sola llamada. Estos métodos devuelven ``None``. Para el "
-"estado ajustado, consulte "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+"Si varias variables caen en el mismo píxel, use ``relocate=\"lsa\"``. Sin reubicación"
+" ni desenfoque, la última variable escrita determina ese píxel."
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:146
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:155
+msgid "Projection algorithms"
+msgstr "Algoritmos de proyección"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:157
+msgid "``algorithm`` turns each feature into a point, which is then placed on the grid:"
+msgstr ""
+"``algorithm`` convierte cada variable en un punto, que después se coloca en la "
+"cuadrícula:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:159
+msgid ""
+"``PCA`` projects the features onto two principal components. It is linear and fast, "
+"and it is the only option compatible with ``relocate`` and ``project_attributions``. "
+"Use it as the starting point."
+msgstr ""
+"``PCA`` proyecta las variables sobre dos componentes principales. Es lineal y rápido,"
+" y es la única opción compatible con ``relocate`` y ``project_attributions``. Úselo "
+"como punto de partida."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:160
+msgid ""
+"``t-SNE`` gives priority to local neighborhoods, so the distance between separate "
+"groups has little meaning. It is slower and depends on ``random_seed``. ``times`` "
+"doubles the rows of features that many times and averages the positions of the "
+"copies. With ``F`` features, ``F * 2**times`` must be at least 51. Each extra unit "
+"doubles the size of the problem."
+msgstr ""
+"``t-SNE`` da prioridad a los vecindarios locales, por lo que la distancia entre "
+"grupos separados tiene poco significado. Es más lento y depende de ``random_seed``. "
+"``times`` duplica ese número de veces las filas de variables y promedia las "
+"posiciones de las copias. Con ``F`` variables, ``F * 2**times`` debe ser como mínimo "
+"51. Cada unidad adicional duplica el tamaño del problema."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:163
+msgid "Blur options"
+msgstr "Opciones de desenfoque"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:165
+msgid ""
+"``blur=False`` writes each value in its own pixel. ``blur=True`` also spreads it over"
+" the pixels around it, so one pixel can combine several features and "
+"``project_attributions`` is not available. ``amplification``, ``distance``, ``steps``"
+" and ``option`` have no effect without blur."
+msgstr ""
+"``blur=False`` escribe cada valor en su píxel. ``blur=True`` además lo extiende a los"
+" píxeles de alrededor, por lo que un píxel puede combinar varias variables y "
+"``project_attributions`` no está disponible. ``amplification``, ``distance``, "
+"``steps`` y ``option`` no tienen efecto sin desenfoque."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:167
+msgid ""
+"``submatrix=True`` draws a disk of radius ``distance * steps`` pixels around each "
+"feature. The image of an observation depends only on that observation and the fitted "
+"state. Use positive integers for ``distance`` and ``steps``. A zero in ``distance``, "
+"``steps`` or ``amplification`` turns the blur off."
+msgstr ""
+"``submatrix=True`` dibuja alrededor de cada variable un disco de radio ``distance * "
+"steps`` píxeles. La imagen de una observación sólo depende de ella y del estado "
+"ajustado. Use enteros positivos en ``distance`` y ``steps``. Un cero en ``distance``,"
+" ``steps`` o ``amplification`` desactiva el desenfoque."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:168
+msgid ""
+"``submatrix=False`` keeps an earlier drawing path. It swaps the rows and columns of "
+"the image and multiplies ``distance`` by the side of the image, so the default "
+"``distance=2`` already reaches every pixel. It is not compatible with ``relocate``. "
+"Use it only to reproduce earlier images."
+msgstr ""
+"``submatrix=False`` conserva una ruta de dibujo anterior. Intercambia las filas y las"
+" columnas de la imagen y multiplica ``distance`` por el lado de la imagen, por lo que"
+" el valor predeterminado ``distance=2`` ya alcanza todos los píxeles. No es "
+"compatible con ``relocate``. Úselo sólo para reproducir imágenes anteriores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:169
+msgid ""
+"``train_m`` applies only with ``submatrix=False``. ``True`` starts every image from a"
+" base raster built with the rows passed to ``transform``, so an image depends on the "
+"other rows. In 1.4.2, ``train_m=False`` makes ``transform`` fail in this path. Keep "
+"the default."
+msgstr ""
+"``train_m`` sólo se aplica con ``submatrix=False``. ``True`` inicia cada imagen a "
+"partir de un raster base construido con las filas que recibe ``transform``, por lo "
+"que una imagen depende de las demás filas. En 1.4.2, ``train_m=False`` hace fallar "
+"``transform`` en esta ruta. Conserve el valor predeterminado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:170
+msgid ""
+"``distance`` and ``steps`` widen the blurred area as they grow. In a small grid the "
+"disks overlap and hide the position of each feature."
+msgstr ""
+"``distance`` y ``steps`` amplían la zona desenfocada al crecer. En una cuadrícula "
+"pequeña los discos se solapan y ocultan la posición de cada variable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:171
+msgid ""
+"``amplification`` raises the intensity of the surrounding pixels. That intensity "
+"decreases with the square of the radius and never exceeds the value of the feature."
+msgstr ""
+"``amplification`` aumenta la intensidad de los píxeles de alrededor. Esa intensidad "
+"disminuye con el cuadrado del radio y nunca supera el valor de la variable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:172
+msgid ""
+"``option=\"mean\"`` averages the values that reach a pixel, which softens the "
+"overlaps. ``option=\"maximum\"`` keeps the largest, so a high value stays visible "
+"next to low ones."
+msgstr ""
+"``option=\"mean\"`` promedia los valores que llegan a un píxel, lo que suaviza los "
+"solapamientos. ``option=\"maximum\"`` conserva el mayor, por lo que un valor alto "
+"sigue visible junto a valores bajos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:175
+msgid "Relocation options"
+msgstr "Opciones de reubicación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:177
+msgid ""
+"``relocate`` decides what happens when several features fall on the same pixel. Both "
+"solvers need PCA, ``submatrix=True``, at least as many pixels as features and unique "
+"column names:"
+msgstr ""
+"``relocate`` decide qué ocurre cuando varias variables caen en el mismo píxel. Ambos "
+"algoritmos necesitan PCA, ``submatrix=True``, al menos tantos píxeles como variables "
+"y nombres de columna únicos:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:179
+msgid ""
+"``None`` keeps the shared pixel. Without blur, only the last feature written remains "
+"visible."
+msgstr ""
+"``None`` conserva el píxel compartido. Sin desenfoque, sólo queda visible la última "
+"variable escrita."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:180
+msgid ""
+"``\"lsa\"`` finds an assignment with the lowest total cost. Use it as the first "
+"option. Its running time grows quickly with the number of features and free pixels."
+msgstr ""
+"``\"lsa\"`` encuentra una asignación de coste total mínimo. Úselo como primera "
+"opción. Su tiempo de ejecución crece con rapidez al aumentar las variables y los "
+"píxeles libres."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:181
+msgid ""
+"``\"greedy\"`` improves an initial assignment step by step. The result may not have "
+"the lowest cost. It needs the ``greedy`` extra and its search order depends on "
+"``random_seed``. Consider it when ``\"lsa\"`` takes too long."
+msgstr ""
+"``\"greedy\"`` mejora paso a paso una asignación inicial. El resultado puede no ser "
+"el de menor coste. Necesita el extra ``greedy`` y su orden de búsqueda depende de "
+"``random_seed``. Valórelo cuando ``\"lsa\"`` tarde demasiado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:182
+msgid ""
+"``relocate_metric`` sets the cost of a move. ``\"manhattan\"`` adds the row and "
+"column displacements. ``\"euclidean\"`` is the straight-line distance. "
+"``\"sqeuclidean\"`` squares it, so one long move costs more than several short ones. "
+"``\"chebyshev\"`` counts only the larger displacement. ``(\"minkowski\", p)`` equals "
+"Manhattan with ``p=1`` and Euclidean with ``p=2``, and approaches Chebyshev as ``p`` "
+"grows."
+msgstr ""
+"``relocate_metric`` fija el coste de cada movimiento. ``\"manhattan\"`` suma los "
+"desplazamientos en filas y en columnas. ``\"euclidean\"`` es la distancia en línea "
+"recta. ``\"sqeuclidean\"`` la eleva al cuadrado, por lo que un movimiento largo "
+"cuesta más que varios cortos. ``\"chebyshev\"`` sólo cuenta el mayor de los dos "
+"desplazamientos. ``(\"minkowski\", p)`` equivale a Manhattan con ``p=1`` y a la "
+"euclídea con ``p=2``, y se aproxima a Chebyshev cuando ``p`` crece."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:184
+msgid ""
+"The default cost is the squared Euclidean distance. See :ref:`feature-relocation` for"
+" the full contract."
+msgstr ""
+"El coste predeterminado es la distancia euclídea al cuadrado. Consulte :ref:`feature-"
+"relocation` para ver el contrato completo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:272
 msgid "Basic usage"
 msgstr "Uso básico"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:148
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:274
 msgid ""
 "Use a small numeric TRAIN cohort and a separate validation cohort. This seeded "
 "example is illustrative."
@@ -507,11 +1004,11 @@ msgstr ""
 "Use una cohorte numérica pequeña de TRAIN y otra separada de validación. Este ejemplo"
 " con semilla fija es ilustrativo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:171
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:297
 msgid "Advanced usage"
 msgstr "Uso avanzado"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:173
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:299
 msgid ""
 "Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN "
 "before exporting validation."
@@ -519,11 +1016,11 @@ msgstr ""
 "Reutilice las cohortes y la raíz de salida anteriores. Ajuste la configuración "
 "alternativa en TRAIN antes de exportar validación."
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:182
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:308
 msgid "Expected output"
 msgstr "Salida esperada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:184
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:310
 msgid ""
 "A ``(16, 16)`` HW scalar NPY array is expected per observation. Binary is the default"
 " PNG colormap. The mapping encoder writes ``float64`` NPY and Matplotlib PNG. In dual"
@@ -538,26 +1035,138 @@ msgstr ""
 "cuadrícula de variables. Consulte :ref:`native-image-export` para la organización de "
 "clasificación, regresión y aprendizaje no supervisado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:187
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:313
+msgid "Implementation improvements in 1.4.2"
+msgstr "Mejoras de implementación en 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:319
+msgid "Aspect"
+msgstr "Aspecto"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:320
+msgid "Version 1.4.1"
+msgstr "Versión 1.4.1"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:321
+msgid "Version 1.4.2"
+msgstr "Versión 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:322
+msgid "Effect on use"
+msgstr "Efecto en el uso"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:323
+msgid "Feature collisions"
+msgstr "Colisiones entre variables"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:324
+msgid "Features projected onto the same pixel shared it, and the last value written remained."
+msgstr ""
+"Las variables proyectadas sobre el mismo píxel lo compartían y permanecía el último "
+"valor escrito."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:325
+msgid "``relocate`` assigns each feature a different pixel from its PCA position."
+msgstr "``relocate`` asigna a cada variable un píxel distinto a partir de su posición en PCA."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:326
+msgid "Optional. ``None`` keeps the earlier layout. Fit again on TRAIN to use it."
+msgstr ""
+"Opcional. ``None`` conserva la disposición anterior. Para usarlo, ajuste de nuevo en "
+"TRAIN."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:327
+msgid "PNG scale"
+msgstr "Escala del PNG"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:328
+msgid "Each PNG was scaled to its own minimum and maximum."
+msgstr "Cada PNG se escalaba a su propio mínimo y máximo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:329
+msgid "``png_clip`` can fix one scale for all images."
+msgstr "``png_clip`` puede fijar una escala para todas las imágenes."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:330
+msgid "Optional. The default and the NPY values stay the same."
+msgstr "Opcional. El valor predeterminado y los valores NPY no cambian."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:331
+msgid "State inspection"
+msgstr "Inspección del estado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:332
+msgid "Feature positions were available in ``features_positions.csv``."
+msgstr "Las posiciones de las variables estaban disponibles en ``features_positions.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:333
+msgid "``fitted_state_``, ``coordinates_`` and layout queries expose them directly."
+msgstr ""
+"``fitted_state_``, ``coordinates_`` y las consultas de la disposición las "
+"proporcionan directamente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:334
+msgid "Read-only. The encoding does not change."
+msgstr "Sólo lectura. La codificación no cambia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:336
+msgid ""
+"The PCA and t-SNE projections and the blurring operation are unchanged. Relocation is"
+" a TINTOlib extension and is not part of the TINTO publications."
+msgstr ""
+"Las proyecciones PCA y t-SNE y la operación de desenfoque no cambian. La reubicación "
+"es una extensión de TINTOlib y no forma parte de las publicaciones de TINTO."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:339
+msgid ""
+"The checks on ``format=\"both\"`` destinations and the state properties are common to"
+" all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`."
+msgstr ""
+"Las comprobaciones del destino con ``format=\"both\"`` y las propiedades de estado "
+"son comunes a todos los codificadores. Consulte :ref:`dual-export-destination` y "
+":doc:`model_inspection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:342
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:189
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:344
 msgid ""
 "The combination ``blur=True, submatrix=False, train_m=True`` can use other rows in "
 "the transform cohort to construct the base raster. This is a feature-cohort "
-"dependency. ``relocate`` is outside the native TINTO 1.4.1 API."
+"dependency, and it remains in version 1.4.2. ``relocate`` accepts only the listed "
+"names; a Boolean raises ``TypeError``. With active relocation, ``transform`` requires"
+" the same columns in the same order, and changing ``relocate`` after fitting requires"
+" another ``fit``."
 msgstr ""
 "La combinación ``blur=True, submatrix=False, train_m=True`` puede usar otras filas de"
-" la cohorte de transformación para construir el raster base. Esta dependencia afecta "
-"a las variables de la cohorte. ``relocate`` queda fuera de la API nativa de TINTO "
-"1.4.1."
+" la cohorte de transformación para construir el raster base. Es una dependencia "
+"respecto a las variables de la cohorte y se mantiene en la versión 1.4.2. "
+"``relocate`` sólo admite los nombres indicados, y un valor booleano lanza "
+"``TypeError``. Con reubicación activa, ``transform`` requiere las mismas columnas en "
+"el mismo orden, y cambiar ``relocate`` después del ajuste exige otro ``fit``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:192
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:347
+msgid "Blog & Tutorials"
+msgstr "Blog y tutoriales"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:349
+msgid ""
+"`TINTO vs REFINED vs IGTD: Comparing Tabular-to-Image Methods in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/06/27-tinto-vs-refined-vs-igtd-"
+"comparison/>`__. Compares how the three methods place features. It predates version "
+"1.4.2 and its IGTD intensity scale."
+msgstr ""
+"`TINTO vs REFINED vs IGTD: Comparing Tabular-to-Image Methods in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/06/27-tinto-vs-refined-vs-igtd-"
+"comparison/>`__. Compara cómo sitúan las variables los tres métodos. Es anterior a la"
+" versión 1.4.2 y a su escala de intensidad de IGTD."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:352
 msgid "References"
 msgstr "Referencias"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:200
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:360
 msgid "**Original publications**"
 msgstr "**Publicaciones originales**"
 
@@ -591,7 +1200,7 @@ msgstr ""
 "`https://doi.org/10.1016/j.inffus.2022.10.011 "
 "<https://doi.org/10.1016/j.inffus.2022.10.011>`__"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:204
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:364
 msgid ""
 "The SoftwareX paper introduces the TINTO software. The Information Fusion article "
 "describes the blurring-based indoor-localisation application."
@@ -599,28 +1208,28 @@ msgstr ""
 "El artículo de SoftwareX presenta el software TINTO. El artículo de Information "
 "Fusion describe la aplicación de localización en interiores basada en el desenfoque."
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:206
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:366
 msgid "**Reference code**"
 msgstr "**Código de referencia**"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:208
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:368
 msgid "`Original TINTO repository <https://github.com/oeg-upm/TINTO>`__."
 msgstr "`Repositorio original de TINTO <https://github.com/oeg-upm/TINTO>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:210
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:370
 msgid ""
-"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/tinto.py>`__."
+"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/tinto.py>`__."
 msgstr ""
-"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/tinto.py>`__."
+"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/tinto.py>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:212
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:372
 msgid "**Cite TINTOlib**"
 msgstr "**Cómo citar TINTOlib**"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:214
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:374
 msgid ":ref:`primary-software-citation`"
 msgstr ":ref:`primary-software-citation`"
 
@@ -640,7 +1249,117 @@ msgstr ""
 "<https://doi.org/10.1016/j.softx.2025.102444>`__"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:218
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:378
 msgid "**BibTeX**"
 msgstr "**BibTeX**"
 
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:385
+msgid "Additional references"
+msgstr "Referencias adicionales"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-jolliffe.inc:3
+msgid ""
+"Jolliffe, I. T., & Cadima, J. (2016). Principal component analysis: A review and "
+"recent developments. *Philosophical Transactions of the Royal Society A: "
+"Mathematical, Physical and Engineering Sciences, 374*\\ (2065), Article 20150202. "
+"`https://doi.org/10.1098/rsta.2015.0202 <https://doi.org/10.1098/rsta.2015.0202>`__"
+msgstr ""
+"Jolliffe, I. T., & Cadima, J. (2016). Principal component analysis: A review and "
+"recent developments. *Philosophical Transactions of the Royal Society A: "
+"Mathematical, Physical and Engineering Sciences, 374*\\ (2065), Article 20150202. "
+"`https://doi.org/10.1098/rsta.2015.0202 <https://doi.org/10.1098/rsta.2015.0202>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:389
+msgid ""
+"Explains the principal component projection, computed with scikit-learn, that gives "
+"each feature its two-dimensional position."
+msgstr ""
+"Explica la proyección por componentes principales, calculada con scikit-learn, que da"
+" a cada variable su posición bidimensional."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-tsne.inc:3
+msgid ""
+"van der Maaten, L., & Hinton, G. (2008). Visualizing data using t-SNE. *Journal of "
+"Machine Learning Research, 9*\\ (86), 2579–2605. "
+"`https://www.jmlr.org/papers/v9/vandermaaten08a.html "
+"<https://www.jmlr.org/papers/v9/vandermaaten08a.html>`__"
+msgstr ""
+"van der Maaten, L., & Hinton, G. (2008). Visualizing data using t-SNE. *Journal of "
+"Machine Learning Research, 9*\\ (86), 2579–2605. "
+"`https://www.jmlr.org/papers/v9/vandermaaten08a.html "
+"<https://www.jmlr.org/papers/v9/vandermaaten08a.html>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:393
+msgid "Defines t-SNE, the alternative projection computed with scikit-learn."
+msgstr "Define t-SNE, la proyección alternativa calculada con scikit-learn."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-crouse.inc:3
+msgid ""
+"Crouse, D. F. (2016). On implementing 2D rectangular assignment algorithms. *IEEE "
+"Transactions on Aerospace and Electronic Systems, 52*\\ (4), 1679–1696. "
+"`https://doi.org/10.1109/TAES.2016.140952 "
+"<https://doi.org/10.1109/TAES.2016.140952>`__"
+msgstr ""
+"Crouse, D. F. (2016). On implementing 2D rectangular assignment algorithms. *IEEE "
+"Transactions on Aerospace and Electronic Systems, 52*\\ (4), 1679–1696. "
+"`https://doi.org/10.1109/TAES.2016.140952 "
+"<https://doi.org/10.1109/TAES.2016.140952>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:397
+msgid ""
+"Describes the modified Jonker–Volgenant algorithm that SciPy uses in "
+"``linear_sum_assignment``. ``relocate=\"lsa\"`` calls that function on the cost "
+"matrix built by TINTOlib."
+msgstr ""
+"Describe el algoritmo de Jonker–Volgenant modificado que SciPy usa en "
+"``linear_sum_assignment``. ``relocate=\"lsa\"`` llama a esa función con la matriz de "
+"costes construida por TINTOlib."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-brown17.inc:3
+msgid ""
+"Brown, P., Yang, Y., Zhou, Y., & Pullan, W. (2017). A heuristic for the time "
+"constrained asymmetric linear sum assignment problem. *Journal of Combinatorial "
+"Optimization, 33*\\ (2), 551–566. `https://doi.org/10.1007/s10878-015-9979-2 "
+"<https://doi.org/10.1007/s10878-015-9979-2>`__"
+msgstr ""
+"Brown, P., Yang, Y., Zhou, Y., & Pullan, W. (2017). A heuristic for the time "
+"constrained asymmetric linear sum assignment problem. *Journal of Combinatorial "
+"Optimization, 33*\\ (2), 551–566. `https://doi.org/10.1007/s10878-015-9979-2 "
+"<https://doi.org/10.1007/s10878-015-9979-2>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:401
+msgid ""
+"Methodological basis of Native Greedy Assignment (based on Brown et al.), the solver "
+"behind ``relocate=\"greedy\"``. TINTOlib uses its own implementation with its own "
+"tie, refresh and seed rules, so it does not reproduce the published algorithm "
+"exactly."
+msgstr ""
+"Base metodológica de la asignación voraz nativa (basada en Brown et al.), el "
+"algoritmo de ``relocate=\"greedy\"``. TINTOlib usa su propia implementación, con "
+"reglas propias para los empates, la actualización y la semilla, por lo que no "
+"reproduce exactamente el algoritmo publicado."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-brown16.inc:3
+msgid ""
+"Brown, P., Pullan, W., Yang, Y., & Zhou, Y. (2016). Fast and accurate non-sequential "
+"protein structure alignment using a new asymmetric linear sum assignment heuristic. "
+"*Bioinformatics, 32*\\ (3), 370–377. `https://doi.org/10.1093/bioinformatics/btv580 "
+"<https://doi.org/10.1093/bioinformatics/btv580>`__"
+msgstr ""
+"Brown, P., Pullan, W., Yang, Y., & Zhou, Y. (2016). Fast and accurate non-sequential "
+"protein structure alignment using a new asymmetric linear sum assignment heuristic. "
+"*Bioinformatics, 32*\\ (3), 370–377. `https://doi.org/10.1093/bioinformatics/btv580 "
+"<https://doi.org/10.1093/bioinformatics/btv580>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:405
+msgid ""
+"Earlier work by the same group that introduces the assignment heuristic. It is cited "
+"for the heuristic, not for its protein-alignment application."
+msgstr ""
+"Trabajo anterior del mismo grupo que presenta la heurística de asignación. Se cita "
+"por la heurística, no por su aplicación al alineamiento de proteínas."

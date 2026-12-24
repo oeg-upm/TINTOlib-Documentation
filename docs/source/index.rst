@@ -4,7 +4,7 @@ From Tabular Data to Synthetic Images
 =====================================
 
 .. meta::
-   :description: TINTOlib 1.4.1 documentation for tabular-to-images encoding and numerical raster export.
+   :description: TINTOlib 1.4.2 documentation for tabular-to-images encoding, numerical raster export and model inspection.
    :keywords: tabular-to-images, synthetic images, encoded images, tabular data, computer vision, deep learning, hybrid neural networks
 
 .. image:: /_static/branding/tintolib.svg
@@ -19,10 +19,13 @@ From Tabular Data to Synthetic Images
 
    pip install TINTOlib
 
-`GitHub <https://github.com/oeg-upm/TINTOlib>`_ ·
-`PyPI <https://pypi.org/project/TINTOlib/>`_ ·
-`Benchmark <https://oeg-upm.github.io/TINTOlib/>`_ ·
-:ref:`Primary software citation <primary-software-citation>`
+.. container:: tinto-link-bar
+
+   * `Blog & Tutorials <https://www.manuelcastillo.eu/blog/>`__
+   * `GitHub <https://github.com/oeg-upm/TINTOlib>`__
+   * `PyPI <https://pypi.org/project/TINTOlib/>`__
+   * `Benchmark <https://oeg-upm.github.io/TINTOlib/>`__
+   * :ref:`Primary software citation <primary-software-citation>`
 
 TINTOlib provides twelve Python encoder classes across three families.
 Each synthetic image represents an input observation. The library supports
@@ -61,13 +64,14 @@ Explore the manual
 
       :doc:`User Guide <user_guide>`
 
-      Export, convert and scale rasters for model input.
+      Export, inspect, convert and scale rasters for model input.
 
    .. container:: tinto-card
 
       :doc:`API Reference <api>`
 
-      Find encoder classes, shared methods and raster utilities.
+      Find by purpose what the library offers. See also the
+      :doc:`properties and methods of each encoder <encoder_members>`.
 
    .. container:: tinto-card
 
@@ -108,6 +112,15 @@ Encoder families
 
       Five classes that encode values using predefined visual constructions.
 
+Blog & Tutorials
+----------------
+
+* `Introduction to TINTOlib: Unlocking the Power of Vision Architectures for Tabular Data <https://www.manuelcastillo.eu/blog/2026/05/01-introduction-to-tintolib-tabular-to-image/>`__. Conceptual introduction to the library and to vision models for tabular data.
+* `What is TINTOlib and why should we transform tabular data into synthetic images? <https://www.manuelcastillo.eu/blog/2026/05/02-what-is-it-tintolib-synthetic-images/>`__. Motivation and basic encoding workflow.
+* `Improving Deep Learning by Exploiting Synthetic Images — Part I: Why Tabular Data Needs Spatial Representations <https://www.manuelcastillo.eu/blog/2026/06/03-improving-deep-learning-exploiting-synthetic-images-part-1/>`__. Reasons for giving tabular features a spatial arrangement.
+
+:ref:`tutorials-and-courses` lists every article by topic.
+
 Participating Institutions
 --------------------------
 
@@ -143,7 +156,12 @@ Participating Institutions
    :caption: API Reference
    :maxdepth: 2
 
-   API Reference <api>
+   API overview <api>
+   Encoder properties and methods <encoder_members>
+   Model inspection and spatial attribution <model_inspection>
+   Raster I/O and conversion <image_conversion>
+   Raster scaling <raster_scaling>
+   Base classes <baseclasses>
 
 .. toctree::
    :hidden:

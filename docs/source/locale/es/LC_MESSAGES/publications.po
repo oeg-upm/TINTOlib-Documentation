@@ -270,11 +270,11 @@ msgstr ""
 
 #: ../../../../TINTOlib-Documentation/docs/source/publications.rst:147
 msgid ""
-"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/clusters.py>`__."
+"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/clusters.py>`__."
 msgstr ""
-"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/clusters.py>`__."
+"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/clusters.py>`__."
 
 #. Identical by design: Official bibliographic record
 #: ../../../../TINTOlib-Documentation/docs/source/_includes/references/clusters-software-apa.inc:3
@@ -288,4 +288,3 @@ msgstr ""
 " August 28). *CLUSTERS reproducibility repository* (Version 1.0.0) [Computer "
 "software]. Zenodo. `https://doi.org/10.5281/zenodo.22146963 "
 "<https://doi.org/10.5281/zenodo.22146963>`__"
-

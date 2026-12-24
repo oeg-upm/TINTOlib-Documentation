@@ -64,7 +64,7 @@ Hyperparameters & Configuration
    * - ``n_clusters``
      - Positive integer; ``'auto'`` or a list of candidate integers where supported
      - ``None`` → 16
-     - Number of clusters or latent components used to represent the data. The image side is computed from the square root of this value, rounded up when necessary. It can also be ``'auto'`` or a list of candidate integers for automatic selection based on SSIM stability. This option is not available for ``kde`` or ``aggloKNN``.
+     - Number of clusters or latent components used to represent the data. The image side is its square root, rounded up. ``'auto'`` or a list of integers selects it automatically.
    * - ``random_seed``
      - Integer
      - ``None`` → 1
@@ -103,10 +103,105 @@ When to change these parameters
 
 The diagonal covariance is a conservative teaching choice for limited TRAIN data. Full covariance fits more terms. Use enough varied observations per component; ``n_init="auto"`` resolves to one initialization for Gaussian Mixture.
 
-Functions
----------
+Covariance types
+~~~~~~~~~~~~~~~~
+
+``covariance_type`` sets the shape that each component can take. More freedom needs more TRAIN observations:
+
+* ``full`` gives each component its own ellipsoid, in any direction. It is the default and learns the most parameters.
+* ``tied`` uses one ellipsoid of any direction for all components. Use it when the groups have a similar shape.
+* ``diag`` gives each component one variance per feature and ignores the correlation between features within it. It suits many features or few observations.
+* ``spherical`` gives each component a single variance. It is the most restrictive and the closest to K-means.
+
+Fitting options
+~~~~~~~~~~~~~~~
+
+These options change the number of components and the search:
+
+* ``n_clusters`` sets how many values describe each observation. The side of the image is its square root, rounded up. A perfect square such as 16 or 25 leaves no empty cells. A larger number gives more detail and takes longer to fit.
+* ``n_clusters="auto"`` or a list of integers compares several numbers during ``fit``. It fits six seeds per candidate and measures how stable the images are, not how well a model predicts. See :ref:`clusters-auto-selection`.
+* ``n_init`` is the number of starts. The one with the best likelihood is kept. ``"auto"`` means one start. More starts take proportionally longer.
+* ``max_iter`` limits the iterations of each start. Increase it if scikit-learn warns that it did not converge.
+* ``random_seed`` sets the initial components. Another seed can give another mixture.
+
+``format`` and ``npy_dtype`` change only the exported files. ``"uint8"`` stores the same levels as the PNG and ``"float64"`` the values before quantization. See :ref:`native-export-parameters`.
+
+.. _clusters-gaussian-mixture-members:
+
+Methods
+-------
+
+.. raw:: html
+
+   <span id="properties-methods"></span>
+   <span id="functions"></span>
+
+Call the methods with parentheses. The table shortens the signatures, and each name links to the full one.
 
 Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 37 29
+   :class: api-page
+
+   * - Method
+     - Result or effect
+     - Example or guide
+   * - :py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`
+     - Learns from TRAIN and updates the encoder. Writes no files.
+     - :ref:`clusters-gaussian-mixture-basic-usage`
+   * - :py:meth:`transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`
+     - Writes the images and their CSV. Does not fit again.
+     - :ref:`clusters-gaussian-mixture-basic-usage`
+   * - :py:meth:`fit_transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`
+     - Learns from TRAIN and writes its images in one call.
+     - :ref:`native-image-export`
+   * - :py:meth:`saveHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`
+     - Writes the configuration and the learned state to a pickle.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+   * - :py:meth:`loadHyperparameters(filename) <TINTOlib.clusters.Clusters.loadHyperparameters>`
+     - Replaces the state of the encoder with that of a trusted pickle.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+   * - :py:meth:`get_entity_coordinates(...) <TINTOlib.clusters.Clusters.get_entity_coordinates>`
+     - Same table as ``entity_coordinates_``, with optional padding cells and unused channels.
+     - :ref:`clusters-inspection`
+   * - :py:meth:`createImage(x, y, folder) <TINTOlib.clusters.Clusters.createImage>`
+     - Writes images from values that the strategy has already transformed.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+
+Properties
+----------
+
+Read the properties after ``fit``, without parentheses. Each name links to its
+full description. :doc:`encoder_members` compares the twelve encoders.
+
+Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version can lack part of the information. See :ref:`inspection-limits`.
+
+After fitting, ``entity_coordinates_`` returns one row per mixture component. :ref:`clusters-members` lists the members shared by the seven strategies.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 33 38 29
+   :class: api-page
+
+   * - Property
+     - Value and conditions
+     - Example or guide
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`
+     - ``dict``. Copy of the learned state. ``cluster_order`` and ``rbf_bandwidths`` are ``None`` in this strategy.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`
+     - ``dict`` with the minimum and maximum probability of each component on TRAIN. ``None`` if the saved state lacks them.
+     - :ref:`clusters-inspection`
+   * - :py:attr:`~TINTOlib.clusters.Clusters.entity_coordinates_`
+     - ``DataFrame`` with one row per component. ``entity_type`` is ``"gmm_component"``.
+     - :ref:`clusters-inspection`
+   * - :py:attr:`~TINTOlib.clusters.Clusters.spatial_metadata_`
+     - ``dict`` with the shape of the grid and its channels.
+     - :ref:`clusters-inspection`
+
+.. _clusters-gaussian-mixture-basic-usage:
 
 Basic usage
 -----------
@@ -154,6 +249,14 @@ Limitations and reproducibility
 
 Record the training cohort, strategy parameters, allowed random seed and dependency versions. The examples describe expected encoding structure. See :doc:`clusters` for persistence and fitted-state errors.
 
+Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. The encoding of this strategy is the same as in 1.4.1. See :ref:`clusters-inspection`.
+
+Blog & Tutorials
+----------------
+
+* `Part 3 — Probabilities, Densities and Latent Factors in TINTOlib: gaussianMix, KDE and Factor Analysis <https://www.manuelcastillo.eu/blog/2026/08/06-probabilities-densities-latent-factors-gaussianmix-kde-factor/>`__. Explains mixture probabilities, feature densities and latent factor scores.
+* `Part 4 — RGB Fusion and Structural Stability in TINTOlib: mixMethod and SSIM-Based Automatic Selection <https://www.manuelcastillo.eu/blog/2026/08/08-rgb-fusion-structural-stability-mixmethod-ssim/>`__. Explains channel fusion and the SSIM criterion behind ``n_clusters="auto"``.
+
 References
 ----------
 
@@ -166,3 +269,14 @@ References
 .. include:: _includes/references/clusters-section.inc
 
 See :doc:`clusters` for the shared class API and :doc:`instance_centric_encoding` for the family overview.
+
+Additional references
+---------------------
+
+.. include:: /_includes/references/additional-em.inc
+
+Describes the EM algorithm that scikit-learn uses to fit the mixture whose posterior probabilities are encoded.
+
+.. include:: /_includes/references/additional-ssim.inc
+
+Defines SSIM, the index used to compare images across seeds when ``n_clusters`` is selected automatically.

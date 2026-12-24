@@ -120,6 +120,286 @@ msgstr ""
 msgid "Class signature"
 msgstr "Firma de la clase"
 
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:242
+msgid ""
+"Read the properties after ``fit``, without parentheses. Each name links to its full "
+"description. :doc:`encoder_members` compares the twelve encoders."
+msgstr ""
+"Lea las propiedades después de ``fit``, sin paréntesis. Cada nombre enlaza con su "
+"descripción completa. :doc:`encoder_members` compara los doce codificadores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:245
+msgid ""
+"Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version "
+"can lack part of the information. See :ref:`inspection-limits`."
+msgstr ""
+"Antes de ``fit`` lanzan ``RuntimeError``. Un codificador guardado con una versión "
+"anterior puede carecer de parte de la información. Consulte :ref:`inspection-limits`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:240
+msgid "Properties"
+msgstr "Propiedades"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:252
+msgid "Property"
+msgstr "Propiedad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:253
+msgid "Value and conditions"
+msgstr "Valor y condiciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:210
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:254
+msgid "Example or guide"
+msgstr "Ejemplo o guía"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:255
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:256
+msgid "``dict``. Copy of the learned state."
+msgstr "``dict``. Copia del estado aprendido."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:257
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:260
+msgid ":ref:`inspect-fitted-state`"
+msgstr ":ref:`inspect-fitted-state`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:258
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:259
+msgid "``None``. This encoder learns no intensity bounds."
+msgstr "``None``. Este codificador no aprende límites de intensidad."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:261
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:262
+msgid "``DataFrame`` with the pixel of each feature."
+msgstr "``DataFrame`` con el píxel de cada variable."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:228
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:231
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:263
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:266
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:269
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:272
+msgid ":ref:`inspect-geometry`"
+msgstr ":ref:`inspect-geometry`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:264
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:265
+msgid "``tuple`` with the names of the TRAIN features, in order."
+msgstr "``tuple`` con los nombres de las variables de TRAIN, en orden."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:267
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:268
+msgid "``dict`` with occupied pixels, collisions and occupancy."
+msgstr "``dict`` con los píxeles ocupados, las colisiones y la ocupación."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:270
+msgid ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`"
+msgstr ":py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:271
+msgid "``dict`` with the shape of the grid and the collision rule."
+msgstr "``dict`` con las dimensiones de la cuadrícula y la regla de colisión."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:273
+msgid ":py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`"
+msgstr ":py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:274
+msgid ""
+"``DataFrame`` with the weight of each feature, or ``None`` without relocation or "
+"``group_method=\"rev\"``."
+msgstr ""
+"``DataFrame`` con el peso de cada variable, o ``None`` si no se usa reubicación ni "
+"``group_method=\"rev\"``."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:275
+msgid ":ref:`inspect-relevance`"
+msgstr ":ref:`inspect-relevance`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:194
+msgid "Methods"
+msgstr "Métodos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:201
+msgid ""
+"Call the methods with parentheses. The table shortens the signatures, and each name "
+"links to the full one."
+msgstr ""
+"Llame a los métodos con paréntesis. La tabla abrevia las firmas, y cada nombre enlaza"
+" con la completa."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:208
+msgid "Method"
+msgstr "Método"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:209
+msgid "Result or effect"
+msgstr "Resultado o efecto"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:211
+msgid ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+msgstr ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:212
+msgid "Learns from TRAIN and updates the encoder. Writes no files."
+msgstr "Aprende de TRAIN y actualiza el codificador. No escribe archivos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:213
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:216
+msgid ":ref:`fotomics-basic-usage`"
+msgstr ":ref:`fotomics-basic-usage`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:214
+msgid ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+msgstr ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:215
+msgid "Writes the images and their CSV. Does not fit again."
+msgstr "Escribe las imágenes y su CSV. No ajusta de nuevo."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:217
+msgid ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+msgstr ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:218
+msgid "Learns from TRAIN and writes its images in one call."
+msgstr "Aprende de TRAIN y escribe sus imágenes en una sola llamada."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:219
+msgid ":ref:`native-image-export`"
+msgstr ":ref:`native-image-export`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:220
+msgid ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+msgstr ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:221
+msgid "Writes the configuration and the learned state to a pickle."
+msgstr "Escribe la configuración y el estado aprendido en un pickle."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:222
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:225
+msgid ":ref:`Save and load <base-encoder-lifecycle-example>`"
+msgstr ":ref:`Guardar y cargar <base-encoder-lifecycle-example>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:223
+msgid ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+msgstr ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:224
+msgid "Replaces the state of the encoder with that of a trusted pickle."
+msgstr "Sustituye el estado del codificador por el de un pickle de confianza."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:226
+msgid ""
+":py:meth:`get_feature_coordinates(feature) "
+"<TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`"
+msgstr ""
+":py:meth:`get_feature_coordinates(feature) "
+"<TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:227
+msgid "Pixel of one feature."
+msgstr "Píxel de una variable."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:229
+msgid ""
+":py:meth:`get_pixel_features(row, column) "
+"<TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`"
+msgstr ""
+":py:meth:`get_pixel_features(row, column) "
+"<TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:230
+msgid "Features at one pixel."
+msgstr "Variables de un píxel."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:232
+msgid ""
+":py:meth:`get_image_mapping(image, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`"
+msgstr ""
+":py:meth:`get_image_mapping(image, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:233
+msgid "Relates the values of one raster to the features."
+msgstr "Relaciona los valores de un raster con las variables."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:234
+msgid ":ref:`inspect-raster-mapping`"
+msgstr ":ref:`inspect-raster-mapping`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:235
+msgid ""
+":py:meth:`project_attributions(heatmap, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.project_attributions>`"
+msgstr ""
+":py:meth:`project_attributions(heatmap, ...) "
+"<TINTOlib.mappingMethod.MappingMethod.project_attributions>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:236
+msgid "Adds an attribution map you supply per feature."
+msgstr "Suma por variable un mapa de atribución que usted proporciona."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:237
+msgid ":ref:`inspect-attribution`"
+msgstr ":ref:`inspect-attribution`"
+
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:54
 msgid "Hyperparameters & Configuration"
 msgstr "Hiperparámetros y configuración"
@@ -208,7 +488,6 @@ msgstr "bool o ``None``"
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:78
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:102
 msgid "``False``"
 msgstr "``False``"
 
@@ -223,7 +502,6 @@ msgstr "``outliers``"
 
 #. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:81
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:101
 msgid "bool"
 msgstr "bool"
 
@@ -312,9 +590,26 @@ msgstr "Técnica para asignar variables a píxeles."
 msgid "``relocate``"
 msgstr "``relocate``"
 
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:101
+msgid "``None``, ``\"lsa\"``, ``\"greedy\"``. Boolean values are deprecated."
+msgstr "``None``, ``\"lsa\"``, ``\"greedy\"``. Los valores booleanos están obsoletos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:102
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:130
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:134
+msgid "``None``"
+msgstr "``None``"
+
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:103
-msgid "Relocate features so that each pixel can represent a single feature."
-msgstr "Reubica las variables para que cada píxel represente una sola."
+msgid ""
+"Moves colliding features to free pixels. ``\"greedy\"`` runs Native Greedy Assignment"
+" (based on Brown et al.) and needs the ``greedy`` extra. See :ref:`feature-"
+"relocation`."
+msgstr ""
+"Mueve las variables en colisión a píxeles libres. ``\"greedy\"`` ejecuta la "
+"asignación voraz nativa (basada en Brown et al.) y necesita el extra ``greedy``. "
+"Consulte :ref:`feature-relocation`."
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:104
@@ -322,17 +617,21 @@ msgid "``algorithm_opt``"
 msgstr "``algorithm_opt``"
 
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:105
-msgid "['lsa', 'greedy']. The greedy backend requires the ``greedy`` extra."
-msgstr "['lsa', 'greedy']. El backend voraz requiere el extra ``greedy``."
+msgid "``\"lsa\"``, ``\"greedy\"``. Deprecated."
+msgstr "``\"lsa\"``, ``\"greedy\"``. Obsoleto."
 
-#. Identical by design: Literal or cross-reference
+#. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:106
-msgid "``'lsa'``"
-msgstr "``'lsa'``"
+msgid "``_DEFAULT_ALGORITHM_OPT`` → ``\"lsa\"``"
+msgstr "``_DEFAULT_ALGORITHM_OPT`` → ``\"lsa\"``"
 
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:107
-msgid "Optimization algorithm applied in the pixel assignment stage."
-msgstr "Algoritmo de optimización aplicado en la etapa de asignación de píxeles."
+msgid ""
+"Selects the solver of the initial assignment. Passing it emits a ``FutureWarning``. "
+"See :ref:`relocation-migration`."
+msgstr ""
+"Selecciona el algoritmo de la asignación inicial. Indicarlo emite un "
+"``FutureWarning``. Consulte :ref:`relocation-migration`."
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:108
@@ -424,15 +723,57 @@ msgstr "entero"
 msgid "Seed for reproducibility."
 msgstr "Semilla para garantizar la reproducibilidad."
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:130
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:128
+msgid "``png_clip``"
+msgstr "``png_clip``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:129
+msgid ""
+"Keyword-only; ``None``, ``\"auto\"`` or a tuple ``(lo, hi)`` of finite numbers with "
+"``lo < hi``"
+msgstr ""
+"Sólo por nombre: ``None``, ``\"auto\"`` o una tupla ``(lo, hi)`` de números finitos "
+"con ``lo < hi``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:131
+msgid ""
+"Fixed scale for the PNG only. ``None`` scales each image separately. See :ref:`png-"
+"clipping`."
+msgstr ""
+"Escala fija sólo para el PNG. ``None`` escala cada imagen por separado. Consulte :ref"
+":`png-clipping`."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:132
+msgid "``relocate_metric``"
+msgstr "``relocate_metric``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:133
+msgid ""
+"Keyword-only; ``None``, ``\"manhattan\"``, ``\"euclidean\"``, ``\"sqeuclidean\"``, "
+"``\"chebyshev\"`` or ``(\"minkowski\", p)`` with ``1 <= p <= 64``"
+msgstr ""
+"Sólo por nombre: ``None``, ``\"manhattan\"``, ``\"euclidean\"``, ``\"sqeuclidean\"``,"
+" ``\"chebyshev\"`` o ``(\"minkowski\", p)`` con ``1 <= p <= 64``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:135
+msgid ""
+"Cost of moving a feature during ``fit``. ``None`` uses the default cost of the "
+"method. Any other value requires an active ``relocate``."
+msgstr ""
+"Coste de mover una variable durante ``fit``. ``None`` usa el coste predeterminado del"
+" método. Cualquier otro valor requiere ``relocate`` activo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:138
 msgid "Parameter selection and recommended configurations"
 msgstr "Selección de parámetros y configuraciones recomendadas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:133
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:141
 msgid "Recommended starting configuration"
 msgstr "Configuración inicial recomendada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:135
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:143
 msgid ""
 "Use the fitted LogScaler, default percentile treatment and average grouping for a "
 "first inspection of the Fourier-derived layout."
@@ -441,56 +782,230 @@ msgstr ""
 "agrupación por media para una primera inspección de la disposición derivada de "
 "Fourier."
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:138
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:146
 msgid "Published configuration / research context"
 msgstr "Configuración publicada y contexto de investigación"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:140
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:148
 msgid "No exact published encoder configuration is established here."
 msgstr "Aquí no se establece una configuración de codificador publicada exacta."
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:143
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:151
 msgid "When to change these parameters"
 msgstr "Cuándo cambiar estos parámetros"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:145
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:153
 msgid ""
 "Use percentiles in increasing order within 0 to 100. Outlier treatment acts on "
 "Fourier coordinates during fitting and differs from clipping raster intensities. "
-"Inspect collisions before choosing relocation or relevance-weighted grouping."
+"Inspect collisions with ``layout_statistics_`` before choosing relocation or "
+"relevance-weighted grouping."
 msgstr ""
 "Use percentiles en orden creciente dentro del intervalo de 0 a 100. El tratamiento de"
 " valores atípicos actúa sobre las coordenadas de Fourier durante el ajuste y es "
-"distinto del recorte de intensidades del raster. Inspeccione las colisiones antes de "
-"elegir reubicación o agrupación ponderada por relevancia."
+"distinto del recorte de intensidades del raster. Inspeccione las colisiones con "
+"``layout_statistics_`` antes de elegir reubicación o agrupación ponderada por "
+"relevancia."
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:148
-msgid "Functions"
-msgstr "Funciones"
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:156
+msgid "Outlier options"
+msgstr "Opciones para valores atípicos"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:150
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:158
 msgid ""
-"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a "
-"split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
-" for one fit-and-export call. These methods return ``None``. For fitted state, see "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+"The position of each feature comes from the real and imaginary parts of its Fourier "
+"transform. Extreme values stretch the axes and push the other features together. "
+"These options limit them during ``fit``:"
 msgstr ""
-"Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` en TRAIN, "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` para escribir "
-"una partición y "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` para "
-"ajustar y exportar en una sola llamada. Estos métodos devuelven ``None``. Para el "
-"estado ajustado, consulte "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` y "
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`."
+"La posición de cada variable procede de las partes real e imaginaria de su "
+"transformada de Fourier. Los valores extremos estiran los ejes y amontonan las demás "
+"variables. Estas opciones los limitan durante ``fit``:"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:153
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:160
+msgid "``outliers=False`` uses every value and ignores the percentiles and the treatment."
+msgstr "``outliers=False`` usa todos los valores e ignora los percentiles y el tratamiento."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:161
+msgid ""
+"``min_percentile`` and ``max_percentile`` define a range, computed separately for "
+"each observation and for the real and imaginary parts. A value is an outlier when it "
+"lies more than 1.5 times the width of that range below the lower percentile or above "
+"the upper one. A narrower range treats more values as outliers."
+msgstr ""
+"``min_percentile`` y ``max_percentile`` definen un rango, que se calcula por separado"
+" para cada observación y para las partes real e imaginaria. Un valor es atípico "
+"cuando queda por debajo del percentil inferior o por encima del superior a más de 1,5"
+" veces la anchura de ese rango. Un rango más estrecho trata más valores como "
+"atípicos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:162
+msgid ""
+"``outliers_treatment=\"zero\"`` replaces an outlier with 0, which removes its "
+"contribution to the position."
+msgstr ""
+"``outliers_treatment=\"zero\"`` sustituye un valor atípico por 0, lo que elimina su "
+"contribución a la posición."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:163
+msgid ""
+"``outliers_treatment=\"max/min\"`` replaces it with the limit it exceeds, so it keeps"
+" its direction with less weight."
+msgstr ""
+"``outliers_treatment=\"max/min\"`` lo sustituye por el límite que supera, por lo que "
+"conserva su sentido con menos peso."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:164
+msgid ""
+"``outliers_treatment=\"avg\"`` replaces it with the mean of the same observation. "
+"That mean includes the outliers."
+msgstr ""
+"``outliers_treatment=\"avg\"`` lo sustituye por la media de la misma observación. Esa"
+" media incluye los valores atípicos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:167
+msgid "Assignment methods"
+msgstr "Métodos de asignación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:169
+msgid ""
+"``assignment_method`` turns the coordinates of each feature into a pixel. The first "
+"three methods can place several features on the same pixel:"
+msgstr ""
+"``assignment_method`` convierte las coordenadas de cada variable en un píxel. Los "
+"tres primeros métodos pueden colocar varias variables en el mismo píxel:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:171
+msgid ""
+"``bin`` divides each axis into cells of equal width. It preserves relative distances "
+"up to the size of a cell."
+msgstr ""
+"``bin`` divide cada eje en celdas de igual anchura. Conserva las distancias relativas"
+" salvo por el tamaño de la celda."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:172
+msgid ""
+"``bin_digitize`` places the cell edges so that only the largest coordinate reaches "
+"the last row or column. The other features share a grid with one row and one column "
+"fewer."
+msgstr ""
+"``bin_digitize`` coloca los bordes de las celdas de modo que sólo la coordenada mayor"
+" alcanza la última fila o columna. Las demás variables comparten una cuadrícula con "
+"una fila y una columna menos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:173
+msgid ""
+"``quantile_transform`` replaces each coordinate with its rank on that axis. It "
+"spreads crowded features and reduces collisions, but the distances between pixels no "
+"longer reflect the projection."
+msgstr ""
+"``quantile_transform`` sustituye cada coordenada por su rango en ese eje. Separa las "
+"variables amontonadas y reduce las colisiones, pero las distancias entre píxeles "
+"dejan de reflejar la proyección."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:174
+msgid ""
+"``pixel_centroids_assigner`` assigns each feature to the center of a pixel with the "
+"lowest total squared distance. Each feature gets its own pixel if there are enough. "
+"Otherwise it first groups the features into as many clusters as pixels. It is the "
+"most expensive method on large grids and the only one that uses ``algorithm_opt``."
+msgstr ""
+"``pixel_centroids_assigner`` asigna cada variable al centro de un píxel con la menor "
+"distancia cuadrática total. Cada variable recibe su propio píxel si hay suficientes. "
+"En otro caso agrupa antes las variables en tantos grupos como píxeles. Es el método "
+"más costoso en cuadrículas grandes y el único que usa ``algorithm_opt``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:177
+msgid "Collision options"
+msgstr "Opciones ante colisiones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:179
+msgid ""
+"Two parameters decide what happens when several features share a pixel. "
+"``layout_statistics_`` shows whether there are any after ``fit``:"
+msgstr ""
+"Dos parámetros deciden qué ocurre cuando varias variables comparten un píxel. "
+"``layout_statistics_`` muestra si las hay después de ``fit``:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:181
+msgid ""
+"``relocate=None`` keeps the features together, and ``group_method`` combines their "
+"values."
+msgstr ""
+"``relocate=None`` mantiene juntas las variables, y ``group_method`` combina sus "
+"valores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:182
+msgid ""
+"``\"lsa\"`` finds an assignment with the lowest total cost. Use it as the first "
+"option. Its running time grows quickly with the number of features and free pixels."
+msgstr ""
+"``\"lsa\"`` encuentra una asignación de coste total mínimo. Úselo como primera "
+"opción. Su tiempo de ejecución crece con rapidez al aumentar las variables y los "
+"píxeles libres."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:183
+msgid ""
+"``\"greedy\"`` improves an initial assignment step by step. The result may not have "
+"the lowest cost. It needs the ``greedy`` extra and its search order depends on "
+"``random_seed``. Consider it when ``\"lsa\"`` takes too long."
+msgstr ""
+"``\"greedy\"`` mejora paso a paso una asignación inicial. El resultado puede no ser "
+"el de menor coste. Necesita el extra ``greedy`` y su orden de búsqueda depende de "
+"``random_seed``. Valórelo cuando ``\"lsa\"`` tarde demasiado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:184
+msgid ""
+"``group_method=\"avg\"`` draws the arithmetic mean. ``group_method=\"rev\"`` draws a "
+"mean weighted by relevance, so the most relevant features dominate the pixel. The "
+"relevance is one plus the distance of the feature from the origin of the Fourier "
+"plane."
+msgstr ""
+"``group_method=\"avg\"`` dibuja la media aritmética. ``group_method=\"rev\"`` dibuja "
+"una media ponderada por relevancia, por lo que las variables más relevantes dominan "
+"el píxel. La relevancia es uno más la distancia de la variable al origen del plano de"
+" Fourier."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:185
+msgid ""
+"``relocate_metric`` sets the cost of a move. ``\"manhattan\"`` adds the row and "
+"column displacements. ``\"euclidean\"`` is the straight-line distance. "
+"``\"sqeuclidean\"`` squares it, so one long move costs more than several short ones. "
+"``\"chebyshev\"`` counts only the larger displacement. ``(\"minkowski\", p)`` equals "
+"Manhattan with ``p=1`` and Euclidean with ``p=2``, and approaches Chebyshev as ``p`` "
+"grows."
+msgstr ""
+"``relocate_metric`` fija el coste de cada movimiento. ``\"manhattan\"`` suma los "
+"desplazamientos en filas y en columnas. ``\"euclidean\"`` es la distancia en línea "
+"recta. ``\"sqeuclidean\"`` la eleva al cuadrado, por lo que un movimiento largo "
+"cuesta más que varios cortos. ``\"chebyshev\"`` sólo cuenta el mayor de los dos "
+"desplazamientos. ``(\"minkowski\", p)`` equivale a Manhattan con ``p=1`` y a la "
+"euclídea con ``p=2``, y se aproxima a Chebyshev cuando ``p`` crece."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:187
+msgid ""
+"Relocation moves only the colliding features and needs at least as many pixels as "
+"features. The default cost is the Manhattan distance multiplied by the relevance. See"
+" :ref:`feature-relocation` and, for Boolean ``relocate`` and ``algorithm_opt``, :ref"
+":`relocation-migration`."
+msgstr ""
+"La reubicación sólo mueve las variables en colisión y necesita al menos tantos "
+"píxeles como variables. El coste predeterminado es la distancia Manhattan "
+"multiplicada por la relevancia. Consulte :ref:`feature-relocation` y, para "
+"``relocate`` booleano y ``algorithm_opt``, :ref:`relocation-migration`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:189
+msgid ""
+"``random_seed`` affects only the greedy solver. The Fourier transform has no random "
+"component."
+msgstr ""
+"``random_seed`` sólo afecta al algoritmo voraz. La transformada de Fourier no tiene "
+"componente aleatoria."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:280
 msgid "Basic usage"
 msgstr "Uso básico"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:155
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:282
 msgid ""
 "Use a small numeric TRAIN cohort and a separate validation cohort. This seeded "
 "example is illustrative."
@@ -498,11 +1013,11 @@ msgstr ""
 "Use una cohorte numérica pequeña de TRAIN y otra separada de validación. Este ejemplo"
 " con semilla fija es ilustrativo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:178
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:305
 msgid "Advanced usage"
 msgstr "Uso avanzado"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:180
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:307
 msgid ""
 "Reuse the cohorts and output root above. Fit the alternative configuration on TRAIN "
 "before exporting validation."
@@ -510,11 +1025,11 @@ msgstr ""
 "Reutilice las cohortes y la raíz de salida anteriores. Ajuste la configuración "
 "alternativa en TRAIN antes de exportar validación."
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:189
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:316
 msgid "Expected output"
 msgstr "Salida esperada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:191
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:318
 msgid ""
 "Expect an HW ``(8, 8)`` scalar array with this configuration. The mapping encoder "
 "writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points"
@@ -529,31 +1044,184 @@ msgstr ""
 ":`native-image-export` para la organización de clasificación, regresión y aprendizaje"
 " no supervisado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:194
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:321
+msgid "Implementation improvements in 1.4.2"
+msgstr "Mejoras de implementación en 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:327
+msgid "Aspect"
+msgstr "Aspecto"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:328
+msgid "Version 1.4.1"
+msgstr "Versión 1.4.1"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:329
+msgid "Version 1.4.2"
+msgstr "Versión 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:330
+msgid "Effect on use"
+msgstr "Efecto en el uso"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:331
+msgid "Relocation cost"
+msgstr "Coste de la reubicación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:332
+msgid "The feature index was used as the weight by mistake."
+msgstr "Se usaba por error el índice de la variable como peso."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:333
+msgid "The Manhattan distance is multiplied by the relevance of the feature."
+msgstr "La distancia Manhattan se multiplica por la relevancia de la variable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:334
+msgid ""
+"New fits with collisions can give a different layout with either solver. Fits without"
+" collisions or relocation are not affected."
+msgstr ""
+"Los ajustes nuevos con colisiones pueden dar una disposición distinta con ambos "
+"algoritmos. Los ajustes sin colisiones o sin reubicación no se ven afectados."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:335
+msgid "Capacity"
+msgstr "Capacidad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:336
+msgid ""
+"With more features than pixels, ``\"lsa\"`` returned remaining collisions and "
+"``\"greedy\"`` failed inside its dependency."
+msgstr ""
+"Con más variables que píxeles, ``\"lsa\"`` devolvía colisiones restantes y "
+"``\"greedy\"`` fallaba dentro de su dependencia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:337
+msgid "``fit`` raises ``ValueError`` before running a solver."
+msgstr "``fit`` lanza ``ValueError`` antes de ejecutar un algoritmo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:338
+msgid "Increase ``image_dim``."
+msgstr "Aumente ``image_dim``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:339
+msgid "Greedy solver"
+msgstr "Algoritmo voraz"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:340
+msgid "It used the external ``asymmetric-greedy-search`` package."
+msgstr "Usaba el paquete externo ``asymmetric-greedy-search``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:341
+msgid ""
+"TINTOlib includes Native Greedy Assignment (based on Brown et al.) and needs only "
+"Numba."
+msgstr ""
+"TINTOlib incluye la asignación voraz nativa (basada en Brown et al.) y sólo necesita "
+"Numba."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:342
+msgid ""
+"``random_seed`` now controls its order. Layouts can differ from 1.4.1 after fitting "
+"again."
+msgstr ""
+"``random_seed`` controla ahora su orden. Las disposiciones pueden diferir de las de "
+"1.4.1 al ajustar de nuevo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:343
+msgid "Relocation options"
+msgstr "Opciones de reubicación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:344
+msgid "Boolean ``relocate`` combined with ``algorithm_opt``."
+msgstr "``relocate`` booleano combinado con ``algorithm_opt``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:345
+msgid "``relocate`` names the solver, and ``relocate_metric`` selects the cost."
+msgstr "``relocate`` indica el algoritmo y ``relocate_metric`` selecciona el coste."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:346
+msgid "See :ref:`relocation-migration` to update existing calls."
+msgstr "Consulte :ref:`relocation-migration` para actualizar las llamadas existentes."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:347
+msgid "PNG scale"
+msgstr "Escala del PNG"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:348
+msgid "Each PNG was scaled to its own minimum and maximum."
+msgstr "Cada PNG se escalaba a su propio mínimo y máximo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:349
+msgid "``png_clip`` can fix one scale for all images."
+msgstr "``png_clip`` puede fijar una escala para todas las imágenes."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:350
+msgid "Optional. The default and the NPY values stay the same."
+msgstr "Opcional. El valor predeterminado y los valores NPY no cambian."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:351
+msgid "State inspection"
+msgstr "Inspección del estado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:352
+msgid "Feature positions were available in ``features_positions.csv``."
+msgstr "Las posiciones de las variables estaban disponibles en ``features_positions.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:353
+msgid "``fitted_state_``, ``coordinates_`` and layout queries expose them directly."
+msgstr ""
+"``fitted_state_``, ``coordinates_`` y las consultas de la disposición las "
+"proporcionan directamente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:354
+msgid "Read-only. The encoding does not change."
+msgstr "Sólo lectura. La codificación no cambia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:356
+msgid ""
+"The Fourier coordinates and the initial pixel assignment are the same as before. The "
+"corrected cost belonged to the TINTOlib relocation step, which is an extension of the"
+" published method. Saved encoders keep their stored positions."
+msgstr ""
+"Las coordenadas de Fourier y la asignación inicial de píxeles son las mismas que "
+"antes. El coste corregido pertenecía al paso de reubicación de TINTOlib, que es una "
+"extensión del método publicado. Los codificadores guardados conservan sus posiciones."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:360
+msgid ""
+"The checks on ``format=\"both\"`` destinations and the state properties are common to"
+" all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`."
+msgstr ""
+"Las comprobaciones del destino con ``format=\"both\"`` y las propiedades de estado "
+"son comunes a todos los codificadores. Consulte :ref:`dual-export-destination` y "
+":doc:`model_inspection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:363
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:196
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:365
 msgid ""
-"The LogScaler uses TRAIN minima and a fitted log maximum. Version 1.4.1 saturates "
-"finite low logarithm arguments at one. This handles that specific lower-domain case "
-"and leaves non-finite input handling outside the contract."
+"The LogScaler uses TRAIN minima and a fitted log maximum. Since version 1.4.1 it "
+"saturates finite low logarithm arguments at one. This handles that specific lower-"
+"domain case and leaves non-finite input handling outside the contract."
 msgstr ""
-"LogScaler usa los mínimos de TRAIN y un máximo logarítmico ajustado. La versión 1.4.1"
-" satura en uno los argumentos finitos pequeños del logaritmo. Esto cubre ese caso "
-"específico del límite inferior del dominio y deja fuera del contrato el tratamiento "
-"de entradas no finitas."
+"LogScaler usa los mínimos de TRAIN y un máximo logarítmico ajustado. Desde la versión"
+" 1.4.1 satura en uno los argumentos finitos pequeños del logaritmo. Esto cubre ese "
+"caso específico del límite inferior del dominio y deja fuera del contrato el "
+"tratamiento de entradas no finitas."
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:199
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:368
 msgid "References"
 msgstr "Referencias"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:207
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:376
 msgid "**Original publications**"
 msgstr "**Publicaciones originales**"
 
 #. Identical by design: Official bibliographic record
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:211
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:380
 msgid ""
 "Zandavi, S. M., Liu, D., Chung, V., Anaissi, A., & Vafaee, F. (2023). Fotomics: "
 "Fourier transform-based omics imagification for deep learning-based cell-identity "
@@ -567,11 +1235,11 @@ msgstr ""
 " 7263–7278. `https://doi.org/10.1007/s10462-022-10357-4 "
 "<https://doi.org/10.1007/s10462-022-10357-4>`__"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:213
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:382
 msgid "**Reference code**"
 msgstr "**Código de referencia**"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:215
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:384
 msgid ""
 "`Original Fotomics repository <https://github.com/VafaeeLab/Fotomics-"
 "Imagification>`__."
@@ -579,20 +1247,20 @@ msgstr ""
 "`Repositorio original de Fotomics <https://github.com/VafaeeLab/Fotomics-"
 "Imagification>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:217
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:386
 msgid ""
-"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/fotomics.py>`__."
+"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/fotomics.py>`__."
 msgstr ""
-"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/fotomics.py>`__."
+"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/fotomics.py>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:219
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:388
 msgid "**Cite TINTOlib**"
 msgstr "**Cómo citar TINTOlib**"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:221
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:390
 msgid ":ref:`primary-software-citation`"
 msgstr ":ref:`primary-software-citation`"
 
@@ -612,7 +1280,79 @@ msgstr ""
 "<https://doi.org/10.1016/j.softx.2025.102444>`__"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:225
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:394
 msgid "**BibTeX**"
 msgstr "**BibTeX**"
 
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:412
+msgid "Additional references"
+msgstr "Referencias adicionales"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-crouse.inc:3
+msgid ""
+"Crouse, D. F. (2016). On implementing 2D rectangular assignment algorithms. *IEEE "
+"Transactions on Aerospace and Electronic Systems, 52*\\ (4), 1679–1696. "
+"`https://doi.org/10.1109/TAES.2016.140952 "
+"<https://doi.org/10.1109/TAES.2016.140952>`__"
+msgstr ""
+"Crouse, D. F. (2016). On implementing 2D rectangular assignment algorithms. *IEEE "
+"Transactions on Aerospace and Electronic Systems, 52*\\ (4), 1679–1696. "
+"`https://doi.org/10.1109/TAES.2016.140952 "
+"<https://doi.org/10.1109/TAES.2016.140952>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:416
+msgid ""
+"Describes the modified Jonker–Volgenant algorithm that SciPy uses in "
+"``linear_sum_assignment``. ``relocate=\"lsa\"`` calls that function on the cost "
+"matrix built by TINTOlib."
+msgstr ""
+"Describe el algoritmo de Jonker–Volgenant modificado que SciPy usa en "
+"``linear_sum_assignment``. ``relocate=\"lsa\"`` llama a esa función con la matriz de "
+"costes construida por TINTOlib."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-brown17.inc:3
+msgid ""
+"Brown, P., Yang, Y., Zhou, Y., & Pullan, W. (2017). A heuristic for the time "
+"constrained asymmetric linear sum assignment problem. *Journal of Combinatorial "
+"Optimization, 33*\\ (2), 551–566. `https://doi.org/10.1007/s10878-015-9979-2 "
+"<https://doi.org/10.1007/s10878-015-9979-2>`__"
+msgstr ""
+"Brown, P., Yang, Y., Zhou, Y., & Pullan, W. (2017). A heuristic for the time "
+"constrained asymmetric linear sum assignment problem. *Journal of Combinatorial "
+"Optimization, 33*\\ (2), 551–566. `https://doi.org/10.1007/s10878-015-9979-2 "
+"<https://doi.org/10.1007/s10878-015-9979-2>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:420
+msgid ""
+"Methodological basis of Native Greedy Assignment (based on Brown et al.), the solver "
+"behind ``relocate=\"greedy\"``. TINTOlib uses its own implementation with its own "
+"tie, refresh and seed rules, so it does not reproduce the published algorithm "
+"exactly."
+msgstr ""
+"Base metodológica de la asignación voraz nativa (basada en Brown et al.), el "
+"algoritmo de ``relocate=\"greedy\"``. TINTOlib usa su propia implementación, con "
+"reglas propias para los empates, la actualización y la semilla, por lo que no "
+"reproduce exactamente el algoritmo publicado."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-brown16.inc:3
+msgid ""
+"Brown, P., Pullan, W., Yang, Y., & Zhou, Y. (2016). Fast and accurate non-sequential "
+"protein structure alignment using a new asymmetric linear sum assignment heuristic. "
+"*Bioinformatics, 32*\\ (3), 370–377. `https://doi.org/10.1093/bioinformatics/btv580 "
+"<https://doi.org/10.1093/bioinformatics/btv580>`__"
+msgstr ""
+"Brown, P., Pullan, W., Yang, Y., & Zhou, Y. (2016). Fast and accurate non-sequential "
+"protein structure alignment using a new asymmetric linear sum assignment heuristic. "
+"*Bioinformatics, 32*\\ (3), 370–377. `https://doi.org/10.1093/bioinformatics/btv580 "
+"<https://doi.org/10.1093/bioinformatics/btv580>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:424
+msgid ""
+"Earlier work by the same group that introduces the assignment heuristic. It is cited "
+"for the heuristic, not for its protein-alignment application."
+msgstr ""
+"Trabajo anterior del mismo grupo que presenta la heurística de asignación. Se cita "
+"por la heurística, no por su aplicación al alineamiento de proteínas."

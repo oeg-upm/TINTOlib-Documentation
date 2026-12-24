@@ -1,6 +1,43 @@
 API
 ===
 
+Choose what you want to do. Each name links to its signature and details.
+
+.. list-table::
+   :header-rows: 1
+   :class: api-purpose
+
+   * - Purpose
+     - Use
+     - Available in
+   * - :ref:`Fit, export and save <encoder-lifecycle-index>`
+     - :py:meth:`fit() <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`, :py:meth:`transform() <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`, :py:meth:`fit_transform() <TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`, :py:meth:`saveHyperparameters() <TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`, :py:meth:`loadHyperparameters() <TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`
+     - All twelve encoders
+   * - :ref:`Read what an encoder learned <encoder-state-index>`
+     - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`, :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`
+     - All twelve encoders
+   * - :ref:`Find a feature or a pixel <encoder-geometry-index>`
+     - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`, :py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`, :py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`, :py:meth:`get_feature_coordinates() <TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`, :py:meth:`get_pixel_features() <TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`
+     - TINTO, IGTD, REFINED, DeepInsight and Fotomics
+   * - :ref:`Inspect areas, relevance and entities <encoder-relevance-index>`
+     - :ref:`get_feature_regions() <encoder-queries-index>`, :py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`, :py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`, :py:attr:`~TINTOlib.clusters.Clusters.entity_coordinates_`, :py:meth:`get_entity_coordinates() <TINTOlib.clusters.Clusters.get_entity_coordinates>`
+     - It depends on the encoder. See :ref:`encoder-compatibility`.
+   * - :ref:`Relate a raster to its features <inspect-raster-mapping>`
+     - :py:meth:`get_image_mapping() <TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`
+     - TINTO, IGTD, REFINED, DeepInsight and Fotomics
+   * - :ref:`Project an attribution map <inspect-attribution>`
+     - :py:meth:`project_attributions() <TINTOlib.mappingMethod.MappingMethod.project_attributions>`
+     - The same five encoders. TINTO requires PCA, ``submatrix=True`` and no blur.
+   * - :ref:`Load, save and convert images <api-raster-io>`
+     - :py:func:`load_image() <TINTOlib.utils.image_io.load_image>`, :py:func:`load_images() <TINTOlib.utils.image_io.load_images>`, :py:func:`save_raster() <TINTOlib.utils.image_io.save_raster>`, :py:func:`png_to_npy() <TINTOlib.utils.image_io.png_to_npy>`, :py:func:`npy_to_png() <TINTOlib.utils.image_io.npy_to_png>`, :py:func:`convert_images() <TINTOlib.utils.image_io.convert_images>`
+     - Functions of ``TINTOlib.utils.image_io``
+   * - :ref:`Scale images with fixed bounds <api-raster-scale>`
+     - :py:class:`~TINTOlib.utils.image_io.RasterScale`
+     - Class of ``TINTOlib.utils.image_io``
+
+:doc:`encoder_members` lists all the members of the encoders and compares them.
+:doc:`model_inspection` explains the inspection members with examples.
+
 Encoder classes
 ---------------
 
@@ -14,155 +51,218 @@ shared utilities in context.
 
    * - Encoder
      - Module
+     - Members
    * - :py:class:`~TINTOlib.tinto.TINTO`
      - ``TINTOlib.tinto``
+     - :ref:`TINTO members <tinto-members>`
    * - :py:class:`~TINTOlib.igtd.IGTD`
      - ``TINTOlib.igtd``
+     - :ref:`IGTD members <igtd-members>`
    * - :py:class:`~TINTOlib.refined.REFINED`
      - ``TINTOlib.refined``
+     - :ref:`REFINED members <refined-members>`
    * - :py:class:`~TINTOlib.deepInsight.DeepInsight`
      - ``TINTOlib.deepInsight``
+     - :ref:`DeepInsight members <deepinsight-members>`
    * - :py:class:`~TINTOlib.fotomics.Fotomics`
      - ``TINTOlib.fotomics``
+     - :ref:`Fotomics members <fotomics-members>`
    * - :py:class:`~TINTOlib.bie.BIE` (including cBIE)
      - ``TINTOlib.bie``
+     - :ref:`BIE members <bie-members>`
    * - :py:class:`~TINTOlib.clusters.Clusters`
      - ``TINTOlib.clusters`` · :doc:`Seven strategies <instance_centric_encoding>`
+     - :ref:`Clusters members <clusters-members>`
    * - :py:class:`~TINTOlib.barGraph.BarGraph`
      - ``TINTOlib.barGraph``
+     - :ref:`BarGraph members <bargraph-members>`
    * - :py:class:`~TINTOlib.distanceMatrix.DistanceMatrix`
      - ``TINTOlib.distanceMatrix``
+     - :ref:`DistanceMatrix members <distancematrix-members>`
    * - :py:class:`~TINTOlib.combination.Combination`
      - ``TINTOlib.combination``
+     - :ref:`Combination members <combination-members>`
    * - :py:class:`~TINTOlib.featureWrap.FeatureWrap`
      - ``TINTOlib.featureWrap``
+     - :ref:`FeatureWrap members <featurewrap-members>`
    * - :py:class:`~TINTOlib.supertml.SuperTML`
      - ``TINTOlib.supertml``
+     - :ref:`SuperTML members <supertml-members>`
 
 Encoder Methods
 ---------------
 
-The shared contracts are defined in :doc:`baseclasses` and inherited unless an override is listed below.
+:doc:`baseclasses` defines the methods that every encoder shares.
+:ref:`encoder-methods-index` lists them with the queries of each encoder.
 
-* :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` — Fit feature preprocessing and encoder state.
-* :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` — Write encoded rasters using fitted state.
-* :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` — Fit and export in one call.
-* :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` — Write configuration and available fitted state to a pickle.
-* :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters` — Restore a trusted pickle; Clusters overrides this method.
+.. _encoder-specific-methods:
 
-Encoder-specific methods
-~~~~~~~~~~~~~~~~~~~~~~~~
+Clusters and SuperTML also have :ref:`helper methods <encoder-helpers-index>`.
 
-* :py:meth:`Clusters.loadHyperparameters <TINTOlib.clusters.Clusters.loadHyperparameters>` — Restore and validate Clusters state (override).
-* :py:meth:`Clusters.createImage <TINTOlib.clusters.Clusters.createImage>` — Rasterize transformed strategy values in the encoder export workflow.
-* :py:meth:`SuperTML.check_overlap <TINTOlib.supertml.SuperTML.check_overlap>` — Check whether a text rectangle touches or intersects an existing rectangle.
-* :py:meth:`SuperTML.calculate_feature_importances <TINTOlib.supertml.SuperTML.calculate_feature_importances>` — Calculate and store Random Forest feature importances for variable-font rendering.
+Fitted state and inspection
+---------------------------
+
+.. _all-encoders:
+.. _mapping-encoders:
+.. _direct-encoders-and-clusters:
+
+:doc:`model_inspection` explains these members with examples. All of them are
+read-only and require a fitted encoder. :ref:`encoder-compatibility` shows which
+encoders have each one.
+
+.. _api-raster-io:
 
 Raster I/O
 ----------
 
 The ``TINTOlib.utils.image_io`` module provides
 :ref:`image-conversion` and :ref:`raster-scaling`.
-See the `v1.4.1 tagged source
-<https://github.com/oeg-upm/TINTOlib/tree/v1.4.1/TINTOlib>`_ for the
+See the `v1.4.2 tagged source
+<https://github.com/oeg-upm/TINTOlib/tree/v1.4.2/TINTOlib>`_ for the
 published implementation.
 
 The canonical signatures and contracts are in :ref:`image-conversion`.
 
-* .. raw:: html
+.. list-table::
+   :header-rows: 1
 
-     <span id="TINTOlib.utils.image_io.png_to_npy"></span>
+   * - Function
+     - Returns
+     - Effect
+   * - .. raw:: html
 
-  :py:func:`~TINTOlib.utils.image_io.png_to_npy` — Decode PNG pixels or reconstruct a scalar raster with explicit bounds.
+          <span id="TINTOlib.utils.image_io.png_to_npy"></span>
 
-* .. raw:: html
+       :py:func:`png_to_npy() <TINTOlib.utils.image_io.png_to_npy>`
+     - ``pathlib.Path``
+     - Writes an NPY with the pixels of a PNG, or with the original scale if you give its bounds.
+   * - .. raw:: html
 
-     <span id="TINTOlib.utils.image_io.npy_to_png"></span>
+          <span id="TINTOlib.utils.image_io.npy_to_png"></span>
 
-  :py:func:`~TINTOlib.utils.image_io.npy_to_png` — Write an 8-bit PNG with an explicit representation policy.
+       :py:func:`npy_to_png() <TINTOlib.utils.image_io.npy_to_png>`
+     - ``pathlib.Path``
+     - Writes an 8-bit PNG with the conversion you choose.
+   * - .. raw:: html
 
-* .. raw:: html
+          <span id="TINTOlib.utils.image_io.convert_images"></span>
 
-     <span id="TINTOlib.utils.image_io.convert_images"></span>
+       :py:func:`convert_images() <TINTOlib.utils.image_io.convert_images>`
+     - ``dict``
+     - Converts a directory between PNG and NPY, writes the files and returns a report.
+   * - .. raw:: html
 
-  :py:func:`~TINTOlib.utils.image_io.convert_images` — Convert a directory between PNG and NPY and return a report dictionary.
+          <span id="TINTOlib.utils.image_io.save_raster"></span>
 
-* .. raw:: html
+       :py:func:`save_raster() <TINTOlib.utils.image_io.save_raster>`
+     - ``pathlib.Path``
+     - Writes an array to PNG or NPY.
+   * - .. raw:: html
 
-     <span id="TINTOlib.utils.image_io.save_raster"></span>
+          <span id="TINTOlib.utils.image_io.load_image"></span>
 
-  :py:func:`~TINTOlib.utils.image_io.save_raster` — Save an explicit raster and return the output path.
+       :py:func:`load_image() <TINTOlib.utils.image_io.load_image>`
+     - ``numpy.ndarray``
+     - Reads one raster. Writes nothing.
+   * - .. raw:: html
 
-* .. raw:: html
+          <span id="TINTOlib.utils.image_io.load_images"></span>
 
-     <span id="TINTOlib.utils.image_io.load_image"></span>
+       :py:func:`load_images() <TINTOlib.utils.image_io.load_images>`
+     - ``numpy.ndarray``
+     - Reads several rasters in order and stacks them. Writes nothing.
 
-  :py:func:`~TINTOlib.utils.image_io.load_image` — Load one raster with explicit layout and optional preprocessing.
+Examples: :ref:`single files <io-conversion-example>`, :ref:`directories <io-batch-example>`
+and :ref:`loading <io-loading-example>`.
 
-* .. raw:: html
-
-     <span id="TINTOlib.utils.image_io.load_images"></span>
-
-  :py:func:`~TINTOlib.utils.image_io.load_images` — Load an ordered sequence of rasters as a stacked NumPy batch.
+.. _api-raster-scale:
 
 RasterScale
 -----------
 
 The canonical signatures and fixed-bounds workflow are in :ref:`raster-scaling`.
 
-* .. raw:: html
+.. list-table::
+   :header-rows: 1
 
-     <span id="TINTOlib.utils.image_io.RasterScale"></span>
+   * - Member
+     - Kind
+     - Returns
+     - Effect
+   * - .. raw:: html
 
-  :py:class:`~TINTOlib.utils.image_io.RasterScale` — Constructor. Create an unfitted scale for global scalar raster bounds.
+          <span id="TINTOlib.utils.image_io.RasterScale"></span>
 
-* .. raw:: html
+       :py:class:`RasterScale() <TINTOlib.utils.image_io.RasterScale>`
+     - Constructor
+     - ``RasterScale``
+     - Creates a scale without bounds.
+   * - .. raw:: html
 
-     <span id="TINTOlib.utils.image_io.RasterScale.bounds"></span>
+          <span id="TINTOlib.utils.image_io.RasterScale.bounds"></span>
 
-  :py:attr:`~TINTOlib.utils.image_io.RasterScale.bounds` — Read-only property. Read the fitted scalar bounds without changing state.
+       :py:attr:`bounds <TINTOlib.utils.image_io.RasterScale.bounds>`
+     - Read-only property
+     - ``tuple``
+     - Reads the two bounds. Changes nothing.
+   * - .. raw:: html
 
-* .. raw:: html
+          <span id="TINTOlib.utils.image_io.RasterScale.fit"></span>
 
-     <span id="TINTOlib.utils.image_io.RasterScale.fit"></span>
+       :py:meth:`fit() <TINTOlib.utils.image_io.RasterScale.fit>`
+     - Instance method
+     - The same instance
+     - Learns the bounds from TRAIN arrays and updates the scale.
+   * - .. raw:: html
 
-  :py:meth:`~TINTOlib.utils.image_io.RasterScale.fit` — Instance method. Learn global scalar bounds from caller-selected TRAIN arrays.
+          <span id="TINTOlib.utils.image_io.RasterScale.fit_files"></span>
 
-* .. raw:: html
+       :py:meth:`fit_files() <TINTOlib.utils.image_io.RasterScale.fit_files>`
+     - Instance method
+     - The same instance
+     - Learns the bounds from TRAIN files and updates the scale.
+   * - .. raw:: html
 
-     <span id="TINTOlib.utils.image_io.RasterScale.fit_files"></span>
+          <span id="TINTOlib.utils.image_io.RasterScale.from_bounds"></span>
 
-  :py:meth:`~TINTOlib.utils.image_io.RasterScale.fit_files` — Instance method. Learn global scalar bounds from a stream of TRAIN files.
+       :py:meth:`from_bounds() <TINTOlib.utils.image_io.RasterScale.from_bounds>`
+     - Class method
+     - New ``RasterScale``
+     - Creates a scale with the bounds you give.
+   * - .. raw:: html
 
-* .. raw:: html
+          <span id="TINTOlib.utils.image_io.RasterScale.transform"></span>
 
-     <span id="TINTOlib.utils.image_io.RasterScale.from_bounds"></span>
+       :py:meth:`transform() <TINTOlib.utils.image_io.RasterScale.transform>`
+     - Instance method
+     - ``numpy.ndarray``, or a pair with diagnostics
+     - Applies the bounds to a new array. Does not learn them again.
+   * - .. raw:: html
 
-  :py:meth:`~TINTOlib.utils.image_io.RasterScale.from_bounds` — Class method. Construct a fitted scale with explicit scalar bounds.
+          <span id="TINTOlib.utils.image_io.RasterScale.inverse_transform"></span>
 
-* .. raw:: html
+       :py:meth:`inverse_transform() <TINTOlib.utils.image_io.RasterScale.inverse_transform>`
+     - Instance method
+     - ``numpy.ndarray``
+     - Recovers the original scale approximately, in a new array.
+   * - .. raw:: html
 
-     <span id="TINTOlib.utils.image_io.RasterScale.transform"></span>
+          <span id="TINTOlib.utils.image_io.RasterScale.to_dict"></span>
 
-  :py:meth:`~TINTOlib.utils.image_io.RasterScale.transform` — Instance method. Apply the selected representation without refitting bounds.
+       :py:meth:`to_dict() <TINTOlib.utils.image_io.RasterScale.to_dict>`
+     - Instance method
+     - ``dict``
+     - Exports the state in a JSON-compatible form. Writes no files.
+   * - .. raw:: html
 
-* .. raw:: html
+          <span id="TINTOlib.utils.image_io.RasterScale.from_dict"></span>
 
-     <span id="TINTOlib.utils.image_io.RasterScale.inverse_transform"></span>
+       :py:meth:`from_dict() <TINTOlib.utils.image_io.RasterScale.from_dict>`
+     - Class method
+     - New ``RasterScale``
+     - Restores a scale from that dictionary.
 
-  :py:meth:`~TINTOlib.utils.image_io.RasterScale.inverse_transform` — Instance method. Reconstruct approximate original-scale scalar raster values.
-
-* .. raw:: html
-
-     <span id="TINTOlib.utils.image_io.RasterScale.to_dict"></span>
-
-  :py:meth:`~TINTOlib.utils.image_io.RasterScale.to_dict` — Instance method. Export the fitted state as a JSON-compatible dictionary.
-
-* .. raw:: html
-
-     <span id="TINTOlib.utils.image_io.RasterScale.from_dict"></span>
-
-  :py:meth:`~TINTOlib.utils.image_io.RasterScale.from_dict` — Class method. Construct a fitted scale from validated serialized state.
+Example: :ref:`fit on TRAIN and scale a holdout <scale-worked-example>`.
 
 Base Classes
 ------------
@@ -170,9 +270,3 @@ Base Classes
 * :py:class:`~TINTOlib.abstractImageMethod.AbstractImageMethod` — Shared encoder lifecycle and persistence.
 * :py:class:`~TINTOlib.mappingMethod.MappingMethod` — Feature-to-pixel mapping and coordinate export.
 * :py:class:`~TINTOlib.paramImageMethod.ParamImageMethod` — Parametric feature coordinates and pixel assignment.
-
-.. toctree::
-   :maxdepth: 1
-
-   baseclasses
-   clusters

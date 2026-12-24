@@ -43,7 +43,7 @@ See :ref:`supertml-font` for platform-specific Arial setup and verification.
 Class signature
 ---------------
 
-.. py:class:: TINTOlib.supertml.SuperTML(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, pixels=224, feature_importance=False, font_size=10, random_seed=1)
+.. py:class:: TINTOlib.supertml.SuperTML(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, pixels=224, feature_importance=False, font_size=10, random_seed=1, *, format='png')
 
 Hyperparameters & Configuration
 -------------------------------
@@ -84,6 +84,10 @@ Hyperparameters & Configuration
      - integer
      - ``1``
      - Seed for reproducibility.
+   * - ``format``
+     - Keyword-only str; ``"png"``, ``"npy"``, ``"both"``
+     - ``"png"``
+     - Selects native export. See :ref:`native-image-export` for layouts and destination requirements.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -103,8 +107,98 @@ When to change these parameters
 
 Use a larger canvas or adjust font size if the texts overlap. Variable-font (VF) mode fits a supervised random forest on TRAIN and uses its feature importance for text size.
 
-Functions
----------
+Font modes and size
+~~~~~~~~~~~~~~~~~~~
+
+``feature_importance`` selects between the two modes and changes the meaning of ``font_size``:
+
+* ``feature_importance=False`` is EF. Every feature has a fixed cell and the same font size. It accepts unsupervised data, and ``get_feature_regions()`` describes the cells.
+* ``feature_importance=True`` is VF. ``fit`` trains a random forest on TRAIN, a classifier or a regressor according to ``problem``. The features are then drawn from most to least important in the first free place, so the position depends on the observation. A feature without a free place is omitted without warning. It requires a target.
+* ``font_size`` is the size of every text in EF and the size of the most important feature in VF. The others shrink in proportion to their importance, down to 1. Larger text is easier to resolve, but it can invade the next cell in EF and leave features out in VF.
+* ``pixels`` enlarges the canvas and gives the texts more room. Memory and storage grow with its square.
+* ``random_seed`` controls the random forest. It has no effect in EF.
+
+Both modes write each value with three decimals, so smaller differences do not appear in the image.
+
+.. _supertml-members:
+
+Methods
+-------
+
+.. raw:: html
+
+   <span id="properties-methods"></span>
+
+Call the methods with parentheses. The table shortens the signatures, and each name links to the full one.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 37 29
+   :class: api-page
+
+   * - Method
+     - Result or effect
+     - Example or guide
+   * - :py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`
+     - Learns from TRAIN and updates the encoder. Writes no files.
+     - :ref:`supertml-basic-usage`
+   * - :py:meth:`transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`
+     - Writes the images and their CSV. Does not fit again.
+     - :ref:`supertml-basic-usage`
+   * - :py:meth:`fit_transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`
+     - Learns from TRAIN and writes its images in one call.
+     - :ref:`native-image-export`
+   * - :py:meth:`saveHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`
+     - Writes the configuration and the learned state to a pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+   * - :py:meth:`loadHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`
+     - Replaces the state of the encoder with that of a trusted pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+   * - :py:meth:`get_feature_regions() <TINTOlib.supertml.SuperTML.get_feature_regions>`
+     - Cell of each feature. Only with equal font.
+     - :ref:`inspect-regions`
+   * - :py:meth:`check_overlap(...) <TINTOlib.supertml.SuperTML.check_overlap>`
+     - Tells whether a text rectangle touches another. Changes nothing.
+     - :ref:`Variable font <supertml-vf-example>`
+   * - :py:meth:`calculate_feature_importances(X, y) <TINTOlib.supertml.SuperTML.calculate_feature_importances>`
+     - Fits a Random Forest and stores its feature importances in the encoder.
+     - :ref:`Variable font <supertml-vf-example>`
+
+Properties
+----------
+
+Read the properties after ``fit``, without parentheses. Each name links to its
+full description. :doc:`encoder_members` compares the twelve encoders.
+
+Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version can lack part of the information. See :ref:`inspection-limits`.
+
+With variable font the members marked "Only with equal font" raise
+``NotImplementedError``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 33 38 29
+   :class: api-page
+
+   * - Property
+     - Value and conditions
+     - Example or guide
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`
+     - ``dict``. Copy of the learned state. In VF it contains the feature importances.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`
+     - ``None``. This encoder learns no intensity bounds.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.supertml.SuperTML.spatial_metadata_`
+     - ``dict`` with the shape of the grid and its settings. In VF it raises ``NotImplementedError``.
+     - :ref:`inspect-regions`
+
+Detailed reference
+------------------
+
+.. raw:: html
+
+   <span id="functions"></span>
 
 Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
 
@@ -205,6 +299,39 @@ Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :
 
    :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit`.
 
+.. py:method:: TINTOlib.supertml.SuperTML.get_feature_regions()
+
+   Return the raster area associated with each feature.
+
+   .. rubric:: Returns
+
+   A new ``pandas.DataFrame`` with the grid cell of each feature in equal-font mode.
+
+   .. rubric:: Raises
+
+   ``RuntimeError``
+      The encoder is not fitted, or a loaded state lacks the information.
+
+   ``NotImplementedError``
+      The encoder uses variable-font mode, where text positions depend on
+      the observation and the font.
+
+   .. rubric:: Notes
+
+   A cell is the space reserved for a feature, not the exact outline of its text, which can exceed the cell with a large font.
+
+   .. rubric:: See also
+
+   :ref:`inspect-geometry`.
+
+.. py:property:: TINTOlib.supertml.SuperTML.spatial_metadata_
+
+   Read-only dictionary with the logical and exported shapes, the layout, the
+   channels and the settings that define the areas. It has the same
+   requirements as ``get_feature_regions()``.
+
+.. _supertml-basic-usage:
+
 Basic usage
 -----------
 
@@ -225,7 +352,7 @@ Use a small numeric TRAIN cohort and a separate validation cohort. This seeded e
    train, validation = data.iloc[:24], data.iloc[24:]
    root = Path(mkdtemp(prefix="supertml-"))
 
-   encoder = SuperTML(pixels=224, feature_importance=False, font_size=10, random_seed=42)
+   encoder = SuperTML(pixels=224, feature_importance=False, font_size=10, random_seed=42, format="both")
    encoder.fit(train)
    encoder.transform(train, str(root / "train"))
    encoder.transform(validation, str(root / "validation"))
@@ -239,19 +366,43 @@ Reuse the cohorts and output root above. Fit the alternative configuration on TR
 
 .. code-block:: python
 
-   alternative = SuperTML(pixels=224, feature_importance=True, font_size=10, random_seed=42)
+   alternative = SuperTML(pixels=224, feature_importance=True, font_size=10, random_seed=42, format="npy")
    alternative.fit(train)
    alternative.transform(validation, str(root / "alternative"))
 
 Expected output
 ---------------
 
-Expect an RGB PNG with HWC shape ``(224, 224, 3)``. Native export is PNG. The classification CSV contains the relative PNG paths and targets, without a dual manifest or feature-position CSV. Use :ref:`image-conversion` to decode those PNG files as NPY. Decoded pixels are ``uint8``. See :ref:`native-image-export` for classification, regression and unsupervised organization.
+Expect an RGB PNG with HWC shape ``(224, 224, 3)``. The NPY is ``uint8`` with the same shape and pixels. The basic example writes PNG and NPY files and the alternative writes only NPY. In dual mode the classification CSV points to PNG and ``image_exports.csv`` pairs the formats. There is no feature-position CSV. See :ref:`native-image-export` for classification, regression and unsupervised organization.
+
+Implementation improvements in 1.4.2
+------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :class: wide-reference
+
+   * - Aspect
+     - Version 1.4.1
+     - Version 1.4.2
+     - Effect on use
+   * - Native export
+     - Only PNG. An NPY had to be decoded from it.
+     - ``format`` adds NPY and dual export with the ``uint8`` RGB pixels.
+     - Optional. PNG remains the default.
+   * - State inspection
+     - No public view of the cells or of the fitted variant.
+     - Equal-font mode describes its cells. In variable-font mode, ``fitted_state_`` includes the feature importances.
+     - Read-only. The encoding does not change.
+
+Text placement and the random forest are unchanged.
+
+The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
 
 Limitations and reproducibility
 -------------------------------
 
-An unavailable font causes Pillow to raise ``OSError``. VF shuffles rows with NumPy before selecting up to 100,000 rows, so ``random_seed`` controls the forest but does not seed this sampling step by itself.
+An unavailable font causes Pillow to raise ``OSError``. VF shuffles rows with NumPy before selecting up to 100,000 rows, so ``random_seed`` controls the forest but does not seed this sampling step by itself. VF can leave out features without warning when no space remains on the canvas. It raises ``ValueError`` with unsupervised data in every format. A batch of 224-pixel RGB images reaches the limit of :ref:`io-load-images` at 111 images.
 
 References
 ----------
@@ -274,7 +425,7 @@ References
 
 `Related SuperTML HiggsML implementation <https://github.com/GilesStrong/SuperTML_HiggsML_Test>`__.
 
-`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/TINTOlib/supertml.py>`__.
+`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/supertml.py>`__.
 
 **Cite TINTOlib**
 
@@ -297,3 +448,10 @@ References
    }
 
 .. include:: _includes/references/tintolib-bibtex.inc
+
+Additional references
+---------------------
+
+.. include:: /_includes/references/additional-breiman.inc
+
+Defines random forests. The variable-font mode uses the feature importances of a scikit-learn forest to choose text sizes.

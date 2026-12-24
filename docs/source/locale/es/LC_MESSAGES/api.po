@@ -23,156 +23,398 @@ msgstr ""
 msgid "API"
 msgstr "API"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:5
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:4
+msgid "Choose what you want to do. Each name links to its signature and details."
+msgstr "Elija qué quiere hacer. Cada nombre enlaza con su signatura y sus detalles."
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:10
+msgid "Purpose"
+msgstr "Finalidad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:11
+msgid "Use"
+msgstr "Uso"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:12
+msgid "Available in"
+msgstr "Disponible en"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:13
+msgid ":ref:`Fit, export and save <encoder-lifecycle-index>`"
+msgstr ":ref:`Ajustar, exportar y guardar <encoder-lifecycle-index>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:14
+msgid ""
+":py:meth:`fit() <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`, "
+":py:meth:`transform() <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`, "
+":py:meth:`fit_transform() "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`, "
+":py:meth:`saveHyperparameters() "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`, "
+":py:meth:`loadHyperparameters() "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+msgstr ""
+":py:meth:`fit() <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`, "
+":py:meth:`transform() <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`, "
+":py:meth:`fit_transform() "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`, "
+":py:meth:`saveHyperparameters() "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`, "
+":py:meth:`loadHyperparameters() "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:15
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:18
+msgid "All twelve encoders"
+msgstr "Los doce codificadores"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:16
+msgid ":ref:`Read what an encoder learned <encoder-state-index>`"
+msgstr ":ref:`Consultar lo que aprendió un codificador <encoder-state-index>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:17
+msgid ""
+":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`, "
+":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+msgstr ""
+":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`, "
+":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:19
+msgid ":ref:`Find a feature or a pixel <encoder-geometry-index>`"
+msgstr ":ref:`Localizar una variable o un píxel <encoder-geometry-index>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:20
+msgid ""
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`, "
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`, "
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`, "
+":py:meth:`get_feature_coordinates() "
+"<TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`, "
+":py:meth:`get_pixel_features() "
+"<TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`"
+msgstr ""
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`, "
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`, "
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`, "
+":py:meth:`get_feature_coordinates() "
+"<TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`, "
+":py:meth:`get_pixel_features() "
+"<TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:21
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:27
+msgid "TINTO, IGTD, REFINED, DeepInsight and Fotomics"
+msgstr "TINTO, IGTD, REFINED, DeepInsight y Fotomics"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:22
+msgid ":ref:`Inspect areas, relevance and entities <encoder-relevance-index>`"
+msgstr ":ref:`Inspeccionar áreas, relevancia y entidades <encoder-relevance-index>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:23
+msgid ""
+":ref:`get_feature_regions() <encoder-queries-index>`, "
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`, "
+":py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`, "
+":py:attr:`~TINTOlib.clusters.Clusters.entity_coordinates_`, "
+":py:meth:`get_entity_coordinates() "
+"<TINTOlib.clusters.Clusters.get_entity_coordinates>`"
+msgstr ""
+":ref:`get_feature_regions() <encoder-queries-index>`, "
+":py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`, "
+":py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`, "
+":py:attr:`~TINTOlib.clusters.Clusters.entity_coordinates_`, "
+":py:meth:`get_entity_coordinates() "
+"<TINTOlib.clusters.Clusters.get_entity_coordinates>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:24
+msgid "It depends on the encoder. See :ref:`encoder-compatibility`."
+msgstr "Depende del codificador. Consulte :ref:`encoder-compatibility`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:25
+msgid ":ref:`Relate a raster to its features <inspect-raster-mapping>`"
+msgstr ":ref:`Relacionar un raster con sus variables <inspect-raster-mapping>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:26
+msgid ""
+":py:meth:`get_image_mapping() "
+"<TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`"
+msgstr ""
+":py:meth:`get_image_mapping() "
+"<TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:28
+msgid ":ref:`Project an attribution map <inspect-attribution>`"
+msgstr ":ref:`Proyectar un mapa de atribución <inspect-attribution>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:29
+msgid ""
+":py:meth:`project_attributions() "
+"<TINTOlib.mappingMethod.MappingMethod.project_attributions>`"
+msgstr ""
+":py:meth:`project_attributions() "
+"<TINTOlib.mappingMethod.MappingMethod.project_attributions>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:30
+msgid "The same five encoders. TINTO requires PCA, ``submatrix=True`` and no blur."
+msgstr ""
+"Los mismos cinco codificadores. TINTO requiere PCA, ``submatrix=True`` y sin "
+"desenfoque."
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:31
+msgid ":ref:`Load, save and convert images <api-raster-io>`"
+msgstr ":ref:`Cargar, guardar y convertir imágenes <api-raster-io>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:32
+msgid ""
+":py:func:`load_image() <TINTOlib.utils.image_io.load_image>`, :py:func:`load_images()"
+" <TINTOlib.utils.image_io.load_images>`, :py:func:`save_raster() "
+"<TINTOlib.utils.image_io.save_raster>`, :py:func:`png_to_npy() "
+"<TINTOlib.utils.image_io.png_to_npy>`, :py:func:`npy_to_png() "
+"<TINTOlib.utils.image_io.npy_to_png>`, :py:func:`convert_images() "
+"<TINTOlib.utils.image_io.convert_images>`"
+msgstr ""
+":py:func:`load_image() <TINTOlib.utils.image_io.load_image>`, :py:func:`load_images()"
+" <TINTOlib.utils.image_io.load_images>`, :py:func:`save_raster() "
+"<TINTOlib.utils.image_io.save_raster>`, :py:func:`png_to_npy() "
+"<TINTOlib.utils.image_io.png_to_npy>`, :py:func:`npy_to_png() "
+"<TINTOlib.utils.image_io.npy_to_png>`, :py:func:`convert_images() "
+"<TINTOlib.utils.image_io.convert_images>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:33
+msgid "Functions of ``TINTOlib.utils.image_io``"
+msgstr "Funciones de ``TINTOlib.utils.image_io``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:34
+msgid ":ref:`Scale images with fixed bounds <api-raster-scale>`"
+msgstr ":ref:`Escalar imágenes con límites fijos <api-raster-scale>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:35
+msgid ":py:class:`~TINTOlib.utils.image_io.RasterScale`"
+msgstr ":py:class:`~TINTOlib.utils.image_io.RasterScale`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:36
+msgid "Class of ``TINTOlib.utils.image_io``"
+msgstr "Clase de ``TINTOlib.utils.image_io``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:38
+msgid ""
+":doc:`encoder_members` lists all the members of the encoders and compares them. "
+":doc:`model_inspection` explains the inspection members with examples."
+msgstr ""
+":doc:`encoder_members` enumera todos los miembros de los codificadores y los compara."
+" :doc:`model_inspection` explica los miembros de inspección con ejemplos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:42
 msgid "Encoder classes"
 msgstr "Clases de codificadores"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:15
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:52
 msgid "Encoder"
 msgstr "Codificador"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:16
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:53
 msgid "Module"
 msgstr "Módulo"
 
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:54
+msgid "Members"
+msgstr "Miembros"
+
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:17
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:55
 msgid ":py:class:`~TINTOlib.tinto.TINTO`"
 msgstr ":py:class:`~TINTOlib.tinto.TINTO`"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:18
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:56
 msgid "``TINTOlib.tinto``"
 msgstr "``TINTOlib.tinto``"
 
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:57
+msgid ":ref:`TINTO members <tinto-members>`"
+msgstr ":ref:`Miembros de TINTO <tinto-members>`"
+
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:19
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:58
 msgid ":py:class:`~TINTOlib.igtd.IGTD`"
 msgstr ":py:class:`~TINTOlib.igtd.IGTD`"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:20
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:59
 msgid "``TINTOlib.igtd``"
 msgstr "``TINTOlib.igtd``"
 
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:60
+msgid ":ref:`IGTD members <igtd-members>`"
+msgstr ":ref:`Miembros de IGTD <igtd-members>`"
+
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:21
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:61
 msgid ":py:class:`~TINTOlib.refined.REFINED`"
 msgstr ":py:class:`~TINTOlib.refined.REFINED`"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:22
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:62
 msgid "``TINTOlib.refined``"
 msgstr "``TINTOlib.refined``"
 
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:63
+msgid ":ref:`REFINED members <refined-members>`"
+msgstr ":ref:`Miembros de REFINED <refined-members>`"
+
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:23
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:64
 msgid ":py:class:`~TINTOlib.deepInsight.DeepInsight`"
 msgstr ":py:class:`~TINTOlib.deepInsight.DeepInsight`"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:24
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:65
 msgid "``TINTOlib.deepInsight``"
 msgstr "``TINTOlib.deepInsight``"
 
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:66
+msgid ":ref:`DeepInsight members <deepinsight-members>`"
+msgstr ":ref:`Miembros de DeepInsight <deepinsight-members>`"
+
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:25
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:67
 msgid ":py:class:`~TINTOlib.fotomics.Fotomics`"
 msgstr ":py:class:`~TINTOlib.fotomics.Fotomics`"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:26
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:68
 msgid "``TINTOlib.fotomics``"
 msgstr "``TINTOlib.fotomics``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:27
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:69
+msgid ":ref:`Fotomics members <fotomics-members>`"
+msgstr ":ref:`Miembros de Fotomics <fotomics-members>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:70
 msgid ":py:class:`~TINTOlib.bie.BIE` (including cBIE)"
 msgstr ":py:class:`~TINTOlib.bie.BIE` (incluido cBIE)"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:28
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:71
 msgid "``TINTOlib.bie``"
 msgstr "``TINTOlib.bie``"
 
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:72
+msgid ":ref:`BIE members <bie-members>`"
+msgstr ":ref:`Miembros de BIE <bie-members>`"
+
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:29
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:73
 msgid ":py:class:`~TINTOlib.clusters.Clusters`"
 msgstr ":py:class:`~TINTOlib.clusters.Clusters`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:30
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:74
 msgid "``TINTOlib.clusters`` · :doc:`Seven strategies <instance_centric_encoding>`"
 msgstr "``TINTOlib.clusters`` · :doc:`Siete estrategias <instance_centric_encoding>`"
 
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:75
+msgid ":ref:`Clusters members <clusters-members>`"
+msgstr ":ref:`Miembros de Clusters <clusters-members>`"
+
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:31
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:76
 msgid ":py:class:`~TINTOlib.barGraph.BarGraph`"
 msgstr ":py:class:`~TINTOlib.barGraph.BarGraph`"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:32
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:77
 msgid "``TINTOlib.barGraph``"
 msgstr "``TINTOlib.barGraph``"
 
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:78
+msgid ":ref:`BarGraph members <bargraph-members>`"
+msgstr ":ref:`Miembros de BarGraph <bargraph-members>`"
+
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:33
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:79
 msgid ":py:class:`~TINTOlib.distanceMatrix.DistanceMatrix`"
 msgstr ":py:class:`~TINTOlib.distanceMatrix.DistanceMatrix`"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:34
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:80
 msgid "``TINTOlib.distanceMatrix``"
 msgstr "``TINTOlib.distanceMatrix``"
 
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:81
+msgid ":ref:`DistanceMatrix members <distancematrix-members>`"
+msgstr ":ref:`Miembros de DistanceMatrix <distancematrix-members>`"
+
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:35
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:82
 msgid ":py:class:`~TINTOlib.combination.Combination`"
 msgstr ":py:class:`~TINTOlib.combination.Combination`"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:36
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:83
 msgid "``TINTOlib.combination``"
 msgstr "``TINTOlib.combination``"
 
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:84
+msgid ":ref:`Combination members <combination-members>`"
+msgstr ":ref:`Miembros de Combination <combination-members>`"
+
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:37
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:85
 msgid ":py:class:`~TINTOlib.featureWrap.FeatureWrap`"
 msgstr ":py:class:`~TINTOlib.featureWrap.FeatureWrap`"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:38
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:86
 msgid "``TINTOlib.featureWrap``"
 msgstr "``TINTOlib.featureWrap``"
 
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:87
+msgid ":ref:`FeatureWrap members <featurewrap-members>`"
+msgstr ":ref:`Miembros de FeatureWrap <featurewrap-members>`"
+
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:39
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:88
 msgid ":py:class:`~TINTOlib.supertml.SuperTML`"
 msgstr ":py:class:`~TINTOlib.supertml.SuperTML`"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:40
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:89
 msgid "``TINTOlib.supertml``"
 msgstr "``TINTOlib.supertml``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:62
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:90
+msgid ":ref:`SuperTML members <supertml-members>`"
+msgstr ":ref:`Miembros de SuperTML <supertml-members>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:116
 msgid "Raster I/O"
 msgstr "Entrada y salida de rasters"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:64
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:118
 msgid ""
 "The ``TINTOlib.utils.image_io`` module provides :ref:`image-conversion` and :ref"
-":`raster-scaling`. See the `v1.4.1 tagged source <https://github.com/oeg-"
-"upm/TINTOlib/tree/v1.4.1/TINTOlib>`_ for the published implementation."
+":`raster-scaling`. See the `v1.4.2 tagged source <https://github.com/oeg-"
+"upm/TINTOlib/tree/v1.4.2/TINTOlib>`_ for the published implementation."
 msgstr ""
 "El módulo ``TINTOlib.utils.image_io`` proporciona :ref:`image-conversion` y :ref"
-":`raster-scaling`. Consulte `el código fuente del tag v1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/tree/v1.4.1/TINTOlib>`_ para ver la implementación publicada."
+":`raster-scaling`. Consulte `el código fuente del tag v1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/tree/v1.4.2/TINTOlib>`_ para ver la implementación publicada."
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:109
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:181
 msgid "RasterScale"
 msgstr "RasterScale"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:7
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:44
 msgid ""
 "Import each encoder from the listed module. Its method page documents the "
 "constructor. The shared :doc:`baseclasses` describe fit, export and persistence. See "
@@ -183,236 +425,291 @@ msgstr ""
 "exportación y la persistencia. Consulte la :doc:`user_guide` para ver en contexto el "
 "ciclo de vida del codificador y las utilidades comunes."
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:43
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:93
 msgid "Encoder Methods"
 msgstr "Métodos de los codificadores"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:45
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:95
 msgid ""
-"The shared contracts are defined in :doc:`baseclasses` and inherited unless an "
-"override is listed below."
+":doc:`baseclasses` defines the methods that every encoder shares. :ref:`encoder-"
+"methods-index` lists them with the queries of each encoder."
 msgstr ""
-"Los contratos compartidos se definen en :doc:`baseclasses`. Se heredan salvo cuando "
-"se indica una sobrescritura a continuación."
+":doc:`baseclasses` define los métodos comunes a todos los codificadores. :ref"
+":`encoder-methods-index` los enumera junto con las consultas de cada codificador."
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:47
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:100
+msgid "Clusters and SuperTML also have :ref:`helper methods <encoder-helpers-index>`."
+msgstr "Clusters y SuperTML tienen además :ref:`métodos auxiliares <encoder-helpers-index>`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:103
+msgid "Fitted state and inspection"
+msgstr "Estado ajustado e inspección"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:109
 msgid ""
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` — Fit feature "
-"preprocessing and encoder state."
+":doc:`model_inspection` explains these members with examples. All of them are read-"
+"only and require a fitted encoder. :ref:`encoder-compatibility` shows which encoders "
+"have each one."
 msgstr ""
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` — Ajusta el "
-"preprocesamiento de las variables y el estado del codificador."
+":doc:`model_inspection` explica estos miembros con ejemplos. Todos son de sólo "
+"lectura y requieren un codificador ajustado. :ref:`encoder-compatibility` muestra qué"
+" codificadores tienen cada uno."
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:48
-msgid ""
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` — Write "
-"encoded rasters using fitted state."
-msgstr ""
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` — Escribe "
-"rásteres codificados con el estado ajustado."
-
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:49
-msgid ""
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` — Fit and "
-"export in one call."
-msgstr ""
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` — Ajusta y"
-" exporta en una sola llamada."
-
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:50
-msgid ""
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` — "
-"Write configuration and available fitted state to a pickle."
-msgstr ""
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` — "
-"Escribe la configuración y el estado ajustado disponible en un pickle."
-
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:51
-msgid ""
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters` — "
-"Restore a trusted pickle; Clusters overrides this method."
-msgstr ""
-":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters` — "
-"Restaura un pickle de confianza. Clusters sobrescribe este método."
-
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:54
-msgid "Encoder-specific methods"
-msgstr "Métodos específicos de los codificadores"
-
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:56
-msgid ""
-":py:meth:`Clusters.loadHyperparameters "
-"<TINTOlib.clusters.Clusters.loadHyperparameters>` — Restore and validate Clusters "
-"state (override)."
-msgstr ""
-":py:meth:`Clusters.loadHyperparameters "
-"<TINTOlib.clusters.Clusters.loadHyperparameters>` — Restaura y valida el estado de "
-"Clusters (sobrescritura)."
-
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:57
-msgid ""
-":py:meth:`Clusters.createImage <TINTOlib.clusters.Clusters.createImage>` — Rasterize "
-"transformed strategy values in the encoder export workflow."
-msgstr ""
-":py:meth:`Clusters.createImage <TINTOlib.clusters.Clusters.createImage>` — Rasteriza "
-"los valores transformados por la estrategia durante la exportación del codificador."
-
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:58
-msgid ""
-":py:meth:`SuperTML.check_overlap <TINTOlib.supertml.SuperTML.check_overlap>` — Check "
-"whether a text rectangle touches or intersects an existing rectangle."
-msgstr ""
-":py:meth:`SuperTML.check_overlap <TINTOlib.supertml.SuperTML.check_overlap>` — "
-"Comprueba si un rectángulo de texto toca o intersecta otro existente."
-
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:59
-msgid ""
-":py:meth:`SuperTML.calculate_feature_importances "
-"<TINTOlib.supertml.SuperTML.calculate_feature_importances>` — Calculate and store "
-"Random Forest feature importances for variable-font rendering."
-msgstr ""
-":py:meth:`SuperTML.calculate_feature_importances "
-"<TINTOlib.supertml.SuperTML.calculate_feature_importances>` — Calcula y guarda la "
-"importancia de las variables mediante un bosque aleatorio (Random Forest) para el "
-"renderizado con tamaño de letra variable."
-
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:70
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:124
 msgid "The canonical signatures and contracts are in :ref:`image-conversion`."
 msgstr "Las firmas y los contratos canónicos se encuentran en :ref:`image-conversion`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:76
-msgid ""
-":py:func:`~TINTOlib.utils.image_io.png_to_npy` — Decode PNG pixels or reconstruct a "
-"scalar raster with explicit bounds."
-msgstr ""
-":py:func:`~TINTOlib.utils.image_io.png_to_npy` — Decodifica los píxeles PNG o "
-"reconstruye un ráster escalar con límites explícitos."
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:129
+msgid "Function"
+msgstr "Función"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:82
-msgid ""
-":py:func:`~TINTOlib.utils.image_io.npy_to_png` — Write an 8-bit PNG with an explicit "
-"representation policy."
-msgstr ""
-":py:func:`~TINTOlib.utils.image_io.npy_to_png` — Escribe un PNG de 8 bits con un "
-"criterio de representación explícito."
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:130
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:190
+msgid "Returns"
+msgstr "Retornos"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:88
-msgid ""
-":py:func:`~TINTOlib.utils.image_io.convert_images` — Convert a directory between PNG "
-"and NPY and return a report dictionary."
-msgstr ""
-":py:func:`~TINTOlib.utils.image_io.convert_images` — Convierte un directorio entre "
-"PNG y NPY y devuelve un diccionario con el informe."
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:131
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:191
+msgid "Effect"
+msgstr "Efecto"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:94
-msgid ""
-":py:func:`~TINTOlib.utils.image_io.save_raster` — Save an explicit raster and return "
-"the output path."
-msgstr ""
-":py:func:`~TINTOlib.utils.image_io.save_raster` — Guarda un ráster explícito y "
-"devuelve la ruta de salida."
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:136
+msgid ":py:func:`png_to_npy() <TINTOlib.utils.image_io.png_to_npy>`"
+msgstr ":py:func:`png_to_npy() <TINTOlib.utils.image_io.png_to_npy>`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:100
-msgid ""
-":py:func:`~TINTOlib.utils.image_io.load_image` — Load one raster with explicit layout"
-" and optional preprocessing."
-msgstr ""
-":py:func:`~TINTOlib.utils.image_io.load_image` — Carga un ráster con formato de ejes "
-"explícito y preprocesamiento opcional."
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:137
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:144
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:158
+msgid "``pathlib.Path``"
+msgstr "``pathlib.Path``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:106
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:138
 msgid ""
-":py:func:`~TINTOlib.utils.image_io.load_images` — Load an ordered sequence of rasters"
-" as a stacked NumPy batch."
+"Writes an NPY with the pixels of a PNG, or with the original scale if you give its "
+"bounds."
 msgstr ""
-":py:func:`~TINTOlib.utils.image_io.load_images` — Carga una secuencia ordenada de "
-"rásteres como un lote apilado de NumPy."
+"Escribe un NPY con los píxeles de un PNG, o con la escala original si usted indica "
+"sus límites."
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:111
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:143
+msgid ":py:func:`npy_to_png() <TINTOlib.utils.image_io.npy_to_png>`"
+msgstr ":py:func:`npy_to_png() <TINTOlib.utils.image_io.npy_to_png>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:145
+msgid "Writes an 8-bit PNG with the conversion you choose."
+msgstr "Escribe un PNG de 8 bits con la conversión que usted elija."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:150
+msgid ":py:func:`convert_images() <TINTOlib.utils.image_io.convert_images>`"
+msgstr ":py:func:`convert_images() <TINTOlib.utils.image_io.convert_images>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:151
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:254
+msgid "``dict``"
+msgstr "``dict``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:152
+msgid "Converts a directory between PNG and NPY, writes the files and returns a report."
+msgstr "Convierte un directorio entre PNG y NPY, escribe los archivos y devuelve un informe."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:157
+msgid ":py:func:`save_raster() <TINTOlib.utils.image_io.save_raster>`"
+msgstr ":py:func:`save_raster() <TINTOlib.utils.image_io.save_raster>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:159
+msgid "Writes an array to PNG or NPY."
+msgstr "Escribe un array en PNG o NPY."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:164
+msgid ":py:func:`load_image() <TINTOlib.utils.image_io.load_image>`"
+msgstr ":py:func:`load_image() <TINTOlib.utils.image_io.load_image>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:165
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:172
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:246
+msgid "``numpy.ndarray``"
+msgstr "``numpy.ndarray``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:166
+msgid "Reads one raster. Writes nothing."
+msgstr "Lee un raster. No escribe nada."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:171
+msgid ":py:func:`load_images() <TINTOlib.utils.image_io.load_images>`"
+msgstr ":py:func:`load_images() <TINTOlib.utils.image_io.load_images>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:173
+msgid "Reads several rasters in order and stacks them. Writes nothing."
+msgstr "Lee varios rasters en orden y los apila. No escribe nada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:175
+msgid ""
+"Examples: :ref:`single files <io-conversion-example>`, :ref:`directories <io-batch-"
+"example>` and :ref:`loading <io-loading-example>`."
+msgstr ""
+"Ejemplos: :ref:`archivos individuales <io-conversion-example>`, :ref:`directorios "
+"<io-batch-example>` y :ref:`carga <io-loading-example>`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:183
 msgid "The canonical signatures and fixed-bounds workflow are in :ref:`raster-scaling`."
 msgstr ""
 "Las firmas canónicas y el flujo de trabajo con límites fijos se encuentran en :ref"
 ":`raster-scaling`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:117
-msgid ""
-":py:class:`~TINTOlib.utils.image_io.RasterScale` — Constructor. Create an unfitted "
-"scale for global scalar raster bounds."
-msgstr ""
-":py:class:`~TINTOlib.utils.image_io.RasterScale` — Constructor. Crea una escala sin "
-"ajustar para límites escalares globales del ráster."
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:188
+msgid "Member"
+msgstr "Miembro"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:123
-msgid ""
-":py:attr:`~TINTOlib.utils.image_io.RasterScale.bounds` — Read-only property. Read the"
-" fitted scalar bounds without changing state."
-msgstr ""
-":py:attr:`~TINTOlib.utils.image_io.RasterScale.bounds` — Propiedad de sólo lectura. "
-"Lee los límites escalares ajustados sin cambiar el estado."
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:189
+msgid "Kind"
+msgstr "Clase de operación"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:129
-msgid ""
-":py:meth:`~TINTOlib.utils.image_io.RasterScale.fit` — Instance method. Learn global "
-"scalar bounds from caller-selected TRAIN arrays."
-msgstr ""
-":py:meth:`~TINTOlib.utils.image_io.RasterScale.fit` — Método de instancia. Aprende "
-"los límites escalares globales a partir de los arrays de TRAIN seleccionados por "
-"quien realiza la llamada."
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:196
+msgid ":py:class:`RasterScale() <TINTOlib.utils.image_io.RasterScale>`"
+msgstr ":py:class:`RasterScale() <TINTOlib.utils.image_io.RasterScale>`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:135
-msgid ""
-":py:meth:`~TINTOlib.utils.image_io.RasterScale.fit_files` — Instance method. Learn "
-"global scalar bounds from a stream of TRAIN files."
-msgstr ""
-":py:meth:`~TINTOlib.utils.image_io.RasterScale.fit_files` — Método de instancia. "
-"Aprende los límites escalares globales leyendo secuencialmente archivos de TRAIN."
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:197
+msgid "Constructor"
+msgstr "Construcción"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:141
-msgid ""
-":py:meth:`~TINTOlib.utils.image_io.RasterScale.from_bounds` — Class method. Construct"
-" a fitted scale with explicit scalar bounds."
-msgstr ""
-":py:meth:`~TINTOlib.utils.image_io.RasterScale.from_bounds` — Método de clase. "
-"Construye una escala ajustada a partir de límites escalares explícitos."
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:198
+msgid "``RasterScale``"
+msgstr "``RasterScale``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:147
-msgid ""
-":py:meth:`~TINTOlib.utils.image_io.RasterScale.transform` — Instance method. Apply "
-"the selected representation without refitting bounds."
-msgstr ""
-":py:meth:`~TINTOlib.utils.image_io.RasterScale.transform` — Método de instancia. "
-"Aplica la representación seleccionada sin reajustar los límites."
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:199
+msgid "Creates a scale without bounds."
+msgstr "Crea una escala sin límites."
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:153
-msgid ""
-":py:meth:`~TINTOlib.utils.image_io.RasterScale.inverse_transform` — Instance method. "
-"Reconstruct approximate original-scale scalar raster values."
-msgstr ""
-":py:meth:`~TINTOlib.utils.image_io.RasterScale.inverse_transform` — Método de "
-"instancia. Reconstruye de forma aproximada los valores del ráster escalar en la "
-"escala original."
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:204
+msgid ":py:attr:`bounds <TINTOlib.utils.image_io.RasterScale.bounds>`"
+msgstr ":py:attr:`bounds <TINTOlib.utils.image_io.RasterScale.bounds>`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:159
-msgid ""
-":py:meth:`~TINTOlib.utils.image_io.RasterScale.to_dict` — Instance method. Export the"
-" fitted state as a JSON-compatible dictionary."
-msgstr ""
-":py:meth:`~TINTOlib.utils.image_io.RasterScale.to_dict` — Método de instancia. "
-"Exporta el estado ajustado como diccionario compatible con JSON."
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:205
+msgid "Read-only property"
+msgstr "Propiedad de sólo lectura"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:165
-msgid ""
-":py:meth:`~TINTOlib.utils.image_io.RasterScale.from_dict` — Class method. Construct a"
-" fitted scale from validated serialized state."
-msgstr ""
-":py:meth:`~TINTOlib.utils.image_io.RasterScale.from_dict` — Método de clase. "
-"Construye una escala ajustada a partir de un estado serializado validado."
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:206
+msgid "``tuple``"
+msgstr "``tuple``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:168
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:207
+msgid "Reads the two bounds. Changes nothing."
+msgstr "Lee los dos límites. No cambia nada."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:212
+msgid ":py:meth:`fit() <TINTOlib.utils.image_io.RasterScale.fit>`"
+msgstr ":py:meth:`fit() <TINTOlib.utils.image_io.RasterScale.fit>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:213
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:221
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:237
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:245
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:253
+msgid "Instance method"
+msgstr "Método de instancia"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:214
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:222
+msgid "The same instance"
+msgstr "La misma instancia"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:215
+msgid "Learns the bounds from TRAIN arrays and updates the scale."
+msgstr "Aprende los límites de arrays de TRAIN y actualiza la escala."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:220
+msgid ":py:meth:`fit_files() <TINTOlib.utils.image_io.RasterScale.fit_files>`"
+msgstr ":py:meth:`fit_files() <TINTOlib.utils.image_io.RasterScale.fit_files>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:223
+msgid "Learns the bounds from TRAIN files and updates the scale."
+msgstr "Aprende los límites de archivos de TRAIN y actualiza la escala."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:228
+msgid ":py:meth:`from_bounds() <TINTOlib.utils.image_io.RasterScale.from_bounds>`"
+msgstr ":py:meth:`from_bounds() <TINTOlib.utils.image_io.RasterScale.from_bounds>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:229
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:261
+msgid "Class method"
+msgstr "Método de clase"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:230
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:262
+msgid "New ``RasterScale``"
+msgstr "``RasterScale`` nueva"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:231
+msgid "Creates a scale with the bounds you give."
+msgstr "Crea una escala con los límites que usted indica."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:236
+msgid ":py:meth:`transform() <TINTOlib.utils.image_io.RasterScale.transform>`"
+msgstr ":py:meth:`transform() <TINTOlib.utils.image_io.RasterScale.transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:238
+msgid "``numpy.ndarray``, or a pair with diagnostics"
+msgstr "``numpy.ndarray``, o un par con los diagnósticos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:239
+msgid "Applies the bounds to a new array. Does not learn them again."
+msgstr "Aplica los límites a un array nuevo. No los aprende de nuevo."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:244
+msgid ":py:meth:`inverse_transform() <TINTOlib.utils.image_io.RasterScale.inverse_transform>`"
+msgstr ":py:meth:`inverse_transform() <TINTOlib.utils.image_io.RasterScale.inverse_transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:247
+msgid "Recovers the original scale approximately, in a new array."
+msgstr "Recupera de forma aproximada la escala original en un array nuevo."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:252
+msgid ":py:meth:`to_dict() <TINTOlib.utils.image_io.RasterScale.to_dict>`"
+msgstr ":py:meth:`to_dict() <TINTOlib.utils.image_io.RasterScale.to_dict>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:255
+msgid "Exports the state in a JSON-compatible form. Writes no files."
+msgstr "Exporta el estado en un formato compatible con JSON. No escribe archivos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:260
+msgid ":py:meth:`from_dict() <TINTOlib.utils.image_io.RasterScale.from_dict>`"
+msgstr ":py:meth:`from_dict() <TINTOlib.utils.image_io.RasterScale.from_dict>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:263
+msgid "Restores a scale from that dictionary."
+msgstr "Restaura una escala a partir de ese diccionario."
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:265
+msgid "Example: :ref:`fit on TRAIN and scale a holdout <scale-worked-example>`."
+msgstr ""
+"Ejemplo: :ref:`ajustar en TRAIN y escalar una partición reservada <scale-worked-"
+"example>`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:268
 msgid "Base Classes"
 msgstr "Clases base"
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:170
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:270
 msgid ""
 ":py:class:`~TINTOlib.abstractImageMethod.AbstractImageMethod` — Shared encoder "
 "lifecycle and persistence."
@@ -420,7 +717,7 @@ msgstr ""
 ":py:class:`~TINTOlib.abstractImageMethod.AbstractImageMethod` — Ciclo de vida y "
 "persistencia compartidos por los codificadores."
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:171
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:271
 msgid ""
 ":py:class:`~TINTOlib.mappingMethod.MappingMethod` — Feature-to-pixel mapping and "
 "coordinate export."
@@ -428,11 +725,10 @@ msgstr ""
 ":py:class:`~TINTOlib.mappingMethod.MappingMethod` — Asignación de variables a píxeles"
 " y exportación de coordenadas."
 
-#: ../../../../TINTOlib-Documentation/docs/source/api.rst:172
+#: ../../../../TINTOlib-Documentation/docs/source/api.rst:272
 msgid ""
 ":py:class:`~TINTOlib.paramImageMethod.ParamImageMethod` — Parametric feature "
 "coordinates and pixel assignment."
 msgstr ""
 ":py:class:`~TINTOlib.paramImageMethod.ParamImageMethod` — Coordenadas paramétricas de"
 " las variables y asignación a píxeles."
-

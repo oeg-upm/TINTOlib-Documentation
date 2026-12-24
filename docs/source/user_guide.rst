@@ -16,9 +16,9 @@ features. Keep the target separate from the model's input features.
    Some encoders also use statistics or refit internal encoding steps
    within the transform cohort. See
    :ref:`preprocessing and fitted encoder state <fitted-state-and-transform-cohorts>`.
-2. Select native PNG, NPY or both where supported. A native scalar NPY
-   holds encoder raster values, a visual PNG can apply a colormap and
-   per-image scaling, and an NPY decoded from that PNG holds its pixels.
+2. Select native PNG, NPY or both. A native scalar NPY holds encoder raster
+   values, a visual PNG can apply a colormap and per-image scaling, and an
+   NPY decoded from that PNG holds its pixels.
 3. Apply :ref:`raster-scaling` or :ref:`image-conversion` only if the
    workflow calls for it. If you learn intensity bounds, fit on TRAIN
    and reuse them. ``RasterScale.transform`` never fits on holdouts.
@@ -26,9 +26,61 @@ features. Keep the target separate from the model's input features.
    optional channel and dtype conversion. Keep each raster aligned with
    its target and, for hybrid input, the corresponding tabular row.
    See :ref:`model-integration` for CNN, ViT and hybrid models.
+5. Inspect the fitted encoder when you need to know where each feature is
+   drawn, or to relate a model's attributions to the original features. See
+   :doc:`model_inspection`.
+
+.. _user-guide-examples:
+
+Practical examples by goal
+--------------------------
+
+Each row links to code that already exists in this manual, or to the section that explains the choice:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 27 43 30
+   :class: api-page
+
+   * - Goal
+     - Input and result
+     - Example or section
+   * - Fit on TRAIN and encode validation
+     - Two tables with a class column give one directory per split, with the images and their CSV.
+     - :ref:`Quickstart, step 3 <quickstart-fit-export>`, :ref:`cBIE <bie-basic-usage>`
+   * - Encode for regression or without a target
+     - A continuous target, or only features, gives the images in ``images/`` and the CSV of the problem.
+     - :ref:`Regression and unsupervised <quickstart-regression-unsupervised>`
+   * - Choose an encoder and its parameters
+     - What each encoder lets you query, and how each option changes the image.
+     - :ref:`Compatibility <encoder-compatibility>`, :ref:`Clusters strategies <clusters-kmeans>`, :ref:`Relocation <feature-relocation>`
+   * - Export PNG and NPY and read the manifest
+     - One fitted encoder writes both formats, and ``image_exports.csv`` pairs them.
+     - :ref:`Read both formats <export-read-both-formats>`, :ref:`Paths and CSV <export-output-paths>`, :ref:`Fixed PNG scale <png-clipping>`
+   * - Convert files without changing their pixels
+     - A PNG or NPY file, or a folder, gives the other format. Some options do change the values.
+     - :ref:`One file <io-conversion-example>`, :ref:`A folder <io-batch-example>`, :ref:`Which function to use <io-choose-operation>`
+   * - Load a batch for a model
+     - An ordered list of paths gives one array with the layout, channels and dtype you request.
+     - :ref:`Loading examples <io-loading-example>`, :ref:`Quickstart, step 4 <quickstart-load-batch>`
+   * - Fix an intensity scale on TRAIN
+     - TRAIN rasters give two bounds, which are reused on every other split.
+     - :ref:`RasterScale example <scale-worked-example>`
+   * - Save a fitted encoder and load it again
+     - A fitted encoder gives a pickle that encodes new data without another fit. Load only files you trust.
+     - :ref:`BIE <base-encoder-lifecycle-example>`, :ref:`Clusters <clusters-lifecycle-example>`
+   * - Feed a CNN, a ViT or a hybrid model
+     - The images, and in hybrids the table, give the outputs of the model. Each image must match its row.
+     - :ref:`Train a CNN <quickstart-train-classifier>`, :ref:`CNN, ViT and hybrid layers <model-forward-demos>`, :ref:`Alignment <model-hybrid>`
+   * - Relate pixels and attributions to features
+     - A fitted encoder, and an attribution map if you have one, give tables by feature.
+     - :ref:`Positions <inspect-geometry>`, :ref:`Raster values <inspect-raster-mapping>`, :ref:`Attribution <inspect-attribution>`
 
 Cross-cutting API at a glance
 -----------------------------
+
+:doc:`encoder_members` lists every encoder property and method and shows which
+encoders support it.
 
 Encoder lifecycle
 ~~~~~~~~~~~~~~~~~
@@ -78,6 +130,46 @@ contract, and the encoder page for method-specific behavior.
      - Returns ``None``; updates the instance.
      - :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`
 
+Fitted state and spatial inspection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 26 30 20
+
+   * - Operation or symbol
+     - Purpose
+     - Available in
+     - Detailed reference
+   * - ``fitted_state_``
+     - Read a snapshot of the learned state.
+     - All twelve encoders.
+     - :ref:`inspect-fitted-state`
+   * - ``intensity_bounds_``
+     - Read intensity bounds learned on TRAIN.
+     - All twelve encoders. The value is ``None`` except in IGTD and Clusters.
+     - :ref:`inspect-fitted-state`
+   * - ``coordinates_`` and layout queries
+     - Find the pixel of a feature, or the features of a pixel.
+     - TINTO, IGTD, REFINED, DeepInsight and Fotomics.
+     - :ref:`inspect-geometry`
+   * - ``get_feature_regions()``
+     - Find the rows, columns or cells of each feature.
+     - BIE, BarGraph, DistanceMatrix, Combination and SuperTML with equal font.
+     - :ref:`inspect-geometry`
+   * - ``entity_coordinates_``
+     - Find the cell of each learned center, component or factor.
+     - Clusters.
+     - :ref:`inspect-geometry`
+   * - ``get_image_mapping(...)``
+     - Relate raster values to features.
+     - TINTO, IGTD, REFINED, DeepInsight and Fotomics.
+     - :ref:`inspect-raster-mapping`
+   * - ``project_attributions(...)``
+     - Sum a signed attribution map per feature.
+     - The same five encoders. TINTO requires PCA, ``submatrix=True`` and no blur.
+     - :ref:`inspect-attribution`
+
 Native export, conversion and loading
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -92,7 +184,7 @@ Native export, conversion and loading
      - Detailed reference
    * - Native export
      - Write the representation the encoder supports.
-     - Constructor options ``format``, ``zoom``, ``cmap`` and Clusters ``npy_dtype``, where exposed.
+     - Constructor options ``format``, ``zoom``, ``cmap``, ``png_clip`` and Clusters ``npy_dtype``, where exposed.
      - Rasters and CSVs; dual output also writes a manifest.
      - :ref:`native-export-parameters`
    * - ``png_to_npy``
@@ -190,7 +282,7 @@ Choose the representation and workflow
 Which operation should I use?
 
 * **Preserve numerical values from the encoder.** Use :ref:`native-image-export`
-  with ``format="npy"`` or ``"both"`` on a supported encoder.
+  with ``format="npy"`` or ``"both"``.
 * **Preserve the pixels of an existing PNG.** Use :ref:`io-png-to-npy`
   with its defaults. The decoded values are preserved independently of
   PNG compression and metadata.
@@ -205,13 +297,19 @@ Which operation should I use?
 * **Prepare a neural-network batch.** Use :ref:`io-load-images` with
   ordered paths, a model-compatible layout and any intended divisor. Keep
   labels separate and avoid applying the same scaling twice.
+* **Relate pixels to features.** Use :doc:`model_inspection` to query the
+  fitted layout or to project an attribution map onto features.
 
 See :doc:`api` for the canonical signatures.
+
+Blog & Tutorials
+----------------
+
+* `What is TINTOlib and why should we transform tabular data into synthetic images? <https://www.manuelcastillo.eu/blog/2026/05/02-what-is-it-tintolib-synthetic-images/>`__. Motivation and basic encoding workflow.
+* `Improving Deep Learning by Exploiting Synthetic Images — Part II: From Synthetic Images to Hybrid Neural Networks <https://www.manuelcastillo.eu/blog/2026/06/04-from-synthetic-images-to-hybrid-neural-networks/>`__. How encoded images feed networks with a visual and a tabular branch.
 
 .. toctree::
    :maxdepth: 1
 
    image_export
-   image_conversion
-   raster_scaling
    model_integration

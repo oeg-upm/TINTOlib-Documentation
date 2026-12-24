@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="544" viewBox="0 0 600 544" role="img" aria-labelledby="t d" xml:lang="en">
+<title id="t">Dual export of one observation</title>
+<desc id="d">A row passes through the fitted encoder, is rasterized once and is written as PNG and NPY. image_exports.csv pairs both files.</desc>
+<rect x="1" y="1" width="598" height="542" rx="14" fill="#ffffff" stroke="#cbc1c8" stroke-width="1.5"/>
+<rect x="150" y="24" width="300" height="56" rx="10" fill="#eeeff8" stroke="#aeb6d9" stroke-width="1.5"/>
+<text x="300.0" y="59.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#30282f">One tabular row</text>
+<path d="M300 80V103" stroke="#584755" stroke-width="2.5" fill="none"/><path d="M293 101L300 112L307 101Z" fill="#584755"/>
+<rect x="150" y="112" width="300" height="56" rx="10" fill="#eeeff8" stroke="#aeb6d9" stroke-width="1.5"/>
+<text x="300.0" y="147.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#770334">Fitted encoder</text>
+<path d="M300 168V191" stroke="#584755" stroke-width="2.5" fill="none"/><path d="M293 189L300 200L307 189Z" fill="#584755"/>
+<rect x="110" y="200" width="380" height="76" rx="10" fill="#eeeff8" stroke="#aeb6d9" stroke-width="1.5"/>
+<text x="300.0" y="232.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#30282f">Raster computed once</text>
+<text x="300.0" y="260.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#584755">height × width, or × 3 channels</text>
+<path d="M160 276V307" stroke="#584755" stroke-width="2.5" fill="none"/><path d="M153 305L160 316L167 305Z" fill="#584755"/>
+<path d="M440 276V307" stroke="#584755" stroke-width="2.5" fill="none"/><path d="M433 305L440 316L447 305Z" fill="#584755"/>
+<rect x="24" y="316" width="264" height="92" rx="10" fill="#ffffff" stroke="#565a90" stroke-width="1.5"/>
+<text x="156.0" y="356.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#565a90">PNG</text>
+<text x="156.0" y="384.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#584755">pixels for display</text>
+<rect x="312" y="316" width="264" height="92" rx="10" fill="#eaf4ed" stroke="#53725a" stroke-width="1.5"/>
+<text x="444.0" y="356.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#53725a">NPY</text>
+<text x="444.0" y="384.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#584755">values of the encoder</text>
+<path d="M160 408V435" stroke="#584755" stroke-width="2.5" fill="none"/><path d="M153 433L160 444L167 433Z" fill="#584755"/>
+<path d="M440 408V435" stroke="#584755" stroke-width="2.5" fill="none"/><path d="M433 433L440 444L447 433Z" fill="#584755"/>
+<rect x="24" y="444" width="552" height="76" rx="10" fill="#eeeff8" stroke="#aeb6d9" stroke-width="1.5"/>
+<text x="300.0" y="476.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#30282f">image_exports.csv</text>
+<text x="300.0" y="504.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#584755">one row per observation, with both paths</text>
+</svg>

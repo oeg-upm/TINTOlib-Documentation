@@ -22,7 +22,7 @@ msgstr ""
 msgid "User Guide"
 msgstr "Guía de usuario"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:188
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:280
 msgid "Choose the representation and workflow"
 msgstr "Elija la representación y el flujo de trabajo"
 
@@ -65,14 +65,14 @@ msgstr ""
 
 #: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:19
 msgid ""
-"Select native PNG, NPY or both where supported. A native scalar NPY holds encoder "
-"raster values, a visual PNG can apply a colormap and per-image scaling, and an NPY "
-"decoded from that PNG holds its pixels."
+"Select native PNG, NPY or both. A native scalar NPY holds encoder raster values, a "
+"visual PNG can apply a colormap and per-image scaling, and an NPY decoded from that "
+"PNG holds its pixels."
 msgstr ""
-"Elija PNG, NPY o ambos en la exportación nativa cuando el codificador lo admita. Un "
-"NPY escalar nativo contiene valores del ráster del codificador. Un PNG de "
-"visualización puede aplicar un mapa de colores y escalado por imagen. Un NPY "
-"decodificado a partir de ese PNG contiene sus píxeles."
+"Elija PNG, NPY o ambos en la exportación nativa. Un NPY escalar nativo contiene "
+"valores del ráster del codificador. Un PNG de visualización puede aplicar un mapa de "
+"colores y escalado por imagen. Un NPY decodificado a partir de ese PNG contiene sus "
+"píxeles."
 
 #: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:22
 msgid ""
@@ -97,15 +97,231 @@ msgstr ""
 "correspondiente. Consulte :ref:`model-integration` para los modelos CNN, ViT e "
 "híbridos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:31
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:29
+msgid ""
+"Inspect the fitted encoder when you need to know where each feature is drawn, or to "
+"relate a model's attributions to the original features. See :doc:`model_inspection`."
+msgstr ""
+"Inspeccione el codificador ajustado cuando necesite saber dónde se dibuja cada "
+"variable o relacionar las atribuciones de un modelo con las variables originales. "
+"Consulte :doc:`model_inspection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:36
+msgid "Practical examples by goal"
+msgstr "Ejemplos prácticos por objetivo"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:38
+msgid ""
+"Each row links to code that already exists in this manual, or to the section that "
+"explains the choice:"
+msgstr ""
+"Cada fila enlaza con código que ya existe en este manual o con la sección que explica"
+" la elección:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:45
+msgid "Goal"
+msgstr "Objetivo"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:46
+msgid "Input and result"
+msgstr "Entrada y resultado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:47
+msgid "Example or section"
+msgstr "Ejemplo o sección"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:48
+msgid "Fit on TRAIN and encode validation"
+msgstr "Ajustar en TRAIN y codificar validación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:49
+msgid ""
+"Two tables with a class column give one directory per split, with the images and "
+"their CSV."
+msgstr ""
+"Dos tablas con una columna de clase dan un directorio por partición, con las imágenes"
+" y su CSV."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:50
+msgid ":ref:`Quickstart, step 3 <quickstart-fit-export>`, :ref:`cBIE <bie-basic-usage>`"
+msgstr ":ref:`Inicio rápido, paso 3 <quickstart-fit-export>`, :ref:`cBIE <bie-basic-usage>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:51
+msgid "Encode for regression or without a target"
+msgstr "Codificar para regresión o sin objetivo"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:52
+msgid ""
+"A continuous target, or only features, gives the images in ``images/`` and the CSV of"
+" the problem."
+msgstr ""
+"Un objetivo continuo, o sólo variables, da las imágenes en ``images/`` y el CSV del "
+"problema."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:53
+msgid ":ref:`Regression and unsupervised <quickstart-regression-unsupervised>`"
+msgstr ":ref:`Regresión y no supervisado <quickstart-regression-unsupervised>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:54
+msgid "Choose an encoder and its parameters"
+msgstr "Elegir un codificador y sus parámetros"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:55
+msgid "What each encoder lets you query, and how each option changes the image."
+msgstr "Qué permite consultar cada codificador y cómo cambia la imagen cada opción."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:56
+msgid ""
+":ref:`Compatibility <encoder-compatibility>`, :ref:`Clusters strategies <clusters-"
+"kmeans>`, :ref:`Relocation <feature-relocation>`"
+msgstr ""
+":ref:`Compatibilidad <encoder-compatibility>`, :ref:`Estrategias de Clusters "
+"<clusters-kmeans>`, :ref:`Reubicación <feature-relocation>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:57
+msgid "Export PNG and NPY and read the manifest"
+msgstr "Exportar PNG y NPY y leer el manifiesto"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:58
+msgid "One fitted encoder writes both formats, and ``image_exports.csv`` pairs them."
+msgstr "Un codificador ajustado escribe ambos formatos, e ``image_exports.csv`` los empareja."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:59
+msgid ""
+":ref:`Read both formats <export-read-both-formats>`, :ref:`Paths and CSV <export-"
+"output-paths>`, :ref:`Fixed PNG scale <png-clipping>`"
+msgstr ""
+":ref:`Leer ambos formatos <export-read-both-formats>`, :ref:`Rutas y CSV <export-"
+"output-paths>`, :ref:`Escala fija del PNG <png-clipping>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:60
+msgid "Convert files without changing their pixels"
+msgstr "Convertir archivos sin cambiar sus píxeles"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:61
+msgid ""
+"A PNG or NPY file, or a folder, gives the other format. Some options do change the "
+"values."
+msgstr ""
+"Un archivo PNG o NPY, o una carpeta, da el otro formato. Algunas opciones sí cambian "
+"los valores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:62
+msgid ""
+":ref:`One file <io-conversion-example>`, :ref:`A folder <io-batch-example>`, "
+":ref:`Which function to use <io-choose-operation>`"
+msgstr ""
+":ref:`Un archivo <io-conversion-example>`, :ref:`Una carpeta <io-batch-example>`, "
+":ref:`Qué función usar <io-choose-operation>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:63
+msgid "Load a batch for a model"
+msgstr "Cargar un lote para un modelo"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:64
+msgid ""
+"An ordered list of paths gives one array with the layout, channels and dtype you "
+"request."
+msgstr ""
+"Una lista ordenada de rutas da un array con el formato de ejes, los canales y el tipo"
+" de dato que pida."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:65
+msgid ""
+":ref:`Loading examples <io-loading-example>`, :ref:`Quickstart, step 4 <quickstart-"
+"load-batch>`"
+msgstr ""
+":ref:`Ejemplos de carga <io-loading-example>`, :ref:`Inicio rápido, paso 4 "
+"<quickstart-load-batch>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:66
+msgid "Fix an intensity scale on TRAIN"
+msgstr "Fijar una escala de intensidad en TRAIN"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:67
+msgid "TRAIN rasters give two bounds, which are reused on every other split."
+msgstr "Los rásteres de TRAIN dan dos límites, que se reutilizan en las demás particiones."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:68
+msgid ":ref:`RasterScale example <scale-worked-example>`"
+msgstr ":ref:`Ejemplo de RasterScale <scale-worked-example>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:69
+msgid "Save a fitted encoder and load it again"
+msgstr "Guardar un codificador ajustado y volver a cargarlo"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:70
+msgid ""
+"A fitted encoder gives a pickle that encodes new data without another fit. Load only "
+"files you trust."
+msgstr ""
+"Un codificador ajustado da un pickle que codifica datos nuevos sin otro ajuste. "
+"Cargue sólo archivos de confianza."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:71
+msgid ""
+":ref:`BIE <base-encoder-lifecycle-example>`, :ref:`Clusters <clusters-lifecycle-"
+"example>`"
+msgstr ""
+":ref:`BIE <base-encoder-lifecycle-example>`, :ref:`Clusters <clusters-lifecycle-"
+"example>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:72
+msgid "Feed a CNN, a ViT or a hybrid model"
+msgstr "Alimentar una CNN, un ViT o un modelo híbrido"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:73
+msgid ""
+"The images, and in hybrids the table, give the outputs of the model. Each image must "
+"match its row."
+msgstr ""
+"Las imágenes, y en los híbridos la tabla, dan las salidas del modelo. Cada imagen "
+"debe corresponder a su fila."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:74
+msgid ""
+":ref:`Train a CNN <quickstart-train-classifier>`, :ref:`CNN, ViT and hybrid layers "
+"<model-forward-demos>`, :ref:`Alignment <model-hybrid>`"
+msgstr ""
+":ref:`Entrenar una CNN <quickstart-train-classifier>`, :ref:`Capas CNN, ViT e "
+"híbridas <model-forward-demos>`, :ref:`Alineación <model-hybrid>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:75
+msgid "Relate pixels and attributions to features"
+msgstr "Relacionar píxeles y atribuciones con las variables"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:76
+msgid "A fitted encoder, and an attribution map if you have one, give tables by feature."
+msgstr ""
+"Un codificador ajustado, y un mapa de atribución si dispone de él, dan tablas por "
+"variable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:77
+msgid ""
+":ref:`Positions <inspect-geometry>`, :ref:`Raster values <inspect-raster-mapping>`, "
+":ref:`Attribution <inspect-attribution>`"
+msgstr ""
+":ref:`Posiciones <inspect-geometry>`, :ref:`Valores del raster <inspect-raster-"
+"mapping>`, :ref:`Atribución <inspect-attribution>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:80
 msgid "Cross-cutting API at a glance"
 msgstr "Resumen de la API transversal"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:34
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:82
+msgid ""
+":doc:`encoder_members` lists every encoder property and method and shows which "
+"encoders support it."
+msgstr ""
+":doc:`encoder_members` enumera todas las propiedades y métodos de los codificadores y"
+" muestra cuáles los admiten."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:86
 msgid "Encoder lifecycle"
 msgstr "Ciclo de vida del codificador"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:36
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:88
 msgid ""
 ":py:class:`~TINTOlib.abstractImageMethod.AbstractImageMethod` defines the common "
 "lifecycle. :py:class:`~TINTOlib.mappingMethod.MappingMethod` adds feature-to-pixel "
@@ -126,513 +342,637 @@ msgstr ""
 "constructor y :doc:`baseclasses` para conocer el contrato del transformador admitido "
 "y la página del codificador para los detalles de cada método."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:50
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:88
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:136
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:102
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:140
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:180
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:228
 msgid "Operation or symbol"
 msgstr "Operación o símbolo"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:51
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:89
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:137
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:103
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:141
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:181
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:229
 msgid "Purpose"
 msgstr "Finalidad"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:52
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:90
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:138
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:104
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:182
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:230
 msgid "Main arguments"
 msgstr "Argumentos principales"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:53
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:91
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:139
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:105
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:183
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:231
 msgid "Result or side effect"
 msgstr "Resultado o efecto secundario"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:54
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:92
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:140
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:106
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:143
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:184
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:232
 msgid "Detailed reference"
 msgstr "Referencia detallada"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:55
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:107
 msgid "``fit(data)``"
 msgstr "``fit(data)``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:56
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:108
 msgid "Learn encoder state on TRAIN."
 msgstr "Aprende el estado del codificador en TRAIN."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:57
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:109
 msgid "Numeric DataFrame or CSV path string."
 msgstr "DataFrame numérico o ruta CSV en forma de cadena."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:58
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:110
 msgid "Returns ``None``; updates fitted state."
 msgstr "Devuelve ``None`` y actualiza el estado ajustado."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:59
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:111
 msgid ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit`"
 msgstr ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:60
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:112
 msgid "``transform(data, folder)``"
 msgstr "``transform(data, folder)``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:61
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:113
 msgid "Encode an individual split."
 msgstr "Codifica una partición."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:62
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:114
 msgid "Split data and its output directory."
 msgstr "Datos de la partición y su directorio de salida."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:63
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:115
 msgid "Returns ``None``; writes rasters and CSVs."
 msgstr "Devuelve ``None`` y escribe los rásteres y CSV."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:64
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:116
 msgid ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform`"
 msgstr ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:65
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:117
 msgid "``fit_transform(data, folder)``"
 msgstr "``fit_transform(data, folder)``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:66
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:118
 msgid "Fit and export TRAIN in one call."
 msgstr "Ajusta y exporta TRAIN en una sola llamada."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:67
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:119
 msgid "Training data and its output directory."
 msgstr "Datos de entrenamiento y su directorio de salida."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:68
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:120
 msgid "Returns ``None``; updates fitted state and writes exports."
 msgstr "Devuelve ``None``, actualiza el estado ajustado y escribe las exportaciones."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:69
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:121
 msgid ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
 msgstr ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:70
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:122
 msgid "``saveHyperparameters(filename)``"
 msgstr "``saveHyperparameters(filename)``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:71
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:123
 msgid "Persist configuration and available fitted state."
 msgstr "Guarda la configuración y el estado ajustado disponible."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:72
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:124
 msgid "Pickle path, default ``\"objs.pkl\"``."
 msgstr "Ruta del pickle. El valor predeterminado es ``\"objs.pkl\"``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:73
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:125
 msgid "Returns ``None``; writes the pickle."
 msgstr "Devuelve ``None`` y escribe el pickle."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:74
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:126
 msgid ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters`"
 msgstr ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:75
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:127
 msgid "``loadHyperparameters(filename)``"
 msgstr "``loadHyperparameters(filename)``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:76
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:128
 msgid "Restore saved state."
 msgstr "Restaura el estado guardado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:77
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:129
 msgid "Trusted pickle path, default ``\"objs.pkl\"``."
 msgstr "Ruta de un pickle de confianza. El valor predeterminado es ``\"objs.pkl\"``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:78
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:130
 msgid "Returns ``None``; updates the instance."
 msgstr "Devuelve ``None`` y actualiza la instancia."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:79
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:131
 msgid ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`"
 msgstr ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:82
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:134
+msgid "Fitted state and spatial inspection"
+msgstr "Estado ajustado e inspección espacial"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:142
+msgid "Available in"
+msgstr "Disponible en"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:144
+msgid "``fitted_state_``"
+msgstr "``fitted_state_``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:145
+msgid "Read a snapshot of the learned state."
+msgstr "Lee una copia del estado aprendido."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:146
+msgid "All twelve encoders."
+msgstr "Los doce codificadores."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:147
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:151
+msgid ":ref:`inspect-fitted-state`"
+msgstr ":ref:`inspect-fitted-state`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:148
+msgid "``intensity_bounds_``"
+msgstr "``intensity_bounds_``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:149
+msgid "Read intensity bounds learned on TRAIN."
+msgstr "Lee los límites de intensidad aprendidos en TRAIN."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:150
+msgid "All twelve encoders. The value is ``None`` except in IGTD and Clusters."
+msgstr "Los doce codificadores. El valor es ``None`` salvo en IGTD y Clusters."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:152
+msgid "``coordinates_`` and layout queries"
+msgstr "``coordinates_`` y consultas de la disposición"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:153
+msgid "Find the pixel of a feature, or the features of a pixel."
+msgstr "Localiza el píxel de una variable o las variables de un píxel."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:154
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:166
+msgid "TINTO, IGTD, REFINED, DeepInsight and Fotomics."
+msgstr "TINTO, IGTD, REFINED, DeepInsight y Fotomics."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:155
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:159
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:163
+msgid ":ref:`inspect-geometry`"
+msgstr ":ref:`inspect-geometry`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:156
+msgid "``get_feature_regions()``"
+msgstr "``get_feature_regions()``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:157
+msgid "Find the rows, columns or cells of each feature."
+msgstr "Localiza las filas, columnas o celdas de cada variable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:158
+msgid "BIE, BarGraph, DistanceMatrix, Combination and SuperTML with equal font."
+msgstr "BIE, BarGraph, DistanceMatrix, Combination y SuperTML con tamaño de letra uniforme."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:160
+msgid "``entity_coordinates_``"
+msgstr "``entity_coordinates_``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:161
+msgid "Find the cell of each learned center, component or factor."
+msgstr "Localiza la celda de cada centro, componente o factor aprendido."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:162
+msgid "Clusters."
+msgstr "Clusters."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:164
+msgid "``get_image_mapping(...)``"
+msgstr "``get_image_mapping(...)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:165
+msgid "Relate raster values to features."
+msgstr "Relaciona los valores del raster con las variables."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:167
+msgid ":ref:`inspect-raster-mapping`"
+msgstr ":ref:`inspect-raster-mapping`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:168
+msgid "``project_attributions(...)``"
+msgstr "``project_attributions(...)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:169
+msgid "Sum a signed attribution map per feature."
+msgstr "Suma por variable un mapa de atribución con signo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:170
+msgid "The same five encoders. TINTO requires PCA, ``submatrix=True`` and no blur."
+msgstr ""
+"Los mismos cinco codificadores. TINTO requiere PCA, ``submatrix=True`` y sin "
+"desenfoque."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:171
+msgid ":ref:`inspect-attribution`"
+msgstr ":ref:`inspect-attribution`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:174
 msgid "Native export, conversion and loading"
 msgstr "Exportación nativa, conversión y carga"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:93
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:185
 msgid "Native export"
 msgstr "Exportación nativa"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:94
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:186
 msgid "Write the representation the encoder supports."
 msgstr "Escribe la representación admitida por el codificador."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:95
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:187
 msgid ""
-"Constructor options ``format``, ``zoom``, ``cmap`` and Clusters ``npy_dtype``, where "
-"exposed."
+"Constructor options ``format``, ``zoom``, ``cmap``, ``png_clip`` and Clusters "
+"``npy_dtype``, where exposed."
 msgstr ""
-"Opciones de constructor ``format``, ``zoom``, ``cmap`` y ``npy_dtype`` de Clusters, "
-"cuando estén disponibles."
+"Opciones de constructor ``format``, ``zoom``, ``cmap``, ``png_clip`` y ``npy_dtype`` "
+"de Clusters, cuando estén disponibles."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:96
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:188
 msgid "Rasters and CSVs; dual output also writes a manifest."
 msgstr "Rásteres y CSV. La salida doble también escribe un manifiesto."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:97
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:189
 msgid ":ref:`native-export-parameters`"
 msgstr ":ref:`native-export-parameters`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:98
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:190
 msgid "``png_to_npy``"
 msgstr "``png_to_npy``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:99
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:191
 msgid "Decode PNG or reconstruct from linear grayscale."
 msgstr "Decodifica PNG o reconstruye a partir de una escala de grises lineal."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:100
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:192
 msgid "PNG path, optional destination, normalization or bounds."
 msgstr "Ruta PNG, destino opcional, normalización o límites."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:101
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:193
 msgid "``Path`` to an NPY file."
 msgstr "``Path`` a un archivo NPY."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:102
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:194
 msgid ":ref:`io-png-to-npy`"
 msgstr ":ref:`io-png-to-npy`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:103
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:195
 msgid "``npy_to_png``"
 msgstr "``npy_to_png``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:104
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:196
 msgid "Write pixels, quantize with fixed bounds, or render for display."
 msgstr "Escribe píxeles, cuantiza con límites fijos o renderiza para visualización."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:105
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:197
 msgid "NPY path, layout and conversion mode."
 msgstr "Ruta NPY, formato de ejes y modo de conversión."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:106
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:198
 msgid "``Path`` to a PNG file."
 msgstr "``Path`` a un archivo PNG."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:107
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:199
 msgid ":ref:`io-npy-to-png`"
 msgstr ":ref:`io-npy-to-png`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:108
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:200
 msgid "``convert_images``"
 msgstr "``convert_images``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:109
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:201
 msgid "Convert a directory of existing rasters."
 msgstr "Convierte un directorio de rásteres existentes."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:110
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:202
 msgid "Source/destination roots, target format and converter options."
 msgstr "Raíces de origen y destino, formato de destino y opciones del conversor."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:111
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:203
 msgid "Report dictionary; writes converted rasters and optional JSON."
 msgstr "Diccionario con el informe. Escribe los rásteres convertidos y JSON opcional."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:112
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:204
 msgid ":ref:`io-convert-images`"
 msgstr ":ref:`io-convert-images`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:113
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:205
 msgid "``save_raster``"
 msgstr "``save_raster``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:114
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:206
 msgid "Write values already held in memory."
 msgstr "Escribe valores que ya están en memoria."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:115
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:207
 msgid "Array, destination and optional representation."
 msgstr "Array, destino y representación opcional."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:116
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:208
 msgid "``Path`` to PNG or NPY."
 msgstr "``Path`` a un PNG o NPY."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:117
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:209
 msgid ":ref:`io-save-raster`"
 msgstr ":ref:`io-save-raster`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:118
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:210
 msgid "``load_image``"
 msgstr "``load_image``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:119
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:211
 msgid "Read one raster with explicit preprocessing."
 msgstr "Lee un ráster con preprocesamiento explícito."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:120
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:212
 msgid "Path, optional output axes, channels, division and padding."
 msgstr "Ruta y, opcionalmente, ejes de salida, canales, división y relleno."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:121
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:213
 msgid "Contiguous ``numpy.ndarray``."
 msgstr "``numpy.ndarray`` contiguo."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:122
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:214
 msgid ":ref:`io-load-image`"
 msgstr ":ref:`io-load-image`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:123
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:215
 msgid "``load_images``"
 msgstr "``load_images``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:124
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:216
 msgid "Read and stack a batch in supplied order."
 msgstr "Lee y apila un lote en el orden suministrado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:125
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:217
 msgid "Ordered paths and loader options."
 msgstr "Rutas ordenadas y opciones de carga."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:126
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:218
 msgid "``numpy.ndarray`` with a leading observation axis."
 msgstr "``numpy.ndarray`` con un eje inicial de observaciones."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:127
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:219
 msgid ":ref:`io-load-images`"
 msgstr ":ref:`io-load-images`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:130
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:222
 msgid "Fixed-bounds scaling"
 msgstr "Escalado con límites fijos"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:141
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:233
 msgid "``RasterScale()``"
 msgstr "``RasterScale()``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:142
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:234
 msgid "Create a scale."
 msgstr "Crea una escala."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:143
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:178
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:235
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:270
 msgid "None."
 msgstr "Ninguno."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:144
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:236
 msgid "New unfitted instance."
 msgstr "Nueva instancia sin ajustar."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:145
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:237
 msgid ":ref:`scale-constructor`"
 msgstr ":ref:`scale-constructor`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:146
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:238
 msgid "``fit``"
 msgstr "``fit``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:147
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:239
 msgid "Learn global extrema from TRAIN arrays."
 msgstr "Aprende los extremos globales a partir de arrays de TRAIN."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:148
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:240
 msgid "Scalar rasters and HW or NHW layout."
 msgstr "Rásteres escalares y formato de ejes HW o NHW."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:149
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:154
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:241
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:246
 msgid "Same fitted instance."
 msgstr "La misma instancia ajustada."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:150
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:242
 msgid ":ref:`scale-fit`"
 msgstr ":ref:`scale-fit`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:151
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:243
 msgid "``fit_files``"
 msgstr "``fit_files``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:152
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:244
 msgid "Learn global extrema from TRAIN files."
 msgstr "Aprende los extremos globales a partir de archivos de TRAIN."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:153
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:245
 msgid "Nonempty iterable of scalar HW NPY paths."
 msgstr "Iterable no vacío de rutas NPY de rásteres escalares HW."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:155
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:247
 msgid ":ref:`scale-fit-files`"
 msgstr ":ref:`scale-fit-files`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:156
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:248
 msgid "``from_bounds``"
 msgstr "``from_bounds``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:157
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:249
 msgid "Supply bounds directly."
 msgstr "Proporciona los límites directamente."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:158
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:250
 msgid "Pair ``(a, b)``."
 msgstr "Par ``(a, b)``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:159
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:184
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:251
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:276
 msgid "New fitted instance."
 msgstr "Nueva instancia ajustada."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:160
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:252
 msgid ":ref:`scale-from-bounds`"
 msgstr ":ref:`scale-from-bounds`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:161
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:253
 msgid "``bounds``"
 msgstr "``bounds``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:162
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:254
 msgid "Inspect frozen bounds."
 msgstr "Permite consultar los límites fijos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:163
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:255
 msgid "Read-only property."
 msgstr "Propiedad de sólo lectura."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:164
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:256
 msgid "Tuple of two Python floats."
 msgstr "Tupla de dos valores en coma flotante de Python."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:165
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:257
 msgid ":ref:`scale-bounds`"
 msgstr ":ref:`scale-bounds`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:166
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:258
 msgid "``transform``"
 msgstr "``transform``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:167
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:259
 msgid "Apply a scalar representation."
 msgstr "Aplica una representación escalar."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:168
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:260
 msgid "Rasters, layout, representation, dtype and diagnostics option."
 msgstr "Rásteres, formato de ejes, representación, tipo de dato y opción de diagnóstico."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:169
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:261
 msgid "Array or array/diagnostics pair."
 msgstr "Array o par de array y diagnósticos."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:170
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:262
 msgid ":ref:`scale-transform`"
 msgstr ":ref:`scale-transform`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:171
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:263
 msgid "``inverse_transform``"
 msgstr "``inverse_transform``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:172
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:264
 msgid "Reconstruct the original raster scale approximately."
 msgstr "Reconstruye de forma aproximada la escala original del ráster."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:173
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:265
 msgid "Scaled values, layout, representation and dtype."
 msgstr "Valores escalados, formato de ejes, representación y tipo de dato."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:174
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:266
 msgid "Floating-point array."
 msgstr "Array en coma flotante."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:175
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:267
 msgid ":ref:`scale-inverse-transform`"
 msgstr ":ref:`scale-inverse-transform`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:176
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:268
 msgid "``to_dict``"
 msgstr "``to_dict``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:177
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:269
 msgid "Export fitted state."
 msgstr "Exporta el estado ajustado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:179
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:271
 msgid "JSON-compatible dictionary; no file is written."
 msgstr "Diccionario compatible con JSON. No se escribe ningún archivo."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:180
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:272
 msgid ":ref:`scale-to-dict`"
 msgstr ":ref:`scale-to-dict`"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:181
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:273
 msgid "``from_dict``"
 msgstr "``from_dict``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:182
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:274
 msgid "Restore fitted state."
 msgstr "Restaura el estado ajustado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:183
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:275
 msgid "Validated state dictionary."
 msgstr "Diccionario de estado validado."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:185
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:277
 msgid ":ref:`scale-from-dict`"
 msgstr ":ref:`scale-from-dict`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:190
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:282
 msgid "Which operation should I use?"
 msgstr "¿Qué operación debo usar?"
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:192
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:284
 msgid ""
 "**Preserve numerical values from the encoder.** Use :ref:`native-image-export` with "
-"``format=\"npy\"`` or ``\"both\"`` on a supported encoder."
+"``format=\"npy\"`` or ``\"both\"``."
 msgstr ""
 "**Conservar los valores numéricos del codificador.** Use :ref:`native-image-export` "
-"con ``format=\"npy\"`` o ``\"both\"`` en un codificador compatible."
+"con ``format=\"npy\"`` o ``\"both\"``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:194
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:286
 msgid ""
 "**Preserve the pixels of an existing PNG.** Use :ref:`io-png-to-npy` with its "
 "defaults. The decoded values are preserved independently of PNG compression and "
@@ -642,7 +982,7 @@ msgstr ""
 "valores predeterminados. Los valores decodificados se conservan con independencia de "
 "la compresión y los metadatos de PNG."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:197
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:289
 msgid ""
 "**Compare formats with identical decoded pixels.** Save the same ``uint8`` raster as "
 "PNG and NPY with :ref:`io-save-raster`. Load both with the same explicit options and "
@@ -652,7 +992,7 @@ msgstr ""
 "``uint8`` en PNG y NPY con :ref:`io-save-raster`. Cargue ambos con las mismas "
 "opciones explícitas y el mismo formato de ejes de canales."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:200
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:292
 msgid ""
 "**Quantize a scalar float raster.** Use :ref:`io-npy-to-png` with ``mode=\"linear\"``"
 " and explicit bounds, or transform to ``representation=\"quantized\"`` and save the "
@@ -662,7 +1002,7 @@ msgstr ""
 "``mode=\"linear\"`` y límites explícitos, o transforme a "
 "``representation=\"quantized\"`` y guarde el array ``uint8`` resultante."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:203
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:295
 msgid ""
 "**Reuse TRAIN intensity bounds across splits.** Use :ref:`scale-fit` or :ref:`scale-"
 "fit-files`, then :ref:`scale-transform` without refitting."
@@ -670,7 +1010,7 @@ msgstr ""
 "**Reutilizar los límites de intensidad de TRAIN en otras particiones.** Use :ref"
 ":`scale-fit` o :ref:`scale-fit-files` y después :ref:`scale-transform` sin reajustar."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:205
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:297
 msgid ""
 "**Prepare a neural-network batch.** Use :ref:`io-load-images` with ordered paths, a "
 "model-compatible layout and any intended divisor. Keep labels separate and avoid "
@@ -680,7 +1020,40 @@ msgstr ""
 "ordenadas, un formato de ejes compatible con el modelo y el divisor que corresponda. "
 "Mantenga las etiquetas separadas y evite aplicar el mismo escalado dos veces."
 
-#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:209
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:300
+msgid ""
+"**Relate pixels to features.** Use :doc:`model_inspection` to query the fitted layout"
+" or to project an attribution map onto features."
+msgstr ""
+"**Relacionar píxeles con variables.** Use :doc:`model_inspection` para consultar la "
+"disposición ajustada o proyectar un mapa de atribución sobre las variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:303
 msgid "See :doc:`api` for the canonical signatures."
 msgstr "Consulte :doc:`api` para ver las firmas canónicas."
 
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:306
+msgid "Blog & Tutorials"
+msgstr "Blog y tutoriales"
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:308
+msgid ""
+"`What is TINTOlib and why should we transform tabular data into synthetic images? "
+"<https://www.manuelcastillo.eu/blog/2026/05/02-what-is-it-tintolib-synthetic-"
+"images/>`__. Motivation and basic encoding workflow."
+msgstr ""
+"`What is TINTOlib and why should we transform tabular data into synthetic images? "
+"<https://www.manuelcastillo.eu/blog/2026/05/02-what-is-it-tintolib-synthetic-"
+"images/>`__. Motivación y flujo básico de codificación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/user_guide.rst:309
+msgid ""
+"`Improving Deep Learning by Exploiting Synthetic Images — Part II: From Synthetic "
+"Images to Hybrid Neural Networks <https://www.manuelcastillo.eu/blog/2026/06/04-from-"
+"synthetic-images-to-hybrid-neural-networks/>`__. How encoded images feed networks "
+"with a visual and a tabular branch."
+msgstr ""
+"`Improving Deep Learning by Exploiting Synthetic Images — Part II: From Synthetic "
+"Images to Hybrid Neural Networks <https://www.manuelcastillo.eu/blog/2026/06/04-from-"
+"synthetic-images-to-hybrid-neural-networks/>`__. Cómo alimentan las imágenes "
+"codificadas redes con una rama visual y otra tabular."

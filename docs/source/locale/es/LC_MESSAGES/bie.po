@@ -123,6 +123,184 @@ msgstr ""
 "Codificador binario de imágenes con orden aprendido de las variables opcional. Los "
 "parámetros anteriores a ``*`` se pueden pasar por posición o por nombre."
 
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:181
+msgid ""
+"Read the properties after ``fit``, without parentheses. Each name links to its full "
+"description. :doc:`encoder_members` compares the twelve encoders."
+msgstr ""
+"Lea las propiedades después de ``fit``, sin paréntesis. Cada nombre enlaza con su "
+"descripción completa. :doc:`encoder_members` compara los doce codificadores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:184
+msgid ""
+"Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version "
+"can lack part of the information. See :ref:`inspection-limits`."
+msgstr ""
+"Antes de ``fit`` lanzan ``RuntimeError``. Un codificador guardado con una versión "
+"anterior puede carecer de parte de la información. Consulte :ref:`inspection-limits`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:179
+msgid "Properties"
+msgstr "Propiedades"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:191
+msgid "Property"
+msgstr "Propiedad"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:192
+msgid "Value and conditions"
+msgstr "Valor y condiciones"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:158
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:193
+msgid "Example or guide"
+msgstr "Ejemplo o guía"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:194
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:195
+msgid "``dict``. Copy of the learned state, with the order of the features and its source."
+msgstr "``dict``. Copia del estado aprendido, con el orden de las variables y su origen."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:196
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:199
+msgid ":ref:`inspect-fitted-state`"
+msgstr ":ref:`inspect-fitted-state`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:197
+msgid ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+msgstr ":py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:198
+msgid "``None``. This encoder learns no intensity bounds."
+msgstr "``None``. Este codificador no aprende límites de intensidad."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:200
+msgid ":py:attr:`~TINTOlib.bie.BIE.spatial_metadata_`"
+msgstr ":py:attr:`~TINTOlib.bie.BIE.spatial_metadata_`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:201
+msgid "``dict`` with the shape of the grid and its settings."
+msgstr "``dict`` con las dimensiones de la cuadrícula y sus ajustes."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:176
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:202
+msgid ":ref:`inspect-regions`"
+msgstr ":ref:`inspect-regions`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:143
+msgid "Methods"
+msgstr "Métodos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:149
+msgid ""
+"Call the methods with parentheses. The table shortens the signatures, and each name "
+"links to the full one."
+msgstr ""
+"Llame a los métodos con paréntesis. La tabla abrevia las firmas, y cada nombre enlaza"
+" con la completa."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:156
+msgid "Method"
+msgstr "Método"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:157
+msgid "Result or effect"
+msgstr "Resultado o efecto"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:159
+msgid ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+msgstr ":py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:160
+msgid "Learns from TRAIN and updates the encoder. Writes no files."
+msgstr "Aprende de TRAIN y actualiza el codificador. No escribe archivos."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:161
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:164
+msgid ":ref:`bie-basic-usage`"
+msgstr ":ref:`bie-basic-usage`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:162
+msgid ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+msgstr ""
+":py:meth:`transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:163
+msgid "Writes the images and their CSV. Does not fit again."
+msgstr "Escribe las imágenes y su CSV. No ajusta de nuevo."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:165
+msgid ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+msgstr ""
+":py:meth:`fit_transform(data, folder) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:166
+msgid "Learns from TRAIN and writes its images in one call."
+msgstr "Aprende de TRAIN y escribe sus imágenes en una sola llamada."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:167
+msgid ":ref:`native-image-export`"
+msgstr ":ref:`native-image-export`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:168
+msgid ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+msgstr ""
+":py:meth:`saveHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:169
+msgid "Writes the configuration and the learned state to a pickle."
+msgstr "Escribe la configuración y el estado aprendido en un pickle."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:170
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:173
+msgid ":ref:`Save and load <base-encoder-lifecycle-example>`"
+msgstr ":ref:`Guardar y cargar <base-encoder-lifecycle-example>`"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:171
+msgid ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+msgstr ""
+":py:meth:`loadHyperparameters(filename) "
+"<TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:172
+msgid "Replaces the state of the encoder with that of a trusted pickle."
+msgstr "Sustituye el estado del codificador por el de un pickle de confianza."
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:174
+msgid ":py:meth:`get_feature_regions() <TINTOlib.bie.BIE.get_feature_regions>`"
+msgstr ":py:meth:`get_feature_regions() <TINTOlib.bie.BIE.get_feature_regions>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:175
+msgid "Raster row of each feature."
+msgstr "Fila del raster de cada variable."
+
 #: ../../../../TINTOlib-Documentation/docs/source/bie.rst:64
 msgid "Hyperparameters & Configuration"
 msgstr "Hiperparámetros y configuración"
@@ -307,9 +485,9 @@ msgstr "Configuración publicada y contexto de investigación"
 #: ../../../../TINTOlib-Documentation/docs/source/bie.rst:115
 msgid ""
 "The historical BIE generation JSONs set ``precision=64``. These settings do not "
-"identify the feature order of a 1.4.1 cBIE run. The paths label qsar-biodeg and "
-"credit-approval_cleaned as binary tasks and student_performance_por as regression. "
-"`qsar-biodeg <https://github.com/manwestc/TINTOlib-"
+"identify the feature order of a cBIE run. The paths label qsar-biodeg and credit-"
+"approval_cleaned as binary tasks and student_performance_por as regression. `qsar-"
+"biodeg <https://github.com/manwestc/TINTOlib-"
 "benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
 "/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
 "/TINTOlib-"
@@ -319,8 +497,8 @@ msgid ""
 "/credit-approval_cleaned.json>`_."
 msgstr ""
 "Los JSON históricos de generación de BIE establecen ``precision=64``. Estos ajustes "
-"no identifican el orden de las variables de una ejecución cBIE de 1.4.1. Las rutas "
-"identifican qsar-biodeg y credit-approval_cleaned como tareas binarias, y "
+"no identifican el orden de las variables de una ejecución cBIE. Las rutas identifican"
+" qsar-biodeg y credit-approval_cleaned como tareas binarias, y "
 "student_performance_por como regresión. `qsar-biodeg <https://github.com/manwestc"
 "/TINTOlib-"
 "benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
@@ -347,10 +525,61 @@ msgstr ""
 "visual."
 
 #: ../../../../TINTOlib-Documentation/docs/source/bie.rst:131
-msgid "Functions"
-msgstr "Funciones"
+msgid "Precision and feature order"
+msgstr "Precisión y orden de las variables"
 
 #: ../../../../TINTOlib-Documentation/docs/source/bie.rst:133
+msgid "Two parameters define the raster:"
+msgstr "Dos parámetros definen el raster:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:135
+msgid ""
+"``precision=32`` writes 32 columns per feature: 1 sign bit, 8 exponent bits and 23 "
+"fraction bits. It rounds each value to about seven significant digits. It is the "
+"default."
+msgstr ""
+"``precision=32`` escribe 32 columnas por variable: 1 bit de signo, 8 de exponente y "
+"23 de fracción. Redondea cada valor a unas siete cifras significativas. Es el valor "
+"predeterminado."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:136
+msgid ""
+"``precision=64`` writes 64 columns: 1 sign bit, 11 exponent bits and 52 fraction "
+"bits. It keeps the full ``float64`` value and doubles the width of the raster. "
+"Rasters of different precision cannot share a model input."
+msgstr ""
+"``precision=64`` escribe 64 columnas: 1 bit de signo, 11 de exponente y 52 de "
+"fracción. Conserva el valor ``float64`` completo y duplica la anchura del raster. Los"
+" rasters de distinta precisión no pueden compartir la entrada de un modelo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:137
+msgid ""
+"``correlated=True`` is cBIE. It starts with the feature most correlated with the "
+"target and then adds the one most correlated with the last. It uses absolute Pearson "
+"correlation, so the sign does not matter. It needs a target, nonconstant features and"
+" a nonconstant target. ``fit`` raises ``ValueError`` if a correlation is undefined."
+msgstr ""
+"``correlated=True`` es cBIE. Empieza por la variable más correlacionada con el "
+"objetivo y añade después la más correlacionada con la última. Usa la correlación de "
+"Pearson en valor absoluto, por lo que el signo no importa. Necesita un objetivo, "
+"variables no constantes y un objetivo no constante. ``fit`` lanza ``ValueError`` si "
+"una correlación no está definida."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:138
+msgid ""
+"``correlated=False`` is classic BIE. It keeps the order of the columns and does not "
+"use the target. Choose it when that order has a meaning, or to compare with "
+"unsupervised data, which always keep the input order."
+msgstr ""
+"``correlated=False`` es BIE clásico. Conserva el orden de las columnas y no usa el "
+"objetivo. Elíjalo cuando ese orden tenga significado o para comparar con datos no "
+"supervisados, que siempre conservan el orden de entrada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:205
+msgid "Detailed reference"
+msgstr "Referencia detallada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:211
 msgid ""
 "BIE inherits :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit`, "
 ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform`, "
@@ -366,11 +595,73 @@ msgstr ""
 ":py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`. "
 "Estos métodos devuelven ``None``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:144
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:221
+msgid "Return the raster area associated with each feature."
+msgstr "Devuelve el área del raster asociada a cada variable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:223
+msgid "Returns"
+msgstr "Retornos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:225
+msgid ""
+"A new ``pandas.DataFrame`` with one row per raster row, in the order in which the "
+"features are drawn."
+msgstr ""
+"Un ``pandas.DataFrame`` nuevo con una fila por cada fila del raster, en el orden en "
+"que se dibujan las variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:227
+msgid "Raises"
+msgstr "Excepciones"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:229
+msgid "``RuntimeError``"
+msgstr "``RuntimeError``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:230
+msgid "The encoder is not fitted, or a loaded state lacks the information."
+msgstr "El codificador no está ajustado o el estado cargado carece de la información."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:232
+msgid "Notes"
+msgstr "Notas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:234
+msgid ""
+"In supervised cBIE the order is the one learned during ``fit``. Duplicate column "
+"names make that order ambiguous, so the method raises ``RuntimeError`` and "
+"``fitted_state_`` reports the layout as unavailable."
+msgstr ""
+"En cBIE supervisado el orden es el aprendido durante ``fit``. Los nombres de columna "
+"duplicados lo hacen ambiguo, por lo que el método lanza ``RuntimeError`` y "
+"``fitted_state_`` indica que la disposición no está disponible."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:236
+msgid "See also"
+msgstr "Véase también"
+
+#. Identical by design: Literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:238
+msgid ":ref:`inspect-geometry`."
+msgstr ":ref:`inspect-geometry`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:242
+msgid ""
+"Read-only dictionary with the logical and exported shapes, the layout, the channels "
+"and the settings that define the areas. It has the same requirements as "
+"``get_feature_regions()``."
+msgstr ""
+"Diccionario de sólo lectura con las formas lógica y exportada, la disposición, los "
+"canales y los ajustes que definen las áreas. Tiene los mismos requisitos que "
+"``get_feature_regions()``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:249
 msgid "Basic usage"
 msgstr "Uso básico"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:146
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:251
 msgid ""
 "Fit the supervised feature order with TRAIN and transform a separate validation "
 "cohort. Use new or empty output directories for dual export."
@@ -379,11 +670,11 @@ msgstr ""
 "validación separada. Use directorios de salida nuevos o vacíos para la exportación "
 "doble."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:169
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:274
 msgid "Advanced usage"
 msgstr "Uso avanzado"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:171
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:276
 msgid ""
 "Reuse the numeric inputs above to encode the features in their original order. Here "
 "``transformer=None`` encodes the supplied feature values directly."
@@ -392,11 +683,11 @@ msgstr ""
 "original. Aquí ``transformer=None`` codifica directamente los valores de variables "
 "suministrados."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:186
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:291
 msgid "Expected output structure"
 msgstr "Estructura de salida esperada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:188
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:293
 msgid ""
 "The basic example writes one pair per observation. The NPY shape is ``(2, 32)``, with"
 " ``uint8`` values of 0 or 255. PNG is rendered by Matplotlib with the gray colormap "
@@ -406,7 +697,7 @@ msgstr ""
 " valores ``uint8`` de 0 o 255. Matplotlib renderiza el PNG con el mapa de colores "
 "gray y límites de renderizado fijos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:202
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:307
 msgid ""
 "The problem CSV points to the PNG files and the manifest pairs the two formats. No "
 "feature coordinates CSV is written. The classic example writes NPY files under "
@@ -418,11 +709,68 @@ msgstr ""
 "escribe archivos NPY en ``images/`` con forma ``(4, 128)`` y un archivo "
 "``unsupervised.csv`` con valores objetivo vacíos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:208
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:313
+msgid "Implementation improvements in 1.4.2"
+msgstr "Mejoras de implementación en 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:319
+msgid "Aspect"
+msgstr "Aspecto"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:320
+msgid "Version 1.4.1"
+msgstr "Versión 1.4.1"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:321
+msgid "Version 1.4.2"
+msgstr "Versión 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:322
+msgid "Effect on use"
+msgstr "Efecto en el uso"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:323
+msgid "State inspection"
+msgstr "Inspección del estado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:324
+msgid "The learned feature order had no public view."
+msgstr "El orden aprendido de las variables no se podía consultar públicamente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:325
+msgid ""
+"``fitted_state_`` gives the order and its source, and ``get_feature_regions()`` gives"
+" the row of each feature."
+msgstr ""
+"``fitted_state_`` proporciona el orden y su origen, y ``get_feature_regions()`` "
+"indica la fila de cada variable."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:326
+msgid "Read-only. The encoding does not change."
+msgstr "Sólo lectura. La codificación no cambia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:328
+msgid ""
+"The bit encoding, the Pearson ordering and the export data types are the same as in "
+"version 1.4.1. Fitting again is not required."
+msgstr ""
+"La codificación de bits, el orden según Pearson y los tipos de dato de exportación "
+"son los mismos que en la versión 1.4.1. No es necesario volver a ajustar."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:330
+msgid ""
+"The checks on ``format=\"both\"`` destinations and the state properties are common to"
+" all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`."
+msgstr ""
+"Las comprobaciones del destino con ``format=\"both\"`` y las propiedades de estado "
+"son comunes a todos los codificadores. Consulte :ref:`dual-export-destination` y "
+":doc:`model_inspection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:333
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:210
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:335
 msgid ""
 "The class does not impute undefined correlations. The numeric encoding of "
 "classification labels can change the learned layout. Keep the preprocessor, feature "
@@ -435,16 +783,45 @@ msgstr ""
 "comparar salidas. La representación en coma flotante describe los valores tras el "
 "preprocesamiento configurado, si lo hay."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:217
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:342
+msgid "Blog & Tutorials"
+msgstr "Blog y tutoriales"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:344
+msgid ""
+"`From BIE to Correlated BIE in TINTOlib: Floating-Point Encoding and Supervised "
+"Feature Ordering <https://www.manuelcastillo.eu/blog/2026/12/12-tintolib-bie-"
+"cbie/>`__. IEEE-754 encoding and supervised feature order, written for version 1.4.1."
+msgstr ""
+"`From BIE to Correlated BIE in TINTOlib: Floating-Point Encoding and Supervised "
+"Feature Ordering <https://www.manuelcastillo.eu/blog/2026/12/12-tintolib-bie-"
+"cbie/>`__. Codificación IEEE-754 y orden supervisado de las variables, para la "
+"versión 1.4.1."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:345
+msgid ""
+"`Understanding Pixel Values, Precision and Data Types in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. "
+"Pixel values, precision and data types in version 1.4.1. It describes the earlier "
+"batch-dependent IGTD scale, which version 1.4.2 replaces with bounds learned on "
+"TRAIN."
+msgstr ""
+"`Understanding Pixel Values, Precision and Data Types in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. "
+"Valores de píxel, precisión y tipos de dato en la versión 1.4.1. Describe la escala "
+"anterior de IGTD, dependiente del lote, que la versión 1.4.2 sustituye por límites "
+"aprendidos en TRAIN."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:348
 msgid "References"
 msgstr "Referencias"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:225
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:356
 msgid "**Original publications**"
 msgstr "**Publicaciones originales**"
 
 #. Identical by design: Official bibliographic record
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:229
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:360
 msgid ""
 "Briner, N., Cullen, D., Halladay, J., Miller, D., Primeau, R., Avila, A., Basnet, R.,"
 " & Doleck, T. (2023). Tabular-to-image transformations for the classification of "
@@ -459,7 +836,7 @@ msgstr ""
 "<https://doi.org/10.1109/ACCESS.2023.3323927>`__"
 
 #. Identical by design: Official bibliographic record
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:231
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:362
 msgid ""
 "Halladay, J., Cullen, D., Briner, N., Miller, D., Primeau, R., Avila, A., Watson, W.,"
 " Basnet, R., & Doleck, T. (2025). BIE: Binary image encoding for the classification "
@@ -471,7 +848,7 @@ msgstr ""
 "of tabular data. *Journal of Data Science, 23*\\ (1), 109–129. "
 "`https://doi.org/10.6339/24-JDS1122 <https://doi.org/10.6339/24-JDS1122>`__"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:233
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:364
 msgid ""
 "The 2023 IEEE Access article introduces BIE. The 2025 Journal of Data Science article"
 " describes BIE and correlated BIE (cBIE)."
@@ -479,11 +856,11 @@ msgstr ""
 "El artículo de 2023 en IEEE Access presenta BIE. El artículo de 2025 en Journal of "
 "Data Science describe BIE y BIE correlacionado (cBIE)."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:235
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:366
 msgid "**Reference code**"
 msgstr "**Código de referencia**"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:237
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:368
 msgid ""
 "`IEEE Xplore record for the original BIE article "
 "<https://ieeexplore.ieee.org/document/10278393>`__."
@@ -491,7 +868,7 @@ msgstr ""
 "`Registro de IEEE Xplore del artículo original de BIE "
 "<https://ieeexplore.ieee.org/document/10278393>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:239
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:370
 msgid ""
 "`Journal of Data Science supplementary code <https://jds-"
 "online.org/journal/JDS/article/1360/file/12976>`__."
@@ -499,20 +876,20 @@ msgstr ""
 "`Código complementario de Journal of Data Science <https://jds-"
 "online.org/journal/JDS/article/1360/file/12976>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:241
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:372
 msgid ""
-"`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/bie.py>`__."
+"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/bie.py>`__."
 msgstr ""
-"`Implementación en TINTOlib 1.4.1 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/TINTOlib/bie.py>`__."
+"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/TINTOlib/bie.py>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:243
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:374
 msgid "**Cite TINTOlib**"
 msgstr "**Cómo citar TINTOlib**"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:245
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:376
 msgid ":ref:`primary-software-citation`"
 msgstr ":ref:`primary-software-citation`"
 
@@ -532,7 +909,29 @@ msgstr ""
 "<https://doi.org/10.1016/j.softx.2025.102444>`__"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:249
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:380
 msgid "**BibTeX**"
 msgstr "**BibTeX**"
 
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:408
+msgid "Additional references"
+msgstr "Referencias adicionales"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/_includes/references/additional-ieee.inc:3
+msgid ""
+"IEEE. (2019). *IEEE standard for floating-point arithmetic* (IEEE Std 754-2019). "
+"`https://doi.org/10.1109/IEEESTD.2019.8766229 "
+"<https://doi.org/10.1109/IEEESTD.2019.8766229>`__"
+msgstr ""
+"IEEE. (2019). *IEEE standard for floating-point arithmetic* (IEEE Std 754-2019). "
+"`https://doi.org/10.1109/IEEESTD.2019.8766229 "
+"<https://doi.org/10.1109/IEEESTD.2019.8766229>`__"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:412
+msgid ""
+"Defines the binary32 and binary64 formats whose sign, exponent and fraction bits form"
+" each raster row."
+msgstr ""
+"Define los formatos binary32 y binary64, cuyos bits de signo, exponente y fracción "
+"forman cada fila del raster."

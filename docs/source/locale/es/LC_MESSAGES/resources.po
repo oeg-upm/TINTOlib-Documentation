@@ -40,13 +40,17 @@ msgstr ""
 msgid "Tutorials and Courses"
 msgstr "Tutoriales y cursos"
 
-#. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/resources.rst:15
+msgid "`Blog & Tutorials <https://www.manuelcastillo.eu/blog/>`__"
+msgstr "`Blog y tutoriales <https://www.manuelcastillo.eu/blog/>`__"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:16
 msgid "`TINTOlib Crash Course <https://github.com/oeg-upm/TINTOlib-Crash_Course>`_"
 msgstr "`TINTOlib Crash Course <https://github.com/oeg-upm/TINTOlib-Crash_Course>`_"
 
-#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:16
 #, python-format
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:17
 msgid ""
 "`Video tutorial course in English and Spanish <https://github.com/oeg-upm/TINTOlib-"
 "Crash_Course/blob/main/5_TINTOlib%20Videotutorial%20course/README.md>`_"
@@ -54,7 +58,7 @@ msgstr ""
 "`Curso con videotutoriales en inglés y español <https://github.com/oeg-upm/TINTOlib-"
 "Crash_Course/blob/main/5_TINTOlib%20Videotutorial%20course/README.md>`_"
 
-#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:17
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:18
 msgid ""
 "`TINTOlib course on Udemy (Spanish) <https://www.udemy.com/course/tintolib-deep-"
 "learning-tabutar-data-con-imagenes-sinteticas/?referralCode=16B7C59C2E3B0BD249D0>`_"
@@ -62,27 +66,7 @@ msgstr ""
 "`Curso de TINTOlib en Udemy (español) <https://www.udemy.com/course/tintolib-deep-"
 "learning-tabutar-data-con-imagenes-sinteticas/?referralCode=16B7C59C2E3B0BD249D0>`_"
 
-#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:18
-msgid ""
-"Regression notebooks in Colab: `CNN <https://colab.research.google.com/github/oeg-upm"
-"/TINTOlib-Crash_Course/blob/main/5_TINTOlib%20Videotutorial%20course/1.Regression_CNN.ipynb>`_, `CNN + "
-"MLP <https://colab.research.google.com/github/oeg-upm/TINTOlib-"
-"Crash_Course/blob/main/1_Notebooks/Challenge/Regression_CNN%2BMLP.ipynb>`_, `ViT "
-"<https://colab.research.google.com/github/oeg-upm/TINTOlib-"
-"Crash_Course/blob/main/5_TINTOlib%20Videotutorial%20course/3.Regression_ViT.ipynb>`_, and `ViT + MLP "
-"<https://colab.research.google.com/github/oeg-upm/TINTOlib-"
-"Crash_Course/blob/main/1_Notebooks/Challenge/Regression_ViT%2BMLP.ipynb>`_."
-msgstr ""
-"Cuadernos de regresión en Colab: `CNN <https://colab.research.google.com/github/oeg-"
-"upm/TINTOlib-Crash_Course/blob/main/5_TINTOlib%20Videotutorial%20course/1.Regression_CNN.ipynb>`_, `CNN"
-" + MLP <https://colab.research.google.com/github/oeg-upm/TINTOlib-"
-"Crash_Course/blob/main/1_Notebooks/Challenge/Regression_CNN%2BMLP.ipynb>`_, `ViT "
-"<https://colab.research.google.com/github/oeg-upm/TINTOlib-"
-"Crash_Course/blob/main/5_TINTOlib%20Videotutorial%20course/3.Regression_ViT.ipynb>`_ y `ViT + MLP "
-"<https://colab.research.google.com/github/oeg-upm/TINTOlib-"
-"Crash_Course/blob/main/1_Notebooks/Challenge/Regression_ViT%2BMLP.ipynb>`_."
-
-#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:23
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:19
 msgid ""
 "`PyTorch and TensorFlow notebooks in the documentation repository <https://github.com"
 "/oeg-upm/TINTOlib-Documentation/tree/main/Notebooks>`_"
@@ -90,29 +74,227 @@ msgstr ""
 "`Cuadernos de PyTorch y TensorFlow en el repositorio de documentación "
 "<https://github.com/oeg-upm/TINTOlib-Documentation/tree/main/Notebooks>`_"
 
-#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:26
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:22
+msgid "Articles by topic"
+msgstr "Artículos por tema"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:24
+msgid ""
+"Each article states the version it was written for. For current parameters and return"
+" values, use the pages of this manual."
+msgstr ""
+"Cada artículo indica la versión para la que se escribió. Para los parámetros y "
+"valores de retorno actuales, consulte las páginas de este manual."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:28
+msgid "Introduction and motivation"
+msgstr "Introducción y motivación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:30
+msgid ""
+"`Introduction to TINTOlib: Unlocking the Power of Vision Architectures for Tabular "
+"Data <https://www.manuelcastillo.eu/blog/2026/05/01-introduction-to-tintolib-tabular-"
+"to-image/>`__. Conceptual introduction to the library and to vision models for "
+"tabular data."
+msgstr ""
+"`Introduction to TINTOlib: Unlocking the Power of Vision Architectures for Tabular "
+"Data <https://www.manuelcastillo.eu/blog/2026/05/01-introduction-to-tintolib-tabular-"
+"to-image/>`__. Introducción conceptual a la biblioteca y a los modelos de visión para"
+" datos tabulares."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:31
+msgid ""
+"`What is TINTOlib and why should we transform tabular data into synthetic images? "
+"<https://www.manuelcastillo.eu/blog/2026/05/02-what-is-it-tintolib-synthetic-"
+"images/>`__. Motivation and basic encoding workflow."
+msgstr ""
+"`What is TINTOlib and why should we transform tabular data into synthetic images? "
+"<https://www.manuelcastillo.eu/blog/2026/05/02-what-is-it-tintolib-synthetic-"
+"images/>`__. Motivación y flujo básico de codificación."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:32
+msgid ""
+"`Improving Deep Learning by Exploiting Synthetic Images — Part I: Why Tabular Data "
+"Needs Spatial Representations <https://www.manuelcastillo.eu/blog/2026/06/03"
+"-improving-deep-learning-exploiting-synthetic-images-part-1/>`__. Reasons for giving "
+"tabular features a spatial arrangement."
+msgstr ""
+"`Improving Deep Learning by Exploiting Synthetic Images — Part I: Why Tabular Data "
+"Needs Spatial Representations <https://www.manuelcastillo.eu/blog/2026/06/03"
+"-improving-deep-learning-exploiting-synthetic-images-part-1/>`__. Razones para dar "
+"una disposición espacial a las variables tabulares."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:33
+msgid ""
+"`Improving Deep Learning by Exploiting Synthetic Images — Part II: From Synthetic "
+"Images to Hybrid Neural Networks <https://www.manuelcastillo.eu/blog/2026/06/04-from-"
+"synthetic-images-to-hybrid-neural-networks/>`__. How encoded images feed networks "
+"with a visual and a tabular branch."
+msgstr ""
+"`Improving Deep Learning by Exploiting Synthetic Images — Part II: From Synthetic "
+"Images to Hybrid Neural Networks <https://www.manuelcastillo.eu/blog/2026/06/04-from-"
+"synthetic-images-to-hybrid-neural-networks/>`__. Cómo alimentan las imágenes "
+"codificadas redes con una rama visual y otra tabular."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:36
+msgid "Encoding methods"
+msgstr "Métodos de codificación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:38
+msgid ""
+"`TINTO vs REFINED vs IGTD: Comparing Tabular-to-Image Methods in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/06/27-tinto-vs-refined-vs-igtd-"
+"comparison/>`__. Compares how the three methods place features. It predates version "
+"1.4.2 and its IGTD intensity scale."
+msgstr ""
+"`TINTO vs REFINED vs IGTD: Comparing Tabular-to-Image Methods in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/06/27-tinto-vs-refined-vs-igtd-"
+"comparison/>`__. Compara cómo sitúan las variables los tres métodos. Es anterior a la"
+" versión 1.4.2 y a su escala de intensidad de IGTD."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:39
+msgid ""
+"`From BIE to Correlated BIE in TINTOlib: Floating-Point Encoding and Supervised "
+"Feature Ordering <https://www.manuelcastillo.eu/blog/2026/12/12-tintolib-bie-"
+"cbie/>`__. IEEE-754 encoding and supervised feature order, written for version 1.4.1."
+msgstr ""
+"`From BIE to Correlated BIE in TINTOlib: Floating-Point Encoding and Supervised "
+"Feature Ordering <https://www.manuelcastillo.eu/blog/2026/12/12-tintolib-bie-"
+"cbie/>`__. Codificación IEEE-754 y orden supervisado de las variables, para la "
+"versión 1.4.1."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:42
+msgid "Clusters series"
+msgstr "Serie sobre Clusters"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:44
+msgid ""
+"`Part 1 - From Clusters to Pixels: Unsupervised Synthetic Image Generation in "
+"TINTOlib <https://www.manuelcastillo.eu/blog/2026/07/20-clusters-to-pixels-"
+"unsupervised-synthetic-images/>`__. Foundations of the Clusters strategies and how to"
+" choose one."
+msgstr ""
+"`Part 1 - From Clusters to Pixels: Unsupervised Synthetic Image Generation in "
+"TINTOlib <https://www.manuelcastillo.eu/blog/2026/07/20-clusters-to-pixels-"
+"unsupervised-synthetic-images/>`__. Fundamentos de las estrategias de Clusters y "
+"criterios para elegir una."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:45
+msgid ""
+"`Part 2 — Distance-Based Encodings in TINTOlib: k-Means, k-Medoids and aggloKNN "
+"<https://www.manuelcastillo.eu/blog/2026/07/24-distance-based-encodings-kmeans-"
+"kmedoids-aggloknn/>`__. Explains the k-means, k-medoids and aggloKNN encodings."
+msgstr ""
+"`Part 2 — Distance-Based Encodings in TINTOlib: k-Means, k-Medoids and aggloKNN "
+"<https://www.manuelcastillo.eu/blog/2026/07/24-distance-based-encodings-kmeans-"
+"kmedoids-aggloknn/>`__. Explica las codificaciones k-means, k-medoids y aggloKNN."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:46
+msgid ""
+"`Part 3 — Probabilities, Densities and Latent Factors in TINTOlib: gaussianMix, KDE "
+"and Factor Analysis <https://www.manuelcastillo.eu/blog/2026/08/06-probabilities-"
+"densities-latent-factors-gaussianmix-kde-factor/>`__. Explains mixture probabilities,"
+" feature densities and latent factor scores."
+msgstr ""
+"`Part 3 — Probabilities, Densities and Latent Factors in TINTOlib: gaussianMix, KDE "
+"and Factor Analysis <https://www.manuelcastillo.eu/blog/2026/08/06-probabilities-"
+"densities-latent-factors-gaussianmix-kde-factor/>`__. Explica las probabilidades de "
+"mezcla, las densidades de las variables y las puntuaciones de factores latentes."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:47
+msgid ""
+"`Part 4 — RGB Fusion and Structural Stability in TINTOlib: mixMethod and SSIM-Based "
+"Automatic Selection <https://www.manuelcastillo.eu/blog/2026/08/08-rgb-fusion-"
+"structural-stability-mixmethod-ssim/>`__. Explains channel fusion and the SSIM "
+"criterion behind ``n_clusters=\"auto\"``."
+msgstr ""
+"`Part 4 — RGB Fusion and Structural Stability in TINTOlib: mixMethod and SSIM-Based "
+"Automatic Selection <https://www.manuelcastillo.eu/blog/2026/08/08-rgb-fusion-"
+"structural-stability-mixmethod-ssim/>`__. Explica la fusión de canales y el criterio "
+"SSIM de ``n_clusters=\"auto\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:50
+msgid "Export and pixel values"
+msgstr "Exportación y valores de píxel"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:52
+msgid ""
+"`Beyond PNG: Native Numerical Image Export with TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/13-tintolib-native-image-export/>`__. "
+"Native NPY and dual export in version 1.4.1, when seven encoders supported them. "
+"Since version 1.4.2 all twelve do."
+msgstr ""
+"`Beyond PNG: Native Numerical Image Export with TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/13-tintolib-native-image-export/>`__. "
+"Exportación NPY nativa y doble en la versión 1.4.1, cuando siete codificadores las "
+"admitían. Desde la versión 1.4.2 las admiten los doce."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:53
+msgid ""
+"`Understanding Pixel Values, Precision and Data Types in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. "
+"Pixel values, precision and data types in version 1.4.1. It describes the earlier "
+"batch-dependent IGTD scale, which version 1.4.2 replaces with bounds learned on "
+"TRAIN."
+msgstr ""
+"`Understanding Pixel Values, Precision and Data Types in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. "
+"Valores de píxel, precisión y tipos de dato en la versión 1.4.1. Describe la escala "
+"anterior de IGTD, dependiente del lote, que la versión 1.4.2 sustituye por límites "
+"aprendidos en TRAIN."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:56
+msgid "Models and evaluation"
+msgstr "Modelos y evaluación"
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:58
+msgid ""
+"`Hands-on Hybrid Neural Networks with TINTOlib — Part I: From Tabular Data to CNNs, "
+"ViTs and Hybrid Models <https://www.manuelcastillo.eu/blog/2026/10/28-tintolib-hands-"
+"on-hybrid-networks-part-1/>`__. Notebook walkthrough of CNN, ViT and hybrid models, "
+"run before version 1.4.2."
+msgstr ""
+"`Hands-on Hybrid Neural Networks with TINTOlib — Part I: From Tabular Data to CNNs, "
+"ViTs and Hybrid Models <https://www.manuelcastillo.eu/blog/2026/10/28-tintolib-hands-"
+"on-hybrid-networks-part-1/>`__. Recorrido con cuadernos por modelos CNN, ViT e "
+"híbridos, ejecutados antes de la versión 1.4.2."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:59
+msgid ""
+"`Hands-on Hybrid Neural Networks with TINTOlib — Part II: Reliable Evaluation and "
+"Explainability <https://www.manuelcastillo.eu/blog/2026/10/28-tintolib-hands-on-"
+"hybrid-networks-part-2/>`__. Evaluation and explainability of those models. Its "
+"results belong to its own protocol, and it predates ``project_attributions``."
+msgstr ""
+"`Hands-on Hybrid Neural Networks with TINTOlib — Part II: Reliable Evaluation and "
+"Explainability <https://www.manuelcastillo.eu/blog/2026/10/28-tintolib-hands-on-"
+"hybrid-networks-part-2/>`__. Evaluación y explicabilidad de esos modelos. Sus "
+"resultados corresponden a su propio protocolo, y es anterior a "
+"``project_attributions``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:62
 msgid "GitHub Repositories"
 msgstr "Repositorios de GitHub"
 
-#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:28
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:64
 msgid "`TINTOlib source code <https://github.com/oeg-upm/TINTOlib>`_"
 msgstr "`Código fuente de TINTOlib <https://github.com/oeg-upm/TINTOlib>`_"
 
-#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:29
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:65
 msgid "`TINTOlib documentation <https://github.com/oeg-upm/TINTOlib-Documentation>`_"
 msgstr "`Documentación de TINTOlib <https://github.com/oeg-upm/TINTOlib-Documentation>`_"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:30
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:66
 msgid "`TINTO <https://github.com/oeg-upm/TINTO>`_"
 msgstr "`TINTO <https://github.com/oeg-upm/TINTO>`_"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:31
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:67
 msgid "`PermGrad <https://github.com/manwestc/PermGrad>`_"
 msgstr "`PermGrad <https://github.com/manwestc/PermGrad>`_"
 
-#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:33
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:69
 msgid ""
 "The `PyPI package page <https://pypi.org/project/TINTOlib/>`_ lists available "
 "releases."
@@ -120,7 +302,7 @@ msgstr ""
 "`La página del paquete en PyPI <https://pypi.org/project/TINTOlib/>`_ enumera las "
 "versiones disponibles."
 
-#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:37
+#: ../../../../TINTOlib-Documentation/docs/source/resources.rst:73
 msgid "Participating Institutions"
 msgstr "Instituciones participantes"
 
@@ -150,4 +332,3 @@ msgstr "Logotipo de la Universidad Politécnica de Madrid"
 #: ../../../../TINTOlib-Documentation/docs/source/_includes/institutions.inc:25
 msgid "`Universidad Politécnica de Madrid (UPM) <https://www.upm.es/>`_"
 msgstr "`Universidad Politécnica de Madrid (UPM) <https://www.upm.es/>`_"
-

@@ -44,58 +44,77 @@ msgstr "Instalación rápida"
 
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:13
 msgid ""
-"TINTOlib 1.4.1 declares Python 3.9 or later and lists Python 3.9 through 3.14 in its "
+"TINTOlib 1.4.2 declares Python 3.9 or later and lists Python 3.9 through 3.14 in its "
 "packaging classifiers. Choose a Python version supported by the dependency set and "
-"platform you intend to use. The release repository reports synthetic validation with "
-"CPython 3.14.10 on macOS ARM64, including an isolated Open MPI REFINED run. See the "
-"tagged `compatibility notes <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/README.md#tested-python-314-environments-"
-"tintolib-134-140-and-141-synthetic-validation>`_ for the tested versions and scope. "
-"Building this manual with Python 3.15 does not validate the library on that "
-"interpreter."
+"platform you intend to use. The release repository describes the environments used "
+"for synthetic validation of earlier versions. See the tagged `compatibility notes "
+"<https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/README.md#tested-python-314"
+"-environments-tintolib-134-140-and-141-synthetic-validation>`_ for the tested "
+"versions and scope. Building this manual with Python 3.15 does not validate the "
+"library on that interpreter."
 msgstr ""
-"TINTOlib 1.4.1 declara Python 3.9 o posterior y enumera las versiones de Python 3.9 a"
+"TINTOlib 1.4.2 declara Python 3.9 o posterior y enumera las versiones de Python 3.9 a"
 " 3.14 en los clasificadores del paquete. Elija una versión de Python compatible con "
 "las dependencias y la plataforma que vaya a utilizar. El repositorio de la versión "
-"documenta la validación con datos sintéticos en CPython 3.14.10 en macOS ARM64, "
-"incluida una ejecución aislada de REFINED con Open MPI. Consulte `las notas de "
-"compatibilidad del tag <https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/README.md"
-"#tested-python-314-environments-tintolib-134-140-and-141-synthetic-validation>`_ para"
-" conocer las versiones probadas y el alcance de las pruebas. Compilar este manual con"
-" Python 3.15 no valida la biblioteca en ese intérprete."
+"describe los entornos usados en la validación con datos sintéticos de versiones "
+"anteriores. Consulte `las notas de compatibilidad del tag <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.2/README.md#tested-python-314-environments-"
+"tintolib-134-140-and-141-synthetic-validation>`_ para conocer las versiones probadas "
+"y el alcance de las pruebas. Compilar este manual con Python 3.15 no valida la "
+"biblioteca en ese intérprete."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:23
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:22
 msgid "Create and activate an isolated environment before installing the package."
 msgstr "Cree y active un entorno aislado antes de instalar el paquete."
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:0
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:27
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:186
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:261
 msgid "Windows"
 msgstr "Windows"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:31
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:30
 msgid "In PowerShell, use the selected Python interpreter."
 msgstr "En PowerShell, utilice el intérprete de Python seleccionado."
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:0
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:37
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:209
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:271
 msgid "Linux"
 msgstr "Linux"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:0
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:45
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:224
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:282
 msgid "macOS"
 msgstr "macOS"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:54
-msgid "To install the latest release available on PyPI for the environment:"
-msgstr "Para instalar la última versión disponible en PyPI para su entorno:"
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:53
+msgid "To install the distribution recommended for this manual:"
+msgstr "Para instalar la distribución recomendada para este manual:"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:60
-msgid "To reproduce the package version covered in this manual:"
-msgstr "Para reproducir la versión del paquete descrita en este manual:"
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:59
+msgid ""
+"Version 1.4.2.post1 has the same library code and dependencies as 1.4.2. It revises "
+"only the package description and metadata. To reproduce work that records the "
+"original distribution, pin that one:"
+msgstr ""
+"La versión 1.4.2.post1 tiene el mismo código de la biblioteca y las mismas "
+"dependencias que 1.4.2. Sólo revisa la descripción y los metadatos del paquete. Para "
+"reproducir un trabajo que registra la distribución original, fije esa versión:"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:66
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:67
+msgid ""
+"To install the latest release available on PyPI, which can be newer than the one "
+"described here:"
+msgstr ""
+"Para instalar la última versión disponible en PyPI, que puede ser más reciente que la"
+" descrita aquí:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:74
 msgid ""
 "Choose one of these commands. Pip resolves and installs the core dependencies within "
 "the declared ranges. The version in the documentation identifies the package release "
@@ -109,163 +128,163 @@ msgstr ""
 " Docs se refiere a la rama predeterminada de la documentación, y ``stable`` depende "
 "de la configuración de versiones y de los tags del proyecto documental."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:74
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:82
 msgid "Core dependencies"
 msgstr "Dependencias principales"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:76
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:84
 msgid ""
-"The following ranges are declared in the `v1.4.1 package metadata <https://github.com"
-"/oeg-upm/TINTOlib/blob/v1.4.1/pyproject.toml>`_. Install the package to obtain these "
+"The following ranges are declared in the `v1.4.2 package metadata <https://github.com"
+"/oeg-upm/TINTOlib/blob/v1.4.2/pyproject.toml>`_. Install the package to obtain these "
 "dependencies automatically."
 msgstr ""
-"Los siguientes rangos se declaran en `los metadatos del paquete v1.4.1 "
-"<https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/pyproject.toml>`_. Instale el "
+"Los siguientes rangos se declaran en `los metadatos del paquete v1.4.2 "
+"<https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/pyproject.toml>`_. Instale el "
 "paquete para obtener estas dependencias automáticamente."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:84
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:92
 msgid "Package"
 msgstr "Paquete"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:85
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:93
 msgid "Declared range"
 msgstr "Rango declarado"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:86
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:94
 msgid "Purpose"
 msgstr "Finalidad"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:87
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:95
 msgid "bitstring"
 msgstr "bitstring"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:88
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:96
 msgid "``>=4.0,<5``"
 msgstr "``>=4.0,<5``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:89
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:97
 msgid "Floating-point bit encoding for BIE and cBIE."
 msgstr "Codificación de bits en coma flotante para BIE y cBIE."
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:90
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:98
 msgid "matplotlib"
 msgstr "matplotlib"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:91
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:99
 msgid "``>=3.7,<4``"
 msgstr "``>=3.7,<4``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:92
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:100
 msgid "Raster rendering and colormaps."
 msgstr "Renderizado de rasters y mapas de colores."
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:93
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:101
 msgid "numpy"
 msgstr "numpy"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:94
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:102
 msgid "``>=1.24,<3``"
 msgstr "``>=1.24,<3``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:95
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:103
 msgid "Arrays, numerical operations and NPY serialization."
 msgstr "Arrays, operaciones numéricas y serialización NPY."
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:96
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:104
 msgid "pandas"
 msgstr "pandas"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:97
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:105
 msgid "``>=2.0,<3``"
 msgstr "``>=2.0,<3``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:98
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:106
 msgid "Tabular input and CSV output."
 msgstr "Entrada tabular y salida CSV."
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:99
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:107
 msgid "Pillow"
 msgstr "Pillow"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:100
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:108
 msgid "``>=9.5,<13``"
 msgstr "``>=9.5,<13``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:101
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:109
 msgid "PNG I/O, image operations and text rendering."
 msgstr "Entrada y salida PNG, operaciones con imágenes y renderizado de texto."
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:102
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:110
 msgid "scikit-learn"
 msgstr "scikit-learn"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:103
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:111
 msgid "``>=1.2,<2``"
 msgstr "``>=1.2,<2``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:104
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:112
 msgid "Preprocessing and models such as clustering and dimensionality reduction."
 msgstr "Preprocesamiento y modelos, como agrupamiento y reducción de dimensionalidad."
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:105
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:113
 msgid "scikit-image"
 msgstr "scikit-image"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:106
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:114
 msgid "``>=0.20,<1``"
 msgstr "``>=0.20,<1``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:107
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:115
 msgid "Image operations and metrics, including SSIM for Clusters."
 msgstr "Operaciones y métricas de imágenes, incluido SSIM para Clusters."
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:108
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:116
 msgid "scipy"
 msgstr "scipy"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:109
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:117
 msgid "``>=1.10,<2``"
 msgstr "``>=1.10,<2``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:110
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:118
 msgid "Numerical algorithms, distances and assignment."
 msgstr "Algoritmos numéricos, distancias y asignación."
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:111
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:119
 msgid "tqdm"
 msgstr "tqdm"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:112
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:120
 msgid "``>=4.65,<5``"
 msgstr "``>=4.65,<5``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:113
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:121
 msgid "Progress reporting."
 msgstr "Información de progreso."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:116
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:124
 msgid "Installation checks"
 msgstr "Comprobaciones de instalación"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:118
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:126
 msgid ""
 "Run these checks in the active environment to identify the interpreter, package "
 "versions and any installed dependency conflicts."
@@ -274,11 +293,11 @@ msgstr ""
 " versiones de los paquetes y los posibles conflictos entre las dependencias "
 "instaladas."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:130
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:138
 msgid "Optional dependencies"
 msgstr "Dependencias opcionales"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:132
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:140
 msgid ""
 "Choose the extra for the features you need. The ``all`` extra includes both sets, so "
 "choose it once when you need both."
@@ -286,21 +305,24 @@ msgstr ""
 "Elija el extra que corresponda a las funciones que vaya a utilizar. El extra ``all`` "
 "incluye los dos conjuntos, así que selecciónelo una sola vez cuando necesite ambos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:141
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:149
 msgid ""
-"``greedy`` adds ``asymmetric-greedy-search==0.1.0`` and Numba for parametric greedy "
-"pixel assignment. It selects Numba ``>=0.60,<0.61`` below Python 3.10, "
-"``>=0.62,<0.63`` on Python 3.10 through 3.13, and ``>=0.68.1,<0.69`` on Python 3.14 "
-"or later. Supervised cBIE uses its own greedy feature ordering and needs only the "
-"core package."
+"``greedy`` adds Numba for greedy pixel assignment in TINTO, DeepInsight and Fotomics."
+" The solver itself is part of TINTOlib. Numba is loaded when a greedy assignment "
+"runs, and a missing installation raises ``ImportError`` at that point. The extra "
+"selects Numba ``>=0.60,<0.61`` below Python 3.10, ``>=0.62,<0.63`` on Python 3.10 "
+"through 3.13, and ``>=0.68.1,<0.69`` on Python 3.14 or later. Supervised cBIE uses "
+"its own greedy feature ordering and needs only the core package."
 msgstr ""
-"``greedy`` añade ``asymmetric-greedy-search==0.1.0`` y Numba para la asignación "
-"paramétrica voraz de píxeles. Selecciona Numba ``>=0.60,<0.61`` antes de Python 3.10,"
-" ``>=0.62,<0.63`` de Python 3.10 a 3.13 y ``>=0.68.1,<0.69`` en Python 3.14 o "
+"``greedy`` añade Numba para la asignación voraz de píxeles en TINTO, DeepInsight y "
+"Fotomics. El algoritmo en sí forma parte de TINTOlib. Numba se carga cuando se "
+"ejecuta una asignación voraz, y si no está instalado se lanza ``ImportError`` en ese "
+"momento. El extra selecciona Numba ``>=0.60,<0.61`` antes de Python 3.10, "
+"``>=0.62,<0.63`` de Python 3.10 a 3.13 y ``>=0.68.1,<0.69`` en Python 3.14 o "
 "posterior. cBIE supervisado usa su propio ordenamiento voraz de variables y sólo "
 "requiere el paquete principal."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:147
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:157
 msgid ""
 "``refined`` adds ``mpi4py>=4,<5`` for REFINED. The extra further constrains NumPy to "
 "``<2.4`` before Python 3.14 and ``>=2.5,<2.6`` on Python 3.14 or later, in addition "
@@ -310,7 +332,7 @@ msgstr ""
 "extra restringe NumPy a ``<2.4`` antes de Python 3.14 y a ``>=2.5,<2.6`` en Python "
 "3.14 o posterior."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:150
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:160
 msgid ""
 "``all`` combines both sets, including the same Python-specific Numba and NumPy "
 "constraints."
@@ -318,7 +340,7 @@ msgstr ""
 "``all`` combina los dos conjuntos, con las mismas restricciones de Numba y NumPy "
 "específicas de cada versión de Python."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:153
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:163
 msgid ""
 "Wheel availability depends on the Python version, operating system and CPU "
 "architecture. If pip cannot resolve an extra, check its markers and wheel "
@@ -329,26 +351,25 @@ msgstr ""
 "marcadores y la disponibilidad de wheels para ese entorno antes de cambiar las "
 "versiones de las dependencias."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:160
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:170
 msgid "REFINED and the system MPI runtime"
 msgstr "REFINED y el entorno de ejecución MPI del sistema"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:162
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:172
 msgid ""
 "MPI is a message-passing standard. Open MPI provides a runtime and an ``mpirun`` "
-"launcher. ``mpi4py`` supplies the Python bindings. REFINED 1.4.1 uses Open MPI "
-"launcher options on Linux and macOS and calls ``mpiexec`` on Windows. The launcher "
-"must be on ``PATH``, and ``mpi4py`` must be able to load a compatible runtime library"
-" and ABI for the selected interpreter and architecture."
+"launcher. ``mpi4py`` supplies the Python bindings. REFINED uses Open MPI launcher "
+"options on Linux and macOS and calls ``mpiexec`` on Windows. The launcher must be on "
+"``PATH``, and ``mpi4py`` must be able to load a compatible runtime library and ABI "
+"for the selected interpreter and architecture."
 msgstr ""
 "MPI es un estándar de paso de mensajes. Open MPI proporciona un entorno de ejecución "
-"y un lanzador ``mpirun``. ``mpi4py`` suministra los enlaces con Python. REFINED 1.4.1"
-" usa las opciones del lanzador Open MPI en Linux y macOS y llama a ``mpiexec`` en "
-"Windows. El lanzador debe estar en ``PATH`` y ``mpi4py`` debe poder cargar una "
-"biblioteca de ejecución y una ABI compatibles con el intérprete y la arquitectura "
-"seleccionados."
+"y un lanzador ``mpirun``. ``mpi4py`` suministra los enlaces con Python. REFINED usa "
+"las opciones del lanzador Open MPI en Linux y macOS y llama a ``mpiexec`` en Windows."
+" El lanzador debe estar en ``PATH`` y ``mpi4py`` debe poder cargar una biblioteca de "
+"ejecución y una ABI compatibles con el intérprete y la arquitectura seleccionados."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:169
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:179
 msgid ""
 "Install the runtime at the system level, then install the extra in the active virtual"
 " environment. If you already installed ``TINTOlib[all]``, skip the pip command in the"
@@ -358,7 +379,7 @@ msgstr ""
 "virtual activo. Si ya instaló ``TINTOlib[all]``, omita el comando pip de la pestaña "
 "correspondiente."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:179
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:189
 msgid ""
 "Install a runtime supported by `mpi4py on Windows "
 "<https://mpi4py.readthedocs.io/en/stable/install.html#windows>`_, such as `Microsoft "
@@ -374,7 +395,7 @@ msgstr ""
 "active el entorno virtual. ``Get-Command`` comprueba la ubicación del lanzador. Para "
 "Microsoft MPI, ``mpiexec /?`` muestra el encabezado y las opciones del lanzador."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:194
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:204
 msgid ""
 "These checks verify launcher discovery and that the Python bindings can load the "
 "runtime. REFINED compatibility still depends on the Windows configuration. For "
@@ -386,7 +407,7 @@ msgstr ""
 "consulte en su documentación el equivalente de la comprobación del lanzador de "
 "Microsoft MPI."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:202
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:212
 msgid ""
 "On Debian or Ubuntu, the first two commands use system administrative privileges. Run"
 " the Python commands in the active virtual environment."
@@ -394,7 +415,7 @@ msgstr ""
 "En Debian o Ubuntu, los dos primeros comandos usan privilegios de administración del "
 "sistema. Ejecute los comandos de Python en el entorno virtual activo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:217
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:227
 msgid ""
 "With Homebrew available, install Open MPI and use the active virtual environment for "
 "the Python extra."
@@ -402,7 +423,7 @@ msgstr ""
 "Con Homebrew disponible, instale Open MPI y utilice el entorno virtual activo para "
 "instalar el extra de Python."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:227
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:237
 msgid ""
 "If the launcher is missing, check the system installation and ``PATH``. If the "
 "launcher is found but the Python import reports missing libraries or incompatible "
@@ -421,11 +442,11 @@ msgstr ""
 "mpi/quickstart.html>`_ y `la guía de instalación de mpi4py "
 "<https://mpi4py.readthedocs.io/en/stable/install.html>`_."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:240
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:250
 msgid "SuperTML font"
 msgstr "Tipografía de SuperTML"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:242
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:252
 msgid ""
 "SuperTML uses Pillow to load Arial TrueType by the filename ``arial.ttf``. The font "
 "is supplied separately from the Python package. Use a legally installed copy. "
@@ -438,7 +459,7 @@ msgstr ""
 "también requiere objetivos numéricos. El modo predeterminado de letra uniforme admite"
 " entradas no supervisadas."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:254
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:264
 msgid ""
 "Check whether Arial is installed in Windows Fonts, then verify that Pillow can "
 "resolve it."
@@ -446,7 +467,7 @@ msgstr ""
 "Compruebe si Arial está instalada en la colección de fuentes de Windows y verifique "
 "que Pillow pueda localizarla."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:264
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:274
 msgid ""
 "Install a licensed copy using your system's font facilities or use a legally obtained"
 " ``arial.ttf`` in the working directory. Verify that Pillow can resolve it there."
@@ -455,7 +476,7 @@ msgstr ""
 "coloque en el directorio de trabajo un archivo ``arial.ttf`` obtenido legalmente. "
 "Verifique que Pillow pueda encontrarlo en esa ubicación."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:275
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:285
 msgid ""
 "Check Arial in Font Book. The reported macOS ARM64 environment had Arial under "
 "``/System/Library/Fonts/Supplemental/``. Verify that Pillow can resolve it by "
@@ -465,7 +486,7 @@ msgstr ""
 "documentado, Arial se encontraba en ``/System/Library/Fonts/Supplemental/``. "
 "Verifique que Pillow pueda encontrarla por nombre de archivo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:283
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:293
 msgid ""
 "An ``OSError`` from this check indicates Pillow could not load the font. Check its "
 "availability, filename and readability."
@@ -473,11 +494,11 @@ msgstr ""
 "Un error ``OSError`` en esta comprobación indica que Pillow no pudo cargar la fuente."
 " Revise su disponibilidad, nombre de archivo y permisos de lectura."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:287
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:297
 msgid "Optional deep learning frameworks"
 msgstr "Frameworks opcionales de aprendizaje profundo"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:289
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:299
 msgid ""
 "PyTorch and TensorFlow are optional downstream frameworks. Choose the framework used "
 "by your model and follow its official instructions for your operating system, Python "
@@ -491,7 +512,7 @@ msgstr ""
 " o `TensorFlow <https://www.tensorflow.org/install/pip>`_. Consulte :ref:`model-"
 "integration` y :ref:`tutorials-and-courses` para más contexto."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:296
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:306
 msgid ""
 "Documentation dependencies such as Sphinx, Furo and Sphinx Design are listed "
 "separately in ``docs/requirements.txt`` and are used to build the manual."
@@ -499,11 +520,11 @@ msgstr ""
 "Las dependencias de documentación, como Sphinx, Furo y Sphinx Design, se enumeran por"
 " separado en ``docs/requirements.txt`` y se utilizan para compilar el manual."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:301
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:311
 msgid "Additional Resources"
 msgstr "Recursos adicionales"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:303
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:313
 msgid ""
 "`TINTOlib Crash Course <https://github.com/oeg-upm/TINTOlib-Crash_Course/tree/main>`_"
 " Hands-on notebooks and slides showing how to use CNNs, ViTs, and Hybrid Neural "
@@ -513,7 +534,7 @@ msgstr ""
 " Cuadernos y diapositivas prácticas para usar CNN, ViT y redes neuronales híbridas "
 "(HyNN) con TINTOlib."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:306
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:316
 msgid ""
 "`TINTOlib GitHub Repository <https://github.com/oeg-upm/TINTOlib>`_ Main codebase "
 "with transformation methods, examples, and full documentation."
@@ -521,114 +542,118 @@ msgstr ""
 "`Repositorio de TINTOlib en GitHub <https://github.com/oeg-upm/TINTOlib>`_ Código "
 "principal con métodos de transformación, ejemplos y documentación completa."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:310
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:320
 msgid "Importing Methods"
 msgstr "Importación de métodos"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:311
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:321
 msgid "Import the synthetic image encoder from the corresponding module."
 msgstr "Importe el codificador de imágenes sintéticas desde el módulo correspondiente."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:318
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:328
 msgid "See :ref:`native-image-export` for the supported formats and output structure."
 msgstr ""
 "Consulte :ref:`native-image-export` para conocer los formatos admitidos y la "
 "estructura de salida."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:321
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:331
 msgid "Available Methods"
 msgstr "Métodos disponibles"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:326
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:336
 msgid "Models"
 msgstr "Modelos"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:327
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:337
 msgid "Class"
 msgstr "Clase"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:328
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:338
 msgid "Hyperparameters"
 msgstr "Hiperparámetros"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:329
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:339
 msgid "`TINTO <https://github.com/oeg-upm/TINTO>`_"
 msgstr "`TINTO <https://github.com/oeg-upm/TINTO>`_"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:330
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:340
 msgid "``TINTO()``"
 msgstr "``TINTO()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:331
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:341
 msgid ""
 "`problem`, `transformer`, `verbose`, `pixels`, `algorithm`, `blur`, `submatrix`, "
 "`amplification`, `distance`, `steps`, `option`, `times`, `train_m`, `zoom`, `format`,"
-" `cmap`, `random_seed`"
+" `cmap`, `random_seed`, `png_clip`, `relocate`, `relocate_metric`"
 msgstr ""
 "`problem`, `transformer`, `verbose`, `pixels`, `algorithm`, `blur`, `submatrix`, "
 "`amplification`, `distance`, `steps`, `option`, `times`, `train_m`, `zoom`, `format`,"
-" `cmap`, `random_seed`"
+" `cmap`, `random_seed`, `png_clip`, `relocate`, `relocate_metric`"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:332
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:342
 msgid "`IGTD <https://github.com/zhuyitan/igtd>`_"
 msgstr "`IGTD <https://github.com/zhuyitan/igtd>`_"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:333
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:343
 msgid "``IGTD()``"
 msgstr "``IGTD()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:334
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:344
 msgid ""
 "`problem`, `transformer`, `verbose`, `scale`, `fea_dist_method`, `image_dist_method`,"
 " `error`, `max_step`, `val_step`, `switch_t`, `min_gain`, `zoom`, `format`, `cmap`, "
-"`random_seed`"
+"`random_seed`, `png_clip`"
 msgstr ""
 "`problem`, `transformer`, `verbose`, `scale`, `fea_dist_method`, `image_dist_method`,"
 " `error`, `max_step`, `val_step`, `switch_t`, `min_gain`, `zoom`, `format`, `cmap`, "
-"`random_seed`"
+"`random_seed`, `png_clip`"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:335
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:345
 msgid "`REFINED <https://github.com/omidbazgirTTU/REFINED>`_"
 msgstr "`REFINED <https://github.com/omidbazgirTTU/REFINED>`_"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:336
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:346
 msgid "``REFINED()``"
 msgstr "``REFINED()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:337
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:347
 msgid ""
 "`problem`, `transformer`, `verbose`, `hcIterations`, `n_processors`, `zoom`, "
-"`format`, `cmap`, `random_seed`"
+"`format`, `cmap`, `random_seed`, `png_clip`"
 msgstr ""
 "`problem`, `transformer`, `verbose`, `hcIterations`, `n_processors`, `zoom`, "
-"`format`, `cmap`, `random_seed`"
+"`format`, `cmap`, `random_seed`, `png_clip`"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:338
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:348
 msgid "`BarGraph <https://github.com/anuraganands/Non-image-data-classification-with-CNN/>`_"
 msgstr "`BarGraph <https://github.com/anuraganands/Non-image-data-classification-with-CNN/>`_"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:339
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:349
 msgid "``BarGraph()``"
 msgstr "``BarGraph()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:340
-msgid "`problem`, `transformer`, `verbose`, `pixel_width`, `gap`, `zoom`"
-msgstr "`problem`, `transformer`, `verbose`, `pixel_width`, `gap`, `zoom`"
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:350
+msgid ""
+"`problem`, `transformer`, `verbose`, `pixel_width`, `gap`, `zoom`, `format`, "
+"`clip_bars`"
+msgstr ""
+"`problem`, `transformer`, `verbose`, `pixel_width`, `gap`, `zoom`, `format`, "
+"`clip_bars`"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:341
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:351
 msgid ""
 "`DistanceMatrix <https://github.com/anuraganands/Non-image-data-classification-with-"
 "CNN/>`_"
@@ -637,18 +662,17 @@ msgstr ""
 "CNN/>`_"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:342
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:352
 msgid "``DistanceMatrix()``"
 msgstr "``DistanceMatrix()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:343
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:346
-msgid "`problem`, `transformer`, `verbose`, `zoom`"
-msgstr "`problem`, `transformer`, `verbose`, `zoom`"
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:353
+msgid "`problem`, `transformer`, `verbose`, `zoom`, `format`"
+msgstr "`problem`, `transformer`, `verbose`, `zoom`, `format`"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:344
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:354
 msgid ""
 "`Combination <https://github.com/anuraganands/Non-image-data-classification-with-"
 "CNN/>`_"
@@ -657,113 +681,120 @@ msgstr ""
 "CNN/>`_"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:345
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:355
 msgid "``Combination()``"
 msgstr "``Combination()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:347
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:356
+msgid "`problem`, `transformer`, `verbose`, `zoom`, `format`, `clip_bars`"
+msgstr "`problem`, `transformer`, `verbose`, `zoom`, `format`, `clip_bars`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:357
 msgid "`SuperTML <https://github.com/GilesStrong/SuperTML_HiggsML_Test>`_"
 msgstr "`SuperTML <https://github.com/GilesStrong/SuperTML_HiggsML_Test>`_"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:348
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:358
 msgid "``SuperTML()``"
 msgstr "``SuperTML()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:349
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:359
 msgid ""
 "`problem`, `transformer`, `verbose`, `pixels`, `feature_importance`, `font_size`, "
-"`random_seed`"
+"`random_seed`, `format`"
 msgstr ""
 "`problem`, `transformer`, `verbose`, `pixels`, `feature_importance`, `font_size`, "
-"`random_seed`"
+"`random_seed`, `format`"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:350
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:360
 msgid "`FeatureWrap <https://link.springer.com/chapter/10.1007/978-3-319-70139-4_87>`_"
 msgstr "`FeatureWrap <https://link.springer.com/chapter/10.1007/978-3-319-70139-4_87>`_"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:351
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:361
 msgid "``FeatureWrap()``"
 msgstr "``FeatureWrap()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:352
-msgid "`problem`, `transformer`, `verbose`, `size`, `bins`, `zoom`"
-msgstr "`problem`, `transformer`, `verbose`, `size`, `bins`, `zoom`"
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:362
+msgid "`problem`, `transformer`, `verbose`, `size`, `bins`, `zoom`, `format`"
+msgstr "`problem`, `transformer`, `verbose`, `size`, `bins`, `zoom`, `format`"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:353
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:363
 msgid "`BIE <https://ieeexplore.ieee.org/document/10278393>`_"
 msgstr "`BIE <https://ieeexplore.ieee.org/document/10278393>`_"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:354
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:364
 msgid "``BIE()``"
 msgstr "``BIE()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:355
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:365
 msgid "`problem`, `transformer`, `verbose`, `precision`, `zoom`, `correlated`, `format`"
 msgstr "`problem`, `transformer`, `verbose`, `precision`, `zoom`, `correlated`, `format`"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:356
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:366
 msgid "`Fotomics <https://github.com/VafaeeLab/Fotomics-Imagification>`_"
 msgstr "`Fotomics <https://github.com/VafaeeLab/Fotomics-Imagification>`_"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:357
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:367
 msgid "``Fotomics()``"
 msgstr "``Fotomics()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:358
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:368
 msgid ""
 "`image_dim`, `problem`, `transformer`, `verbose`, `outliers`, `min_percentile`, "
 "`max_percentile`, `outliers_treatment`, `assignment_method`, `relocate`, "
-"`algorithm_opt`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`"
+"`algorithm_opt`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`,"
+" `relocate_metric`"
 msgstr ""
 "`image_dim`, `problem`, `transformer`, `verbose`, `outliers`, `min_percentile`, "
 "`max_percentile`, `outliers_treatment`, `assignment_method`, `relocate`, "
-"`algorithm_opt`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`"
+"`algorithm_opt`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`,"
+" `relocate_metric`"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:359
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:369
 msgid "`DeepInsight <https://github.com/alok-ai-lab/pyDeepInsight>`_"
 msgstr "`DeepInsight <https://github.com/alok-ai-lab/pyDeepInsight>`_"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:360
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:370
 msgid "``DeepInsight()``"
 msgstr "``DeepInsight()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:361
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:371
 msgid ""
 "`image_dim`, `problem`, `transformer`, `verbose`, `algorithm_rd`, "
 "`assignment_method`, `relocate`, `algorithm_opt`, `group_method`, `zoom`, `format`, "
-"`cmap`, `random_seed`"
+"`cmap`, `random_seed`, `png_clip`, `relocate_metric`"
 msgstr ""
 "`image_dim`, `problem`, `transformer`, `verbose`, `algorithm_rd`, "
 "`assignment_method`, `relocate`, `algorithm_opt`, `group_method`, `zoom`, `format`, "
-"`cmap`, `random_seed`"
+"`cmap`, `random_seed`, `png_clip`, `relocate_metric`"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:362
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:372
 msgid ":doc:`Clusters <clusters>`"
 msgstr ":doc:`Clusters <clusters>`"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:363
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:373
 msgid "``Clusters()``"
 msgstr "``Clusters()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:364
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:374
 msgid ""
 "`problem`, `normalize`, `verbose`, `algorithm`, `n_clusters`, `random_seed`, "
 "`n_init`, `max_iter`, `algorithmMethod`, `covariance_type`, `ensamMethod`, "
@@ -773,19 +804,19 @@ msgstr ""
 "`n_init`, `max_iter`, `algorithmMethod`, `covariance_type`, `ensamMethod`, "
 "`bandwidth`, `kernel`, `metric`, `RBFMethod`, `format`, `npy_dtype`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:369
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:379
 msgid "Input Format"
 msgstr "Formato de entrada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:370
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:380
 msgid "TINTOlib supports two primary data input formats:"
 msgstr "TINTOlib admite dos formatos principales de entrada:"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:373
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:383
 msgid "Pandas DataFrame"
 msgstr "DataFrame de pandas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:374
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:384
 msgid ""
 "Use a Pandas DataFrame with numeric features. For classification and regression, "
 "place the numeric target in the **last column**. For unsupervised input, supply only "
@@ -795,15 +826,15 @@ msgstr ""
 "coloque el objetivo numérico en la **última columna**. Para entradas no supervisadas,"
 " proporcione sólo columnas de variables."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:375
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:385
 msgid "Follow the `Tidy Data <https://www.jstatsoft.org/article/view/v059i10>`_ principles."
 msgstr "Siga los principios de `Tidy Data <https://www.jstatsoft.org/article/view/v059i10>`_."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:378
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:388
 msgid "CSV Files"
 msgstr "Archivos CSV"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:379
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:389
 msgid ""
 "Format your CSV with commas as separators and follow the same target-column "
 "convention as for a DataFrame."
@@ -811,21 +842,21 @@ msgstr ""
 "Use comas como separadores en el CSV y siga la misma convención para la columna "
 "objetivo que en un DataFrame."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:380
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:390
 msgid "Ensure the first row contains feature names and all data is numerical."
 msgstr ""
 "Asegúrese de que la primera fila contenga los nombres de las variables y de que todos"
 " los datos sean numéricos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:382
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:392
 msgid "**Example Usage:**"
 msgstr "**Ejemplo de uso:**"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:392
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:402
 msgid "Generating Synthetic Images"
 msgstr "Generación de imágenes sintéticas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:393
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:403
 msgid ""
 "To generate synthetic images, TINTOlib provides `fit`, `transform`, and "
 "`fit_transform` methods:"
@@ -833,11 +864,11 @@ msgstr ""
 "Para generar imágenes sintéticas, TINTOlib proporciona los métodos `fit`, `transform`"
 " y `fit_transform`:"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:395
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:405
 msgid "**Fitting the Model:** The `fit` method trains the model on the tabular data:"
 msgstr "**Ajuste del modelo:** El método `fit` entrena el modelo con los datos tabulares:"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:402
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:412
 msgid ""
 "**Generating Synthetic Images:** After fitting, use `transform` to generate and save "
 "images:"
@@ -845,7 +876,7 @@ msgstr ""
 "**Generación de imágenes sintéticas:** Tras el ajuste, use `transform` para generar y"
 " guardar imágenes:"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:409
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:419
 msgid ""
 "**Combining Fit and Transform:** The `fit_transform` method combines training and "
 "image generation:"
@@ -853,7 +884,7 @@ msgstr ""
 "**Ajuste y transformación combinados:** El método `fit_transform` combina el "
 "entrenamiento con la generación de imágenes:"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:416
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:426
 msgid ""
 "**Parameters for Methods:** - **data**: A path to a CSV file or a Pandas DataFrame "
 "containing numeric features and, for supervised problems, a numeric target in the "
@@ -863,11 +894,11 @@ msgstr ""
 "contiene variables numéricas y, para problemas supervisados, un objetivo numérico en "
 "la última columna. - **folder**: Ruta donde se guardarán las imágenes sintéticas."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:421
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:431
 msgid "Output Format"
 msgstr "Formato de salida"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:422
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:432
 msgid ""
 "Classification outputs use numeric class subfolders. Regression and unsupervised "
 "outputs use an ``images/`` subfolder. See :ref:`native-image-export` for CSV schemas "
@@ -877,11 +908,11 @@ msgstr ""
 " y las no supervisadas usan un subdirectorio ``images/``. Consulte :ref:`native-"
 "image-export` para conocer los esquemas CSV y las rutas emparejadas."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:427
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:437
 msgid "Example Generated Synthetic Images using TINTOlib"
 msgstr "Ejemplos de imágenes sintéticas generadas con TINTOlib"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:429
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:439
 msgid ""
 "This section provides visual examples of synthetic images generated by different "
 "methods in TINTOlib."
@@ -889,19 +920,18 @@ msgstr ""
 "Esta sección ofrece ejemplos visuales de imágenes sintéticas generadas con distintos "
 "métodos de TINTOlib."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:431
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:441
 msgid "Browse existing illustrations grouped by encoding family."
 msgstr "Consulte las ilustraciones existentes agrupadas por familia de codificación."
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:433
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:443
 msgid ":ref:`Learned Feature Layouts <learned-feature-layouts-gallery>`"
 msgstr ":ref:`Disposiciones aprendidas de variables <learned-feature-layouts-gallery>`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:434
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:444
 msgid ":ref:`Instance-Centric Encoding <instance-centric-encoding-gallery>`"
 msgstr ":ref:`Codificación centrada en instancias <instance-centric-encoding-gallery>`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:435
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:445
 msgid ":ref:`Direct Encoding <direct-encoding-gallery>`"
 msgstr ":ref:`Codificación directa <direct-encoding-gallery>`"
-

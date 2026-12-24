@@ -95,10 +95,108 @@ When to change these parameters
 
 A positive bandwidth controls smoothing. Narrow bandwidths make estimates more local; compact-support kernels can give zero density away from observed training values. Euclidean is a suitable starting metric for interpreting the density normalization. KDE takes no cluster count and is unavailable as a MixMethod channel.
 
-Functions
----------
+Kernels
+~~~~~~~
+
+``kernel`` sets the shape of the curve placed on each TRAIN value. The density of a feature is the average of its curves:
+
+* ``gaussian`` is the normal curve and the default. It is smooth and always positive, so a value far from TRAIN gives a density close to zero.
+* ``exponential`` has a sharp peak on each TRAIN value and longer tails than ``gaussian``. It is also always positive.
+* ``tophat`` is flat inside the bandwidth and zero outside. The density changes in steps, as in a histogram without fixed intervals.
+* ``linear`` is a triangle that falls in a straight line to zero at the bandwidth.
+* ``epanechnikov`` is a parabola that reaches zero at the bandwidth. It is rounder than ``linear`` near the center.
+* ``cosine`` is an arc of a cosine that reaches zero at the bandwidth. Its shape is close to ``epanechnikov``.
+
+With ``tophat``, ``linear``, ``epanechnikov`` and ``cosine``, a value farther than the bandwidth from every TRAIN value has zero density. The image does not show how far it is.
+
+Bandwidth and metric
+~~~~~~~~~~~~~~~~~~~~
+
+Both apply to every feature after standardization:
+
+* ``bandwidth`` is the width of each curve in standard deviations of the feature. A small value follows each TRAIN value closely. A large one smooths the density until different values look alike. It must be positive.
+* ``metric`` accepts ``euclidean``, ``manhattan`` and ``chebyshev``. Each density has a single feature, and in one dimension the three measure the same distance. Keep the default.
+
+The side of the image is the square root of the number of features, rounded up. There is no random component.
+
+``format`` and ``npy_dtype`` change only the exported files. ``"uint8"`` stores the same levels as the PNG and ``"float64"`` the values before quantization. See :ref:`native-export-parameters`.
+
+.. _clusters-kde-members:
+
+Methods
+-------
+
+.. raw:: html
+
+   <span id="properties-methods"></span>
+   <span id="functions"></span>
+
+Call the methods with parentheses. The table shortens the signatures, and each name links to the full one.
 
 Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 37 29
+   :class: api-page
+
+   * - Method
+     - Result or effect
+     - Example or guide
+   * - :py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`
+     - Learns from TRAIN and updates the encoder. Writes no files.
+     - :ref:`clusters-kde-basic-usage`
+   * - :py:meth:`transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`
+     - Writes the images and their CSV. Does not fit again.
+     - :ref:`clusters-kde-basic-usage`
+   * - :py:meth:`fit_transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`
+     - Learns from TRAIN and writes its images in one call.
+     - :ref:`native-image-export`
+   * - :py:meth:`saveHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`
+     - Writes the configuration and the learned state to a pickle.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+   * - :py:meth:`loadHyperparameters(filename) <TINTOlib.clusters.Clusters.loadHyperparameters>`
+     - Replaces the state of the encoder with that of a trusted pickle.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+   * - :py:meth:`get_entity_coordinates(...) <TINTOlib.clusters.Clusters.get_entity_coordinates>`
+     - Same table as ``entity_coordinates_``, with optional padding cells and unused channels.
+     - :ref:`clusters-inspection`
+   * - :py:meth:`createImage(x, y, folder) <TINTOlib.clusters.Clusters.createImage>`
+     - Writes images from values that the strategy has already transformed.
+     - :ref:`Basic usage <clusters-lifecycle-example>`
+
+Properties
+----------
+
+Read the properties after ``fit``, without parentheses. Each name links to its
+full description. :doc:`encoder_members` compares the twelve encoders.
+
+Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version can lack part of the information. See :ref:`inspection-limits`.
+
+After fitting, ``entity_coordinates_`` returns one row per input feature. This is the only strategy whose cells correspond to features. :ref:`clusters-members` lists the members shared by the seven strategies.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 33 38 29
+   :class: api-page
+
+   * - Property
+     - Value and conditions
+     - Example or guide
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`
+     - ``dict``. The only strategy in which ``feature_names`` contains the names of the features.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`
+     - ``dict`` with the minimum and maximum density of each feature on TRAIN. ``None`` if the saved state lacks them.
+     - :ref:`clusters-inspection`
+   * - :py:attr:`~TINTOlib.clusters.Clusters.entity_coordinates_`
+     - ``DataFrame`` with one row per input feature, named in ``feature``. ``entity_type`` is ``"marginal_feature_kde"``.
+     - :ref:`clusters-inspection`
+   * - :py:attr:`~TINTOlib.clusters.Clusters.spatial_metadata_`
+     - ``dict`` with the shape of the grid and its channels.
+     - :ref:`clusters-inspection`
+
+.. _clusters-kde-basic-usage:
 
 Basic usage
 -----------
@@ -146,6 +244,13 @@ Limitations and reproducibility
 
 Record the training cohort, strategy parameters, allowed random seed and dependency versions. The examples describe expected encoding structure. See :doc:`clusters` for persistence and fitted-state errors.
 
+Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. The encoding of this strategy is the same as in 1.4.1. See :ref:`clusters-inspection`.
+
+Blog & Tutorials
+----------------
+
+* `Part 3 — Probabilities, Densities and Latent Factors in TINTOlib: gaussianMix, KDE and Factor Analysis <https://www.manuelcastillo.eu/blog/2026/08/06-probabilities-densities-latent-factors-gaussianmix-kde-factor/>`__. Explains mixture probabilities, feature densities and latent factor scores.
+
 References
 ----------
 
@@ -158,3 +263,10 @@ References
 .. include:: _includes/references/clusters-section.inc
 
 See :doc:`clusters` for the shared class API and :doc:`instance_centric_encoding` for the family overview.
+
+Additional references
+---------------------
+
+.. include:: /_includes/references/additional-parzen.inc
+
+Basis of the kernel density estimate that scikit-learn fits to each feature.

@@ -118,12 +118,12 @@ Abra `http://127.0.0.1:8765/en/index.html`. Guarde las comprobaciones en
 `$out/html-qa.log` y las capturas, si procede, en `$out/qa/`. Compruebe lo
 siguiente antes de cerrar la revisión.
 
-- Las rutas HTML de los dos árboles coinciden. Se esperan 36 documentos más
+- Las rutas HTML de los dos árboles coinciden. Se esperan 38 documentos más
   `genindex.html` y `search.html` por idioma.
 - La portada, Installation, Quickstart, Clusters, una estrategia, API, User
   Guide, Publications y búsqueda contienen prosa española en el árbol ES.
   Revise en esas páginas la vista móvil, modo oscuro, contraste, teclado,
-  alt, MathJax, el SVG conceptual y las tres pestañas sincronizadas.
+  alt, MathJax, los SVG conceptuales y las tres pestañas sincronizadas.
 - El selector está junto al control de tema, con una sola instancia visible y
   alcanzable por teclado tanto en escritorio como en móvil. Compruebe el foco
   visible, Tab, Enter/Espacio y Escape, el contraste en modo oscuro, el espacio
@@ -138,7 +138,7 @@ siguiente antes de cerrar la revisión.
   `#id1` a `#id4` en integración. Compruebe los equivalentes en ES, los IDs
   de la API, los enlaces locales y la unicidad de IDs dentro de cada página.
 - Compare la secuencia de bloques de código de las dos ediciones, incluidas las
-  78 muestras Python, la terminal, los ejemplos de salida y BibTeX.
+  87 muestras Python, la terminal, los ejemplos de salida y BibTeX.
   Compruebe también las cifras, fórmulas, activos originales y los resultados
   del índice de búsqueda de cada idioma. Los ejemplos de producto y el
   linkcheck externo requieren sus propias autorizaciones y evidencias.
@@ -218,41 +218,43 @@ páginas. Los encabezados de metadatos de los PO quedan fuera de ese recuento.
 
 | Dominio | Total | Traducidos | Idénticos | Pendientes o fuzzy |
 |---|---:|---:|---:|---:|
-| `api` | 65 | 41 | 24 | 0 |
-| `bargraph` | 65 | 50 | 15 | 0 |
-| `baseclasses` | 121 | 82 | 39 | 0 |
-| `bie` | 78 | 58 | 20 | 0 |
-| `changelog` | 8 | 6 | 2 | 0 |
-| `clusters` | 189 | 119 | 70 | 0 |
-| `clusters_agglomerative_knn` | 72 | 50 | 22 | 0 |
-| `clusters_factor_analysis` | 72 | 51 | 21 | 0 |
-| `clusters_gaussian_mixture` | 84 | 56 | 28 | 0 |
-| `clusters_kde` | 76 | 50 | 26 | 0 |
-| `clusters_kmeans` | 89 | 57 | 32 | 0 |
-| `clusters_kmedoids` | 85 | 55 | 30 | 0 |
-| `clusters_mixmethod` | 100 | 61 | 39 | 0 |
-| `combination` | 58 | 46 | 12 | 0 |
+| `api` | 132 | 80 | 52 | 0 |
+| `bargraph` | 143 | 109 | 34 | 0 |
+| `baseclasses` | 289 | 205 | 84 | 0 |
+| `bie` | 145 | 109 | 36 | 0 |
+| `changelog` | 25 | 21 | 4 | 0 |
+| `clusters` | 274 | 186 | 88 | 0 |
+| `clusters_agglomerative_knn` | 126 | 88 | 38 | 0 |
+| `clusters_factor_analysis` | 125 | 87 | 38 | 0 |
+| `clusters_gaussian_mixture` | 144 | 99 | 45 | 0 |
+| `clusters_kde` | 134 | 92 | 42 | 0 |
+| `clusters_kmeans` | 149 | 100 | 49 | 0 |
+| `clusters_kmedoids` | 147 | 100 | 47 | 0 |
+| `clusters_mixmethod` | 159 | 104 | 55 | 0 |
+| `combination` | 135 | 104 | 31 | 0 |
 | `contributing` | 5 | 5 | 0 | 0 |
-| `deepInsight` | 99 | 67 | 32 | 0 |
-| `direct_encoding` | 22 | 17 | 5 | 0 |
-| `distancematrix` | 58 | 46 | 12 | 0 |
-| `featureWrap` | 67 | 51 | 16 | 0 |
-| `fotomics` | 104 | 66 | 38 | 0 |
-| `igtd` | 109 | 71 | 38 | 0 |
-| `image_conversion` | 228 | 163 | 65 | 0 |
-| `image_export` | 75 | 45 | 30 | 0 |
-| `index` | 45 | 39 | 6 | 0 |
-| `installation` | 138 | 82 | 56 | 0 |
-| `instance_centric_encoding` | 33 | 26 | 7 | 0 |
-| `learned_feature_layouts` | 27 | 19 | 8 | 0 |
-| `model_integration` | 24 | 24 | 0 | 0 |
+| `deepInsight` | 218 | 155 | 63 | 0 |
+| `direct_encoding` | 23 | 18 | 5 | 0 |
+| `distancematrix` | 126 | 97 | 29 | 0 |
+| `featureWrap` | 119 | 91 | 28 | 0 |
+| `fotomics` | 220 | 153 | 67 | 0 |
+| `igtd` | 218 | 155 | 63 | 0 |
+| `image_conversion` | 271 | 196 | 75 | 0 |
+| `image_export` | 120 | 84 | 36 | 0 |
+| `index` | 60 | 51 | 9 | 0 |
+| `installation` | 140 | 83 | 57 | 0 |
+| `instance_centric_encoding` | 41 | 33 | 8 | 0 |
+| `learned_feature_layouts` | 72 | 57 | 15 | 0 |
+| `model_inspection` | 126 | 86 | 40 | 0 |
+| `encoder_members` | 141 | 84 | 57 | 0 |
+| `model_integration` | 34 | 34 | 0 | 0 |
 | `publications` | 32 | 21 | 11 | 0 |
-| `quickstart` | 32 | 27 | 5 | 0 |
-| `raster_scaling` | 183 | 138 | 45 | 0 |
-| `refined` | 81 | 59 | 22 | 0 |
-| `resources` | 23 | 17 | 6 | 0 |
+| `quickstart` | 37 | 32 | 5 | 0 |
+| `raster_scaling` | 199 | 154 | 45 | 0 |
+| `refined` | 156 | 110 | 46 | 0 |
+| `resources` | 44 | 38 | 6 | 0 |
 | `sphinx` | 2 | 2 | 0 | 0 |
-| `supertml` | 107 | 79 | 28 | 0 |
-| `tinto` | 105 | 64 | 41 | 0 |
-| `user_guide` | 128 | 87 | 41 | 0 |
-| **Total** | 2889 | 1997 | 892 | 0 |
+| `supertml` | 186 | 137 | 49 | 0 |
+| `tinto` | 212 | 141 | 71 | 0 |
+| `user_guide` | 195 | 142 | 53 | 0 |
+| **Total** | 5124 | 3643 | 1481 | 0 |

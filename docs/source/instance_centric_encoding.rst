@@ -54,9 +54,25 @@ does not establish comparable performance.
 
    :doc:`Clusters <clusters>`
 
+Read the learned cells
+----------------------
+
+``entity_coordinates_`` lists the cell of each centroid, medoid, component,
+feature density or factor, and ``intensity_bounds_`` gives the intensity bounds
+learned per channel. See :ref:`clusters-inspection`.
+
+Blog & Tutorials
+----------------
+
+* `Part 1 - From Clusters to Pixels: Unsupervised Synthetic Image Generation in TINTOlib <https://www.manuelcastillo.eu/blog/2026/07/20-clusters-to-pixels-unsupervised-synthetic-images/>`__. Foundations of the Clusters strategies and how to choose one.
+* `Part 2 — Distance-Based Encodings in TINTOlib: k-Means, k-Medoids and aggloKNN <https://www.manuelcastillo.eu/blog/2026/07/24-distance-based-encodings-kmeans-kmedoids-aggloknn/>`__. Explains the k-means, k-medoids and aggloKNN encodings.
+* `Part 3 — Probabilities, Densities and Latent Factors in TINTOlib: gaussianMix, KDE and Factor Analysis <https://www.manuelcastillo.eu/blog/2026/08/06-probabilities-densities-latent-factors-gaussianmix-kde-factor/>`__. Explains mixture probabilities, feature densities and latent factor scores.
+* `Part 4 — RGB Fusion and Structural Stability in TINTOlib: mixMethod and SSIM-Based Automatic Selection <https://www.manuelcastillo.eu/blog/2026/08/08-rgb-fusion-structural-stability-mixmethod-ssim/>`__. Explains channel fusion and the SSIM criterion behind ``n_clusters="auto"``.
+
 .. toctree::
    :maxdepth: 1
 
+   Clusters <clusters>
    K-means <clusters_kmeans>
    K-medoids <clusters_kmedoids>
    Gaussian Mixture <clusters_gaussian_mixture>

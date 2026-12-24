@@ -26,17 +26,22 @@ msgstr "Escalado escalar explícito de rasters"
 msgid ""
 "``RasterScale`` in ``TINTOlib.utils.image_io`` represents frozen global scalar "
 "bounds. Use it after encoding when a workflow requires an explicit shared intensity "
-"scale across splits."
+"scale across splits. It acts on arrays that are already encoded. To fix the scale of "
+"the PNG files that a mapping encoder draws, use :ref:`png-clipping`. IGTD learns its "
+"own intensity bounds on TRAIN, as described in :ref:`igtd-intensity-scale`."
 msgstr ""
 "``RasterScale`` en ``TINTOlib.utils.image_io`` representa límites escalares globales "
 "fijos. Úselo después de codificar cuando el flujo requiera una escala de intensidad "
-"explícita y compartida entre particiones."
+"explícita y compartida entre particiones. Actúa sobre arrays ya codificados. Para "
+"fijar la escala de los archivos PNG que dibuja un codificador de asignación, use :ref"
+":`png-clipping`. IGTD aprende sus propios límites de intensidad en TRAIN, como se "
+"describe en :ref:`igtd-intensity-scale`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:56
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:77
 msgid "Fit on TRAIN"
 msgstr "Ajuste en TRAIN"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:58
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:79
 msgid ""
 ":py:meth:`~TINTOlib.utils.image_io.RasterScale.fit`, "
 ":py:meth:`~TINTOlib.utils.image_io.RasterScale.fit_files` and "
@@ -46,7 +51,7 @@ msgstr ""
 ":py:meth:`~TINTOlib.utils.image_io.RasterScale.fit_files` y "
 ":py:meth:`~TINTOlib.utils.image_io.RasterScale.from_bounds` definen los límites."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:62
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:83
 msgid ""
 "Pass only caller-selected TRAIN rasters to ``fit`` or ``fit_files``. ``fit`` takes a "
 "scalar HW raster or an explicit NHW batch and learns the minimum and maximum over all"
@@ -61,7 +66,7 @@ msgstr ""
 "instancia ajustada. Quien llama controla la partición. Reutilice la escala ajustada "
 "para los datos de validación y prueba. ``transform`` nunca reajusta."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:69
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:90
 msgid ""
 "``RasterScale.from_bounds((a, b))`` creates a scale from explicit bounds. The bounds "
 "and their positive span must be finite. Empty or constant training rasters cannot "
@@ -72,11 +77,11 @@ msgstr ""
 "vacíos o constantes no proporcionan una amplitud válida. La propiedad ``bounds`` "
 "expone el par de límites ajustados."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:299
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:320
 msgid "Representations"
 msgstr "Representaciones"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:301
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:322
 msgid ""
 ":py:meth:`~TINTOlib.utils.image_io.RasterScale.transform` computes the selected "
 "representation."
@@ -84,7 +89,7 @@ msgstr ""
 ":py:meth:`~TINTOlib.utils.image_io.RasterScale.transform` calcula la representación "
 "seleccionada."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:303
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:324
 msgid ""
 "For each finite scalar cell :math:`z`, define :math:`u = (z - a) / (b - a)` and "
 ":math:`v = \\min(1, \\max(0, u))`. The affine computation uses ``float64`` before "
@@ -94,77 +99,77 @@ msgstr ""
 ":math:`v = \\min(1, \\max(0, u))`. El cálculo afín utiliza ``float64`` antes de "
 "convertir el tipo del resultado. Tanto HW como NHW conservan su forma de entrada."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:312
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:645
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:333
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:666
 msgid "Representation"
 msgstr "Representación"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:313
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:334
 msgid "Cell value"
 msgstr "Valor de la celda"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:314
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:335
 msgid "Output dtype"
 msgstr "Tipo de datos de salida"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:315
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:336
 msgid "``raw``"
 msgstr "``raw``"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:316
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:337
 msgid ":math:`z`"
 msgstr ":math:`z`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:317
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:338
 msgid "Input dtype by default, optionally ``float32`` or ``float64``"
 msgstr "Tipo de entrada de forma predeterminada, con opción ``float32`` o ``float64``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:318
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:339
 msgid "``normalized`` (F0)"
 msgstr "``normalized`` (F0)"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:319
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:340
 msgid ":math:`u`, possibly outside [0, 1]"
 msgstr ":math:`u`, posiblemente fuera de [0, 1]"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:320
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:323
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:341
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:344
 msgid "``float32`` by default or ``float64``"
 msgstr "``float32`` de forma predeterminada o ``float64``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:321
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:342
 msgid "``clipped`` (F1)"
 msgstr "``clipped`` (F1)"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:322
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:343
 msgid ":math:`v`"
 msgstr ":math:`v`"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:324
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:345
 msgid "``quantized`` (P8)"
 msgstr "``quantized`` (P8)"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:325
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:346
 msgid "``np.rint(255 * v)``, nearest integer with ties to even"
 msgstr "``np.rint(255 * v)``, entero más próximo con redondeo al par en los empates"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:326
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:659
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:347
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:680
 msgid "``uint8``"
 msgstr "``uint8``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:426
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:447
 msgid "State and inverse"
 msgstr "Estado e inversa"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:428
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:449
 msgid ""
 "``to_dict()`` exports JSON-compatible state with ``schema_version``, "
 "``kind=\"scalar_minmax\"`` and ``bounds``. ``RasterScale.from_dict(state)`` validates"
@@ -174,7 +179,7 @@ msgstr ""
 "``kind=\"scalar_minmax\"`` y ``bounds``. ``RasterScale.from_dict(state)`` valida y "
 "restaura ese estado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:432
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:453
 msgid ""
 ":py:meth:`~TINTOlib.utils.image_io.RasterScale.inverse_transform` reverses the affine"
 " step where information permits."
@@ -182,7 +187,7 @@ msgstr ""
 ":py:meth:`~TINTOlib.utils.image_io.RasterScale.inverse_transform` invierte el paso "
 "afín cuando la información lo permite."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:434
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:455
 msgid ""
 "The inverse computes :math:`a + w(b-a)`, where :math:`w` is the input for normalized "
 "or clipped float rasters and the input divided by 255 for quantized ``uint8`` "
@@ -201,7 +206,7 @@ msgstr ""
 "las intensidades del raster. No puede deshacer mapas de colores ni recuperar las "
 "variables tabulares."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:661
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:682
 msgid ""
 "All arrays here have HW shape ``(2, 2)``. Raw retains ``float64``; F0 preserves the "
 "out-of-range values as ``float32``. F1 clips them as ``float64``. P8 is ``uint8``, "
@@ -222,7 +227,7 @@ msgstr ""
 "los mismos límites fijos en todas las particiones. :ref:`image-conversion` también "
 "describe el mapa de colores histórico con escalado por imagen para visualización."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:672
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:693
 msgid ""
 "Load F0 and F1 without a divisor. For P8, use ``divisor=255`` only if the model "
 "expects unit-range floating-point pixels and the downstream pipeline applies no "
@@ -232,11 +237,29 @@ msgstr ""
 "píxeles en coma flotante en el intervalo unitario y el procesamiento posterior no "
 "vuelve a dividir. Consulte :ref:`model-integration`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:13
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:698
+msgid "Blog & Tutorials"
+msgstr "Blog y tutoriales"
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:700
+msgid ""
+"`Understanding Pixel Values, Precision and Data Types in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. "
+"Pixel values, precision and data types in version 1.4.1. It describes the earlier "
+"batch-dependent IGTD scale, which version 1.4.2 replaces with bounds learned on "
+"TRAIN."
+msgstr ""
+"`Understanding Pixel Values, Precision and Data Types in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. "
+"Valores de píxel, precisión y tipos de dato en la versión 1.4.1. Describe la escala "
+"anterior de IGTD, dependiente del lote, que la versión 1.4.2 sustituye por límites "
+"aprendidos en TRAIN."
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:16
 msgid "RasterScale operations"
 msgstr "Operaciones de RasterScale"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:15
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:18
 msgid ""
 "Build the scale, fit it on TRAIN or supply known bounds, then reuse it for each "
 "holdout. You can export and restore its state, or apply the inverse where the "
@@ -249,136 +272,216 @@ msgstr ""
 "fijos durante las transformaciones. La instancia es mutable, de modo que un ajuste "
 "explícito puede reemplazarlos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:24
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:29
+msgid "Step"
+msgstr "Paso"
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:30
 msgid "Operation"
 msgstr "Operación"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:25
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:31
 msgid "Kind"
 msgstr "Clase de operación"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:26
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:108
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:152
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:549
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:32
+msgid "Input and result"
+msgstr "Entrada y resultado"
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:33
+msgid "**Create.** Start without bounds"
+msgstr "**Crear.** Empezar sin límites"
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:129
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:173
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:570
 msgid "Result"
 msgstr "Resultado"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:27
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:34
 msgid ":ref:`scale-constructor`"
 msgstr ":ref:`scale-constructor`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:28
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:77
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:35
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:98
 msgid "Constructor"
 msgstr "Construcción"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:29
-msgid "New unfitted instance."
-msgstr "Nueva instancia sin ajustar."
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:36
+msgid "No input. New instance that needs one of the three following steps."
+msgstr "Sin entrada. Instancia nueva que necesita uno de los tres pasos siguientes."
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:37
+msgid "**Fit.** TRAIN arrays in memory"
+msgstr "**Ajustar.** Arrays de TRAIN en memoria"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:30
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:50
 msgid ":ref:`scale-bounds`"
 msgstr ":ref:`scale-bounds`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:31
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:51
 msgid "Read-only property"
 msgstr "Propiedad de sólo lectura"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:32
-msgid "Fitted pair of Python floats."
-msgstr "Par de valores ajustados en coma flotante de Python."
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:52
+msgid "Pair of Python floats. It raises ``RuntimeError`` before the fit."
+msgstr "Par de valores en coma flotante de Python. Lanza ``RuntimeError`` antes del ajuste."
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:53
+msgid "**Apply.** Scale any split"
+msgstr "**Aplicar.** Escalar cualquier partición"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:33
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:38
 msgid ":ref:`scale-fit`"
 msgstr ":ref:`scale-fit`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:34
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:37
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:39
 #: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:43
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:46
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:49
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:55
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:59
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:63
 msgid "Instance method"
 msgstr "Método de instancia"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:35
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:38
-msgid "Fitted instance, updated in place."
-msgstr "Instancia ajustada, actualizada en el mismo objeto."
-
-#. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:36
-msgid ":ref:`scale-fit-files`"
-msgstr ":ref:`scale-fit-files`"
-
-#. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:39
-msgid ":ref:`scale-from-bounds`"
-msgstr ":ref:`scale-from-bounds`"
-
 #: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:40
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:52
-msgid "Class method"
-msgstr "Método de clase"
+msgid ""
+"One raster or a batch. The same instance, with the minimum and maximum of all the "
+"cells."
+msgstr ""
+"Un ráster o un lote. La misma instancia, con el mínimo y el máximo de todas las "
+"celdas."
 
 #: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:41
-msgid "New fitted instance from explicit bounds."
-msgstr "Nueva instancia ajustada a partir de límites explícitos."
+msgid "**Fit.** TRAIN files"
+msgstr "**Ajustar.** Archivos de TRAIN"
 
 #. Identical by design: RST literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:42
+msgid ":ref:`scale-fit-files`"
+msgstr ":ref:`scale-fit-files`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:44
+msgid ""
+"NPY paths, read one by one. The same bounds as with the arrays, without loading them "
+"together."
+msgstr ""
+"Rutas NPY, leídas una a una. Los mismos límites que con los arrays, sin cargarlos "
+"juntos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:45
+msgid "**Fit.** Bounds you already know"
+msgstr "**Ajustar.** Límites que ya conoce"
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:46
+msgid ":ref:`scale-from-bounds`"
+msgstr ":ref:`scale-from-bounds`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:47
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:67
+msgid "Class method"
+msgstr "Método de clase"
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:48
+msgid "A pair ``(a, b)``. New instance ready to use, without data."
+msgstr "Un par ``(a, b)``. Instancia nueva lista para usar, sin datos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:49
+msgid "**Inspect.** Read the bounds"
+msgstr "**Inspeccionar.** Leer los límites"
+
+#. Identical by design: RST literal or cross-reference
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:54
 msgid ":ref:`scale-transform`"
 msgstr ":ref:`scale-transform`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:44
-msgid "Array, or array and diagnostics."
-msgstr "Array, o array y diagnósticos."
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:56
+msgid ""
+"An array of the same shape. ``\"raw\"`` keeps the values. ``\"normalized\"`` takes "
+"the bounds to 0 and 1 without a limit. ``\"clipped\"`` also limits the result to that"
+" range. ``\"quantized\"`` gives ``uint8`` levels for a PNG. "
+"``return_diagnostics=True`` counts the values out of bounds."
+msgstr ""
+"Un array de la misma forma. ``\"raw\"`` conserva los valores. ``\"normalized\"`` "
+"lleva los límites a 0 y 1 sin acotar. ``\"clipped\"`` además acota el resultado a ese"
+" rango. ``\"quantized\"`` da niveles ``uint8`` para un PNG. "
+"``return_diagnostics=True`` cuenta los valores fuera de los límites."
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:57
+msgid "**Return.** Go back to the original scale"
+msgstr "**Volver.** Regresar a la escala original"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:45
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:58
 msgid ":ref:`scale-inverse-transform`"
 msgstr ":ref:`scale-inverse-transform`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:47
-msgid "Array on the original scalar scale."
-msgstr "Array en la escala escalar original."
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:60
+msgid ""
+"Scaled values and their representation. An approximate array. It does not recover "
+"clipped values or undo the rounding."
+msgstr ""
+"Valores escalados y su representación. Un array aproximado. No recupera los valores "
+"recortados ni deshace el redondeo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:61
+msgid "**Save.** Store the bounds"
+msgstr "**Guardar.** Conservar los límites"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:48
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:62
 msgid ":ref:`scale-to-dict`"
 msgstr ":ref:`scale-to-dict`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:50
-msgid "JSON-compatible dictionary."
-msgstr "Diccionario compatible con JSON."
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:64
+msgid "Dictionary that can be written as JSON."
+msgstr "Diccionario que se puede escribir como JSON."
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:65
+msgid "**Save.** Restore the bounds"
+msgstr "**Guardar.** Restaurar los límites"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:51
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:66
 msgid ":ref:`scale-from-dict`"
 msgstr ":ref:`scale-from-dict`"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:53
-msgid "New fitted instance from serialized state."
-msgstr "Nueva instancia ajustada a partir de un estado serializado."
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:68
+msgid "That dictionary. New instance with the same bounds."
+msgstr "Ese diccionario. Instancia nueva con los mismos límites."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:85
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:124
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:521
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:72
+msgid ""
+"Fit on TRAIN only. For validation and later data, call ``transform`` with the same "
+"instance and do not fit again. This scale is independent of ``png_clip`` and of the "
+"bounds that IGTD learns."
+msgstr ""
+"Ajuste sólo con TRAIN. Para validación y datos posteriores, llame a ``transform`` con"
+" la misma instancia y no vuelva a ajustar. Esta escala es independiente de "
+"``png_clip`` y de los límites que aprende IGTD."
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:74
+msgid ":ref:`scale-worked-example` follows these steps with numbers."
+msgstr ":ref:`scale-worked-example` sigue estos pasos con números."
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:106
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:145
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:542
 msgid "No parameters."
 msgstr "Sin parámetros."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:109
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:130
 msgid "Initial state"
 msgstr "Estado inicial"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:110
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:131
 msgid "``RasterScale`` instance"
 msgstr "Instancia de ``RasterScale``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:111
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:132
 msgid ""
 "Unfitted, with no numerical bounds. Use :ref:`scale-fit`, :ref:`scale-fit-files`, "
 ":ref:`scale-from-bounds` or :ref:`scale-from-dict` before an operation that needs "
@@ -388,21 +491,21 @@ msgstr ""
 ":ref:`scale-from-bounds` o :ref:`scale-from-dict` antes de realizar una operación que"
 " requiera límites ajustados."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:116
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:137
 msgid "Read-only bounds"
 msgstr "Límites de sólo lectura"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:153
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:174
 msgid "Precondition and error"
 msgstr "Precondición y error"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:154
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:175
 msgid "Tuple ``(a, b)`` of finite Python floats with finite positive span."
 msgstr ""
 "Tupla ``(a, b)`` de valores finitos en coma flotante de Python, con amplitud positiva"
 " finita."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:155
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:176
 msgid ""
 "Requires fitted or explicitly supplied bounds. Raises ``RuntimeError`` if there are "
 "none. It has no numerical default and no setter."
@@ -411,17 +514,17 @@ msgstr ""
 "``RuntimeError``. Carece de valor numérico predeterminado y no admite asignación "
 "directa."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:160
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:181
 msgid "Fit from arrays"
 msgstr "Ajuste a partir de arrays"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:170
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:341
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:191
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:362
 msgid "``rasters``"
 msgstr "``rasters``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:174
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:195
 msgid ""
 "Supply one scalar HW raster or an NHW collection, exclusively from TRAIN. The caller "
 "manages the in-memory array size."
@@ -430,13 +533,13 @@ msgstr ""
 "realiza la llamada gestiona el tamaño del array en memoria."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:177
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:348
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:462
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:198
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:369
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:483
 msgid "``layout``"
 msgstr "``layout``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:180
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:201
 msgid ""
 "Keyword-only. HW requires 2D and NHW requires 3D with a leading observation axis. The"
 " fit has one global pair of bounds, not a separate scale per channel or observation."
@@ -445,16 +548,16 @@ msgstr ""
 "observaciones. El ajuste usa un único par de límites globales, sin escalas separadas "
 "por canal u observación."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:211
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:232
 msgid "Fit from NPY files"
 msgstr "Ajuste a partir de archivos NPY"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:221
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:242
 msgid "``train_paths``"
 msgstr "``train_paths``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:224
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:245
 msgid ""
 "Supply caller-selected TRAIN files, as strings or text path-like objects. This "
 "interface takes file paths, not a directory shortcut. It reads one file at a time; "
@@ -465,43 +568,43 @@ msgstr ""
 "directorio como atajo. Lee un archivo cada vez. Los archivos pueden tener formas HW "
 "distintas."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:255
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:276
 msgid "Construct from explicit bounds"
 msgstr "Construcción a partir de límites explícitos"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:266
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:287
 msgid "``bounds``"
 msgstr "``bounds``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:270
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:291
 msgid "Requires ``b > a`` and a finite positive ``b - a``. Stored as a pair of Python floats."
 msgstr ""
 "Requiere ``b > a`` y un valor ``b - a`` positivo y finito. Se almacena como un par de"
 " valores en coma flotante de Python."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:331
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:352
 msgid "Transform with fixed bounds"
 msgstr "Transformación con límites fijos"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:345
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:366
 msgid "Supplies scalar cells. There is no implicit support mask or per-channel scaling."
 msgstr ""
 "Suministra celdas escalares. No se infiere una máscara de soporte ni se escala por "
 "canal."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:351
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:465
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:372
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:486
 msgid "HW expects 2D and NHW expects 3D. Output preserves the input shape."
 msgstr "HW espera 2D y NHW espera 3D. La salida conserva la forma de la entrada."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:354
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:468
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:375
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:489
 msgid "``representation``"
 msgstr "``representation``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:358
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:379
 msgid ""
 "F0 is normalized without clipping. F1 clips to [0, 1]; P8 clips and quantizes with "
 "nearest ties-to-even rounding. F0, F1 and P8 need fitted bounds."
@@ -511,12 +614,12 @@ msgstr ""
 "ajustados."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:362
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:475
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:383
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:496
 msgid "``dtype``"
 msgstr "``dtype``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:365
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:386
 msgid ""
 "Raw preserves the input dtype or applies a compatible explicit cast. It rejects "
 "float-to-``uint8`` casts. F0/F1 resolve to ``float32`` and allow ``float64``. P8 "
@@ -527,11 +630,11 @@ msgstr ""
 "``float32`` por defecto y admiten ``float64``. P8 requiere ``uint8``."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:369
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:390
 msgid "``return_diagnostics``"
 msgstr "``return_diagnostics``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:372
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:393
 msgid ""
 "When enabled, returns the array and the diagnostics below. Even raw requires fitted "
 "bounds with diagnostics."
@@ -540,60 +643,60 @@ msgstr ""
 "Incluso el modo sin transformación requiere límites ajustados si se solicitan "
 "diagnósticos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:410
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:431
 msgid "Diagnostic field"
 msgstr "Campo de diagnóstico"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:411
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:432
 msgid "Counter or value"
 msgstr "Recuento o valor"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:412
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:433
 msgid "``cells``"
 msgstr "``cells``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:413
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:434
 msgid "Number of input scalar cells, including any padding."
 msgstr "Número de celdas escalares de entrada, incluido el relleno."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:414
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:435
 msgid "``below_zero``, ``above_one``"
 msgstr "``below_zero``, ``above_one``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:415
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:436
 msgid "Number of cells with unclipped :math:`u < 0` or :math:`u > 1`, respectively."
 msgstr ""
 "Número de celdas con :math:`u < 0` o :math:`u > 1`, respectivamente, antes del "
 "recorte."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:416
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:437
 msgid "``exact_zero``, ``exact_one``"
 msgstr "``exact_zero``, ``exact_one``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:417
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:438
 msgid "Number with unclipped :math:`u = 0` or :math:`u = 1`, respectively."
 msgstr ""
 "Número de celdas con :math:`u = 0` o :math:`u = 1`, respectivamente, antes del "
 "recorte."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:418
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:439
 msgid "``clipped_count``"
 msgstr "``clipped_count``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:419
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:440
 msgid "Sum of the below-zero and above-one counts."
 msgstr "Suma de los recuentos por debajo de cero y por encima de uno."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:420
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:441
 msgid "``clipped_fraction``"
 msgstr "``clipped_fraction``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:421
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:442
 msgid ""
 "Fraction of cells outside [0, 1] before clipping. It measures exceedance even for raw"
 " and F0."
@@ -602,25 +705,25 @@ msgstr ""
 "modo sin transformación y en F0."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:422
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:443
 msgid "``scope``"
 msgstr "``scope``"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:423
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:444
 msgid "``\"all native raster cells; no support mask inferred\"``."
 msgstr "``\"all native raster cells; no support mask inferred\"``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:446
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:467
 msgid "Inverse transform"
 msgstr "Transformación inversa"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:456
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:477
 msgid "``values``"
 msgstr "``values``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:459
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:480
 msgid ""
 "F0/F1 require ``float32`` or ``float64``; P8 requires ``uint8``. The array must match"
 " the specified scalar layout."
@@ -628,7 +731,7 @@ msgstr ""
 "F0/F1 requieren ``float32`` o ``float64``. P8 requiere ``uint8``. El array debe "
 "coincidir con el formato de ejes escalar indicado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:472
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:493
 msgid ""
 "Identifies the input scale. Raw is unsupported. Float input is not clamped or checked"
 " for membership in [0, 1]."
@@ -636,7 +739,7 @@ msgstr ""
 "Identifica la escala de entrada. El modo sin transformación no se admite. La entrada "
 "en coma flotante no se satura ni se comprueba que pertenezca a [0, 1]."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:479
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:500
 msgid ""
 "Explicit ``None`` also resolves to ``float64``. Arithmetic uses ``float64`` before "
 "casting."
@@ -644,15 +747,15 @@ msgstr ""
 "Un ``None`` explícito también se interpreta como ``float64``. La aritmética usa "
 "``float64`` antes de convertir el tipo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:513
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:534
 msgid "Export scale state"
 msgstr "Exportación del estado de la escala"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:550
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:571
 msgid "Precondition and side effects"
 msgstr "Precondición y efectos secundarios"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:551
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:572
 msgid ""
 "A JSON-compatible dictionary with exactly ``schema_version=1``, "
 "``kind=\"scalar_minmax\"`` and ``bounds=[a, b]``."
@@ -660,7 +763,7 @@ msgstr ""
 "Diccionario compatible con JSON, con exactamente ``schema_version=1``, "
 "``kind=\"scalar_minmax\"`` y ``bounds=[a, b]``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:552
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:573
 msgid ""
 "Requires fitted bounds; otherwise raises ``RuntimeError``. It writes no files. The "
 "caller decides whether and where to serialize the dictionary."
@@ -668,16 +771,16 @@ msgstr ""
 "Requiere límites ajustados. En caso contrario, lanza ``RuntimeError``. No escribe "
 "archivos. Quien llama a la función decide si serializa el diccionario y dónde."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:557
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:578
 msgid "Restore scale state"
 msgstr "Restauración del estado de la escala"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:568
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:589
 msgid "``state``"
 msgstr "``state``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:572
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:593
 msgid ""
 "The schema version must be the Python integer ``1``, the kind must be "
 "``\"scalar_minmax\"`` and the bounds must satisfy :ref:`scale-from-bounds`. Missing "
@@ -687,116 +790,116 @@ msgstr ""
 "``\"scalar_minmax\"`` y los límites deben cumplir :ref:`scale-from-bounds`. Se "
 "rechazan las claves ausentes o adicionales y los estados mal formados o no admitidos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:611
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:632
 msgid "Worked example"
 msgstr "Ejemplo paso a paso"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:640
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:661
 msgid "The analytically expected values for the example are listed below."
 msgstr "A continuación se muestran los valores esperados por cálculo para el ejemplo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:646
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:667
 msgid "Expected HW values"
 msgstr "Valores HW esperados"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:647
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:668
 msgid "dtype"
 msgstr "Tipo de dato"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:648
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:669
 msgid "Raw"
 msgstr "Sin transformación"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:649
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:652
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:670
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:673
 msgid "``[[-0.25, 0.5], [1.0, 1.25]]``"
 msgstr "``[[-0.25, 0.5], [1.0, 1.25]]``"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:650
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:671
 msgid "``float64``"
 msgstr "``float64``"
 
 #. Identical by design: F0 representation identifier
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:651
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:672
 msgid "F0"
 msgstr "F0"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:653
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:674
 msgid "``float32``"
 msgstr "``float32``"
 
 #. Identical by design: F1 representation identifier
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:654
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:675
 msgid "F1"
 msgstr "F1"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:655
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:676
 msgid "``[[0.0, 0.5], [1.0, 1.0]]``"
 msgstr "``[[0.0, 0.5], [1.0, 1.0]]``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:656
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:677
 msgid "``float64`` (explicit)"
 msgstr "``float64`` (explícito)"
 
 #. Identical by design: P8 representation identifier
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:657
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:678
 msgid "P8"
 msgstr "P8"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:658
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:679
 msgid "``[[0, 128], [255, 255]]``"
 msgstr "``[[0, 128], [255, 255]]``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:81
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:102
 msgid "Create an unfitted scale for global scalar raster bounds."
 msgstr "Crea una escala sin ajustar para límites escalares globales del ráster."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:84
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:123
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:167
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:218
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:263
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:338
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:453
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:520
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:565
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:105
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:144
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:188
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:239
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:284
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:359
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:474
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:541
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:586
 msgid "Parameters"
 msgstr "Parámetros"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:88
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:127
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:185
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:230
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:274
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:376
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:483
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:524
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:578
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:109
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:148
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:206
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:251
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:295
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:397
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:504
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:545
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:599
 msgid "Returns"
 msgstr "Retornos"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:89
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:110
 msgid "A new unfitted ``RasterScale`` instance."
 msgstr "Nueva instancia ``RasterScale`` sin ajustar."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:92
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:136
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:195
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:239
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:287
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:392
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:497
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:533
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:591
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:113
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:157
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:216
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:260
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:308
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:413
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:518
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:554
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:612
 msgid "Notes"
 msgstr "Notas"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:93
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:114
 msgid ""
 "No numerical bounds are assigned until fitting or constructing from explicit bounds "
 "or serialized state."
@@ -804,135 +907,135 @@ msgstr ""
 "Los límites numéricos quedan sin definir hasta que se ajuste la escala o se construya"
 " a partir de límites explícitos o de un estado serializado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:96
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:140
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:201
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:245
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:291
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:398
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:503
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:537
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:597
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:117
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:161
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:222
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:266
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:312
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:419
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:524
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:558
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:618
 msgid "Examples"
 msgstr "Ejemplos"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:97
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:141
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:202
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:246
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:292
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:399
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:504
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:538
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:598
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:118
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:162
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:223
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:267
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:313
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:420
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:525
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:559
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:619
 msgid "See :ref:`scale-worked-example`."
 msgstr "Consulte :ref:`scale-worked-example`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:100
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:144
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:205
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:249
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:295
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:402
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:507
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:541
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:601
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:121
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:165
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:226
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:270
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:316
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:423
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:528
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:562
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:622
 msgid "See also"
 msgstr "Véase también"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:101
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:145
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:206
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:250
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:296
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:508
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:542
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:602
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:122
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:166
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:227
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:271
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:317
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:529
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:563
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:623
 msgid ":ref:`scale-operations`, :ref:`scale-transform`."
 msgstr ":ref:`scale-operations`, :ref:`scale-transform`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:104
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:148
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:545
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:125
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:169
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:566
 msgid "State summary"
 msgstr "Resumen del estado"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:120
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:141
 msgid "Read the fitted scalar bounds without changing state."
 msgstr "Lee los límites escalares ajustados sin cambiar el estado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:128
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:149
 msgid "A tuple ``(a, b)`` of finite Python floats with a finite positive span."
 msgstr ""
 "Tupla ``(a, b)`` de valores finitos en coma flotante de Python, con una amplitud "
 "positiva finita."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:131
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:189
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:234
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:278
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:382
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:488
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:528
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:582
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:152
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:210
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:255
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:299
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:403
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:509
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:549
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:603
 msgid "Raises"
 msgstr "Excepciones"
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:132
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:383
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:489
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:529
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:153
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:404
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:510
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:550
 msgid "``RuntimeError``"
 msgstr "``RuntimeError``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:133
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:530
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:154
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:551
 msgid "Bounds are unset."
 msgstr "Los límites no están definidos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:137
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:158
 msgid "This is a read-only property. It has no numerical default and no setter."
 msgstr ""
 "Propiedad de sólo lectura. Carece de valor numérico predeterminado y no admite "
 "asignación directa."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:164
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:185
 msgid "Learn global scalar bounds from caller-selected TRAIN arrays."
 msgstr ""
 "Aprende los límites escalares globales a partir de arrays de TRAIN seleccionados por "
 "quien realiza la llamada."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:171
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:342
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:192
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:363
 msgid "Nonempty finite array-like of ``uint8``, ``float32`` or ``float64``. **Required**."
 msgstr ""
 "Objeto no vacío similar a un array, con valores finitos de tipo ``uint8``, "
 "``float32`` o ``float64``. **Obligatorio**."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:178
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:349
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:463
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:199
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:370
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:484
 msgid "``\"HW\"`` or ``\"NHW\"``. **Default** ``\"HW\"``."
 msgstr "``\"HW\"`` o ``\"NHW\"``. **Valor predeterminado** ``\"HW\"``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:186
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:231
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:207
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:252
 msgid "The same fitted ``RasterScale`` instance."
 msgstr "La misma instancia ajustada de ``RasterScale``."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:190
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:235
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:279
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:387
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:492
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:583
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:211
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:256
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:300
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:408
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:513
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:604
 msgid "``ValueError``"
 msgstr "``ValueError``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:191
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:212
 msgid ""
 "Empty, unsupported or non-finite raster, layout or span. A constant TRAIN raster "
 "cannot define a positive span."
@@ -940,7 +1043,7 @@ msgstr ""
 "Ráster vacío, ráster o formato de ejes no admitido, o valores o amplitud no finitos. "
 "Un ráster constante de TRAIN no puede definir una amplitud positiva."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:196
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:217
 msgid ""
 "The fit clears the previous bounds before learning new ones. A failed refit leaves it"
 " unfitted. All supplied cells, including padding, contribute to the extrema."
@@ -949,19 +1052,19 @@ msgstr ""
 "falla, la instancia queda sin ajustar. Todas las celdas suministradas, incluido el "
 "relleno, contribuyen a los extremos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:215
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:236
 msgid "Learn global scalar bounds from a stream of TRAIN files."
 msgstr "Aprende los límites escalares globales leyendo secuencialmente archivos de TRAIN."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:222
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:243
 msgid "Nonempty iterable of scalar HW NPY paths. **Required**."
 msgstr "Iterable no vacío de rutas NPY de rásteres escalares HW. **Obligatorio**."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:236
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:257
 msgid "Empty path iterable, invalid NPY raster or invalid global span."
 msgstr "Iterable de rutas vacío, ráster NPY no válido o amplitud global no válida."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:240
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:261
 msgid ""
 "Like :ref:`scale-fit`, this operation clears prior bounds first and computes extrema "
 "across all supplied cells. The individual file limits in :ref:`image-conversion` "
@@ -971,45 +1074,45 @@ msgstr ""
 "calcula los extremos de todas las celdas suministradas. Se aplican los límites por "
 "archivo descritos en :ref:`image-conversion`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:260
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:281
 msgid "Construct a fitted scale with explicit scalar bounds."
 msgstr "Construye una escala ajustada a partir de límites escalares explícitos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:267
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:288
 msgid "Two-element tuple/list ``(a, b)`` of finite non-Boolean reals. **Required**."
 msgstr "Tupla o lista ``(a, b)`` de dos reales finitos y no booleanos. **Obligatorio**."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:275
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:579
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:296
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:600
 msgid "A new fitted ``RasterScale`` instance."
 msgstr "Nueva instancia ajustada de ``RasterScale``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:280
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:301
 msgid "The pair is malformed, a value is non-finite or the span is not positive and finite."
 msgstr ""
 "El par no tiene el formato esperado, uno de los valores no es finito o la amplitud no"
 " es positiva y finita."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:283
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:587
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:304
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:608
 msgid "``TypeError``"
 msgstr "``TypeError``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:284
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:588
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:305
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:609
 msgid "A bound is Boolean or not a supported real value."
 msgstr "Un límite es booleano o no es un valor real admitido."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:288
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:309
 msgid "This method does not inspect any raster or fit on holdouts."
 msgstr "Este método no examina ningún ráster ni ajusta con particiones reservadas."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:335
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:356
 msgid "Apply the selected representation without refitting bounds."
 msgstr "Aplica la representación seleccionada sin reajustar los límites."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:355
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:376
 msgid ""
 "``\"raw\"``, ``\"normalized\"``, ``\"clipped\"`` or ``\"quantized\"``. **Default** "
 "``\"normalized\"``."
@@ -1017,15 +1120,15 @@ msgstr ""
 "``\"raw\"``, ``\"normalized\"``, ``\"clipped\"`` o ``\"quantized\"``. **Valor "
 "predeterminado** ``\"normalized\"``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:363
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:384
 msgid "NumPy dtype specifier or ``None``. **Default** ``None``."
 msgstr "Especificador de tipo de NumPy o ``None``. **Valor predeterminado** ``None``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:370
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:391
 msgid "Boolean. **Default** ``False``."
 msgstr "Booleano. **Valor predeterminado** ``False``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:377
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:398
 msgid ""
 "A ``numpy.ndarray`` or ``(array, diagnostics)``, preserving the input shape. The "
 "representation determines the output dtype. See the table below for diagnostics."
@@ -1034,13 +1137,13 @@ msgstr ""
 "representación determina el tipo de dato de salida. Consulte la tabla siguiente para "
 "los diagnósticos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:384
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:405
 msgid "Bounds are unset for a controlled representation or raw with diagnostics."
 msgstr ""
 "Los límites no están definidos al solicitar una representación controlada o el modo "
 "sin transformación con diagnósticos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:388
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:409
 msgid ""
 "Unsupported representation, invalid raster or dtype, or non-finite intermediate or "
 "cast results."
@@ -1048,7 +1151,7 @@ msgstr ""
 "Representación no admitida, ráster o tipo de dato no válido, o resultados no finitos "
 "en un paso intermedio o tras convertir el tipo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:393
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:414
 msgid ""
 "All arguments after ``rasters`` are keyword-only. The operation writes no files. Bare"
 " raw can run before fitting. Diagnostics use unclipped values, so exceedance is "
@@ -1060,23 +1163,23 @@ msgstr ""
 "informan de los valores fuera de rango aunque no se aplique recorte."
 
 #. Identical by design: RST literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:403
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:424
 msgid ":ref:`scale-operations`, :ref:`scale-inverse-transform`."
 msgstr ":ref:`scale-operations`, :ref:`scale-inverse-transform`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:406
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:427
 msgid "Diagnostics"
 msgstr "Diagnósticos"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:450
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:471
 msgid "Reconstruct approximate original-scale scalar raster values."
 msgstr "Reconstruye de forma aproximada los valores en la escala original del ráster escalar."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:457
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:478
 msgid "Nonempty finite array-like. **Required**."
 msgstr "Objeto no vacío similar a un array, con valores finitos. **Obligatorio**."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:469
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:490
 msgid ""
 "``\"normalized\"``, ``\"clipped\"`` or ``\"quantized\"``. **Default** "
 "``\"normalized\"``."
@@ -1084,7 +1187,7 @@ msgstr ""
 "``\"normalized\"``, ``\"clipped\"`` o ``\"quantized\"``. **Valor predeterminado** "
 "``\"normalized\"``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:476
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:497
 msgid ""
 "``float32`` or ``float64`` NumPy dtype specifier, or ``None``. **Default** "
 "``np.float64``."
@@ -1092,17 +1195,17 @@ msgstr ""
 "Especificador de tipo de NumPy ``float32`` o ``float64``, o ``None``. **Valor "
 "predeterminado** ``np.float64``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:484
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:505
 msgid "A ``numpy.ndarray`` in the requested floating-point dtype and the input shape."
 msgstr ""
 "``numpy.ndarray`` con el tipo de dato de coma flotante solicitado y la forma de "
 "entrada."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:490
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:511
 msgid "No fitted bounds."
 msgstr "No hay límites ajustados."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:493
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:514
 msgid ""
 "Unsupported representation, incompatible shape or dtype, or non-finite arithmetic or "
 "result."
@@ -1110,7 +1213,7 @@ msgstr ""
 "Representación no admitida, forma o tipo de dato incompatible, o valores no finitos "
 "en la aritmética o el resultado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:498
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:519
 msgid ""
 "All arguments after ``values`` are keyword-only. The inverse writes no files. It "
 "cannot restore information lost to clipping or quantization, or recover tabular "
@@ -1120,33 +1223,33 @@ msgstr ""
 "escribe archivos. No puede restaurar la información perdida por recorte o "
 "cuantización ni recuperar las variables tabulares."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:517
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:538
 msgid "Export the fitted state as a JSON-compatible dictionary."
 msgstr "Exporta el estado ajustado como diccionario compatible con JSON."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:525
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:546
 msgid "A JSON-compatible dictionary. See the schema summary below."
 msgstr ""
 "Diccionario compatible con JSON. Consulte el resumen del esquema que figura a "
 "continuación."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:534
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:555
 msgid "The dict is returned in memory. The caller chooses whether and where to serialize it."
 msgstr ""
 "El diccionario se devuelve en memoria. Quien llama a la función elige si lo serializa"
 " y dónde."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:562
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:583
 msgid "Construct a fitted scale from validated serialized state."
 msgstr "Construye una escala ajustada a partir de un estado serializado validado."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:569
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:590
 msgid "Dictionary with exactly ``schema_version``, ``kind`` and ``bounds``. **Required**."
 msgstr ""
 "Diccionario con exactamente ``schema_version``, ``kind`` y ``bounds``. "
 "**Obligatorio**."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:584
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:605
 msgid ""
 "Unsupported or malformed state, including missing or extra keys, wrong schema version"
 " or kind, or invalid bounds."
@@ -1154,7 +1257,7 @@ msgstr ""
 "Estado no admitido o mal formado, incluidas claves ausentes o adicionales, versión o "
 "tipo de esquema incorrectos, o límites no válidos."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:592
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:613
 msgid ""
 "The method performs no file I/O. For bounds ``(0.0, 1.0)``, the state has the form "
 "shown below. The worked example restores it with "
@@ -1163,4 +1266,3 @@ msgstr ""
 "El método no realiza operaciones de archivo. Para los límites ``(0.0, 1.0)``, el "
 "estado tiene la forma que se muestra a continuación. El ejemplo paso a paso lo "
 "restaura con ``RasterScale.from_dict(scale.to_dict())``."
-

@@ -24,10 +24,136 @@ msgstr "Historial de cambios"
 
 #. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:5
+msgid "1.4.2.post1 (2026-12-23)"
+msgstr "1.4.2.post1 (2026-12-23)"
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:7
+msgid ""
+"Editorial distribution of 1.4.2 with a revised PyPI description and package metadata."
+" The library code and dependencies are those of 1.4.2. This is the recommended "
+"distribution. See :ref:`installation`."
+msgstr ""
+"Distribución editorial de 1.4.2 con la descripción de PyPI y los metadatos del "
+"paquete revisados. El código de la biblioteca y las dependencias son los de 1.4.2. Es"
+" la distribución recomendada. Consulte :ref:`installation`."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:12
+msgid "1.4.2 (2026-12-23)"
+msgstr "1.4.2 (2026-12-23)"
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:14
+msgid "Changes that affect results or require action:"
+msgstr "Cambios que afectan a los resultados o requieren alguna acción:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:16
+msgid ""
+":doc:`IGTD <igtd>` learns its intensity range on TRAIN and reuses it in every "
+"``transform``. Encoded values for new data can differ from 1.4.1, and saved encoders "
+"without that range must be fitted again."
+msgstr ""
+":doc:`IGTD <igtd>` aprende su rango de intensidad en TRAIN y lo reutiliza en cada "
+"``transform``. Los valores codificados de datos nuevos pueden diferir de los de "
+"1.4.1, y los codificadores guardados sin ese rango deben ajustarse de nuevo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:19
+msgid ""
+"Relocation in :doc:`DeepInsight <deepInsight>` and :doc:`Fotomics <fotomics>` now "
+"weights the move by feature relevance. The earlier cost used the feature index by "
+"mistake. New fits with pixel collisions can give a different layout."
+msgstr ""
+"La reubicación en :doc:`DeepInsight <deepInsight>` y :doc:`Fotomics <fotomics>` "
+"pondera ahora el desplazamiento por la relevancia de la variable. El coste anterior "
+"usaba por error el índice de la variable. Los ajustes nuevos con colisiones entre "
+"píxeles pueden dar una disposición distinta."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:22
+msgid ""
+"``relocate`` takes ``None``, ``\"lsa\"`` or ``\"greedy\"``. Boolean values and "
+"``algorithm_opt`` still work in DeepInsight and Fotomics with a ``FutureWarning``. "
+"See :ref:`relocation-migration`."
+msgstr ""
+"``relocate`` admite ``None``, ``\"lsa\"`` o ``\"greedy\"``. Los valores booleanos y "
+"``algorithm_opt`` siguen funcionando en DeepInsight y Fotomics con un "
+"``FutureWarning``. Consulte :ref:`relocation-migration`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:25
+msgid ""
+"``format=\"both\"`` rejects destinations that contain ``..`` or symbolic links. See "
+":ref:`dual-export-destination`."
+msgstr ""
+"``format=\"both\"`` rechaza los destinos que contienen ``..`` o enlaces simbólicos. "
+"Consulte :ref:`dual-export-destination`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:28
+msgid "New options:"
+msgstr "Opciones nuevas:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:30
+msgid "All twelve encoders export PNG, NPY or both. See :ref:`native-image-export`."
+msgstr "Los doce codificadores exportan PNG, NPY o ambos. Consulte :ref:`native-image-export`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:31
+msgid ""
+"``png_clip`` draws PNG files on a fixed scale in the five mapping encoders. See :ref"
+":`png-clipping`."
+msgstr ""
+"``png_clip`` dibuja los archivos PNG con una escala fija en los cinco codificadores "
+"de asignación. Consulte :ref:`png-clipping`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:33
+msgid ""
+":doc:`TINTO <tinto>` accepts ``relocate``, and ``relocate_metric`` selects the "
+"displacement cost in the three encoders with relocation. See :ref:`feature-"
+"relocation`."
+msgstr ""
+":doc:`TINTO <tinto>` admite ``relocate``, y ``relocate_metric`` selecciona el coste "
+"de desplazamiento en los tres codificadores con reubicación. Consulte :ref:`feature-"
+"relocation`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:36
+msgid ""
+"``clip_bars`` keeps the bars of :doc:`BarGraph <bargraph>` and :doc:`Combination "
+"<combination>` inside their area."
+msgstr ""
+"``clip_bars`` mantiene las barras de :doc:`BarGraph <bargraph>` y :doc:`Combination "
+"<combination>` dentro de su área."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:38
+msgid ""
+"Fitted encoders expose their state, coordinates and regions, and mapping encoders can"
+" project attributions onto features. See :doc:`model_inspection`."
+msgstr ""
+"Los codificadores ajustados permiten consultar su estado, coordenadas y regiones, y "
+"los de asignación pueden proyectar atribuciones sobre las variables. Consulte "
+":doc:`model_inspection`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:41
+msgid "Implementation changes:"
+msgstr "Cambios de implementación:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:43
+msgid ""
+"The greedy solver is now part of TINTOlib and needs only Numba. The ``greedy`` extra "
+"no longer installs ``asymmetric-greedy-search``."
+msgstr ""
+"El algoritmo voraz forma ahora parte de TINTOlib y sólo necesita Numba. El extra "
+"``greedy`` ya no instala ``asymmetric-greedy-search``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:45
+msgid ""
+"The IGTD optimizer shares one routine for both error functions and updates its row "
+"errors incrementally. Javier López contributed this adaptation."
+msgstr ""
+"El optimizador de IGTD comparte una rutina para ambas funciones de error y actualiza "
+"sus errores por fila de forma incremental. Javier López contribuyó esta adaptación."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:49
 msgid "1.4.1 (2026-12-06)"
 msgstr "1.4.1 (2026-12-06)"
 
-#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:7
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:51
 msgid ""
 "Seven encoders support :ref:`native-image-export` to PNG and NPY in the same run. BIE"
 " and Clusters expose keyword-only export options. Five encoders continue to export "
@@ -39,7 +165,7 @@ msgstr ""
 "nombre. Cinco codificadores siguen exportando PNG de forma nativa. La versión añade "
 ":ref:`image-conversion`, cargadores explícitos de arrays y :ref:`raster-scaling`."
 
-#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:12
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:56
 msgid ""
 "The default :doc:`Fotomics <fotomics>` preprocessor, ``LogScaler``, now saturates "
 "finite logarithm arguments below 1 at 1. It retains the fitted normalization and "
@@ -50,11 +176,11 @@ msgstr ""
 "normalización ajustada y el recorte final a [0, 1]."
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:17
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:61
 msgid "1.4.0 (2026-11-21)"
 msgstr "1.4.0 (2026-11-21)"
 
-#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:19
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:63
 msgid ""
 "Supervised :doc:`BIE <bie>` defaults to Pearson/greedy feature ordering. Set "
 "``correlated=False`` for classic BIE. Unsupervised BIE preserves input feature order."
@@ -63,25 +189,24 @@ msgstr ""
 " forma predeterminada. Establezca ``correlated=False`` para usar BIE clásico. BIE no "
 "supervisado conserva el orden de entrada de las variables."
 
-#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:23
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:67
 msgid ""
 "The `tagged TINTOlib changelog <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/CHANGELOG.md>`_ records the full release history and "
+"upm/TINTOlib/blob/v1.4.2/CHANGELOG.md>`_ records the full release history and "
 "compatibility details."
 msgstr ""
 "`El historial de cambios de TINTOlib en el tag <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/CHANGELOG.md>`_ recoge todas las versiones y los detalles de"
+"upm/TINTOlib/blob/v1.4.2/CHANGELOG.md>`_ recoge todas las versiones y los detalles de"
 " compatibilidad."
 
-#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:27
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:71
 msgid ""
 "The tagged repository also includes the `numerical I/O guide <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/docs/image_io.md>`_ and a `synthetic export and conversion "
+"upm/TINTOlib/blob/v1.4.2/docs/image_io.md>`_ and a `synthetic export and conversion "
 "example <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/examples/export_io_r2_example.py>`_."
+"upm/TINTOlib/blob/v1.4.2/examples/export_io_r2_example.py>`_."
 msgstr ""
 "El repositorio en el tag también incluye `una guía de entrada y salida numérica "
-"<https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/docs/image_io.md>`_ y `un ejemplo de"
+"<https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/docs/image_io.md>`_ y `un ejemplo de"
 " exportación y conversión de imágenes sintéticas <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.1/examples/export_io_r2_example.py>`_."
-
+"upm/TINTOlib/blob/v1.4.2/examples/export_io_r2_example.py>`_."

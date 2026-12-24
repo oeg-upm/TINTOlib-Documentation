@@ -46,7 +46,7 @@ Fit uses the platform MPI launcher described in :ref:`refined-and-the-system-mpi
 Class signature
 ---------------
 
-.. py:class:: TINTOlib.refined.REFINED(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, hcIterations=5, n_processors=8, zoom=1, format='png', cmap='viridis', random_seed=1)
+.. py:class:: TINTOlib.refined.REFINED(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, hcIterations=5, n_processors=8, zoom=1, format='png', cmap='viridis', random_seed=1, *, png_clip=None)
 
 Hyperparameters & Configuration
 -------------------------------
@@ -95,6 +95,10 @@ Hyperparameters & Configuration
      - integer
      - ``1``
      - Seed for reproducibility.
+   * - ``png_clip``
+     - Keyword-only; ``None``, ``"auto"`` or a tuple ``(lo, hi)`` of finite numbers with ``lo < hi``
+     - ``None``
+     - Fixed scale for the PNG only. ``None`` scales each image separately. See :ref:`png-clipping`.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -114,10 +118,101 @@ When to change these parameters
 
 The constructor rejects ``n_processors < 2``. Raise the hill-climbing budget only when resources permit. Changing ``cmap`` changes PNG rendering; the scalar NPY representation is unaffected.
 
-Functions
----------
+Optimization settings
+~~~~~~~~~~~~~~~~~~~~~
 
-Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
+REFINED chooses the grid itself: the side is the square root of the number of features, rounded up. Every feature has its own pixel. The options control the search for the layout:
+
+* ``hcIterations`` is the number of passes of the hill climbing. Each pass looks for better swaps between neighboring pixels. More passes take longer and can stop improving at a local minimum.
+* ``n_processors`` is the number of MPI processes. One coordinates and the others evaluate swaps, so ``2`` leaves a single process evaluating. It affects the running time. The MPI runtime must offer that many slots.
+* ``random_seed`` controls the starting point of the multidimensional scaling, from which the hill climbing begins. Different seeds can give different layouts.
+
+``zoom``, ``format``, ``cmap`` and ``png_clip`` change only the exported files. See :ref:`native-export-parameters`.
+
+.. _refined-members:
+
+Methods
+-------
+
+.. raw:: html
+
+   <span id="properties-methods"></span>
+   <span id="functions"></span>
+
+Call the methods with parentheses. The table shortens the signatures, and each name links to the full one.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 37 29
+   :class: api-page
+
+   * - Method
+     - Result or effect
+     - Example or guide
+   * - :py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`
+     - Learns from TRAIN and updates the encoder. Writes no files.
+     - :ref:`refined-basic-usage`
+   * - :py:meth:`transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`
+     - Writes the images and their CSV. Does not fit again.
+     - :ref:`refined-basic-usage`
+   * - :py:meth:`fit_transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`
+     - Learns from TRAIN and writes its images in one call.
+     - :ref:`native-image-export`
+   * - :py:meth:`saveHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`
+     - Writes the configuration and the learned state to a pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+   * - :py:meth:`loadHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`
+     - Replaces the state of the encoder with that of a trusted pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+   * - :py:meth:`get_feature_coordinates(feature) <TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`
+     - Pixel of one feature.
+     - :ref:`inspect-geometry`
+   * - :py:meth:`get_pixel_features(row, column) <TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`
+     - Features at one pixel.
+     - :ref:`inspect-geometry`
+   * - :py:meth:`get_image_mapping(image, ...) <TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`
+     - Relates the values of one raster to the features.
+     - :ref:`inspect-raster-mapping`
+   * - :py:meth:`project_attributions(heatmap, ...) <TINTOlib.mappingMethod.MappingMethod.project_attributions>`
+     - Adds an attribution map you supply per feature.
+     - :ref:`inspect-attribution`
+
+Properties
+----------
+
+Read the properties after ``fit``, without parentheses. Each name links to its
+full description. :doc:`encoder_members` compares the twelve encoders.
+
+Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version can lack part of the information. See :ref:`inspection-limits`.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 33 38 29
+   :class: api-page
+
+   * - Property
+     - Value and conditions
+     - Example or guide
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`
+     - ``dict``. Copy of the learned state.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`
+     - ``None``. This encoder learns no intensity bounds.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`
+     - ``DataFrame`` with the pixel of each feature.
+     - :ref:`inspect-geometry`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`
+     - ``tuple`` with the names of the TRAIN features, in order.
+     - :ref:`inspect-geometry`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`
+     - ``dict`` with occupied pixels, collisions and occupancy.
+     - :ref:`inspect-geometry`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`
+     - ``dict`` with the shape of the grid and the collision rule.
+     - :ref:`inspect-geometry`
+
+.. _refined-basic-usage:
 
 Basic usage
 -----------
@@ -160,10 +255,41 @@ Expected output
 
 The default PNG colormap is viridis. The six-feature example uses a square of side ``ceil(sqrt(6))``; NPY stores an HW scalar raster. The mapping encoder writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points to PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` records the feature grid. See :ref:`native-image-export` for classification, regression and unsupervised organization.
 
+Implementation improvements in 1.4.2
+------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :class: wide-reference
+
+   * - Aspect
+     - Version 1.4.1
+     - Version 1.4.2
+     - Effect on use
+   * - PNG scale
+     - Each PNG was scaled to its own minimum and maximum.
+     - ``png_clip`` can fix one scale for all images.
+     - Optional. The default and the NPY values stay the same.
+   * - State inspection
+     - Feature positions were available in ``features_positions.csv``.
+     - ``fitted_state_``, ``coordinates_`` and layout queries expose them directly.
+     - Read-only. The encoding does not change.
+
+The multidimensional scaling, the hill climbing and the use of MPI are the same
+as in version 1.4.1. Fitting again is not required for these options, except to
+change the layout itself.
+
+The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
+
 Limitations and reproducibility
 -------------------------------
 
 Fitting launches an MPI subprocess and uses temporary intermediate files in the working directory. Use a writable isolated directory and avoid overlapping fits there. Record the MPI runtime and library versions.
+
+Blog & Tutorials
+----------------
+
+* `TINTO vs REFINED vs IGTD: Comparing Tabular-to-Image Methods in TINTOlib <https://www.manuelcastillo.eu/blog/2026/06/27-tinto-vs-refined-vs-igtd-comparison/>`__. Compares how the three methods place features. It predates version 1.4.2 and its IGTD intensity scale.
 
 References
 ----------
@@ -184,7 +310,7 @@ References
 
 `Original REFINED repository <https://github.com/omidbazgirTTU/REFINED>`__.
 
-`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/TINTOlib/refined.py>`__.
+`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/refined.py>`__.
 
 **Cite TINTOlib**
 
@@ -208,3 +334,10 @@ References
    }
 
 .. include:: _includes/references/tintolib-bibtex.inc
+
+Additional references
+---------------------
+
+.. include:: /_includes/references/additional-mds.inc
+
+Reference for the metric multidimensional scaling computed with scikit-learn for the initial feature positions. The later hill climbing belongs to REFINED.

@@ -41,7 +41,7 @@ See :doc:`baseclasses` for fitted state and :ref:`native-image-export` for the f
 Class signature
 ---------------
 
-.. py:class:: TINTOlib.igtd.IGTD(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, scale=[6, 6], fea_dist_method='Pearson', image_dist_method='Euclidean', error='squared', max_step=1000, val_step=50, switch_t=0, min_gain=1e-05, zoom=1, format='png', cmap='gray', random_seed=1)
+.. py:class:: TINTOlib.igtd.IGTD(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, scale=[6, 6], fea_dist_method='Pearson', image_dist_method='Euclidean', error='squared', max_step=1000, val_step=50, switch_t=0, min_gain=1e-05, zoom=1, format='png', cmap='gray', random_seed=1, *, png_clip=_DEFAULT_PNG_CLIP)
 
 Hyperparameters & Configuration
 -------------------------------
@@ -67,7 +67,7 @@ Hyperparameters & Configuration
      - ``None`` → ``False``
      - Show execution details in the terminal.
    * - ``scale``
-     - Two positive integer dimensions
+     - List or tuple of two positive integers
      - ``[6, 6]``
      - The number of pixel rows and columns in the image. The product (rows x columns) must be greater than or equal to the number of features.
    * - ``fea_dist_method``
@@ -114,6 +114,10 @@ Hyperparameters & Configuration
      - integer
      - ``1``
      - Seed for reproducibility.
+   * - ``png_clip``
+     - Keyword-only; ``None``, ``"auto"`` or a tuple ``(lo, hi)`` of finite numbers with ``lo < hi``
+     - ``_DEFAULT_PNG_CLIP`` → ``"auto"`` for PNG and dual export, ``None`` for NPY
+     - Fixed scale for the PNG only. ``"auto"`` uses 0 to 255. ``None`` scales each PNG separately and does not change the values computed by ``transform``. See :ref:`png-clipping`.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -138,18 +142,207 @@ Feature-distance methods
 
 ``fea_dist_method`` determines how relationships between columns are represented before IGTD optimizes their pixel positions:
 
-* ``Pearson`` and ``Spearman`` use linear and rank correlation, respectively.
-* ``set`` uses the Jaccard index and is intended for binary features without all-zero columns.
-* ``Euclidean`` uses the Euclidean distance between feature vectors.
-* ``Wasserstein`` compares the empirical distributions of pairs of features using the Wasserstein distance.
-* ``Jensen`` uses the Jensen-Shannon distance between feature vectors.
-* ``Geodesic`` embeds the features with Isomap and measures Euclidean distance in the resulting three-dimensional manifold representation.
-* ``Tropical`` uses tropical distance, which is based on the range of coordinate-wise differences between two feature vectors.
+* ``Pearson`` uses one minus the linear correlation. Features that grow together are placed close, and features with a strong negative correlation are placed far apart. It is the default. A constant column has no defined correlation.
+* ``Spearman`` uses one minus the rank correlation. Choose it when the relationship is monotonic but not linear, or when outliers distort Pearson. It has the same limit with constant columns.
+* ``set`` uses one minus the Jaccard index. That is the share of rows in which only one of the two features is active, among those in which at least one is. It is intended for binary features without all-zero columns.
+* ``Euclidean`` compares the values row by row, so it also reflects differences in level and spread. It depends on the transformer.
+* ``Wasserstein`` compares the distributions of the two features and ignores which row each value comes from. Two features with the same values in a different order have distance zero.
+* ``Jensen`` uses the Jensen-Shannon distance after treating each column as a probability vector over the rows. It needs nonnegative values with a positive sum, which the default ``MinMaxScaler`` provides for nonconstant columns.
+* ``Geodesic`` embeds the features with Isomap in three dimensions and measures the Euclidean distance there. It follows curved structures through a graph of five neighbors, so it needs at least six features.
+* ``Tropical`` uses the range of the row-by-row differences between two features. Two features that differ only by a constant have distance zero. A single extreme row can determine the result.
 
-Functions
----------
+Pixel distance and error
+~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit` on TRAIN, :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform` to write a split, and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform` for one fit-and-export call. These methods return ``None``. For fitted state, see :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters` and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
+IGTD compares the ranking of the feature distances with the ranking of the pixel distances. Only the order of the pixel distances matters:
+
+* ``image_dist_method="Euclidean"`` ranks a diagonal neighbor (1.41) as nearer than a pixel two cells away in the same row (2).
+* ``image_dist_method="Manhattan"`` ties both at 2, because it adds the row and column steps.
+* ``error="squared"`` penalizes a few large rank differences more. ``error="abs"`` weighs all differences in proportion and is less sensitive to them. The values of the two objectives cannot be compared.
+
+Optimization settings
+~~~~~~~~~~~~~~~~~~~~~
+
+Each step takes one feature and compares swapping it with every other feature. The final layout is the one with the lowest error found:
+
+* ``max_step`` is the maximum number of steps. More steps allow a lower error and take longer.
+* ``val_step`` is the number of recent steps used to detect stagnation, and ``min_gain`` the relative improvement they must reach. A larger ``val_step`` or a smaller ``min_gain`` stops later.
+* ``switch_t`` is the largest relative change of the error accepted in a swap. ``0`` rejects swaps that increase the error. A negative value demands an improvement. A positive value admits some worse swaps, which can help to leave a local minimum.
+* ``random_seed`` decides which feature comes next when several have waited equally long, so different seeds can end in different layouts.
+* ``scale`` sets the rows and columns. The features fill the grid row by row and the remaining cells stay empty.
+
+.. _igtd-members:
+
+Methods
+-------
+
+.. raw:: html
+
+   <span id="properties-methods"></span>
+   <span id="functions"></span>
+
+Call the methods with parentheses. The table shortens the signatures, and each name links to the full one.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 37 29
+   :class: api-page
+
+   * - Method
+     - Result or effect
+     - Example or guide
+   * - :py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`
+     - Learns from TRAIN and updates the encoder. Writes no files.
+     - :ref:`igtd-basic-usage`
+   * - :py:meth:`transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`
+     - Writes the images and their CSV. Does not fit again.
+     - :ref:`igtd-basic-usage`
+   * - :py:meth:`fit_transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`
+     - Learns from TRAIN and writes its images in one call.
+     - :ref:`native-image-export`
+   * - :py:meth:`saveHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`
+     - Writes the configuration and the learned state to a pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+   * - :py:meth:`loadHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`
+     - Replaces the state of the encoder with that of a trusted pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+   * - :py:meth:`get_feature_coordinates(feature) <TINTOlib.mappingMethod.MappingMethod.get_feature_coordinates>`
+     - Pixel of one feature.
+     - :ref:`inspect-geometry`
+   * - :py:meth:`get_pixel_features(row, column) <TINTOlib.mappingMethod.MappingMethod.get_pixel_features>`
+     - Features at one pixel.
+     - :ref:`inspect-geometry`
+   * - :py:meth:`get_image_mapping(image, ...) <TINTOlib.mappingMethod.MappingMethod.get_image_mapping>`
+     - Relates the values of one raster to the features.
+     - :ref:`inspect-raster-mapping`
+   * - :py:meth:`project_attributions(heatmap, ...) <TINTOlib.mappingMethod.MappingMethod.project_attributions>`
+     - Adds an attribution map you supply per feature.
+     - :ref:`inspect-attribution`
+
+Properties
+----------
+
+Read the properties after ``fit``, without parentheses. Each name links to its
+full description. :doc:`encoder_members` compares the twelve encoders.
+
+Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version can lack part of the information. See :ref:`inspection-limits`.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 33 38 29
+   :class: api-page
+
+   * - Property
+     - Value and conditions
+     - Example or guide
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`
+     - ``dict``. Copy of the learned state.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`
+     - ``tuple`` ``(lo, hi)`` learned on TRAIN. ``None`` in an encoder saved without its range, which must be fitted again.
+     - :ref:`igtd-intensity-scale`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.coordinates_`
+     - ``DataFrame`` with the pixel of each feature.
+     - :ref:`inspect-geometry`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.feature_names_`
+     - ``tuple`` with the names of the TRAIN features, in order.
+     - :ref:`inspect-geometry`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.layout_statistics_`
+     - ``dict`` with occupied pixels, collisions and occupancy.
+     - :ref:`inspect-geometry`
+   * - :py:attr:`~TINTOlib.mappingMethod.MappingMethod.spatial_metadata_`
+     - ``dict`` with the shape of the grid and the collision rule.
+     - :ref:`inspect-geometry`
+
+.. _igtd-intensity-scale:
+
+Intensity scale learned on TRAIN
+--------------------------------
+
+``fit`` applies the transformer to TRAIN and stores the smallest and largest
+resulting values, ``lo`` and ``hi``. ``transform`` uses those two values for
+every observation:
+
+.. math::
+
+   v = 255 - \frac{x - lo}{hi - lo} \cdot 255
+
+A larger feature value gives a darker pixel. Cells without a feature are 255. A
+feature equal to ``lo`` is also 255, so use ``coordinates_`` to tell them apart.
+
+.. figure:: /_static/diagrams/igtd-intensity-scale.svg
+   :alt: The same value 0.5 gives 127.5 or 255 with the earlier batch scale, depending on the other rows. With bounds learned on TRAIN it always gives 127.5. Values outside the TRAIN range stay outside 0 to 255 in the NPY and saturate in the PNG.
+   :class: tinto-flow
+
+   Conceptual comparison with ``lo = 0`` and ``hi = 1``. The numbers follow
+   from the formula and are not results of an experiment.
+
+New data can lie outside the TRAIN range. The NPY then holds values below 0 or
+above 255, and the default PNG draws them as black or white.
+
+The example fits five features on TRAIN and encodes the same validation row
+alone and together with another row.
+
+.. code-block:: python
+
+   from pathlib import Path
+   from tempfile import mkdtemp
+
+   import numpy as np
+   import pandas as pd
+   from TINTOlib.igtd import IGTD
+
+   train = pd.DataFrame({
+       "a": [0.0, 2.0, 5.0, 10.0], "b": [1.0, 4.0, 2.0, 3.0],
+       "c": [9.0, 6.0, 3.0, 0.0], "d": [2.0, 8.0, 4.0, 6.0],
+       "e": [5.0, 1.0, 3.0, 9.0],
+   })
+   validation = pd.DataFrame({
+       "a": [5.0, 12.0], "b": [2.0, 3.0], "c": [3.0, 6.0],
+       "d": [4.0, 6.0], "e": [3.0, 5.0],
+   })
+   root = Path(mkdtemp(prefix="igtd-scale-")).resolve()
+
+   encoder = IGTD(
+       problem="unsupervised", scale=[2, 3], max_step=40, val_step=10,
+       format="npy", random_seed=42,
+   )
+   encoder.fit(train)
+   encoder.transform(validation, str(root / "both_rows"))
+   encoder.transform(validation.iloc[[0]], str(root / "one_row"))
+
+   both = np.load(root / "both_rows" / "images" / "000000.npy")
+   alone = np.load(root / "one_row" / "images" / "000000.npy")
+   second = np.load(root / "both_rows" / "images" / "000001.npy")
+   pixel = encoder.get_feature_coordinates("a").iloc[0]
+   print(encoder.intensity_bounds_)
+   print(np.array_equal(both, alone))
+   print(round(float(both[pixel["row"], pixel["column"]]), 6))
+   print(round(float(second[pixel["row"], pixel["column"]]), 6))
+
+Expected output:
+
+.. code-block:: text
+
+   (0.0, 1.0)
+   True
+   127.5
+   -51.0
+
+The first row is encoded in the same way in both calls. The second row has
+``a = 12``, above the TRAIN maximum of 10, so its value is below 0.
+
+This guarantee covers IGTD's own scaling. If you supply a transformer that
+learns from the rows passed to ``transform``, the encoding can still depend on
+the batch.
+
+``fit`` requires finite numeric data that are not all equal after the
+transformer. It accepts ``float32``, ``float64`` and integers between
+``-2**53`` and ``2**53``, and raises ``ValueError`` for other ranges or for more
+features than cells. ``zoom`` must be an integer. A NumPy array for ``scale`` or
+a value such as ``zoom=1.0`` can pass ``fit`` and fail in ``transform``.
+
+.. _igtd-basic-usage:
 
 Basic usage
 -----------
@@ -192,13 +385,63 @@ Expected output
 
 With ``scale=[3, 3]`` and ``zoom=1``, each numerical raster has HW shape ``(3, 3)``. The mapping encoder writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points to PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` records the feature grid. See :ref:`native-image-export` for classification, regression and unsupervised organization.
 
+Implementation improvements in 1.4.2
+------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :class: wide-reference
+
+   * - Aspect
+     - Version 1.4.1
+     - Version 1.4.2
+     - Effect on use
+   * - Intensity scale
+     - The minimum and maximum came from the rows in each ``transform`` call.
+     - The range is learned once on TRAIN and reused.
+     - A row no longer depends on the others through this scale. Values for new data can differ from 1.4.1.
+   * - PNG scale
+     - Each PNG was scaled again to its own minimum and maximum.
+     - PNG files use a fixed 0 to 255 scale by default.
+     - Colors are comparable between images. ``png_clip=None`` restores only the per-image drawing.
+   * - Layout optimizer
+     - The absolute and squared errors used two copies of the algorithm and updated row errors one by one.
+     - Both share one routine that updates only the affected row errors with array operations. Grid positions are generated directly.
+     - Less repeated computation per swap. No speed measurement is published. The distance convention and the layout geometry are kept.
+   * - Saved encoders
+     - No intensity range was stored.
+     - An encoder saved without a range can be loaded and inspected.
+     - ``transform`` raises ``RuntimeError`` until it is fitted again on the original TRAIN data.
+   * - State inspection
+     - Feature positions were available in ``features_positions.csv``.
+     - ``fitted_state_``, ``coordinates_`` and layout queries expose them directly.
+     - Read-only. The encoding does not change.
+
+The batch-dependent scale belonged to the TINTOlib adaptation, not to the
+original IGTD method. The fixed 0 to 255 gray scale with a white background
+follows the authors' published code. Learning the range on TRAIN is a TINTOlib
+adaptation for encoding new data. Javier López contributed the changes to the
+layout optimizer.
+
+There is no option to restore the earlier batch scale. To reproduce an
+experiment that used it, install the version recorded with that experiment.
+
+The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
+
 Limitations and reproducibility
 -------------------------------
 
-The feature mapping is fitted on TRAIN. Raster intensity uses the extrema of each transform cohort, so splitting the same observations into different batches can change their encoded values. In the exported scalar raster, larger
-preprocessed values map towards 0 and unoccupied cells are filled with
-255. An input cohort with zero global range cannot yield meaningful
-intensity scaling.
+The feature mapping and the intensity range are fitted on TRAIN. Optimization
+depends on ``random_seed`` and on the iteration budget. An encoder built for PNG
+keeps ``png_clip="auto"``, so changing ``encoder.format`` to ``"npy"`` afterwards
+raises ``ValueError``. Build it with ``format="npy"`` or set
+``encoder.png_clip = None``.
+
+Blog & Tutorials
+----------------
+
+* `TINTO vs REFINED vs IGTD: Comparing Tabular-to-Image Methods in TINTOlib <https://www.manuelcastillo.eu/blog/2026/06/27-tinto-vs-refined-vs-igtd-comparison/>`__. Compares how the three methods place features. It predates version 1.4.2 and its IGTD intensity scale.
+* `Understanding Pixel Values, Precision and Data Types in TINTOlib <https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. Pixel values, precision and data types in version 1.4.1. It describes the earlier batch-dependent IGTD scale, which version 1.4.2 replaces with bounds learned on TRAIN.
 
 References
 ----------
@@ -219,7 +462,7 @@ References
 
 `Original IGTD repository <https://github.com/zhuyitan/igtd>`__.
 
-`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/TINTOlib/igtd.py>`__.
+`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/igtd.py>`__.
 
 **Cite TINTOlib**
 
@@ -243,3 +486,10 @@ References
    }
 
 .. include:: _includes/references/tintolib-bibtex.inc
+
+Additional references
+---------------------
+
+.. include:: /_includes/references/additional-isomap.inc
+
+Defines Isomap, computed with scikit-learn only when ``fea_dist_method="Geodesic"``.

@@ -113,7 +113,7 @@ Published configuration / research context
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The historical BIE generation JSONs set ``precision=64``. These
-settings do not identify the feature order of a 1.4.1 cBIE run. The paths label qsar-biodeg and
+settings do not identify the feature order of a cBIE run. The paths label qsar-biodeg and
 credit-approval_cleaned as binary tasks and student_performance_por as
 regression.
 `qsar-biodeg <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/qsar-biodeg.json>`_ ·
@@ -127,8 +127,86 @@ Choose classic mode for original feature order in a supervised workflow.
 Use 64-bit encoding to retain a wider IEEE-754 representation, at the
 cost of more raster columns. Increase zoom for visual inspection.
 
-Functions
----------
+Precision and feature order
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Two parameters define the raster:
+
+* ``precision=32`` writes 32 columns per feature: 1 sign bit, 8 exponent bits and 23 fraction bits. It rounds each value to about seven significant digits. It is the default.
+* ``precision=64`` writes 64 columns: 1 sign bit, 11 exponent bits and 52 fraction bits. It keeps the full ``float64`` value and doubles the width of the raster. Rasters of different precision cannot share a model input.
+* ``correlated=True`` is cBIE. It starts with the feature most correlated with the target and then adds the one most correlated with the last. It uses absolute Pearson correlation, so the sign does not matter. It needs a target, nonconstant features and a nonconstant target. ``fit`` raises ``ValueError`` if a correlation is undefined.
+* ``correlated=False`` is classic BIE. It keeps the order of the columns and does not use the target. Choose it when that order has a meaning, or to compare with unsupervised data, which always keep the input order.
+
+.. _bie-members:
+
+Methods
+-------
+
+.. raw:: html
+
+   <span id="properties-methods"></span>
+
+Call the methods with parentheses. The table shortens the signatures, and each name links to the full one.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 37 29
+   :class: api-page
+
+   * - Method
+     - Result or effect
+     - Example or guide
+   * - :py:meth:`fit(data) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit>`
+     - Learns from TRAIN and updates the encoder. Writes no files.
+     - :ref:`bie-basic-usage`
+   * - :py:meth:`transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.transform>`
+     - Writes the images and their CSV. Does not fit again.
+     - :ref:`bie-basic-usage`
+   * - :py:meth:`fit_transform(data, folder) <TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform>`
+     - Learns from TRAIN and writes its images in one call.
+     - :ref:`native-image-export`
+   * - :py:meth:`saveHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters>`
+     - Writes the configuration and the learned state to a pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+   * - :py:meth:`loadHyperparameters(filename) <TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters>`
+     - Replaces the state of the encoder with that of a trusted pickle.
+     - :ref:`Save and load <base-encoder-lifecycle-example>`
+   * - :py:meth:`get_feature_regions() <TINTOlib.bie.BIE.get_feature_regions>`
+     - Raster row of each feature.
+     - :ref:`inspect-regions`
+
+Properties
+----------
+
+Read the properties after ``fit``, without parentheses. Each name links to its
+full description. :doc:`encoder_members` compares the twelve encoders.
+
+Before ``fit`` they raise ``RuntimeError``. An encoder saved with an earlier version can lack part of the information. See :ref:`inspection-limits`.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 33 38 29
+   :class: api-page
+
+   * - Property
+     - Value and conditions
+     - Example or guide
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fitted_state_`
+     - ``dict``. Copy of the learned state, with the order of the features and its source.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.abstractImageMethod.AbstractImageMethod.intensity_bounds_`
+     - ``None``. This encoder learns no intensity bounds.
+     - :ref:`inspect-fitted-state`
+   * - :py:attr:`~TINTOlib.bie.BIE.spatial_metadata_`
+     - ``dict`` with the shape of the grid and its settings.
+     - :ref:`inspect-regions`
+
+Detailed reference
+------------------
+
+.. raw:: html
+
+   <span id="functions"></span>
 
 BIE inherits
 :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit`,
@@ -137,6 +215,33 @@ BIE inherits
 :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters`
 and :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`.
 These methods return ``None``.
+
+.. py:method:: TINTOlib.bie.BIE.get_feature_regions()
+
+   Return the raster area associated with each feature.
+
+   .. rubric:: Returns
+
+   A new ``pandas.DataFrame`` with one row per raster row, in the order in which the features are drawn.
+
+   .. rubric:: Raises
+
+   ``RuntimeError``
+      The encoder is not fitted, or a loaded state lacks the information.
+
+   .. rubric:: Notes
+
+   In supervised cBIE the order is the one learned during ``fit``. Duplicate column names make that order ambiguous, so the method raises ``RuntimeError`` and ``fitted_state_`` reports the layout as unavailable.
+
+   .. rubric:: See also
+
+   :ref:`inspect-geometry`.
+
+.. py:property:: TINTOlib.bie.BIE.spatial_metadata_
+
+   Read-only dictionary with the logical and exported shapes, the layout, the
+   channels and the settings that define the areas. It has the same
+   requirements as ``get_feature_regions()``.
 
 .. _bie-basic-usage:
 
@@ -204,6 +309,26 @@ formats. No feature coordinates CSV is written. The classic example
 writes NPY files under ``images/`` with shape ``(4, 128)`` and an
 ``unsupervised.csv`` with empty target values.
 
+Implementation improvements in 1.4.2
+------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :class: wide-reference
+
+   * - Aspect
+     - Version 1.4.1
+     - Version 1.4.2
+     - Effect on use
+   * - State inspection
+     - The learned feature order had no public view.
+     - ``fitted_state_`` gives the order and its source, and ``get_feature_regions()`` gives the row of each feature.
+     - Read-only. The encoding does not change.
+
+The bit encoding, the Pearson ordering and the export data types are the same as in version 1.4.1. Fitting again is not required.
+
+The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
+
 Limitations and reproducibility
 -------------------------------
 
@@ -212,6 +337,12 @@ classification labels can change the learned layout. Keep the preprocessor,
 feature columns and label coding fixed when comparing outputs. The
 floating-point representation describes values after any configured
 preprocessing.
+
+Blog & Tutorials
+----------------
+
+* `From BIE to Correlated BIE in TINTOlib: Floating-Point Encoding and Supervised Feature Ordering <https://www.manuelcastillo.eu/blog/2026/12/12-tintolib-bie-cbie/>`__. IEEE-754 encoding and supervised feature order, written for version 1.4.1.
+* `Understanding Pixel Values, Precision and Data Types in TINTOlib <https://www.manuelcastillo.eu/blog/2026/12/14-tintolib-pixel-values-precision/>`__. Pixel values, precision and data types in version 1.4.1. It describes the earlier batch-dependent IGTD scale, which version 1.4.2 replaces with bounds learned on TRAIN.
 
 References
 ----------
@@ -238,7 +369,7 @@ The 2023 IEEE Access article introduces BIE. The 2025 Journal of Data Science ar
 
 `Journal of Data Science supplementary code <https://jds-online.org/journal/JDS/article/1360/file/12976>`__.
 
-`Implementation in TINTOlib 1.4.1 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.1/TINTOlib/bie.py>`__.
+`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/bie.py>`__.
 
 **Cite TINTOlib**
 
@@ -272,3 +403,10 @@ The 2023 IEEE Access article introduces BIE. The 2025 Journal of Data Science ar
    }
 
 .. include:: _includes/references/tintolib-bibtex.inc
+
+Additional references
+---------------------
+
+.. include:: /_includes/references/additional-ieee.inc
+
+Defines the binary32 and binary64 formats whose sign, exponent and fraction bits form each raster row.
