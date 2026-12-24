@@ -1,7 +1,7 @@
 /* Furo's color variables live on body in light, dark and automatic mode. */
 body {
     /* Added once to every size with its own base. Sizes in em take it from their parent. */
-    --tinto-type-step: 0.5pt;
+    --tinto-type-step: 1pt;
     --tinto-border: var(--color-card-border, var(--color-foreground-border, currentColor));
     --tinto-surface: var(--color-background-secondary, transparent);
 }
@@ -9,6 +9,10 @@ body {
 :where(a, button, input, summary):focus-visible {
     outline: 2px solid var(--color-brand-content);
     outline-offset: 3px;
+}
+
+.mobile-header .brand {
+    font-size: calc(1rem + 0.5pt);
 }
 
 article {

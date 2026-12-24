@@ -43,6 +43,18 @@ Class signature
 Hyperparameters & Configuration
 -------------------------------
 
+.. warning::
+
+   ``problem="supervised"`` is deprecated and will be removed in a future version. It is accepted for now and emits a ``FutureWarning``. Use ``problem="classification"`` in new code and update existing code before the old value is removed. The problem CSV takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``.
+
+.. code-block:: python
+
+   # Before (deprecated)
+   encoder = Combination(problem="supervised")
+
+   # After
+   encoder = Combination(problem="classification")
+
 .. list-table::
    :header-rows: 1
    :class: wide-reference
@@ -66,7 +78,7 @@ Hyperparameters & Configuration
    * - ``zoom``
      - Positive integer
      - ``1``
-     - Multiplication factor determining the size of the saved image relative to the original size.
+     - Multiplication factor determining the size of the saved image relative to the original size. Booleans and non-integers raise ``TypeError``, and values below 1 raise ``ValueError``.
    * - ``format``
      - Keyword-only str; ``"png"``, ``"npy"``, ``"both"``
      - ``"png"``
@@ -250,6 +262,8 @@ The RGB HWC shape is ``(F * zoom, F * zoom, 3)``; the basic example gives ``(6, 
 Implementation improvements in 1.4.2
 ------------------------------------
 
+Historical comparison between versions 1.4.1 and 1.4.2.
+
 .. list-table::
    :header-rows: 1
    :class: wide-reference
@@ -271,14 +285,14 @@ Implementation improvements in 1.4.2
      - ``get_feature_regions()`` and ``spatial_metadata_`` describe it.
      - Read-only. The encoding does not change.
 
-The construction of the three channels is unchanged. ``clip_bars`` is a TINTOlib option.
+The construction of the three channels was unchanged in that release. ``clip_bars`` is a TINTOlib option.
 
 The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
 
 Limitations and reproducibility
 -------------------------------
 
-A constant preprocessed observation has zero range in the signed-difference and magnitude normalizations. NPY and dual export raise ``ValueError`` in that case, and the PNG-only result depends on the platform. With ``clip_bars=False``, values below the TRAIN minimum can wrap around in the green channel. The RGB channels are different encodings, rather than a colormap of a scalar array.
+A constant preprocessed observation has zero range in the signed-difference and magnitude normalizations. NPY and dual export raise ``ValueError`` in that case, and the PNG-only result depends on the platform. With ``clip_bars=False``, values below the TRAIN minimum can wrap around in the green channel. The RGB channels are different encodings, rather than a colormap of a scalar array. ``transform`` requires the columns of ``fit``, with the same names and in the same order, and raises ``ValueError`` before writing anything otherwise.
 
 References
 ----------
@@ -297,7 +311,7 @@ References
 
 `Research code for the three encodings <https://github.com/anuraganands/Non-image-data-classification-with-CNN>`__.
 
-`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/combination.py>`__.
+`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.3/TINTOlib/combination.py>`__.
 
 **Cite TINTOlib**
 

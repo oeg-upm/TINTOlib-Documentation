@@ -10,11 +10,15 @@ Start with :ref:`installation` for package requirements and prepare numeric
 :ref:`input data <input-format>`. For classification or regression, place
 the numeric target in the last column. For unsupervised input, supply only
 features. Keep the target separate from the model's input features.
+To update code written for an earlier version, see the
+:ref:`deprecated parameters <deprecated-parameters-1-4-3>` and
+:doc:`migration_1_4_3`.
 
 1. Fit the encoder and its supported preprocessing on TRAIN. Reuse its
    fitted state to transform each split into a separate destination.
-   Some encoders also use statistics or refit internal encoding steps
-   within the transform cohort. See
+   ``transform`` requires the feature columns of ``fit``, with the same
+   names and order. Only TINTO with the deprecated ``train_m=True`` uses
+   the other rows of the batch. See
    :ref:`preprocessing and fitted encoder state <fitted-state-and-transform-cohorts>`.
 2. Select native PNG, NPY or both. A native scalar NPY holds encoder raster
    values, a visual PNG can apply a colormap and per-image scaling, and an
@@ -214,7 +218,7 @@ Native export, conversion and loading
      - :ref:`io-load-image`
    * - ``load_images``
      - Read and stack a batch in supplied order.
-     - Ordered paths and loader options.
+     - Ordered paths, ``max_batch_bytes`` and loader options.
      - ``numpy.ndarray`` with a leading observation axis.
      - :ref:`io-load-images`
 

@@ -81,6 +81,10 @@ Hyperparameters & Configuration
      - str: ['uint8', 'float64']
      - ``'uint8'``
      - Keyword-only NPY dtype. The float64 option stores raster values before quantization and requires NPY or dual export.
+   * - ``image_size``
+     - Keyword-only; ``"default"``, ``"squared"``, ``"auto"`` or a tuple ``(height, width)`` of positive integers
+     - ``"default"`` → ``"squared"``
+     - Canvas in pixels, decided in ``fit``. It must hold one cell per input feature. See :doc:`clusters`.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -117,7 +121,7 @@ Both apply to every feature after standardization:
 * ``bandwidth`` is the width of each curve in standard deviations of the feature. A small value follows each TRAIN value closely. A large one smooths the density until different values look alike. It must be positive.
 * ``metric`` accepts ``euclidean``, ``manhattan`` and ``chebyshev``. Each density has a single feature, and in one dimension the three measure the same distance. Keep the default.
 
-The side of the image is the square root of the number of features, rounded up. There is no random component.
+With the default ``image_size``, the side of the image is the square root of the number of features, rounded up. There is no random component.
 
 ``format`` and ``npy_dtype`` change only the exported files. ``"uint8"`` stores the same levels as the PNG and ``"float64"`` the values before quantization. See :ref:`native-export-parameters`.
 
@@ -244,7 +248,7 @@ Limitations and reproducibility
 
 Record the training cohort, strategy parameters, allowed random seed and dependency versions. The examples describe expected encoding structure. See :doc:`clusters` for persistence and fitted-state errors.
 
-Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. The encoding of this strategy is the same as in 1.4.1. See :ref:`clusters-inspection`.
+Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. That version did not change the encoding of this strategy with respect to 1.4.1. See :ref:`clusters-inspection`.
 
 Blog & Tutorials
 ----------------

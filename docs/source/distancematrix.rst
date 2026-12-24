@@ -43,6 +43,18 @@ Class signature
 Hyperparameters & Configuration
 -------------------------------
 
+.. warning::
+
+   ``problem="supervised"`` is deprecated and will be removed in a future version. It is accepted for now and emits a ``FutureWarning``. Use ``problem="classification"`` in new code and update existing code before the old value is removed. The problem CSV takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``.
+
+.. code-block:: python
+
+   # Before (deprecated)
+   encoder = DistanceMatrix(problem="supervised")
+
+   # After
+   encoder = DistanceMatrix(problem="classification")
+
 .. list-table::
    :header-rows: 1
    :class: wide-reference
@@ -66,7 +78,7 @@ Hyperparameters & Configuration
    * - ``zoom``
      - Positive integer
      - ``1``
-     - Multiplication factor determining the size of the saved image relative to the original size.
+     - Multiplication factor determining the size of the saved image relative to the original size. Booleans and non-integers raise ``TypeError``, and values below 1 raise ``ValueError``.
    * - ``format``
      - Keyword-only str; ``"png"``, ``"npy"``, ``"both"``
      - ``"png"``
@@ -245,6 +257,8 @@ The grayscale HW side is ``F * zoom``; the basic example gives ``(6, 6)``. The N
 Implementation improvements in 1.4.2
 ------------------------------------
 
+Historical comparison between versions 1.4.1 and 1.4.2.
+
 .. list-table::
    :header-rows: 1
    :class: wide-reference
@@ -269,7 +283,7 @@ The checks on ``format="both"`` destinations and the state properties are common
 Limitations and reproducibility
 -------------------------------
 
-Reversing the feature order of a pair reverses the signed difference. Min–max normalization is performed separately per observation, so absolute magnitudes are not comparable across rasters. If all features of an observation are equal, the range is zero. NPY and dual export raise ``ValueError`` in that case, and the PNG-only result depends on the platform.
+Reversing the feature order of a pair reverses the signed difference. Min–max normalization is performed separately per observation, so absolute magnitudes are not comparable across rasters. If all features of an observation are equal, the range is zero. NPY and dual export raise ``ValueError`` in that case, and the PNG-only result depends on the platform. ``transform`` requires the columns of ``fit``, with the same names and in the same order, and raises ``ValueError`` before writing anything otherwise.
 
 References
 ----------
@@ -288,7 +302,7 @@ References
 
 `Research code for the three encodings <https://github.com/anuraganands/Non-image-data-classification-with-CNN>`__.
 
-`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/distanceMatrix.py>`__.
+`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.3/TINTOlib/distanceMatrix.py>`__.
 
 **Cite TINTOlib**
 

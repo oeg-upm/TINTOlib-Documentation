@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 14:43+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -43,19 +43,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:10
 msgid "Input requirements"
 msgstr "Requisitos de entrada"
-
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:12
-msgid ""
-"Use a numeric pandas DataFrame or string CSV path with matching feature names and "
-"order. The target is last for classification and regression. Supply only features for"
-" unsupervised encoding. Provide at least two training observations and two features "
-"for a two-component PCA. Use a grid large enough for the features."
-msgstr ""
-"Use un DataFrame numérico de pandas o una ruta CSV en forma de cadena, con los mismos"
-" nombres y el mismo orden de variables. El objetivo va al final para clasificación y "
-"regresión. Para codificación no supervisada, proporcione sólo variables. Para PCA de "
-"dos componentes se requieren al menos dos observaciones de entrenamiento y dos "
-"variables. Elija una cuadrícula suficientemente grande para las variables."
 
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:15
 msgid "Synthetic image examples"
@@ -443,19 +430,6 @@ msgid "Positive integer"
 msgstr "Entero positivo"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:67
-msgid "``20``"
-msgstr "``20``"
-
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:68
-msgid ""
-"The number of pixels used to create the image (one side). Total pixels = pixels * "
-"pixels."
-msgstr ""
-"Número de píxeles utilizado para crear la imagen (un lado). Total de píxeles = pixels"
-" * pixels."
-
-#. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:69
 msgid "``algorithm``"
 msgstr "``algorithm``"
@@ -546,12 +520,6 @@ msgstr "entero"
 msgid "``2``"
 msgstr "``2``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:88
-msgid "Only used when `blur=True`. Specifies the blurring distance (number of pixels)."
-msgstr ""
-"Sólo se usa cuando `blur=True`. Especifica la distancia de desenfoque (número de "
-"píxeles)."
-
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:89
 msgid "``steps``"
@@ -599,12 +567,6 @@ msgstr "Sólo se usa cuando `algorithm='t-SNE'`. Especifica el número de repeti
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:101
 msgid "``train_m``"
 msgstr "``train_m``"
-
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:104
-msgid "In the non-submatrix blur path, builds a base raster from the current input cohort."
-msgstr ""
-"En el modo de desenfoque sin submatriz, construye un raster base con la cohorte de "
-"entrada actual."
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:105
@@ -695,14 +657,6 @@ msgstr ""
 msgid "``None``"
 msgstr "``None``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:124
-msgid ""
-"Fixed scale for the PNG only. ``None`` scales each image separately. See :ref:`png-"
-"clipping`."
-msgstr ""
-"Escala fija sólo para el PNG. ``None`` escala cada imagen por separado. Consulte :ref"
-":`png-clipping`."
-
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:125
 msgid "``relocate``"
@@ -711,16 +665,6 @@ msgstr "``relocate``"
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:126
 msgid "Keyword-only; ``None``, ``\"lsa\"``, ``\"greedy\"``"
 msgstr "Sólo por nombre: ``None``, ``\"lsa\"``, ``\"greedy\"``"
-
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:128
-msgid ""
-"Gives every feature its own pixel. Requires ``algorithm='PCA'`` and "
-"``submatrix=True``. ``\"greedy\"`` runs Native Greedy Assignment (based on Brown et "
-"al.) and needs the ``greedy`` extra. See :ref:`feature-relocation`."
-msgstr ""
-"Da a cada variable su propio píxel. Requiere ``algorithm='PCA'`` y "
-"``submatrix=True``. ``\"greedy\"`` ejecuta la asignación voraz nativa (basada en "
-"Brown et al.) y necesita el extra ``greedy``. Consulte :ref:`feature-relocation`."
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:129
@@ -735,14 +679,6 @@ msgstr ""
 "Sólo por nombre: ``None``, ``\"manhattan\"``, ``\"euclidean\"``, ``\"sqeuclidean\"``,"
 " ``\"chebyshev\"`` o ``(\"minkowski\", p)`` con ``1 <= p <= 64``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:132
-msgid ""
-"Cost of moving a feature during ``fit``. ``None`` uses the default cost of the "
-"method. Any other value requires an active ``relocate``."
-msgstr ""
-"Coste de mover una variable durante ``fit``. ``None`` usa el coste predeterminado del"
-" método. Cualquier otro valor requiere ``relocate`` activo."
-
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:135
 msgid "Parameter selection and recommended configurations"
 msgstr "Selección de parámetros y configuraciones recomendadas"
@@ -751,69 +687,13 @@ msgstr "Selección de parámetros y configuraciones recomendadas"
 msgid "Recommended starting configuration"
 msgstr "Configuración inicial recomendada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:140
-msgid ""
-"PCA with blur disabled makes the fitted layout easy to inspect and avoids the cohort-"
-"dependent blur path."
-msgstr ""
-"PCA con el desenfoque desactivado facilita la inspección de la disposición ajustada y"
-" evita la ruta de desenfoque que depende de la cohorte."
-
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:143
 msgid "Published configuration / research context"
 msgstr "Configuración publicada y contexto de investigación"
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:145
-msgid ""
-"The published benchmark JSONs use ``blur=True, option=\"maximum\", pixels=20`` for "
-"the TINTO_blur entry. The PCA quickstart disables blur for a compact teaching "
-"example. Source: `qsar-biodeg <https://github.com/manwestc/TINTOlib-"
-"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
-"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
-"/TINTOlib-"
-"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
-" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
-"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
-"/credit-approval_cleaned.json>`_. The paths label qsar-biodeg and credit-"
-"approval_cleaned as binary tasks and student_performance_por as regression."
-msgstr ""
-"Los JSON publicados del estudio comparativo usan ``blur=True, option=\"maximum\", "
-"pixels=20`` para la entrada TINTO_blur. El inicio rápido con PCA desactiva el "
-"desenfoque para ofrecer un ejemplo didáctico compacto. Fuentes: `qsar-biodeg "
-"<https://github.com/manwestc/TINTOlib-"
-"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
-"/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc"
-"/TINTOlib-"
-"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
-" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
-"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
-"/credit-approval_cleaned.json>`_. Las rutas identifican qsar-biodeg y credit-"
-"approval_cleaned como tareas binarias, y student_performance_por como regresión."
-
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:148
 msgid "When to change these parameters"
 msgstr "Cuándo cambiar estos parámetros"
-
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:150
-msgid ""
-"With blur enabled, compare the mean and maximum overlap rules on validation. Larger "
-"grids or zoom increase storage. The t-SNE route uses perplexity 50 and doubles the "
-"transposed fitting inputs once per ``times``; it needs more than 50 resulting feature"
-" rows."
-msgstr ""
-"Con el desenfoque activado, compare en validación las reglas de solapamiento por "
-"media y máximo. Las cuadrículas o los factores de zoom mayores aumentan el "
-"almacenamiento. t-SNE usa perplejidad 50 y duplica las entradas de ajuste "
-"transpuestas una vez por cada ``times``. Requiere más de 50 filas de variables "
-"resultantes."
-
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:152
-msgid ""
-"If several features fall on the same pixel, set ``relocate=\"lsa\"``. Without "
-"relocation or blur, the last feature written determines that pixel."
-msgstr ""
-"Si varias variables caen en el mismo píxel, use ``relocate=\"lsa\"``. Sin reubicación"
-" ni desenfoque, la última variable escrita determina ese píxel."
 
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:155
 msgid "Projection algorithms"
@@ -876,30 +756,6 @@ msgstr ""
 "steps`` píxeles. La imagen de una observación sólo depende de ella y del estado "
 "ajustado. Use enteros positivos en ``distance`` y ``steps``. Un cero en ``distance``,"
 " ``steps`` o ``amplification`` desactiva el desenfoque."
-
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:168
-msgid ""
-"``submatrix=False`` keeps an earlier drawing path. It swaps the rows and columns of "
-"the image and multiplies ``distance`` by the side of the image, so the default "
-"``distance=2`` already reaches every pixel. It is not compatible with ``relocate``. "
-"Use it only to reproduce earlier images."
-msgstr ""
-"``submatrix=False`` conserva una ruta de dibujo anterior. Intercambia las filas y las"
-" columnas de la imagen y multiplica ``distance`` por el lado de la imagen, por lo que"
-" el valor predeterminado ``distance=2`` ya alcanza todos los píxeles. No es "
-"compatible con ``relocate``. Úselo sólo para reproducir imágenes anteriores."
-
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:169
-msgid ""
-"``train_m`` applies only with ``submatrix=False``. ``True`` starts every image from a"
-" base raster built with the rows passed to ``transform``, so an image depends on the "
-"other rows. In 1.4.2, ``train_m=False`` makes ``transform`` fail in this path. Keep "
-"the default."
-msgstr ""
-"``train_m`` sólo se aplica con ``submatrix=False``. ``True`` inicia cada imagen a "
-"partir de un raster base construido con las filas que recibe ``transform``, por lo "
-"que una imagen depende de las demás filas. En 1.4.2, ``train_m=False`` hace fallar "
-"``transform`` en esta ruta. Conserve el valor predeterminado."
 
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:170
 msgid ""
@@ -1109,14 +965,6 @@ msgstr ""
 msgid "Read-only. The encoding does not change."
 msgstr "Sólo lectura. La codificación no cambia."
 
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:336
-msgid ""
-"The PCA and t-SNE projections and the blurring operation are unchanged. Relocation is"
-" a TINTOlib extension and is not part of the TINTO publications."
-msgstr ""
-"Las proyecciones PCA y t-SNE y la operación de desenfoque no cambian. La reubicación "
-"es una extensión de TINTOlib y no forma parte de las publicaciones de TINTO."
-
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:339
 msgid ""
 "The checks on ``format=\"both\"`` destinations and the state properties are common to"
@@ -1129,22 +977,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:342
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
-
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:344
-msgid ""
-"The combination ``blur=True, submatrix=False, train_m=True`` can use other rows in "
-"the transform cohort to construct the base raster. This is a feature-cohort "
-"dependency, and it remains in version 1.4.2. ``relocate`` accepts only the listed "
-"names; a Boolean raises ``TypeError``. With active relocation, ``transform`` requires"
-" the same columns in the same order, and changing ``relocate`` after fitting requires"
-" another ``fit``."
-msgstr ""
-"La combinación ``blur=True, submatrix=False, train_m=True`` puede usar otras filas de"
-" la cohorte de transformación para construir el raster base. Es una dependencia "
-"respecto a las variables de la cohorte y se mantiene en la versión 1.4.2. "
-"``relocate`` sólo admite los nombres indicados, y un valor booleano lanza "
-"``TypeError``. Con reubicación activa, ``transform`` requiere las mismas columnas en "
-"el mismo orden, y cambiar ``relocate`` después del ajuste exige otro ``fit``."
 
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:347
 msgid "Blog & Tutorials"
@@ -1215,14 +1047,6 @@ msgstr "**Código de referencia**"
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:368
 msgid "`Original TINTO repository <https://github.com/oeg-upm/TINTO>`__."
 msgstr "`Repositorio original de TINTO <https://github.com/oeg-upm/TINTO>`__."
-
-#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:370
-msgid ""
-"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/tinto.py>`__."
-msgstr ""
-"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/tinto.py>`__."
 
 #: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:372
 msgid "**Cite TINTOlib**"
@@ -1363,3 +1187,400 @@ msgid ""
 msgstr ""
 "Trabajo anterior del mismo grupo que presenta la heurística de asignación. Se cita "
 "por la heurística, no por su aplicación al alineamiento de proteínas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:12
+msgid ""
+"Use a numeric pandas DataFrame or string CSV path with matching feature names and "
+"order. The target is last for classification and regression. Supply only features for "
+"unsupervised encoding. Provide at least two training observations and two features for "
+"a two-component PCA. Use a canvas large enough for the features."
+msgstr ""
+"Use un DataFrame numérico de pandas o una ruta CSV en forma de cadena, con los mismos "
+"nombres y el mismo orden de variables. El objetivo va al final para clasificación y "
+"regresión. Para codificación no supervisada, proporcione sólo variables. Proporcione al"
+" menos dos observaciones de entrenamiento y dos variables para una PCA de dos "
+"componentes. Use un lienzo suficientemente grande para las variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:42
+msgid ""
+"``pixels`` and ``train_m`` are **deprecated**. In this signature, ``UNSET`` and "
+"``_OMITTED_RELOCATE`` mean that the argument is omitted."
+msgstr ""
+"``pixels`` y ``train_m`` están **obsoletos**. En esta firma, ``UNSET`` y "
+"``_OMITTED_RELOCATE`` significan que el argumento se omite."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:49
+msgid ""
+"``pixels`` is deprecated and will be removed in a future version. Both forms work for "
+"now, and the old one emits a ``FutureWarning``. Use ``image_size`` in new code and "
+"update existing code before the old parameter is removed."
+msgstr ""
+"``pixels`` está obsoleto y se eliminará en una versión futura. De momento funcionan las"
+" dos formas, pero la antigua emite un ``FutureWarning``. Use ``image_size`` en el "
+"código nuevo y actualice el existente antes de que se elimine el parámetro antiguo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:51
+msgid ""
+"``train_m`` is also deprecated and will be removed in a future version. It is still "
+"accepted for now, and passing either value emits a ``FutureWarning``. Omit it in new "
+"code and update existing code before the parameter is removed."
+msgstr ""
+"``train_m`` también está obsoleto y se eliminará en una versión futura. De momento se "
+"sigue aceptando, y pasar cualquiera de los dos valores emite un ``FutureWarning``. "
+"Omítalo en el código nuevo y actualice el existente antes de que se elimine el "
+"parámetro."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:53
+msgid ""
+"``problem=\"supervised\"`` is deprecated and will be removed in a future version. It is"
+" accepted for now and emits a ``FutureWarning``. Use ``problem=\"classification\"`` in "
+"new code and update existing code before the old value is removed. The problem CSV "
+"takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``."
+msgstr ""
+"``problem=\"supervised\"`` está obsoleto y se eliminará en una versión futura. De "
+"momento se acepta y emite un ``FutureWarning``. Use ``problem=\"classification\"`` en "
+"el código nuevo y actualice el existente antes de que se elimine el valor antiguo. El "
+"CSV del problema toma su nombre de este valor, así que ``supervised.csv`` pasa a ser "
+"``classification.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:67
+msgid ""
+"``pixels=n`` and ``image_size=(n, n)`` give the same result. Passing both raises "
+"``ValueError``. See :ref:`deprecated-parameters-1-4-3`."
+msgstr ""
+"``pixels=n`` e ``image_size=(n, n)`` dan el mismo resultado. Pasar ambos produce "
+"``ValueError``. Consulte :ref:`deprecated-parameters-1-4-3`."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:89
+msgid "``image_size``"
+msgstr "``image_size``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:90
+msgid "Keyword-only; ``\"default\"`` or a tuple ``(height, width)`` of positive integers"
+msgstr "Sólo por nombre; ``\"default\"`` o una tupla ``(height, width)`` de enteros positivos"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:91
+msgid "``\"default\"`` → ``(20, 20)``"
+msgstr "``\"default\"`` → ``(20, 20)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:92
+msgid ""
+"Canvas in pixels before ``zoom``; rectangles are allowed. A single integer raises "
+"``TypeError``; for a square canvas write ``(n, n)``. Each axis of the projection is "
+"scaled to its own side. With relocation active, both sides must be at least 2 and "
+"``height * width`` at least the number of features."
+msgstr ""
+"Lienzo en píxeles antes de ``zoom``; se admiten rectángulos. Un único entero produce "
+"``TypeError``; para un lienzo cuadrado escriba ``(n, n)``. Cada eje de la proyección se"
+" escala a su propio lado. Con la reubicación activa, ambos lados deben ser al menos 2 y"
+" ``height * width`` al menos el número de variables."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:110
+msgid "integer or float"
+msgstr "entero o float"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:112
+msgid ""
+"Only used when ``blur=True``. With ``submatrix=True``, a number of pixels. With "
+"``submatrix=False``, a fraction of the shorter canvas side, ``min(height, width)``; the"
+" default then covers the whole canvas."
+msgstr ""
+"Sólo se usa cuando ``blur=True``. Con ``submatrix=True``, un número de píxeles. Con "
+"``submatrix=False``, una fracción del lado menor del lienzo, ``min(height, width)``; en"
+" ese caso, el valor predeterminado cubre todo el lienzo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:144
+msgid ""
+"Fixed scale for the PNG only. ``None`` scales each image separately. ``None`` and "
+"``\"auto\"`` gave similar accuracy in our tests. Use ``\"auto\"`` when absolute "
+"intensity matters or isolated outliers are expected. Consider ``None`` when all "
+"features may drift together. See :ref:`png-clipping`."
+msgstr ""
+"Escala fija sólo para el PNG. ``None`` escala cada imagen por separado. ``None`` y "
+"``\"auto\"`` dieron una exactitud similar en nuestras pruebas. Use ``\"auto\"`` cuando "
+"importe la intensidad absoluta o se esperen valores atípicos aislados. Considere "
+"``None`` cuando todas las variables puedan desplazarse a la vez. Consulte :ref:`png-"
+"clipping`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:147
+msgid "Omitted → ``\"lsa\"`` when admissible"
+msgstr "Omitido → ``\"lsa\"`` cuando es admisible"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:148
+msgid ""
+"Gives every feature its own pixel. Requires ``algorithm='PCA'`` and ``submatrix=True``."
+" Pass ``None`` to keep the original method. ``\"greedy\"`` runs Native Greedy "
+"Assignment (based on Brown et al.) and needs the ``greedy`` extra. See :ref:`feature-"
+"relocation`."
+msgstr ""
+"Da a cada variable su propio píxel. Requiere ``algorithm='PCA'`` y ``submatrix=True``. "
+"Pase ``None`` para conservar el método original. ``\"greedy\"`` ejecuta Native Greedy "
+"Assignment (basado en Brown et al.) y necesita el extra ``greedy``. Consulte :ref"
+":`feature-relocation`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:152
+msgid ""
+"Cost of moving a feature during ``fit``. ``None`` uses the default cost of the method. "
+"Any other value needs relocation: with ``relocate`` omitted it asks for ``\"lsa\"``, "
+"and with ``relocate=None`` it raises ``ValueError``."
+msgstr ""
+"Coste de mover una variable durante ``fit``. ``None`` usa el coste predeterminado del "
+"método. Cualquier otro valor necesita reubicación: con ``relocate`` omitido pide "
+"``\"lsa\"``, y con ``relocate=None`` produce ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:154
+msgid "**Deprecated.** Positive integer"
+msgstr "**Obsoleto.** Entero positivo"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:155
+msgid "Omitted"
+msgstr "Omitido"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:156
+msgid "Replaced by ``image_size=(n, n)``. Deprecated since 1.4.3."
+msgstr "Se sustituye por ``image_size=(n, n)``. Obsoleto desde la 1.4.3."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:158
+msgid "**Deprecated.** bool"
+msgstr "**Obsoleto.** bool"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:159
+msgid "Omitted → ``False``"
+msgstr "Omitido → ``False``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:160
+msgid ""
+"Only used with ``submatrix=False``. ``True`` starts every image from a base raster "
+"built with all the rows passed to ``transform``. Omit it. Deprecated since 1.4.3."
+msgstr ""
+"Sólo se usa con ``submatrix=False``. ``True`` empieza cada imagen a partir de un raster"
+" base construido con todas las filas entregadas a ``transform``. Omítalo. Obsoleto "
+"desde la 1.4.3."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:162
+msgid ""
+"The attribute ``pixels`` is the side of a square canvas and is ``None`` on a non-square"
+" one; read ``spatial_metadata_['logical_shape']`` there."
+msgstr ""
+"El atributo ``pixels`` es el lado de un lienzo cuadrado y vale ``None`` si no es "
+"cuadrado; en ese caso lea ``spatial_metadata_['logical_shape']``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:165
+msgid "Defaults changed in 1.4.3"
+msgstr "Valores predeterminados que cambian en la 1.4.3"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:172
+msgid "1.4.2"
+msgstr "1.4.2"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:173
+msgid "1.4.3"
+msgstr "1.4.3"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:174
+msgid "To reproduce the 1.4.2 images"
+msgstr "Para reproducir las imágenes de la 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:177
+msgid "``\"lsa\"`` when the configuration and the data allow it"
+msgstr "``\"lsa\"`` cuando la configuración y los datos lo permiten"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:178
+msgid "``relocate=None``"
+msgstr "``relocate=None``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:182
+msgid "``train_m=True`` and ``relocate=None``, while ``train_m`` exists"
+msgstr "``train_m=True`` y ``relocate=None``, mientras exista ``train_m``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:184
+msgid ""
+"**Relocation.** Relocation improved development-set performance in most of our "
+"comparisons (97 of 132), but not in every dataset or architecture. The comparisons used"
+" 20x20, PCA and no blur; Fotomics was evaluated with MinMax scaling and "
+"``outliers_treatment='max/min'``, not with its defaults (LogScaler and ``'zero'``)."
+msgstr ""
+"**Reubicación.** La reubicación mejoró el rendimiento en el conjunto de desarrollo en "
+"la mayoría de nuestras comparaciones (97 de 132), pero no en todos los conjuntos de "
+"datos ni arquitecturas. Las comparaciones usaron 20x20, PCA y sin desenfoque; Fotomics "
+"se evaluó con escalado MinMax y ``outliers_treatment='max/min'``, no con sus valores "
+"predeterminados (LogScaler y ``'zero'``)."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:186
+msgid ""
+"The assignment of TINTO is global, so features that did not share a pixel can also "
+"move. Omitting ``relocate`` and passing ``None`` are different: ``None`` keeps the "
+"original method, and an explicit ``\"lsa\"`` or ``\"greedy\"`` behaves as in 1.4.2, "
+"errors included. When ``relocate`` is omitted and ``\"lsa\"`` is not admissible, TINTO "
+"behaves as with ``None``, without an error or a warning. :ref:`relocation-"
+"default-1-4-3` lists those cases."
+msgstr ""
+"La asignación de TINTO es global, así que también pueden moverse variables que no "
+"compartían píxel. Omitir ``relocate`` y pasar ``None`` son cosas distintas: ``None`` "
+"conserva el método original, y un ``\"lsa\"`` o ``\"greedy\"`` explícito se comporta "
+"como en la 1.4.2, errores incluidos. Cuando ``relocate`` se omite y ``\"lsa\"`` no es "
+"admisible, TINTO se comporta como con ``None``, sin error ni aviso. :ref:`relocation-"
+"default-1-4-3` enumera esos casos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:188
+msgid ""
+"The choice is made at every ``fit``. Before ``fit``, the attribute ``relocate`` is "
+"``None`` when the argument is omitted (``\"lsa\"`` if ``relocate_metric`` is given); "
+"after ``fit`` it holds what was applied. There is no automatic cost limit: the cost "
+"table of TINTO takes about 8 bytes × features × pixels, for example about 800 MB with a"
+" 224 by 224 canvas and 2000 features. ``relocate=None`` avoids it."
+msgstr ""
+"La decisión se toma en cada ``fit``. Antes de ``fit``, el atributo ``relocate`` es "
+"``None`` cuando el argumento se omite (``\"lsa\"`` si se indica ``relocate_metric``); "
+"después de ``fit`` contiene lo que se aplicó. No hay un límite de coste automático: la "
+"tabla de costes de TINTO ocupa unos 8 bytes × variables × píxeles; por ejemplo, unos "
+"800 MB con un lienzo de 224 por 224 y 2000 variables. ``relocate=None`` la evita."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:190
+msgid ""
+"**Blur base raster.** ``train_m`` changes the images only with ``submatrix=False`` and "
+"``blur=True``. With the new default, each image depends only on its own sample; with "
+"``True``, it also depends on the rest of the batch. The reason for the change is this "
+"independence between samples."
+msgstr ""
+"**Raster base del desenfoque.** ``train_m`` sólo cambia las imágenes con "
+"``submatrix=False`` y ``blur=True``. Con el nuevo valor predeterminado, cada imagen "
+"depende sólo de su propia muestra; con ``True``, depende además del resto del lote. El "
+"motivo del cambio es esta independencia entre muestras."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:198
+msgid ""
+"PCA with blur disabled makes the fitted layout easy to inspect and keeps "
+"``project_attributions`` available."
+msgstr ""
+"PCA con el desenfoque desactivado hace que la disposición ajustada sea fácil de "
+"examinar y mantiene disponible ``project_attributions``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:203
+msgid ""
+"The published benchmark JSONs use ``blur=True``, ``option=\"maximum\"`` and a 20 by 20 "
+"canvas for the TINTO_blur entry. They were written before version 1.4.3, so add "
+"``relocate=None`` to reproduce their layout. The PCA quickstart disables blur for a "
+"compact teaching example. Source: `qsar-biodeg <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/qsar-"
+"biodeg.json>`_ · `student_performance_por <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_. The paths label qsar-biodeg and credit-"
+"approval_cleaned as binary tasks and student_performance_por as regression."
+msgstr ""
+"Los JSON publicados del benchmark usan ``blur=True``, ``option=\"maximum\"`` y un "
+"lienzo de 20 por 20 para la entrada TINTO_blur. Se escribieron antes de la versión "
+"1.4.3, así que añada ``relocate=None`` para reproducir su disposición. El inicio rápido"
+" con PCA desactiva el desenfoque para ofrecer un ejemplo didáctico compacto. Fuente: "
+"`qsar-biodeg <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/qsar-"
+"biodeg.json>`_ · `student_performance_por <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_"
+" · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-"
+"benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation"
+"/credit-approval_cleaned.json>`_. Las rutas etiquetan qsar-biodeg y credit-"
+"approval_cleaned como tareas binarias y student_performance_por como regresión."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:208
+msgid ""
+"With blur enabled, compare the mean and maximum overlap rules on validation. A larger "
+"``image_size`` or ``zoom`` increases storage. The t-SNE route uses perplexity 50 and "
+"doubles the transposed fitting inputs once per ``times``; it needs more than 50 "
+"resulting feature rows."
+msgstr ""
+"Con el desenfoque activado, compare en validación las reglas de solapamiento de media y"
+" de máximo. Un ``image_size`` o un ``zoom`` mayores aumentan el almacenamiento. La ruta"
+" t-SNE usa perplejidad 50 y duplica una vez por cada ``times`` las entradas de ajuste "
+"transpuestas; necesita más de 50 filas de variables resultantes."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:210
+msgid ""
+"By default, relocation gives every feature its own pixel when it is admissible. With "
+"``relocate=None``, several features can fall on the same pixel; without blur, the last "
+"feature written then determines that pixel."
+msgstr ""
+"De forma predeterminada, la reubicación da a cada variable su propio píxel cuando es "
+"admisible. Con ``relocate=None``, varias variables pueden caer en el mismo píxel; sin "
+"desenfoque, la última variable escrita determina entonces ese píxel."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:226
+msgid ""
+"``submatrix=False`` keeps an earlier drawing path. It swaps the rows and columns of the"
+" image and multiplies ``distance`` by the shorter side of the canvas, so the default "
+"``distance=2`` already reaches every pixel. It is not compatible with relocation: an "
+"omitted ``relocate`` stays inactive, and an explicit value raises ``ValueError``. Use "
+"it only to reproduce earlier images."
+msgstr ""
+"``submatrix=False`` conserva una ruta de dibujo anterior. Intercambia las filas y las "
+"columnas de la imagen y multiplica ``distance`` por el lado menor del lienzo, así que "
+"el valor predeterminado ``distance=2`` ya alcanza todos los píxeles. No es compatible "
+"con la reubicación: un ``relocate`` omitido queda inactivo, y un valor explícito "
+"produce ``ValueError``. Úselo sólo para reproducir imágenes anteriores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:227
+msgid ""
+"The deprecated ``train_m`` applies only with ``submatrix=False``. Omit it: each image "
+"then depends only on its own sample. ``True`` starts every image from a base raster "
+"built with the rows passed to ``transform``, so an image depends on the other rows."
+msgstr ""
+"El obsoleto ``train_m`` sólo se aplica con ``submatrix=False``. Omítalo: así cada "
+"imagen depende sólo de su propia muestra. ``True`` empieza cada imagen a partir de un "
+"raster base construido con las filas entregadas a ``transform``, así que una imagen "
+"depende de las demás filas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:237
+msgid ""
+"Omitted, the default: ``\"lsa\"`` when admissible, and otherwise the behavior of "
+"``None``."
+msgstr ""
+"Omitido, el valor predeterminado: ``\"lsa\"`` cuando es admisible y, en caso contrario,"
+" el comportamiento de ``None``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:374
+msgid ""
+"Historical comparison between versions 1.4.1 and 1.4.2. The defaults that it mentions "
+"are those of 1.4.2."
+msgstr ""
+"Comparación histórica entre las versiones 1.4.1 y 1.4.2. Los valores predeterminados "
+"que menciona son los de la 1.4.2."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:397
+msgid ""
+"The PCA and t-SNE projections and the blurring operation were unchanged in that "
+"release. Relocation is a TINTOlib extension and is not part of the TINTO publications."
+msgstr ""
+"Las proyecciones PCA y t-SNE y la operación de desenfoque no cambiaron en aquella "
+"versión. La reubicación es una extensión de TINTOlib y no forma parte de las "
+"publicaciones de TINTO."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:405
+msgid ""
+"With the deprecated ``train_m=True``, the combination ``blur=True, submatrix=False`` "
+"uses the other rows passed to ``transform`` to construct the base raster; with the "
+"default, each image depends only on its own sample. ``relocate`` accepts only the "
+"listed names; a Boolean raises ``TypeError``. ``transform`` requires the columns of "
+"``fit``, with the same names and order, and raises ``ValueError`` before writing "
+"anything otherwise. Changing ``relocate`` after fitting requires another ``fit``."
+msgstr ""
+"Con el obsoleto ``train_m=True``, la combinación ``blur=True, submatrix=False`` usa las"
+" demás filas entregadas a ``transform`` para construir el raster base; con el valor "
+"predeterminado, cada imagen depende sólo de su propia muestra. ``relocate`` sólo acepta"
+" los nombres indicados; un booleano produce ``TypeError``. ``transform`` exige las "
+"columnas de ``fit``, con los mismos nombres y en el mismo orden, y en caso contrario "
+"produce ``ValueError`` antes de escribir nada. Cambiar ``relocate`` después del ajuste "
+"requiere otro ``fit``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/tinto.rst:431
+msgid ""
+"`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/tinto.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/tinto.py>`__."

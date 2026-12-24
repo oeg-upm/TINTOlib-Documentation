@@ -13,7 +13,7 @@ between the two rankings.
 Input requirements
 ------------------
 
-Use a numeric pandas DataFrame or string CSV path with matching feature names and order. The target is last for classification and regression. Supply only features for unsupervised encoding. The product of the two ``scale`` entries must cover all features. Correlation-based feature distances need varying training columns.
+Use a numeric pandas DataFrame or string CSV path with matching feature names and order. The target is last for classification and regression. Supply only features for unsupervised encoding. The canvas must hold all features: by default ``fit`` chooses the smallest square that does, and an explicit ``image_size`` needs ``height * width`` of at least the number of features. Correlation-based feature distances need varying training columns.
 
 Synthetic image examples
 ------------------------
@@ -41,10 +41,30 @@ See :doc:`baseclasses` for fitted state and :ref:`native-image-export` for the f
 Class signature
 ---------------
 
-.. py:class:: TINTOlib.igtd.IGTD(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, scale=[6, 6], fea_dist_method='Pearson', image_dist_method='Euclidean', error='squared', max_step=1000, val_step=50, switch_t=0, min_gain=1e-05, zoom=1, format='png', cmap='gray', random_seed=1, *, png_clip=_DEFAULT_PNG_CLIP)
+.. py:class:: TINTOlib.igtd.IGTD(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, scale=UNSET, fea_dist_method='Pearson', image_dist_method='Euclidean', error='squared', max_step=1000, val_step=50, switch_t=0, min_gain=1e-05, zoom=1, format='png', cmap='gray', random_seed=1, *, png_clip=_DEFAULT_PNG_CLIP, image_size='default')
+
+   ``scale`` is **deprecated**. In this signature, ``UNSET`` means that the argument is omitted.
 
 Hyperparameters & Configuration
 -------------------------------
+
+.. warning::
+
+   ``scale`` is deprecated and will be removed in a future version. Both forms work for now, and the old one emits a ``FutureWarning``. Use ``image_size`` in new code and update existing code before the old parameter is removed.
+
+   ``problem="supervised"`` is deprecated and will be removed in a future version. It is accepted for now and emits a ``FutureWarning``. Use ``problem="classification"`` in new code and update existing code before the old value is removed. The problem CSV takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``.
+
+.. code-block:: python
+
+   # Before (deprecated)
+   encoder = IGTD(scale=[4, 5])
+   encoder = IGTD(problem="supervised")
+
+   # After
+   encoder = IGTD(image_size=(4, 5))
+   encoder = IGTD(problem="classification")
+
+``scale=[a, b]`` and ``image_size=(a, b)`` give the same result. Passing both raises ``ValueError``. See :ref:`deprecated-parameters-1-4-3`.
 
 .. list-table::
    :header-rows: 1
@@ -66,14 +86,14 @@ Hyperparameters & Configuration
      - bool or ``None``
      - ``None`` → ``False``
      - Show execution details in the terminal.
-   * - ``scale``
-     - List or tuple of two positive integers
-     - ``[6, 6]``
-     - The number of pixel rows and columns in the image. The product (rows x columns) must be greater than or equal to the number of features.
+   * - ``image_size``
+     - Keyword-only; ``"default"``, ``"squared"``, ``"auto"`` or a tuple ``(height, width)`` of positive integers
+     - ``"default"`` → ``"squared"``
+     - Canvas in pixels before ``zoom``, decided in ``fit`` on TRAIN and kept by ``transform``. ``"squared"``: the smallest square that holds all features, of side ``ceil(sqrt(n))``. ``"auto"``: the smallest area with ``height <= width <= 2 * height``, ties to the squarest one. A tuple must hold all features, or ``fit`` raises ``ValueError``. A single integer raises ``TypeError``; for a square canvas write ``(n, n)``.
    * - ``fea_dist_method``
      - ['Pearson', 'Spearman', 'set', 'Euclidean', 'Wasserstein', 'Jensen', 'Geodesic', 'Tropical']
      - ``'Pearson'``
-     - Method to calculate pairwise distances between features.
+     - Method to calculate pairwise distances between features. Any other value raises ``ValueError`` in ``fit``.
    * - ``image_dist_method``
      - ['Euclidean', 'Manhattan']
      - ``'Euclidean'``
@@ -117,7 +137,56 @@ Hyperparameters & Configuration
    * - ``png_clip``
      - Keyword-only; ``None``, ``"auto"`` or a tuple ``(lo, hi)`` of finite numbers with ``lo < hi``
      - ``_DEFAULT_PNG_CLIP`` → ``"auto"`` for PNG and dual export, ``None`` for NPY
-     - Fixed scale for the PNG only. ``"auto"`` uses 0 to 255. ``None`` scales each PNG separately and does not change the values computed by ``transform``. See :ref:`png-clipping`.
+     - Fixed scale for the PNG only. ``"auto"`` uses 0 to 255. ``None`` scales each PNG separately and does not change the values computed by ``transform``. ``None`` and ``"auto"`` gave similar accuracy in our tests. Use ``"auto"`` when absolute intensity matters or isolated outliers are expected. Consider ``None`` when all features may drift together. See :ref:`png-clipping`.
+   * - ``scale``
+     - **Deprecated.** List or tuple of two positive integers
+     - Omitted
+     - Replaced by ``image_size=(rows, columns)``. Deprecated since 1.4.3.
+
+The attribute ``scale`` stays readable as ``[rows, columns]``. With ``"squared"`` or ``"auto"`` it is ``None`` until ``fit``.
+
+Canvas size
+~~~~~~~~~~~
+
+``"auto"`` can produce a rectangle. A network that needs square inputs, or the patch size of a Vision Transformer, may not accept it. It is geometry only and optimizes no metric. See :ref:`choose-image-size`.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Features
+     - ``"squared"``
+     - ``"auto"``
+   * - 10
+     - 4 × 4
+     - 3 × 4
+   * - 30
+     - 6 × 6
+     - 5 × 6
+   * - 50
+     - 8 × 8
+     - 5 × 10
+
+Default changed in 1.4.3
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The default canvas was a fixed 6 by 6 in 1.4.2 and is ``"squared"`` in 1.4.3. The reason is that the size adapts to the data; it is not a performance claim. To reproduce the 1.4.2 image, pass ``image_size=(6, 6)``.
+
+.. list-table::
+   :header-rows: 1
+   :class: wide-reference
+
+   * - Features
+     - 1.4.2
+     - 1.4.3 default
+   * - 25 or fewer
+     - 6 × 6
+     - Smaller than 6 × 6
+   * - 26 to 36
+     - 6 × 6
+     - 6 × 6, the same canvas
+   * - More than 36
+     - ``fit`` raised an error
+     - A square that holds all features
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -125,7 +194,7 @@ Parameter selection and recommended configurations
 Recommended starting configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A 3-by-3 grid holds six features with a short optimization budget. Pearson, Euclidean raster distance and squared error are the encoder defaults.
+For six features, the default canvas is 3 by 3; the examples use it with a short optimization budget. Pearson, Euclidean raster distance and squared error are the encoder defaults.
 
 Published configuration / research context
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -135,7 +204,7 @@ The benchmark used ``fea_dist_method="Euclidean", image_dist_method="Euclidean",
 When to change these parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Increase the grid when its capacity is below the feature count. Increase the step budget for larger runs and inspect convergence. ``val_step`` and ``min_gain`` control the stagnation check, and ``switch_t`` controls the swap threshold.
+The default canvas adapts to the feature count. With an explicit ``image_size``, enlarge it when its capacity is below that count. Increase the step budget for larger runs and inspect convergence. ``val_step`` and ``min_gain`` control the stagnation check, and ``switch_t`` controls the swap threshold.
 
 Feature-distance methods
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -169,7 +238,7 @@ Each step takes one feature and compares swapping it with every other feature. T
 * ``val_step`` is the number of recent steps used to detect stagnation, and ``min_gain`` the relative improvement they must reach. A larger ``val_step`` or a smaller ``min_gain`` stops later.
 * ``switch_t`` is the largest relative change of the error accepted in a swap. ``0`` rejects swaps that increase the error. A negative value demands an improvement. A positive value admits some worse swaps, which can help to leave a local minimum.
 * ``random_seed`` decides which feature comes next when several have waited equally long, so different seeds can end in different layouts.
-* ``scale`` sets the rows and columns. The features fill the grid row by row and the remaining cells stay empty.
+* ``image_size`` sets the rows and columns. The features fill the grid row by row and the remaining cells stay empty.
 
 .. _igtd-members:
 
@@ -304,7 +373,7 @@ alone and together with another row.
    root = Path(mkdtemp(prefix="igtd-scale-")).resolve()
 
    encoder = IGTD(
-       problem="unsupervised", scale=[2, 3], max_step=40, val_step=10,
+       problem="unsupervised", image_size=(2, 3), max_step=40, val_step=10,
        format="npy", random_seed=42,
    )
    encoder.fit(train)
@@ -339,7 +408,7 @@ the batch.
 ``fit`` requires finite numeric data that are not all equal after the
 transformer. It accepts ``float32``, ``float64`` and integers between
 ``-2**53`` and ``2**53``, and raises ``ValueError`` for other ranges or for more
-features than cells. ``zoom`` must be an integer. A NumPy array for ``scale`` or
+features than cells. ``zoom`` must be an integer. A NumPy array for the deprecated ``scale`` or
 a value such as ``zoom=1.0`` can pass ``fit`` and fail in ``transform``.
 
 .. _igtd-basic-usage:
@@ -364,7 +433,7 @@ Use a small numeric TRAIN cohort and a separate validation cohort. This seeded e
    train, validation = data.iloc[:24], data.iloc[24:]
    root = Path(mkdtemp(prefix="igtd-"))
 
-   encoder = IGTD(scale=[3, 3], max_step=40, val_step=10, format="both", random_seed=42)
+   encoder = IGTD(image_size=(3, 3), max_step=40, val_step=10, format="both", random_seed=42)
    encoder.fit(train)
    encoder.transform(train, str(root / "train"))
    encoder.transform(validation, str(root / "validation"))
@@ -376,17 +445,19 @@ Reuse the cohorts and output root above. Fit the alternative configuration on TR
 
 .. code-block:: python
 
-   alternative = IGTD(scale=[3, 3], fea_dist_method="Euclidean", image_dist_method="Euclidean", error="abs", max_step=80, val_step=20, format="npy", random_seed=42)
+   alternative = IGTD(image_size=(3, 3), fea_dist_method="Euclidean", image_dist_method="Euclidean", error="abs", max_step=80, val_step=20, format="npy", random_seed=42)
    alternative.fit(train)
    alternative.transform(validation, str(root / "alternative"))
 
 Expected output
 ---------------
 
-With ``scale=[3, 3]`` and ``zoom=1``, each numerical raster has HW shape ``(3, 3)``. The mapping encoder writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points to PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` records the feature grid. See :ref:`native-image-export` for classification, regression and unsupervised organization.
+With ``image_size=(3, 3)`` and ``zoom=1``, each numerical raster has HW shape ``(3, 3)``. The mapping encoder writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points to PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` records the feature grid. See :ref:`native-image-export` for classification, regression and unsupervised organization.
 
 Implementation improvements in 1.4.2
 ------------------------------------
+
+Historical comparison between versions 1.4.1 and 1.4.2.
 
 .. list-table::
    :header-rows: 1
@@ -462,7 +533,7 @@ References
 
 `Original IGTD repository <https://github.com/zhuyitan/igtd>`__.
 
-`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/igtd.py>`__.
+`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.3/TINTOlib/igtd.py>`__.
 
 **Cite TINTOlib**
 

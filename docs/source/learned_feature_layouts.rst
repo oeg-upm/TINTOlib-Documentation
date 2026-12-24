@@ -26,9 +26,9 @@ ordering and encodes each feature as a row of floating-point bits.
        Classic and unsupervised BIE preserve the input feature order.
 
 Fit on training observations. Pixel collisions or aggregation can affect
-the encoded values, depending on the mapping and settings. Some raster
-operations also depend on the cohort supplied to transform, as described
-in :ref:`fitted-state-and-transform-cohorts`. Use :doc:`model_inspection` to
+the encoded values, depending on the mapping and settings. With the
+deprecated ``train_m=True``, TINTO also uses the rows supplied to
+transform, as described in :ref:`fitted-state-and-transform-cohorts`. Use :doc:`model_inspection` to
 read the learned positions.
 
 .. _feature-relocation:
@@ -38,7 +38,9 @@ Pixel collisions and feature relocation
 
 Two features collide when the method places them on the same pixel. IGTD and
 REFINED give every feature its own pixel. TINTO, DeepInsight and Fotomics can
-produce collisions, and ``relocate`` moves features to free pixels.
+produce collisions, and ``relocate`` moves features to free pixels. Since
+version 1.4.3 they apply ``"lsa"`` by default when it is admissible; see
+:ref:`relocation-default-1-4-3`.
 
 .. figure:: /_static/diagrams/feature-relocation.svg
    :alt: On the left, features A, B and C share a pixel and D has its own. On the right, A and D stay and B and C occupy free pixels. A table gives the cost of the same move under four metrics.
@@ -63,11 +65,12 @@ produce collisions, and ``relocate`` moves features to free pixels.
      - Squared Euclidean distance.
      - Manhattan distance multiplied by the feature's relevance.
    * - Capacity
-     - At most ``pixels * pixels`` features.
-     - At most ``image_dim * image_dim`` features.
+     - At most ``height * width`` features.
+     - At most ``height * width`` features.
 
-If there are more features than pixels, ``fit`` raises ``ValueError`` with the
-text ``CAPACITY_EXCEEDED``.
+With an explicit ``relocate``, more features than pixels make ``fit`` raise
+``ValueError`` with the text ``CAPACITY_EXCEEDED``. With ``relocate`` omitted,
+no relocation is applied in that case.
 
 **Solvers.** ``relocate="lsa"`` finds a minimum-cost assignment for the cost
 matrix with SciPy's ``linear_sum_assignment``. ``relocate="greedy"`` runs
@@ -88,8 +91,9 @@ version 1.4.1, which is no longer a dependency.
 cost, ``"manhattan"``, ``"euclidean"``, ``"sqeuclidean"``, ``"chebyshev"`` or
 ``("minkowski", p)`` with ``1 <= p <= 64``. It changes only the cost of moving a
 feature during ``fit``. The projection, the relevance and the drawing stay the
-same. Costs from different metrics are not comparable. A metric without an
-active ``relocate`` raises ``ValueError``.
+same. Costs from different metrics are not comparable. A metric with
+``relocate`` omitted asks for ``"lsa"``; with ``relocate=None`` it raises
+``ValueError``.
 
 **Ties.** When costs or relevances tie, the order depends on the content of the
 transformed TRAIN columns and then on their labels, not on the column position.
@@ -114,7 +118,7 @@ them collide.
        "e": [0.9, 0.6, 0.1, 0.4, 0.8, 0.7],
    })
    encoder = TINTO(
-       problem="unsupervised", pixels=4, relocate="lsa",
+       problem="unsupervised", image_size=(4, 4), relocate="lsa",
        relocate_metric="euclidean", random_seed=42,
    )
    encoder.fit(train)
@@ -137,7 +141,10 @@ Update calls that use Boolean relocate
 
 DeepInsight and Fotomics still accept Boolean ``relocate`` and
 ``algorithm_opt``. A valid call with either one emits a ``FutureWarning`` in the
-constructor. No removal date has been set.
+constructor. No removal date has been set. Since version 1.4.3, omitting
+``relocate`` applies ``"lsa"`` when it is admissible, so the replacement of
+``relocate=False`` is an explicit ``relocate=None``. The calls in the second
+column also replace the deprecated ``image_dim``.
 
 .. list-table::
    :header-rows: 1
@@ -145,19 +152,19 @@ constructor. No removal date has been set.
    * - Earlier call
      - Current call
    * - ``DeepInsight(image_dim=8, relocate=True)``
-     - ``DeepInsight(image_dim=8, relocate="lsa")``
+     - ``DeepInsight(image_size=(8, 8), relocate="lsa")``
    * - ``DeepInsight(image_dim=8, relocate=True, algorithm_opt="greedy")``
-     - ``DeepInsight(image_dim=8, relocate="greedy")``
+     - ``DeepInsight(image_size=(8, 8), relocate="greedy")``
    * - ``DeepInsight(image_dim=8, relocate=False)``
-     - ``DeepInsight(image_dim=8)``
+     - ``DeepInsight(image_size=(8, 8), relocate=None)``
 
 There is one exception. ``algorithm_opt="greedy"`` without relocation selects
 the solver of the initial assignment, for example with
-``assignment_method="pixel_centroids_assigner"``. Keep it in that case.
-Replacing it with ``relocate="greedy"`` would move features again and could
-change the layout.
+``assignment_method="pixel_centroids_assigner"``. It has no exact substitute:
+keep it in that case while it is available. Replacing it with
+``relocate="greedy"`` would move features again and could change the layout.
 
-Version 1.4.2 also corrects the relocation cost of both encoders, so fitting
+Version 1.4.2 also corrected the relocation cost of both encoders, so fitting
 again can give a different layout from 1.4.1 even with an equivalent call.
 
 .. _learned-feature-layouts-gallery:

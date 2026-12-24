@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 14:43+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -355,14 +355,6 @@ msgstr "Entero positivo"
 #: ../../../../TINTOlib-Documentation/docs/source/combination.rst:68
 msgid "``1``"
 msgstr "``1``"
-
-#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:69
-msgid ""
-"Multiplication factor determining the size of the saved image relative to the "
-"original size."
-msgstr ""
-"Factor multiplicativo que determina el tamaño de la imagen guardada respecto de la "
-"original."
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/combination.rst:70
@@ -712,14 +704,6 @@ msgstr "``get_feature_regions()`` y ``spatial_metadata_`` la describen."
 msgid "Read-only. The encoding does not change."
 msgstr "Sólo lectura. La codificación no cambia."
 
-#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:274
-msgid ""
-"The construction of the three channels is unchanged. ``clip_bars`` is a TINTOlib "
-"option."
-msgstr ""
-"La construcción de los tres canales no cambia. ``clip_bars`` es una opción de "
-"TINTOlib."
-
 #: ../../../../TINTOlib-Documentation/docs/source/combination.rst:276
 msgid ""
 "The checks on ``format=\"both\"`` destinations and the state properties are common to"
@@ -732,22 +716,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/combination.rst:279
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
-
-#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:281
-msgid ""
-"A constant preprocessed observation has zero range in the signed-difference and "
-"magnitude normalizations. NPY and dual export raise ``ValueError`` in that case, and "
-"the PNG-only result depends on the platform. With ``clip_bars=False``, values below "
-"the TRAIN minimum can wrap around in the green channel. The RGB channels are "
-"different encodings, rather than a colormap of a scalar array."
-msgstr ""
-"Una observación preprocesada constante tiene rango nulo en la normalización de "
-"diferencias con signo y de magnitudes. En ese caso la exportación NPY y la doble "
-"lanzan ``ValueError``, y el resultado de la exportación sólo PNG depende de la "
-"plataforma. Con ``clip_bars=False``, los valores inferiores al mínimo de TRAIN pueden"
-" continuar desde el extremo opuesto en el canal verde. Los canales RGB contienen "
-"codificaciones distintas y no proceden de aplicar un mapa de colores a un array "
-"escalar."
 
 #: ../../../../TINTOlib-Documentation/docs/source/combination.rst:284
 msgid "References"
@@ -782,14 +750,6 @@ msgstr ""
 "`Código de investigación de las tres codificaciones <https://github.com/anuraganands"
 "/Non-image-data-classification-with-CNN>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:300
-msgid ""
-"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/combination.py>`__."
-msgstr ""
-"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/combination.py>`__."
-
 #: ../../../../TINTOlib-Documentation/docs/source/combination.rst:302
 msgid "**Cite TINTOlib**"
 msgstr "**Cómo citar TINTOlib**"
@@ -818,3 +778,64 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/combination.rst:308
 msgid "**BibTeX**"
 msgstr "**BibTeX**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:48
+msgid ""
+"``problem=\"supervised\"`` is deprecated and will be removed in a future version. It is"
+" accepted for now and emits a ``FutureWarning``. Use ``problem=\"classification\"`` in "
+"new code and update existing code before the old value is removed. The problem CSV "
+"takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``."
+msgstr ""
+"``problem=\"supervised\"`` está obsoleto y se eliminará en una versión futura. De "
+"momento se acepta y emite un ``FutureWarning``. Use ``problem=\"classification\"`` en "
+"el código nuevo y actualice el existente antes de que se elimine el valor antiguo. El "
+"CSV del problema toma su nombre de este valor, así que ``supervised.csv`` pasa a ser "
+"``classification.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:81
+msgid ""
+"Multiplication factor determining the size of the saved image relative to the original "
+"size. Booleans and non-integers raise ``TypeError``, and values below 1 raise "
+"``ValueError``."
+msgstr ""
+"Factor de multiplicación que determina el tamaño de la imagen guardada respecto al "
+"original. Los booleanos y los valores no enteros producen ``TypeError``, y los menores "
+"que 1 producen ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:265
+msgid "Historical comparison between versions 1.4.1 and 1.4.2."
+msgstr "Comparación histórica entre las versiones 1.4.1 y 1.4.2."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:288
+msgid ""
+"The construction of the three channels was unchanged in that release. ``clip_bars`` is "
+"a TINTOlib option."
+msgstr ""
+"La construcción de los tres canales no cambió en aquella versión. ``clip_bars`` es una "
+"opción de TINTOlib."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:295
+msgid ""
+"A constant preprocessed observation has zero range in the signed-difference and "
+"magnitude normalizations. NPY and dual export raise ``ValueError`` in that case, and "
+"the PNG-only result depends on the platform. With ``clip_bars=False``, values below the"
+" TRAIN minimum can wrap around in the green channel. The RGB channels are different "
+"encodings, rather than a colormap of a scalar array. ``transform`` requires the columns"
+" of ``fit``, with the same names and in the same order, and raises ``ValueError`` "
+"before writing anything otherwise."
+msgstr ""
+"Una observación preprocesada constante tiene rango cero en las normalizaciones de "
+"diferencias con signo y de magnitudes. En ese caso, la exportación NPY y la dual "
+"producen ``ValueError``, y el resultado de sólo PNG depende de la plataforma. Con "
+"``clip_bars=False``, los valores por debajo del mínimo de TRAIN pueden dar la vuelta en"
+" el canal verde. Los canales RGB son codificaciones distintas y no un mapa de color de "
+"un array escalar. ``transform`` exige las columnas de ``fit``, con los mismos nombres y"
+" en el mismo orden, y en caso contrario produce ``ValueError`` antes de escribir nada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/combination.rst:314
+msgid ""
+"`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/combination.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/combination.py>`__."

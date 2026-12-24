@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 14:43+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -17,14 +17,6 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
-
-#: ../../../../TINTOlib-Documentation/docs/source/index.rst
-msgid ""
-"TINTOlib 1.4.2 documentation for tabular-to-images encoding, numerical raster export "
-"and model inspection."
-msgstr ""
-"Documentación de TINTOlib 1.4.2 sobre la transformación de datos tabulares en "
-"imágenes sintéticas, la exportación de rasters numéricos y la inspección del modelo."
 
 #: ../../../../TINTOlib-Documentation/docs/source/index.rst:129
 msgid "Overview"
@@ -333,3 +325,19 @@ msgstr "Logotipo de la Universidad Politécnica de Madrid"
 #: ../../../../TINTOlib-Documentation/docs/source/_includes/institutions.inc:25
 msgid "`Universidad Politécnica de Madrid (UPM) <https://www.upm.es/>`_"
 msgstr "`Universidad Politécnica de Madrid (UPM) <https://www.upm.es/>`_"
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:9
+msgid ""
+"TINTOlib 1.4.3 documentation for tabular-to-images encoding, numerical raster export "
+"and model inspection."
+msgstr ""
+"Documentación de TINTOlib 1.4.3 para la codificación tabular-a-imagen, la exportación "
+"de rasters numéricos y la inspección de modelos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/index.rst:35
+msgid ""
+"Version 1.4.3 changes some defaults and deprecates some parameters. If you are updating"
+" from 1.4.2, read :doc:`migration_1_4_3`."
+msgstr ""
+"La versión 1.4.3 cambia algunos valores predeterminados y declara obsoletos algunos "
+"parámetros. Si actualiza desde la 1.4.2, lea :doc:`migration_1_4_3`."

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 14:43+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -360,14 +360,6 @@ msgstr "Entero positivo"
 msgid "``1``"
 msgstr "``1``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:69
-msgid ""
-"Multiplication factor determining the size of the saved image relative to the "
-"original size."
-msgstr ""
-"Factor multiplicativo que determina el tamaño de la imagen guardada respecto de la "
-"original."
-
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:70
 msgid "``format``"
@@ -679,21 +671,6 @@ msgstr ""
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:272
-msgid ""
-"Reversing the feature order of a pair reverses the signed difference. Min–max "
-"normalization is performed separately per observation, so absolute magnitudes are not"
-" comparable across rasters. If all features of an observation are equal, the range is"
-" zero. NPY and dual export raise ``ValueError`` in that case, and the PNG-only result"
-" depends on the platform."
-msgstr ""
-"Invertir el orden de un par de variables invierte la diferencia con signo. La "
-"normalización mín–máx se realiza por separado para cada observación, por lo que las "
-"magnitudes absolutas no son comparables entre rasters. Si todas las variables de una "
-"observación son iguales, el rango es cero. En ese caso la exportación NPY y la doble "
-"lanzan ``ValueError``, y el resultado de la exportación sólo PNG depende de la "
-"plataforma."
-
 #: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:275
 msgid "References"
 msgstr "Referencias"
@@ -727,14 +704,6 @@ msgstr ""
 "`Código de investigación de las tres codificaciones <https://github.com/anuraganands"
 "/Non-image-data-classification-with-CNN>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:291
-msgid ""
-"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/distanceMatrix.py>`__."
-msgstr ""
-"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/distanceMatrix.py>`__."
-
 #: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:293
 msgid "**Cite TINTOlib**"
 msgstr "**Cómo citar TINTOlib**"
@@ -763,3 +732,56 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:299
 msgid "**BibTeX**"
 msgstr "**BibTeX**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:48
+msgid ""
+"``problem=\"supervised\"`` is deprecated and will be removed in a future version. It is"
+" accepted for now and emits a ``FutureWarning``. Use ``problem=\"classification\"`` in "
+"new code and update existing code before the old value is removed. The problem CSV "
+"takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``."
+msgstr ""
+"``problem=\"supervised\"`` está obsoleto y se eliminará en una versión futura. De "
+"momento se acepta y emite un ``FutureWarning``. Use ``problem=\"classification\"`` en "
+"el código nuevo y actualice el existente antes de que se elimine el valor antiguo. El "
+"CSV del problema toma su nombre de este valor, así que ``supervised.csv`` pasa a ser "
+"``classification.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:81
+msgid ""
+"Multiplication factor determining the size of the saved image relative to the original "
+"size. Booleans and non-integers raise ``TypeError``, and values below 1 raise "
+"``ValueError``."
+msgstr ""
+"Factor de multiplicación que determina el tamaño de la imagen guardada respecto al "
+"original. Los booleanos y los valores no enteros producen ``TypeError``, y los menores "
+"que 1 producen ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:260
+msgid "Historical comparison between versions 1.4.1 and 1.4.2."
+msgstr "Comparación histórica entre las versiones 1.4.1 y 1.4.2."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:286
+msgid ""
+"Reversing the feature order of a pair reverses the signed difference. Min–max "
+"normalization is performed separately per observation, so absolute magnitudes are not "
+"comparable across rasters. If all features of an observation are equal, the range is "
+"zero. NPY and dual export raise ``ValueError`` in that case, and the PNG-only result "
+"depends on the platform. ``transform`` requires the columns of ``fit``, with the same "
+"names and in the same order, and raises ``ValueError`` before writing anything "
+"otherwise."
+msgstr ""
+"Invertir el orden de las variables de un par invierte la diferencia con signo. La "
+"normalización min–max se realiza por separado en cada observación, así que las "
+"magnitudes absolutas no son comparables entre rasters. Si todas las variables de una "
+"observación son iguales, el rango es cero. En ese caso, la exportación NPY y la dual "
+"producen ``ValueError``, y el resultado de sólo PNG depende de la plataforma. "
+"``transform`` exige las columnas de ``fit``, con los mismos nombres y en el mismo "
+"orden, y en caso contrario produce ``ValueError`` antes de escribir nada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/distancematrix.rst:305
+msgid ""
+"`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/distanceMatrix.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/distanceMatrix.py>`__."

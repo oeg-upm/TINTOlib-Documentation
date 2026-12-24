@@ -64,7 +64,7 @@ Hyperparameters & Configuration
    * - ``n_clusters``
      - Positive integer; ``'auto'`` or a list of candidate integers where supported
      - ``None`` → 16
-     - Number of clusters or latent components used to represent the data. The image side is its square root, rounded up. ``'auto'`` or a list of integers selects it automatically.
+     - Number of clusters or latent components used to represent the data. With the default ``image_size``, the image side is its square root, rounded up. ``'auto'`` or a list of integers selects it automatically.
    * - ``random_seed``
      - Integer
      - ``None`` → 1
@@ -77,6 +77,10 @@ Hyperparameters & Configuration
      - str: ['uint8', 'float64']
      - ``'uint8'``
      - Keyword-only NPY dtype. The float64 option stores raster values before quantization and requires NPY or dual export.
+   * - ``image_size``
+     - Keyword-only; ``"default"``, ``"squared"``, ``"auto"`` or a tuple ``(height, width)`` of positive integers
+     - ``"default"`` → ``"squared"``
+     - Canvas in pixels, decided in ``fit``. It must hold one cell per fitted factor. See :doc:`clusters`.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -96,7 +100,7 @@ Number of factors and seed
 
 This strategy has few options because the factors are estimated without groups or distances:
 
-* ``n_clusters`` sets how many values describe each observation. The side of the image is its square root, rounded up. A perfect square such as 16 or 25 leaves no empty cells. A larger number gives more detail and takes longer to fit.
+* ``n_clusters`` sets how many values describe each observation. With the default ``image_size``, the side of the image is the square root of the number of fitted factors, rounded up; there is at most one factor per TRAIN observation. A larger number gives more detail and takes longer to fit.
 * ``n_clusters="auto"`` or a list of integers compares several numbers during ``fit``. It fits six seeds per candidate and measures how stable the images are, not how well a model predicts. See :ref:`clusters-auto-selection`.
 * ``n_clusters`` defaults to 16, which fails with 16 features or fewer. Set a smaller number in that case.
 * ``random_seed`` controls the approximate decomposition used in the estimation. Its effect is usually small, but the sign and order of a factor have no meaning on their own.
@@ -226,7 +230,7 @@ Limitations and reproducibility
 
 Record the training cohort, strategy parameters, allowed random seed and dependency versions. The examples describe expected encoding structure. See :doc:`clusters` for persistence and fitted-state errors.
 
-Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. The encoding of this strategy is the same as in 1.4.1. See :ref:`clusters-inspection`.
+Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. That version did not change the encoding of this strategy with respect to 1.4.1. See :ref:`clusters-inspection`.
 
 Blog & Tutorials
 ----------------

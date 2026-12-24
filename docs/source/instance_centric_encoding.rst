@@ -5,16 +5,17 @@ The :py:class:`~TINTOlib.clusters.Clusters` class fits a
 ``StandardScaler`` on TRAIN before learning a representation. At
 transform time each standardized observation is mapped through the fitted
 strategy and then through fitted intensity scaling. MixMethod fits
-a separate intensity scaler for each channel. Vectors are padded with
-zeros to square rasters. The seven strategies are internal modes of one
-public class.
+a separate intensity scaler for each channel. By default, vectors are
+padded with zeros to the smallest square raster that holds them;
+``image_size`` can set another canvas, also a rectangular one. The seven
+strategies are internal modes of one public class.
 
 .. list-table::
    :header-rows: 1
 
    * - Strategy
      - Encoded quantity
-     - Geometry (side before padding uses representation length)
+     - Default geometry (side before padding uses representation length)
 
    * - :doc:`K-means <clusters_kmeans>`
      - One distance or RBF similarity per centroid.

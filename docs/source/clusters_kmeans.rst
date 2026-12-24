@@ -69,7 +69,7 @@ Hyperparameters & Configuration
    * - ``n_clusters``
      - Positive integer; ``'auto'`` or a list of candidate integers where supported
      - ``None`` → 16
-     - Number of clusters or latent components used to represent the data. The image side is its square root, rounded up. ``'auto'`` or a list of integers selects it automatically.
+     - Number of clusters or latent components used to represent the data. With the default ``image_size``, the image side is its square root, rounded up. ``'auto'`` or a list of integers selects it automatically.
    * - ``random_seed``
      - Integer
      - ``None`` → 1
@@ -98,6 +98,10 @@ Hyperparameters & Configuration
      - str: ['uint8', 'float64']
      - ``'uint8'``
      - Keyword-only NPY dtype. The float64 option stores raster values before quantization and requires NPY or dual export.
+   * - ``image_size``
+     - Keyword-only; ``"default"``, ``"squared"``, ``"auto"`` or a tuple ``(height, width)`` of positive integers
+     - ``"default"`` → ``"squared"``
+     - Canvas in pixels, decided in ``fit``. It must hold one cell per cluster. See :doc:`clusters`.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -117,7 +121,7 @@ Clustering options
 
 These options change the learned centroids:
 
-* ``n_clusters`` sets how many values describe each observation. The side of the image is its square root, rounded up. A perfect square such as 16 or 25 leaves no empty cells. A larger number gives more detail and takes longer to fit.
+* ``n_clusters`` sets how many values describe each observation. With the default ``image_size``, the side of the image is its square root, rounded up, and a perfect square such as 16 or 25 leaves no empty cells. A larger number gives more detail and takes longer to fit.
 * ``n_clusters="auto"`` or a list of integers compares several numbers during ``fit``. It fits six seeds per candidate and measures how stable the images are, not how well a model predicts. See :ref:`clusters-auto-selection`.
 * ``algorithmMethod="lloyd"`` computes every distance in each iteration. It is the default. ``"elkan"`` skips distances that cannot change the result and uses more memory. Both minimize the same objective, so the choice mainly affects the running time.
 * ``n_init`` is the number of starts with different centroids. The best result is kept. ``"auto"`` uses one start with the k-means++ initialization of scikit-learn. More starts reduce the dependence on the seed and take proportionally longer.
@@ -259,7 +263,7 @@ Limitations and reproducibility
 
 Record the training cohort, strategy parameters, allowed random seed and dependency versions. The examples describe expected encoding structure. See :doc:`clusters` for persistence and fitted-state errors.
 
-Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. The encoding of this strategy is the same as in 1.4.1. See :ref:`clusters-inspection`.
+Each cell can be identified with ``entity_coordinates_``, added in version 1.4.2. That version did not change the encoding of this strategy with respect to 1.4.1. See :ref:`clusters-inspection`.
 
 Blog & Tutorials
 ----------------

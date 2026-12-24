@@ -46,10 +46,22 @@ Fit uses the platform MPI launcher described in :ref:`refined-and-the-system-mpi
 Class signature
 ---------------
 
-.. py:class:: TINTOlib.refined.REFINED(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, hcIterations=5, n_processors=8, zoom=1, format='png', cmap='viridis', random_seed=1, *, png_clip=None)
+.. py:class:: TINTOlib.refined.REFINED(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, hcIterations=5, n_processors=8, zoom=1, format='png', cmap='viridis', random_seed=1, *, png_clip=None, image_size='default')
 
 Hyperparameters & Configuration
 -------------------------------
+
+.. warning::
+
+   ``problem="supervised"`` is deprecated and will be removed in a future version. It is accepted for now and emits a ``FutureWarning``. Use ``problem="classification"`` in new code and update existing code before the old value is removed. The problem CSV takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``.
+
+.. code-block:: python
+
+   # Before (deprecated)
+   encoder = REFINED(problem="supervised")
+
+   # After
+   encoder = REFINED(problem="classification")
 
 .. list-table::
    :header-rows: 1
@@ -79,6 +91,10 @@ Hyperparameters & Configuration
      - integer >= 2
      - ``8``
      - The number of processors to use for the algorithm. Must be greater than 1.
+   * - ``image_size``
+     - Keyword-only; ``"default"``, ``"squared"``, ``"auto"`` or a tuple ``(height, width)`` of positive integers
+     - ``"default"`` → ``"squared"``
+     - Canvas in pixels before ``zoom``, decided in ``fit`` on TRAIN and kept by ``transform``. ``"squared"``: the smallest square that holds all features, of side ``ceil(sqrt(n))``. ``"auto"``: the smallest area with ``height <= width <= 2 * height``, ties to the squarest one. A tuple must hold all features, or ``fit`` raises ``ValueError``. A single integer raises ``TypeError``; for a square canvas write ``(n, n)``.
    * - ``zoom``
      - Positive integer
      - ``1``
@@ -98,7 +114,7 @@ Hyperparameters & Configuration
    * - ``png_clip``
      - Keyword-only; ``None``, ``"auto"`` or a tuple ``(lo, hi)`` of finite numbers with ``lo < hi``
      - ``None``
-     - Fixed scale for the PNG only. ``None`` scales each image separately. See :ref:`png-clipping`.
+     - Fixed scale for the PNG only. ``None`` scales each image separately. ``None`` and ``"auto"`` gave similar accuracy in our tests. Use ``"auto"`` when absolute intensity matters or isolated outliers are expected. Consider ``None`` when all features may drift together. See :ref:`png-clipping`.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -121,7 +137,27 @@ The constructor rejects ``n_processors < 2``. Raise the hill-climbing budget onl
 Optimization settings
 ~~~~~~~~~~~~~~~~~~~~~
 
-REFINED chooses the grid itself: the side is the square root of the number of features, rounded up. Every feature has its own pixel. The options control the search for the layout:
+``image_size`` sets the grid. The default is the canvas of earlier versions: a square whose side is the square root of the number of features, rounded up. Every feature has its own pixel.
+
+``"auto"`` can produce a rectangle. A network that needs square inputs, or the patch size of a Vision Transformer, may not accept it. It is geometry only and optimizes no metric. See :ref:`choose-image-size`.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Features
+     - ``"squared"``
+     - ``"auto"``
+   * - 10
+     - 4 × 4
+     - 3 × 4
+   * - 30
+     - 6 × 6
+     - 5 × 6
+   * - 50
+     - 8 × 8
+     - 5 × 10
+
+The other options control the search for the layout:
 
 * ``hcIterations`` is the number of passes of the hill climbing. Each pass looks for better swaps between neighboring pixels. More passes take longer and can stop improving at a local minimum.
 * ``n_processors`` is the number of MPI processes. One coordinates and the others evaluate swaps, so ``2`` leaves a single process evaluating. It affects the running time. The MPI runtime must offer that many slots.
@@ -253,10 +289,12 @@ Reuse the cohorts and output root above. Fit the alternative configuration on TR
 Expected output
 ---------------
 
-The default PNG colormap is viridis. The six-feature example uses a square of side ``ceil(sqrt(6))``; NPY stores an HW scalar raster. The mapping encoder writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points to PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` records the feature grid. See :ref:`native-image-export` for classification, regression and unsupervised organization.
+The default PNG colormap is viridis. The six-feature example uses the default canvas, a square of side ``ceil(sqrt(6))``; NPY stores an HW scalar raster. The mapping encoder writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points to PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` records the feature grid. See :ref:`native-image-export` for classification, regression and unsupervised organization.
 
 Implementation improvements in 1.4.2
 ------------------------------------
+
+Historical comparison between versions 1.4.1 and 1.4.2.
 
 .. list-table::
    :header-rows: 1
@@ -275,8 +313,8 @@ Implementation improvements in 1.4.2
      - ``fitted_state_``, ``coordinates_`` and layout queries expose them directly.
      - Read-only. The encoding does not change.
 
-The multidimensional scaling, the hill climbing and the use of MPI are the same
-as in version 1.4.1. Fitting again is not required for these options, except to
+In that release, the multidimensional scaling, the hill climbing and the use of
+MPI were the same as in version 1.4.1. Fitting again is not required for these options, except to
 change the layout itself.
 
 The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
@@ -284,7 +322,7 @@ The checks on ``format="both"`` destinations and the state properties are common
 Limitations and reproducibility
 -------------------------------
 
-Fitting launches an MPI subprocess and uses temporary intermediate files in the working directory. Use a writable isolated directory and avoid overlapping fits there. Record the MPI runtime and library versions.
+Fitting launches an MPI subprocess and exchanges intermediate files with it in its own temporary directory, which is removed afterwards, also when the fit fails. Concurrent fits do not share files, and the working directory is left untouched. ``transform`` requires the columns of ``fit``, with the same names and order. Record the MPI runtime and library versions.
 
 Blog & Tutorials
 ----------------
@@ -310,7 +348,7 @@ References
 
 `Original REFINED repository <https://github.com/omidbazgirTTU/REFINED>`__.
 
-`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/refined.py>`__.
+`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.3/TINTOlib/refined.py>`__.
 
 **Cite TINTOlib**
 

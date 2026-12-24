@@ -215,6 +215,10 @@ encoder with ``format="npy"`` or set ``encoder.png_clip = None`` first. A list
 raises ``TypeError``, and subclasses of the two transformers need explicit
 bounds.
 
+``None`` and ``"auto"`` gave similar accuracy in our tests. Use ``"auto"`` when
+absolute intensity matters or isolated outliers are expected. Consider ``None``
+when all features may drift together.
+
 The following example draws all PNG files of TRAIN and validation on the 0 to 1
 scale of the fitted ``MinMaxScaler``.
 
@@ -235,7 +239,7 @@ scale of the fitted ``MinMaxScaler``.
    root = Path(mkdtemp(prefix="png-clip-")).resolve()
 
    encoder = TINTO(
-       problem="unsupervised", pixels=4, relocate="lsa",
+       problem="unsupervised", image_size=(4, 4), relocate="lsa",
        format="both", png_clip="auto", random_seed=42,
    )
    encoder.fit(train)
@@ -380,23 +384,37 @@ the destination before fitting or writing:
 * The path must not contain ``..`` or symbolic links, including its parent
   directories. Both raise ``ValueError``. The macOS system links ``/tmp``,
   ``/var`` and ``/etc`` are accepted as parent directories.
-* The file system must support hard links, which are used to publish each pair
-  without overwriting. The files are readable and writable only by their owner
-  (mode ``0600``).
+* Hard links are used to publish each pair without overwriting, but they are
+  not required. On a file system without them, for example exFAT, each file is
+  created exclusively and written directly under its final name. Another process
+  can see it half written, and it can be left incomplete if the process dies. An
+  existing file is never replaced.
+* The files get your usual permissions (the umask default), as ``format="png"``
+  does. Use ``umask 077`` for owner-only files.
 
 ``Path(folder).resolve()`` returns a path without links or ``..``, as in the
 examples of this manual.
 
 Before publishing the problem CSV and the manifest, the encoder checks sample
 counts, route uniqueness, and matching stems and subfolders. If export fails, it
-removes the files and directories it created. If something cannot be removed,
-it raises ``RuntimeError`` with the affected paths. New parent directories can
-remain, and a file whose identity changed during the export is left in place.
+removes the files and directories it created, including the missing parent
+folders if they are still empty. If something cannot be removed, it raises
+``RuntimeError`` with the affected paths, and a file whose identity changed
+during the export is left in place. On a file system without hard links, this
+cleanup checks the identity of each file before deleting it, but it does not
+protect against another process that modifies the folder at the same time.
 
-Exports with ``format="npy"`` have fewer checks. BarGraph, DistanceMatrix,
-Combination, FeatureWrap and SuperTML apply the same path checks and replace
-each file atomically. BIE and Clusters write atomically without checking parent
-directories. The mapping encoders write directly to the destination.
+In all twelve encoders, an export with ``format="npy"`` checks the path before
+``fit`` and before creating directories. An output folder, subfolder or file
+reached through a symbolic link raises ``ValueError``, and the macOS links
+``/tmp``, ``/var`` and ``/etc`` are accepted. Each NPY file is written
+atomically, without flushing it to disk, with your usual permissions. An
+existing regular file is overwritten, and a read-only one is not replaced.
+
+TINTO, IGTD, REFINED, DeepInsight, Fotomics, BIE and Clusters gained these
+checks in 1.4.3 and still accept ``..`` in the output folder where it is safe.
+Their problem CSV is written atomically, and so is the feature-position CSV of
+the mapping encoders.
 
 Blog & Tutorials
 ----------------

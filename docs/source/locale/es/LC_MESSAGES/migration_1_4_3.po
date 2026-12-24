@@ -1,0 +1,640 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:4
+msgid "Migrating from 1.4.2 to 1.4.3"
+msgstr "Migración de la 1.4.2 a la 1.4.3"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:8
+msgid ""
+"What changes from TINTOlib 1.4.2 to 1.4.3, how to reproduce the earlier images and "
+"which parameters are deprecated."
+msgstr ""
+"Qué cambia de TINTOlib 1.4.2 a 1.4.3, cómo reproducir las imágenes anteriores y qué "
+"parámetros están obsoletos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:9
+msgid ""
+"Version 1.4.3 changes some defaults and behaviors, and deprecates some parameters. Read"
+" the first table before running 1.4.2 code with it."
+msgstr ""
+"La versión 1.4.3 cambia algunos valores predeterminados y comportamientos, y declara "
+"obsoletos algunos parámetros. Lea la primera tabla antes de ejecutar con ella código de"
+" la 1.4.2."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:13
+msgid "What changes if you change nothing"
+msgstr "Qué cambia si no modifica nada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:20
+msgid "Encoder"
+msgstr "Codificador"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:21
+msgid "Without any code change"
+msgstr "Sin ningún cambio en el código"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:22
+msgid "To get the 1.4.2 result"
+msgstr "Para obtener el resultado de la 1.4.2"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:23
+msgid "TINTO"
+msgstr "TINTO"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:24
+msgid "Features are relocated to distinct pixels when this is admissible."
+msgstr "Las variables se reubican en píxeles distintos cuando es admisible."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:25
+msgid "``relocate=None``"
+msgstr "``relocate=None``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:26
+msgid "TINTO with ``submatrix=False`` and ``blur=True``"
+msgstr "TINTO con ``submatrix=False`` y ``blur=True``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:27
+msgid "``train_m`` is now ``False``, so images no longer depend on the batch."
+msgstr "``train_m`` vale ahora ``False``, así que las imágenes ya no dependen del lote."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:28
+msgid "``train_m=True`` and ``relocate=None``, while ``train_m`` exists"
+msgstr "``train_m=True`` y ``relocate=None``, mientras exista ``train_m``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:29
+msgid "DeepInsight and Fotomics"
+msgstr "DeepInsight y Fotomics"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:30
+msgid ""
+"Features that share a pixel are relocated when this is admissible. The canvas can now "
+"be omitted and is 20 by 20."
+msgstr ""
+"Las variables que comparten píxel se reubican cuando es admisible. El lienzo puede "
+"omitirse ahora y es de 20 por 20."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:32
+msgid "IGTD"
+msgstr "IGTD"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:33
+msgid "The canvas is the smallest square that holds the features, not 6 by 6."
+msgstr "El lienzo es el cuadrado más pequeño que contiene las variables, no 6 por 6."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:34
+msgid "``image_size=(6, 6)``"
+msgstr "``image_size=(6, 6)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:35
+msgid "REFINED and Clusters"
+msgstr "REFINED y Clusters"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:36
+msgid "The same canvas, with the exception in :ref:`migration-known-limitation`."
+msgstr "El mismo lienzo, con la excepción de :ref:`migration-known-limitation`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:37
+msgid "Nothing to do"
+msgstr "No hay que hacer nada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:38
+msgid "SuperTML with variable font"
+msgstr "SuperTML con fuente variable"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:39
+msgid "The TRAIN rows are shuffled with ``random_seed``, 1 by default."
+msgstr "Las filas de TRAIN se barajan con ``random_seed``, 1 de forma predeterminada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:40
+msgid "See :ref:`migration-columns-featurewrap-supertml`"
+msgstr "Consulte :ref:`migration-columns-featurewrap-supertml`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:41
+msgid "FeatureWrap"
+msgstr "FeatureWrap"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:42
+msgid "The encoding is learned on TRAIN only. Saved models must be fitted again."
+msgstr ""
+"La codificación se aprende sólo con TRAIN. Hay que volver a ajustar los modelos "
+"guardados."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:44
+msgid "All twelve encoders"
+msgstr "Los doce codificadores"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:45
+msgid "``transform`` requires the feature columns of TRAIN, with the same names and order."
+msgstr ""
+"``transform`` exige las columnas de variables de TRAIN, con los mismos nombres y en el "
+"mismo orden."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:46
+msgid "Pass the TRAIN columns"
+msgstr "Pase las columnas de TRAIN"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:48
+msgid ""
+"NPY and CSV files of ``format=\"npy\"``, and all files of ``format=\"both\"``, get your"
+" usual permissions instead of ``0600`` where it was used."
+msgstr ""
+"Los archivos NPY y CSV de ``format=\"npy\"``, y todos los de ``format=\"both\"``, "
+"reciben sus permisos habituales en lugar de ``0600`` donde se usaba."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:49
+msgid "Use ``umask 077`` for owner-only files"
+msgstr "Use ``umask 077`` para archivos accesibles sólo por su propietario"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:54
+msgid "Relocation by default"
+msgstr "Reubicación de forma predeterminada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:56
+msgid ""
+"TINTO, DeepInsight and Fotomics now relocate features so that no two of them share a "
+"pixel, using an exact assignment solver (``relocate=\"lsa\"``), whenever the "
+"configuration and the data allow it. Use ``relocate=None`` to reproduce the original "
+"method."
+msgstr ""
+"TINTO, DeepInsight y Fotomics reubican ahora las variables para que no haya dos en el "
+"mismo píxel, con un algoritmo de asignación exacto (``relocate=\"lsa\"``), siempre que "
+"la configuración y los datos lo permitan. Use ``relocate=None`` para reproducir el "
+"método original."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:61
+msgid ""
+"Relocation improved development-set performance in most of our comparisons (97 of 132),"
+" but not in every dataset or architecture. The comparisons used 20x20, PCA and no blur;"
+" Fotomics was evaluated with MinMax scaling and ``outliers_treatment='max/min'``, not "
+"with its defaults (LogScaler and ``'zero'``)."
+msgstr ""
+"La reubicación mejoró el rendimiento en el conjunto de desarrollo en la mayoría de "
+"nuestras comparaciones (97 de 132), pero no en todos los conjuntos de datos ni "
+"arquitecturas. Las comparaciones usaron 20x20, PCA y sin desenfoque; Fotomics se evaluó"
+" con escalado MinMax y ``outliers_treatment='max/min'``, no con sus valores "
+"predeterminados (LogScaler y ``'zero'``)."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:63
+msgid ""
+"In TINTO the assignment is global, so features that did not share a pixel can also "
+"move. In DeepInsight and Fotomics only features that share a pixel move."
+msgstr ""
+"En TINTO la asignación es global, así que también pueden moverse variables que no "
+"compartían píxel. En DeepInsight y Fotomics sólo se mueven las variables que comparten "
+"píxel."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:66
+msgid ""
+"An **omitted** ``relocate`` behaves as in 1.4.2, without an error or a warning, when "
+"relocation is not admissible:"
+msgstr ""
+"Un ``relocate`` **omitido** se comporta como en la 1.4.2, sin error ni aviso, cuando la"
+" reubicación no es admisible:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:69
+msgid ""
+"TINTO with an ``algorithm`` other than ``\"PCA\"``, with ``submatrix=False``, with a "
+"canvas side below 2 or with another setting that an active ``relocate`` rejects, with "
+"duplicated feature names, with non-finite TRAIN values, or with fewer than 2 features "
+"or samples."
+msgstr ""
+"TINTO con un ``algorithm`` distinto de ``\"PCA\"``, con ``submatrix=False``, con un "
+"lado del lienzo inferior a 2 o con otro ajuste que un ``relocate`` activo rechace, con "
+"nombres de variables duplicados, con valores de TRAIN no finitos o con menos de 2 "
+"variables o muestras."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:73
+msgid "DeepInsight with an ``algorithm_rd`` other than ``\"PCA\"``."
+msgstr "DeepInsight con un ``algorithm_rd`` distinto de ``\"PCA\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:74
+msgid "DeepInsight and Fotomics when ``algorithm_opt`` is given."
+msgstr "DeepInsight y Fotomics cuando se indica ``algorithm_opt``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:75
+msgid "All three with more features than pixels."
+msgstr "Los tres cuando hay más variables que píxeles."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:77
+msgid ""
+"An **explicit** ``None``, ``\"lsa\"`` or ``\"greedy\"`` behaves as in 1.4.2, with its "
+"errors. ``relocate_metric`` without ``relocate`` asks for ``\"lsa\"``."
+msgstr ""
+"Un ``None``, ``\"lsa\"`` o ``\"greedy\"`` **explícito** se comporta como en la 1.4.2, "
+"con sus errores. ``relocate_metric`` sin ``relocate`` pide ``\"lsa\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:79
+msgid ""
+"The choice is made at each ``fit``. When the argument is omitted, the attribute "
+"``relocate`` is ``None`` before ``fit`` and holds the applied value afterwards. "
+"Assigning it before ``fit`` makes the value explicit."
+msgstr ""
+"La decisión se toma en cada ``fit``. Cuando el argumento se omite, el atributo "
+"``relocate`` es ``None`` antes de ``fit`` y después contiene el valor aplicado. "
+"Asignarlo antes de ``fit`` convierte el valor en explícito."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:82
+msgid ""
+"There is no automatic size limit. The cost table of TINTO takes about 8 bytes × "
+"features × pixels, for example about 800 MB with a 224 by 224 canvas and 2000 features."
+" ``relocate=None`` avoids it."
+msgstr ""
+"No hay un límite de tamaño automático. La tabla de costes de TINTO ocupa unos 8 bytes ×"
+" variables × píxeles; por ejemplo, unos 800 MB con un lienzo de 224 por 224 y 2000 "
+"variables. ``relocate=None`` la evita."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:87
+msgid "IGTD canvas"
+msgstr "Lienzo de IGTD"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:92
+msgid "Features"
+msgstr "Variables"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:93
+msgid "1.4.2"
+msgstr "1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:94
+msgid "1.4.3 without a size"
+msgstr "1.4.3 sin indicar tamaño"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:95
+msgid "To reproduce 1.4.2"
+msgstr "Para reproducir la 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:96
+msgid "Up to 25"
+msgstr "Hasta 25"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:97
+msgid "6 by 6"
+msgstr "6 por 6"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:98
+msgid "Side ``ceil(sqrt(F))``"
+msgstr "Lado ``ceil(sqrt(F))``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:100
+msgid "26 to 36"
+msgstr "De 26 a 36"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:104
+msgid "Above 36"
+msgstr "Más de 36"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:105
+msgid "``fit`` raised an error"
+msgstr "``fit`` producía un error"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:107
+msgid "It failed before"
+msgstr "Antes fallaba"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:109
+msgid "An unknown ``fea_dist_method`` now raises ``ValueError``."
+msgstr "Un ``fea_dist_method`` desconocido produce ahora ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:114
+msgid "Deprecated parameters"
+msgstr "Parámetros obsoletos"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:118
+msgid ""
+"The parameters and values in this table are deprecated and will be removed in a future "
+"version. Both the old and the new forms work for now, and the old ones emit a "
+"``FutureWarning``. Use the valid form in new code and update existing code before the "
+"old one is removed."
+msgstr ""
+"Los parámetros y valores de esta tabla están obsoletos y se eliminarán en una versión "
+"futura. De momento funcionan tanto las formas antiguas como las nuevas, y las antiguas "
+"emiten un ``FutureWarning``. Use la forma vigente en el código nuevo y actualice el "
+"existente antes de que se elimine la antigua."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:126
+msgid "Deprecated"
+msgstr "Obsoleto"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:127
+msgid "Valid form"
+msgstr "Forma vigente"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:128
+msgid "Deprecated since"
+msgstr "Obsoleto desde"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:129
+msgid ":doc:`TINTO <tinto>`"
+msgstr ":doc:`TINTO <tinto>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:130
+msgid "``pixels=n``"
+msgstr "``pixels=n``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:131
+msgid "``image_size=(n, n)``"
+msgstr "``image_size=(n, n)``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:132
+msgid "1.4.3"
+msgstr "1.4.3"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:133
+msgid ":doc:`SuperTML <supertml>`"
+msgstr ":doc:`SuperTML <supertml>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:137
+msgid ":doc:`IGTD <igtd>`"
+msgstr ":doc:`IGTD <igtd>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:138
+msgid "``scale=[height, width]``"
+msgstr "``scale=[height, width]``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:139
+msgid "``image_size=(height, width)``"
+msgstr "``image_size=(height, width)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:141
+msgid ":doc:`DeepInsight <deepInsight>` and :doc:`Fotomics <fotomics>`"
+msgstr ":doc:`DeepInsight <deepInsight>` y :doc:`Fotomics <fotomics>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:142
+msgid "``image_dim=n``, also as the first positional argument, as in ``DeepInsight(20)``"
+msgstr "``image_dim=n``, también como primer argumento posicional, como en ``DeepInsight(20)``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:145
+msgid ":doc:`FeatureWrap <featureWrap>`"
+msgstr ":doc:`FeatureWrap <featureWrap>`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:146
+msgid "``size=(height, width)``"
+msgstr "``size=(height, width)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:150
+msgid "``train_m=True`` or ``False``"
+msgstr "``train_m=True`` o ``False``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:151
+msgid "Omit it"
+msgstr "Omitirlo"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:154
+msgid "``relocate=True`` or ``False``, and ``algorithm_opt``"
+msgstr "``relocate=True`` o ``False``, y ``algorithm_opt``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:155
+msgid "``relocate=None``, ``\"lsa\"`` or ``\"greedy\"``"
+msgstr "``relocate=None``, ``\"lsa\"`` o ``\"greedy\"``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:157
+msgid ":doc:`Clusters <clusters>`"
+msgstr ":doc:`Clusters <clusters>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:158
+msgid "``normalize=True`` or ``False``"
+msgstr "``normalize=True`` o ``False``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:159
+msgid "Omit it. It has no effect."
+msgstr "Omitirlo. No tiene efecto."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:160
+msgid "1.3.3"
+msgstr "1.3.3"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:161
+msgid "All encoders"
+msgstr "Todos los codificadores"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:162
+msgid "``problem=\"supervised\"``"
+msgstr "``problem=\"supervised\"``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:163
+msgid "``problem=\"classification\"``"
+msgstr "``problem=\"classification\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:164
+msgid "Earlier versions"
+msgstr "Versiones anteriores"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:166
+msgid ""
+"A deprecated size parameter and the equivalent ``image_size`` give the same result. "
+"Passing both raises ``ValueError``."
+msgstr ""
+"Un parámetro de tamaño obsoleto y el ``image_size`` equivalente dan el mismo resultado."
+" Pasar ambos produce ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:185
+msgid "Three cases need care:"
+msgstr "Tres casos requieren atención:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:187
+msgid ""
+"``problem`` gives its name to the problem CSV. After replacing ``\"supervised\"``, the "
+"file is ``classification.csv`` instead of ``supervised.csv``."
+msgstr ""
+"``problem`` da nombre al CSV del problema. Al sustituir ``\"supervised\"``, el archivo "
+"es ``classification.csv`` en lugar de ``supervised.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:190
+msgid ""
+"``algorithm_opt=\"greedy\"`` without relocation selects the solver of the initial "
+"assignment and has no exact substitute. Do not replace it with ``relocate=\"greedy\"``,"
+" which adds relocation. See :ref:`relocation-migration`."
+msgstr ""
+"``algorithm_opt=\"greedy\"`` sin reubicación selecciona el algoritmo de la asignación "
+"inicial y no tiene un sustituto exacto. No lo sustituya por ``relocate=\"greedy\"``, "
+"que añade reubicación. Consulte :ref:`relocation-migration`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:193
+msgid ""
+"``train_m=True`` is the only way to get the earlier batch-dependent images while the "
+"parameter exists."
+msgstr ""
+"``train_m=True`` es la única forma de obtener las imágenes anteriores, que dependen del"
+" lote, mientras el parámetro exista."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:199
+msgid "Feature columns, FeatureWrap and SuperTML"
+msgstr "Columnas de variables, FeatureWrap y SuperTML"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:201
+msgid ""
+"**Columns.** ``transform`` raises ``ValueError``, before writing anything, if the "
+"feature columns differ from those of ``fit`` in number, name or order. Labels are "
+"compared as values, so a model fitted on integer labels rejects the same data read from"
+" CSV with string headers. Correlated BIE without a transformer still accepts any order."
+msgstr ""
+"**Columnas.** ``transform`` produce ``ValueError``, antes de escribir nada, si las "
+"columnas de variables difieren de las de ``fit`` en número, nombre u orden. Las "
+"etiquetas se comparan como valores, así que un modelo ajustado con etiquetas enteras "
+"rechaza los mismos datos leídos de un CSV con cabeceras de texto. BIE correlacionado "
+"sin transformador sigue aceptando cualquier orden."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:207
+msgid ""
+"**FeatureWrap.** ``fit`` learns the scaling, the limits and the vocabularies. "
+"``fit_transform`` on the same data gives the 1.4.2 images, but ``transform`` on new "
+"data can differ, and the batch-dependent result of 1.4.2 cannot be reproduced."
+msgstr ""
+"**FeatureWrap.** ``fit`` aprende el escalado, los límites y los vocabularios. "
+"``fit_transform`` sobre los mismos datos da las imágenes de la 1.4.2, pero "
+"``transform`` sobre datos nuevos puede diferir, y el resultado dependiente del lote de "
+"la 1.4.2 no se puede reproducir."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:214
+msgid ""
+"Fit again on TRAIN the FeatureWrap models saved with 1.4.2 or earlier. Otherwise "
+"``transform`` raises ``RuntimeError``."
+msgstr ""
+"Vuelva a ajustar con TRAIN los modelos de FeatureWrap guardados con la 1.4.2 o "
+"anteriores. De lo contrario, ``transform`` produce ``RuntimeError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:216
+msgid ""
+"**SuperTML, variable font.** Version 1.4.2 shuffled the rows with the global generator "
+"of NumPy. If you called ``np.random.seed(s)`` before fitting, ``random_seed=s`` gives "
+"the same order; ``random_seed`` also seeds the random forest. Runs of 1.4.2 without "
+"that call cannot be reproduced."
+msgstr ""
+"**SuperTML, fuente variable.** La versión 1.4.2 barajaba las filas con el generador "
+"global de NumPy. Si llamaba a ``np.random.seed(s)`` antes de ajustar, ``random_seed=s``"
+" da el mismo orden; ``random_seed`` fija además la semilla del bosque aleatorio. Las "
+"ejecuciones de la 1.4.2 sin esa llamada no se pueden reproducir."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:221
+msgid ""
+"**SuperTML, equal font.** An image that cannot give every cell at least one pixel now "
+"raises ``ValueError`` in ``fit``, for example ``image_size=(1, 80)`` with 4 features. "
+"Version 1.4.2 wrote unusable images with overlapping texts."
+msgstr ""
+"**SuperTML, fuente igual.** Una imagen que no pueda dar al menos un píxel a cada celda "
+"produce ahora ``ValueError`` en ``fit``, por ejemplo ``image_size=(1, 80)`` con 4 "
+"variables. La versión 1.4.2 escribía imágenes inservibles con textos superpuestos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:226
+msgid "Saved models"
+msgstr "Modelos guardados"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:228
+msgid ""
+"Models keep their canvas, layout, ``relocate`` and ``train_m``, with no warning and no "
+"new fit, except FeatureWrap. Fitting a loaded 1.4.2 model again keeps ``relocate`` and "
+"``train_m`` as they were saved."
+msgstr ""
+"Los modelos conservan su lienzo, su disposición, ``relocate`` y ``train_m``, sin avisos"
+" ni un nuevo ajuste, salvo FeatureWrap. Volver a ajustar un modelo de la 1.4.2 cargado "
+"mantiene ``relocate`` y ``train_m`` tal como se guardaron."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:231
+msgid ""
+"The column check uses the names that the old state already holds. States that hold "
+"none, for example Clusters other than ``kde``, are not checked."
+msgstr ""
+"La comprobación de columnas usa los nombres que el estado antiguo ya contiene. No se "
+"comprueban los estados que no contienen ninguno, por ejemplo los de Clusters salvo "
+"``kde``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:233
+msgid ""
+"A Clusters state without ``format`` now loads with ``\"png\"``. Set ``format`` after "
+"loading if you relied on the value of the receiving encoder."
+msgstr ""
+"Un estado de Clusters sin ``format`` se carga ahora con ``\"png\"``. Asigne ``format`` "
+"después de cargar si dependía del valor del codificador que lo recibe."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:235
+msgid "Models saved with 1.4.3 are not supported by earlier versions."
+msgstr "Las versiones anteriores no admiten los modelos guardados con la 1.4.3."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:238
+msgid "Files and loading"
+msgstr "Archivos y carga"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:240
+msgid ""
+"``load_images`` applies the element limit to each image and limits the batch to 2 GiB "
+"with ``max_batch_bytes``. ``None`` disables that limit. See :ref:`io-load-images`."
+msgstr ""
+"``load_images`` aplica el límite de elementos a cada imagen y limita el lote a 2 GiB "
+"con ``max_batch_bytes``. ``None`` desactiva ese límite. Consulte :ref:`io-load-images`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:243
+msgid ""
+"With ``format=\"npy\"``, files are no longer flushed to disk, an existing read-only NPY"
+" is not replaced, and output paths through symbolic links are refused."
+msgstr ""
+"Con ``format=\"npy\"``, ya no se fuerza la escritura de los archivos a disco, no se "
+"sustituye un NPY existente de sólo lectura y se rechazan las rutas de salida a través "
+"de enlaces simbólicos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:246
+msgid ""
+"``format=\"both\"`` now works on file systems without hard links, for example exFAT, "
+"and never replaces an existing file. There each file is written directly under its "
+"final name: another process can see it half written, and it can be left incomplete if "
+"the process dies. The cleanup after a failure checks the identity of each file before "
+"deleting it, but does not protect against another process that modifies the folder at "
+"the same time. See :ref:`dual-export-destination`."
+msgstr ""
+"``format=\"both\"`` funciona ahora en sistemas de archivos sin enlaces duros, por "
+"ejemplo exFAT, y nunca sustituye un archivo existente. En ellos cada archivo se escribe"
+" directamente con su nombre final: otro proceso puede verlo a medio escribir, y puede "
+"quedar incompleto si el proceso muere. La limpieza tras un fallo comprueba la identidad"
+" de cada archivo antes de borrarlo, pero no protege frente a otro proceso que modifique"
+" la carpeta a la vez. Consulte :ref:`dual-export-destination`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:257
+msgid "Known limitation"
+msgstr "Limitación conocida"
+
+#: ../../../../TINTOlib-Documentation/docs/source/migration_1_4_3.rst:259
+msgid ""
+"Clusters with ``algorithm=\"mixMethod\"``, ``ensamMethod=[\"factor\"]`` and fewer TRAIN"
+" samples than ``n_clusters`` can give a canvas larger than in 1.4.2, with more padding "
+"and no loss of information."
+msgstr ""
+"Clusters con ``algorithm=\"mixMethod\"``, ``ensamMethod=[\"factor\"]`` y menos muestras"
+" de TRAIN que ``n_clusters`` puede dar un lienzo mayor que en la 1.4.2, con más relleno"
+" y sin pérdida de información."

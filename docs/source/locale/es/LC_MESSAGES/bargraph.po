@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 14:43+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -348,10 +348,6 @@ msgstr "entero > 0"
 msgid "``1``"
 msgstr "``1``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:65
-msgid "The width of each bar in pixels."
-msgstr "Anchura de cada barra en píxeles."
-
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:66
 msgid "``gap``"
@@ -366,10 +362,6 @@ msgstr "entero >= 0"
 msgid "``0``"
 msgstr "``0``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:69
-msgid "The gap between bars in pixels."
-msgstr "Separación entre barras en píxeles."
-
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:70
 msgid "``zoom``"
@@ -378,14 +370,6 @@ msgstr "``zoom``"
 #: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:71
 msgid "Positive integer"
 msgstr "Entero positivo"
-
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:73
-msgid ""
-"Multiplication factor determining the size of the saved image relative to the "
-"original size."
-msgstr ""
-"Factor multiplicativo que determina el tamaño de la imagen guardada respecto de la "
-"original."
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:74
@@ -504,16 +488,6 @@ msgid ""
 msgstr ""
 "``pixel_width`` ensancha cada barra y también hace más alta la imagen, por lo que las"
 " alturas tienen más niveles. Fija el margen por encima y por debajo de las barras."
-
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:107
-msgid ""
-"``gap`` separates the bars. ``0`` joins them, so two similar neighbors look like one "
-"wide bar. The constructor does not reject a negative value, which is not a valid "
-"geometry."
-msgstr ""
-"``gap`` separa las barras. ``0`` las une, por lo que dos vecinas parecidas parecen "
-"una sola barra ancha. El constructor no rechaza un valor negativo, que no es una "
-"geometría válida."
 
 #: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:108
 msgid ""
@@ -734,10 +708,6 @@ msgstr "``get_feature_regions()`` y ``spatial_metadata_`` la describen."
 msgid "Read-only. The encoding does not change."
 msgstr "Sólo lectura. La codificación no cambia."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:279
-msgid "The bar construction is unchanged. ``clip_bars`` is a TINTOlib option."
-msgstr "La construcción de las barras no cambia. ``clip_bars`` es una opción de TINTOlib."
-
 #: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:281
 msgid ""
 "The checks on ``format=\"both\"`` destinations and the state properties are common to"
@@ -750,21 +720,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:284
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
-
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:286
-msgid ""
-"Small feature counts or incompatible spacing can leave little vertical room for bars."
-" Preserve feature order when comparing the same bar positions across splits. With "
-"``clip_bars=False``, a validation value below the TRAIN minimum can light almost a "
-"full column, because a negative height wraps around. ``clip_bars=True`` draws no bar "
-"in that case and raises ``ValueError`` for non-finite values."
-msgstr ""
-"Un número pequeño de variables o un espaciado incompatible pueden dejar poco espacio "
-"vertical para las barras. Conserve el orden de las variables al comparar las mismas "
-"posiciones de barra entre particiones. Con ``clip_bars=False``, un valor de "
-"validación inferior al mínimo de TRAIN puede iluminar casi toda la columna, porque "
-"una altura negativa continúa desde el extremo opuesto. ``clip_bars=True`` no dibuja "
-"ninguna barra en ese caso y lanza ``ValueError`` si hay valores no finitos."
 
 #: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:289
 msgid "References"
@@ -799,14 +754,6 @@ msgstr ""
 "`Código de investigación de las tres codificaciones <https://github.com/anuraganands"
 "/Non-image-data-classification-with-CNN>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:305
-msgid ""
-"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/barGraph.py>`__."
-msgstr ""
-"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/barGraph.py>`__."
-
 #: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:307
 msgid "**Cite TINTOlib**"
 msgstr "**Cómo citar TINTOlib**"
@@ -835,3 +782,85 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:313
 msgid "**BibTeX**"
 msgstr "**BibTeX**"
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:44
+msgid ""
+"``problem=\"supervised\"`` is deprecated and will be removed in a future version. It is"
+" accepted for now and emits a ``FutureWarning``. Use ``problem=\"classification\"`` in "
+"new code and update existing code before the old value is removed. The problem CSV "
+"takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``."
+msgstr ""
+"``problem=\"supervised\"`` está obsoleto y se eliminará en una versión futura. De "
+"momento se acepta y emite un ``FutureWarning``. Use ``problem=\"classification\"`` en "
+"el código nuevo y actualice el existente antes de que se elimine el valor antiguo. El "
+"CSV del problema toma su nombre de este valor, así que ``supervised.csv`` pasa a ser "
+"``classification.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:77
+msgid ""
+"The width of each bar in pixels. Booleans and non-integers raise ``TypeError``, and "
+"values below 1 raise ``ValueError``."
+msgstr ""
+"Anchura de cada barra en píxeles. Los booleanos y los valores no enteros producen "
+"``TypeError``, y los menores que 1 producen ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:81
+msgid ""
+"The gap between bars in pixels. Booleans and non-integers raise ``TypeError``, and "
+"negative values raise ``ValueError``."
+msgstr ""
+"Separación entre barras en píxeles. Los booleanos y los valores no enteros producen "
+"``TypeError``, y los negativos producen ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:85
+msgid ""
+"Multiplication factor determining the size of the saved image relative to the original "
+"size. Booleans and non-integers raise ``TypeError``, and values below 1 raise "
+"``ValueError``."
+msgstr ""
+"Factor de multiplicación que determina el tamaño de la imagen guardada respecto al "
+"original. Los booleanos y los valores no enteros producen ``TypeError``, y los menores "
+"que 1 producen ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:119
+msgid ""
+"``gap`` separates the bars. ``0`` joins them, so two similar neighbors look like one "
+"wide bar. A negative value raises ``ValueError``."
+msgstr ""
+"``gap`` separa las barras. ``0`` las une, de modo que dos vecinas parecidas se ven como"
+" una sola barra ancha. Un valor negativo produce ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:270
+msgid "Historical comparison between versions 1.4.1 and 1.4.2."
+msgstr "Comparación histórica entre las versiones 1.4.1 y 1.4.2."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:293
+msgid "The bar construction was unchanged in that release. ``clip_bars`` is a TINTOlib option."
+msgstr ""
+"La construcción de las barras no cambió en aquella versión. ``clip_bars`` es una opción"
+" de TINTOlib."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:300
+msgid ""
+"Small feature counts or incompatible spacing can leave little vertical room for bars. "
+"``transform`` requires the columns of ``fit``, with the same names and in the same "
+"order, and raises ``ValueError`` before writing anything otherwise. With "
+"``clip_bars=False``, a validation value below the TRAIN minimum can light almost a full"
+" column, because a negative height wraps around. ``clip_bars=True`` draws no bar in "
+"that case and raises ``ValueError`` for non-finite values."
+msgstr ""
+"Un número pequeño de variables o una separación incompatible pueden dejar poco espacio "
+"vertical para las barras. ``transform`` exige las columnas de ``fit``, con los mismos "
+"nombres y en el mismo orden, y en caso contrario produce ``ValueError`` antes de "
+"escribir nada. Con ``clip_bars=False``, un valor de validación por debajo del mínimo de"
+" TRAIN puede iluminar casi una columna completa, porque una altura negativa da la "
+"vuelta. ``clip_bars=True`` no dibuja ninguna barra en ese caso y produce ``ValueError``"
+" con valores no finitos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bargraph.rst:319
+msgid ""
+"`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/barGraph.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/barGraph.py>`__."

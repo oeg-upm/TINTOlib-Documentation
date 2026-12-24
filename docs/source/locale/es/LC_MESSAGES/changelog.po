@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 14:43+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -26,16 +26,6 @@ msgstr "Historial de cambios"
 #: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:5
 msgid "1.4.2.post1 (2026-12-23)"
 msgstr "1.4.2.post1 (2026-12-23)"
-
-#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:7
-msgid ""
-"Editorial distribution of 1.4.2 with a revised PyPI description and package metadata."
-" The library code and dependencies are those of 1.4.2. This is the recommended "
-"distribution. See :ref:`installation`."
-msgstr ""
-"Distribución editorial de 1.4.2 con la descripción de PyPI y los metadatos del "
-"paquete revisados. El código de la biblioteca y las dependencias son los de 1.4.2. Es"
-" la distribución recomendada. Consulte :ref:`installation`."
 
 #. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:12
@@ -189,24 +179,198 @@ msgstr ""
 " forma predeterminada. Establezca ``correlated=False`` para usar BIE clásico. BIE no "
 "supervisado conserva el orden de entrada de las variables."
 
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:5
+msgid "1.4.3 (2026-12-24)"
+msgstr "1.4.3 (2026-12-24)"
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:7
+msgid ""
+":doc:`migration_1_4_3` says what changes if you change nothing and how to reproduce "
+"1.4.2."
+msgstr ""
+":doc:`migration_1_4_3` explica qué cambia si no modifica nada y cómo reproducir la "
+"1.4.2."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:12
+msgid ""
+":doc:`TINTO <tinto>`, :doc:`DeepInsight <deepInsight>` and :doc:`Fotomics <fotomics>` "
+"relocate features by default when the configuration and the data allow it. "
+"``relocate=None`` reproduces the original method."
+msgstr ""
+":doc:`TINTO <tinto>`, :doc:`DeepInsight <deepInsight>` y :doc:`Fotomics <fotomics>` "
+"reubican las variables de forma predeterminada cuando la configuración y los datos lo "
+"permiten. ``relocate=None`` reproduce el método original."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:16
+msgid ""
+":doc:`IGTD <igtd>` uses the smallest square that holds the features instead of a 6 by 6"
+" canvas. ``image_size=(6, 6)`` reproduces the earlier canvas."
+msgstr ""
+":doc:`IGTD <igtd>` usa el cuadrado más pequeño que contiene las variables en lugar de "
+"un lienzo de 6 por 6. ``image_size=(6, 6)`` reproduce el lienzo anterior."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:18
+msgid ""
+"``train_m`` of :doc:`TINTO <tinto>` now defaults to ``False``, so each image depends "
+"only on its own sample."
+msgstr ""
+"``train_m`` de :doc:`TINTO <tinto>` vale ahora ``False`` de forma predeterminada, así "
+"que cada imagen depende sólo de su propia muestra."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:20
+msgid ""
+"``transform`` requires the feature columns of ``fit``, with the same names and order, "
+"in all twelve encoders."
+msgstr ""
+"``transform`` exige las columnas de variables de ``fit``, con los mismos nombres y en "
+"el mismo orden, en los doce codificadores."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:22
+msgid ""
+":doc:`FeatureWrap <featureWrap>` learns its encoding on TRAIN only. Saved models must "
+"be fitted again."
+msgstr ""
+":doc:`FeatureWrap <featureWrap>` aprende su codificación sólo con TRAIN. Hay que volver"
+" a ajustar los modelos guardados."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:24
+msgid ""
+"NPY and CSV files of ``format=\"npy\"``, and all files of ``format=\"both\"``, get your"
+" usual permissions instead of ``0600`` where earlier versions used it. Use ``umask "
+"077`` for owner-only files."
+msgstr ""
+"Los archivos NPY y CSV de ``format=\"npy\"``, y todos los de ``format=\"both\"``, "
+"reciben sus permisos habituales en lugar de ``0600``, que era el que usaban las "
+"versiones anteriores. Use ``umask 077`` para archivos accesibles sólo por su "
+"propietario."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:27
+msgid ""
+"``format=\"npy\"`` rejects paths with symbolic links in TINTO, IGTD, REFINED, "
+"DeepInsight, Fotomics, BIE and Clusters, no longer replaces a read-only NPY, and no "
+"longer flushes the files to disk."
+msgstr ""
+"``format=\"npy\"`` rechaza las rutas con enlaces simbólicos en TINTO, IGTD, REFINED, "
+"DeepInsight, Fotomics, BIE y Clusters, ya no sustituye un NPY de sólo lectura y ya no "
+"fuerza la escritura de los archivos a disco."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:30
+msgid ""
+":doc:`SuperTML <supertml>` orders the TRAIN rows of the variable-font mode with "
+"``random_seed``, and its equal-font mode rejects an image that is too small for its "
+"cells."
+msgstr ""
+":doc:`SuperTML <supertml>` ordena las filas de TRAIN del modo de fuente variable con "
+"``random_seed``, y su modo de fuente igual rechaza una imagen demasiado pequeña para "
+"sus celdas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:33
+msgid ""
+"Integer parameters of BarGraph, DistanceMatrix, Combination and SuperTML are validated "
+"strictly."
+msgstr ""
+"Los parámetros enteros de BarGraph, DistanceMatrix, Combination y SuperTML se validan "
+"de forma estricta."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:35
+msgid ""
+"``load_images`` applies the element limit to each image and limits the batch to 2 GiB. "
+"See :ref:`io-load-images`."
+msgstr ""
+"``load_images`` aplica el límite de elementos a cada imagen y limita el lote a 2 GiB. "
+"Consulte :ref:`io-load-images`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:38
+msgid "Deprecated parameters:"
+msgstr "Parámetros obsoletos:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:40
+msgid ""
+"``pixels``, ``scale``, ``image_dim`` and ``size`` are replaced by ``image_size``, and "
+"``train_m`` will be removed. They still work and emit a ``FutureWarning``. See :ref"
+":`deprecated-parameters-1-4-3`."
+msgstr ""
+"``pixels``, ``scale``, ``image_dim`` y ``size`` se sustituyen por ``image_size``, y "
+"``train_m`` se eliminará. Siguen funcionando y emiten un ``FutureWarning``. Consulte "
+":ref:`deprecated-parameters-1-4-3`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:46
+msgid ""
+"``image_size`` sets the canvas of TINTO, IGTD, REFINED, DeepInsight, Fotomics, "
+"Clusters, SuperTML and FeatureWrap, also a rectangular one. See :ref:`choose-image-"
+"size`."
+msgstr ""
+"``image_size`` define el lienzo de TINTO, IGTD, REFINED, DeepInsight, Fotomics, "
+"Clusters, SuperTML y FeatureWrap, también rectangular. Consulte :ref:`choose-image-"
+"size`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:49
+msgid "``max_batch_bytes`` in ``load_images``."
+msgstr "``max_batch_bytes`` en ``load_images``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:50
+msgid "``TINTOlib.__version__`` returns the installed version."
+msgstr "``TINTOlib.__version__`` devuelve la versión instalada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:51
+msgid ":doc:`custom_encoders` explains how to write an encoder."
+msgstr ":doc:`custom_encoders` explica cómo escribir un codificador."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:55
+msgid ""
+"Each REFINED fit uses its own temporary directory, so concurrent fits no longer "
+"interfere."
+msgstr ""
+"Cada ajuste de REFINED usa su propio directorio temporal, así que los ajustes "
+"simultáneos ya no interfieren entre sí."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:57
+msgid ""
+"``format=\"both\"`` works on file systems without hard links and removes the empty "
+"parent folders that it created when an export fails."
+msgstr ""
+"``format=\"both\"`` funciona en sistemas de archivos sin enlaces duros y elimina las "
+"carpetas superiores vacías que haya creado cuando una exportación falla."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:59
+msgid "A Clusters state without ``format`` loads with ``\"png\"``."
+msgstr "Un estado de Clusters sin ``format`` se carga con ``\"png\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:60
+msgid ""
+"IGTD raises ``ValueError`` for an unknown ``fea_dist_method``, and TINTO no longer "
+"fails with ``submatrix=False`` and ``train_m=False`` or ``verbose=True``."
+msgstr ""
+"IGTD produce ``ValueError`` con un ``fea_dist_method`` desconocido, y TINTO ya no falla"
+" con ``submatrix=False`` y ``train_m=False`` o ``verbose=True``."
+
 #: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:67
 msgid ""
+"Editorial distribution of 1.4.2 with a revised PyPI description and package metadata. "
+"The library code and dependencies are those of 1.4.2."
+msgstr ""
+"Distribución editorial de la 1.4.2 con la descripción y los metadatos de PyPI "
+"revisados. El código de la biblioteca y las dependencias son los de la 1.4.2."
+
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:126
+msgid ""
 "The `tagged TINTOlib changelog <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/CHANGELOG.md>`_ records the full release history and "
+"upm/TINTOlib/blob/v1.4.3/CHANGELOG.md>`_ records the full release history and "
 "compatibility details."
 msgstr ""
-"`El historial de cambios de TINTOlib en el tag <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/CHANGELOG.md>`_ recoge todas las versiones y los detalles de"
-" compatibilidad."
+"El `registro de cambios etiquetado de TINTOlib <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/CHANGELOG.md>`_ recoge el historial completo de versiones y "
+"los detalles de compatibilidad."
 
-#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:71
+#: ../../../../TINTOlib-Documentation/docs/source/changelog.rst:130
 msgid ""
 "The tagged repository also includes the `numerical I/O guide <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/docs/image_io.md>`_ and a `synthetic export and conversion "
+"upm/TINTOlib/blob/v1.4.3/docs/image_io.md>`_ and a `synthetic export and conversion "
 "example <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/examples/export_io_r2_example.py>`_."
+"upm/TINTOlib/blob/v1.4.3/examples/export_io_r2_example.py>`_."
 msgstr ""
-"El repositorio en el tag también incluye `una guía de entrada y salida numérica "
-"<https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/docs/image_io.md>`_ y `un ejemplo de"
-" exportación y conversión de imágenes sintéticas <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/examples/export_io_r2_example.py>`_."
+"El repositorio etiquetado incluye también la `guía de E/S numérica <https://github.com"
+"/oeg-upm/TINTOlib/blob/v1.4.3/docs/image_io.md>`_ y un `ejemplo de exportación y "
+"conversión con datos sintéticos <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/examples/export_io_r2_example.py>`_."

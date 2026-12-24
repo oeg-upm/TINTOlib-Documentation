@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 14:43+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -749,14 +749,6 @@ msgstr ""
 msgid "Read-only. The encoding does not change."
 msgstr "Sólo lectura. La codificación no cambia."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:328
-msgid ""
-"The bit encoding, the Pearson ordering and the export data types are the same as in "
-"version 1.4.1. Fitting again is not required."
-msgstr ""
-"La codificación de bits, el orden según Pearson y los tipos de dato de exportación "
-"son los mismos que en la versión 1.4.1. No es necesario volver a ajustar."
-
 #: ../../../../TINTOlib-Documentation/docs/source/bie.rst:330
 msgid ""
 "The checks on ``format=\"both\"`` destinations and the state properties are common to"
@@ -769,19 +761,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/bie.rst:333
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
-
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:335
-msgid ""
-"The class does not impute undefined correlations. The numeric encoding of "
-"classification labels can change the learned layout. Keep the preprocessor, feature "
-"columns and label coding fixed when comparing outputs. The floating-point "
-"representation describes values after any configured preprocessing."
-msgstr ""
-"La clase no imputa correlaciones indefinidas. La codificación numérica de las "
-"etiquetas de clasificación puede cambiar la disposición aprendida. Mantenga fijos el "
-"preprocesador, las columnas de variables y la codificación de las etiquetas al "
-"comparar salidas. La representación en coma flotante describe los valores tras el "
-"preprocesamiento configurado, si lo hay."
 
 #: ../../../../TINTOlib-Documentation/docs/source/bie.rst:342
 msgid "Blog & Tutorials"
@@ -876,14 +855,6 @@ msgstr ""
 "`Código complementario de Journal of Data Science <https://jds-"
 "online.org/journal/JDS/article/1360/file/12976>`__."
 
-#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:372
-msgid ""
-"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/bie.py>`__."
-msgstr ""
-"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/bie.py>`__."
-
 #: ../../../../TINTOlib-Documentation/docs/source/bie.rst:374
 msgid "**Cite TINTOlib**"
 msgstr "**Cómo citar TINTOlib**"
@@ -935,3 +906,55 @@ msgid ""
 msgstr ""
 "Define los formatos binary32 y binary64, cuyos bits de signo, exponente y fracción "
 "forman cada fila del raster."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:68
+msgid ""
+"``problem=\"supervised\"`` is deprecated and will be removed in a future version. It is"
+" accepted for now and emits a ``FutureWarning``. Use ``problem=\"classification\"`` in "
+"new code and update existing code before the old value is removed. The problem CSV "
+"takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``."
+msgstr ""
+"``problem=\"supervised\"`` está obsoleto y se eliminará en una versión futura. De "
+"momento se acepta y emite un ``FutureWarning``. Use ``problem=\"classification\"`` en "
+"el código nuevo y actualice el existente antes de que se elimine el valor antiguo. El "
+"CSV del problema toma su nombre de este valor, así que ``supervised.csv`` pasa a ser "
+"``classification.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:327
+msgid "Historical comparison between versions 1.4.1 and 1.4.2."
+msgstr "Comparación histórica entre las versiones 1.4.1 y 1.4.2."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:342
+msgid ""
+"In that release, the bit encoding, the Pearson ordering and the export data types were "
+"the same as in version 1.4.1, and fitting again was not required."
+msgstr ""
+"En aquella versión, la codificación de bits, la ordenación de Pearson y los tipos de "
+"dato exportados eran los mismos que en la versión 1.4.1, y no hacía falta volver a "
+"ajustar."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:349
+msgid ""
+"The class does not impute undefined correlations. The numeric encoding of "
+"classification labels can change the learned layout. Keep the preprocessor, feature "
+"columns and label coding fixed when comparing outputs. The floating-point "
+"representation describes values after any configured preprocessing. ``transform`` "
+"requires the columns of ``fit``, with the same names and in the same order, with one "
+"exception: correlated BIE without a ``transformer`` selects its columns by name and "
+"accepts any order."
+msgstr ""
+"La clase no imputa las correlaciones indefinidas. La codificación numérica de las "
+"etiquetas de clasificación puede cambiar la disposición aprendida. Mantenga fijos el "
+"preprocesador, las columnas de variables y la codificación de etiquetas al comparar "
+"resultados. La representación en coma flotante describe los valores posteriores al "
+"preprocesamiento configurado. ``transform`` exige las columnas de ``fit``, con los "
+"mismos nombres y en el mismo orden, con una excepción: BIE correlacionado sin "
+"``transformer`` selecciona sus columnas por nombre y acepta cualquier orden."
+
+#: ../../../../TINTOlib-Documentation/docs/source/bie.rst:388
+msgid ""
+"`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/bie.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/bie.py>`__."

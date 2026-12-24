@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 18:06+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -1273,19 +1273,6 @@ msgstr ""
 "de ráster admitidos son ``uint8``, ``float32`` y ``float64``. Las formas y tipos no "
 "admitidos, NaN, Inf y las opciones de conversión no válidas provocan errores."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:898
-msgid ""
-"Disk reads check file size (256 MiB) and cell count (16,777,216 elements including "
-"channels) before loading a payload. Array expansion and batch stacking also check "
-"their element count. In-memory arrays passed directly to :ref:`raster-scaling` are "
-"caller-managed and do not have these disk or expansion limits."
-msgstr ""
-"Las lecturas de disco comprueban el tamaño del archivo (256 MiB) y el número de "
-"celdas (16,777,216 elementos, canales incluidos) antes de cargar los datos. La "
-"expansión de arrays y el apilado de lotes también comprueban el número de elementos. "
-"Quien llama a :ref:`raster-scaling` gestiona los arrays en memoria que pasa "
-"directamente. Dichos arrays quedan fuera de esos límites de disco o expansión."
-
 #: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:905
 msgid "Blog & Tutorials"
 msgstr "Blog y tutoriales"
@@ -1816,29 +1803,59 @@ msgstr ""
 "``numpy.ndarray`` apilado con un eje N al principio (NHW, NHWC o NCHW) y el tipo de "
 "dato común de los arrays cargados."
 
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:835
-msgid ""
-"An empty iterable, incompatible output shapes or dtypes, or a cumulative output with "
-"more than 16,777,216 elements."
-msgstr ""
-"Iterable vacío, formas o tipos de dato de salida incompatibles, o más de 16,777,216 "
-"elementos en la salida acumulada."
-
-#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:840
-msgid ""
-"The forwarded names are ``layout``, ``output_layout``, ``channels``, ``divisor``, "
-"``dtype``, ``drop_opaque_alpha``, ``padding`` and ``value_range``. The loader writes "
-"no files and adds no labels or implicit preprocessing. Per-image input and expansion "
-"limits also apply. The function keeps the individual arrays for stacking, so peak "
-"process memory can exceed the size of the returned batch."
-msgstr ""
-"Los argumentos reenviados son ``layout``, ``output_layout``, ``channels``, "
-"``divisor``, ``dtype``, ``drop_opaque_alpha``, ``padding`` y ``value_range``. El "
-"cargador no escribe archivos ni añade etiquetas o preprocesamiento implícito. También"
-" se aplican los límites de entrada y expansión por imagen. La función conserva los "
-"arrays individuales para apilarlos, de modo que el pico de memoria del proceso puede "
-"superar el tamaño del lote devuelto."
-
 #: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:849
 msgid "See :ref:`io-loading-example` for expected NCHW and NHWC arrays."
 msgstr "Consulte :ref:`io-loading-example` para las salidas NCHW y NHWC esperadas."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:821
+msgid "``max_batch_bytes``"
+msgstr "``max_batch_bytes``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:822
+msgid "Keyword-only positive integer or ``None``. **Default** 2 GiB."
+msgstr "Entero positivo o ``None``, sólo por nombre. **Predeterminado**: 2 GiB."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:824
+msgid "Largest size in bytes of the stacked batch. ``None`` disables the limit."
+msgstr "Tamaño máximo en bytes del lote apilado. ``None`` desactiva el límite."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:841
+msgid ""
+"An empty iterable, incompatible output shapes or dtypes, or a batch larger than "
+"``max_batch_bytes``. The message of the last case says how many images fit."
+msgstr ""
+"Un iterable vacío, formas o tipos de salida incompatibles, o un lote mayor que "
+"``max_batch_bytes``. El mensaje del último caso indica cuántas imágenes caben."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:847
+msgid ""
+"The forwarded names are ``layout``, ``output_layout``, ``channels``, ``divisor``, "
+"``dtype``, ``drop_opaque_alpha``, ``padding`` and ``value_range``. The loader writes no"
+" files and adds no labels or implicit preprocessing. The input and expansion limits of "
+":ref:`io-load-image`, including 16,777,216 elements, apply to each image, not to the "
+"batch. The batch size is checked after the first image has been loaded and converted, "
+"before the others are read, and the batch array is then filled in place."
+msgstr ""
+"Los nombres que se reenvían son ``layout``, ``output_layout``, ``channels``, "
+"``divisor``, ``dtype``, ``drop_opaque_alpha``, ``padding`` y ``value_range``. El "
+"cargador no escribe archivos ni añade etiquetas o preprocesamiento implícito. Los "
+"límites de entrada y expansión de :ref:`io-load-image`, incluidos los 16.777.216 "
+"elementos, se aplican a cada imagen, no al lote. El tamaño del lote se comprueba "
+"después de cargar y convertir la primera imagen, antes de leer las demás, y el array "
+"del lote se rellena después en el propio sitio."
+
+#: ../../../../TINTOlib-Documentation/docs/source/image_conversion.rst:907
+msgid ""
+"Disk reads check file size (256 MiB) and cell count (16,777,216 elements including "
+"channels) before loading a payload. Array expansion also checks the element count of "
+"each raster, and ``load_images`` limits the bytes of the whole batch. In-memory arrays "
+"passed directly to :ref:`raster-scaling` are caller-managed and do not have these disk "
+"or expansion limits."
+msgstr ""
+"Las lecturas de disco comprueban el tamaño del archivo (256 MiB) y el número de celdas "
+"(16.777.216 elementos, canales incluidos) antes de cargar el contenido. La expansión de"
+" arrays comprueba además el número de elementos de cada raster, y ``load_images`` "
+"limita los bytes del lote completo. Los arrays en memoria que se pasan directamente a "
+":ref:`raster-scaling` los gestiona quien llama y no tienen estos límites de disco ni de"
+" expansión."

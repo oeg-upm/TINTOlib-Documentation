@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 18:06+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -419,19 +419,6 @@ msgid "Positive integer"
 msgstr "Entero positivo"
 
 #. Identical by design: Literal or cross-reference
-#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:73
-msgid "``224``"
-msgstr "``224``"
-
-#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:74
-msgid ""
-"The number of pixels used to create the image (one side). Total pixels = pixels * "
-"pixels."
-msgstr ""
-"Número de píxeles utilizado para crear la imagen (un lado). Total de píxeles = pixels"
-" * pixels."
-
-#. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:75
 msgid "``feature_importance``"
 msgstr "``feature_importance``"
@@ -464,12 +451,6 @@ msgstr "``font_size``"
 #: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:81
 msgid "``10``"
 msgstr "``10``"
-
-#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:82
-msgid "The base size of the font used to render text on the generated images."
-msgstr ""
-"Tamaño base de la letra que se utiliza para renderizar texto en las imágenes "
-"generadas."
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:83
@@ -561,16 +542,6 @@ msgstr ""
 msgid "When to change these parameters"
 msgstr "Cuándo cambiar estos parámetros"
 
-#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:108
-msgid ""
-"Use a larger canvas or adjust font size if the texts overlap. Variable-font (VF) mode"
-" fits a supervised random forest on TRAIN and uses its feature importance for text "
-"size."
-msgstr ""
-"Use un lienzo mayor o ajuste el tamaño de letra si los textos se solapan. El modo de "
-"letra variable (VF) ajusta un bosque aleatorio supervisado en TRAIN y usa la "
-"importancia de sus variables para el tamaño del texto."
-
 #: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:111
 msgid "Font modes and size"
 msgstr "Modos y tamaño de letra"
@@ -593,19 +564,6 @@ msgstr ""
 "tamaño de letra. Admite datos no supervisados, y ``get_feature_regions()`` describe "
 "las celdas."
 
-#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:116
-msgid ""
-"``feature_importance=True`` is VF. ``fit`` trains a random forest on TRAIN, a "
-"classifier or a regressor according to ``problem``. The features are then drawn from "
-"most to least important in the first free place, so the position depends on the "
-"observation. A feature without a free place is omitted without warning. It requires a"
-" target."
-msgstr ""
-"``feature_importance=True`` es VF. ``fit`` entrena un random forest con TRAIN, "
-"clasificador o regresor según ``problem``. Las variables se dibujan después de la más"
-" a la menos importante en el primer hueco libre, por lo que la posición depende de la"
-" observación. Una variable sin hueco se omite sin aviso. Requiere un objetivo."
-
 #: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:117
 msgid ""
 "``font_size`` is the size of every text in EF and the size of the most important "
@@ -617,18 +575,6 @@ msgstr ""
 "importante en VF. Las demás se reducen en proporción a su importancia, hasta 1. Un "
 "texto mayor se distingue mejor, pero puede invadir la celda contigua en EF y dejar "
 "variables fuera en VF."
-
-#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:118
-msgid ""
-"``pixels`` enlarges the canvas and gives the texts more room. Memory and storage grow"
-" with its square."
-msgstr ""
-"``pixels`` amplía el lienzo y da más espacio a los textos. La memoria y el "
-"almacenamiento crecen con su cuadrado."
-
-#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:119
-msgid "``random_seed`` controls the random forest. It has no effect in EF."
-msgstr "``random_seed`` controla el random forest. No tiene efecto en EF."
 
 #: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:121
 msgid ""
@@ -759,10 +705,6 @@ msgstr ""
 msgid "Read-only. The encoding does not change."
 msgstr "Sólo lectura. La codificación no cambia."
 
-#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:398
-msgid "Text placement and the random forest are unchanged."
-msgstr "La colocación del texto y el bosque aleatorio no cambian."
-
 #: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:400
 msgid ""
 "The checks on ``format=\"both\"`` destinations and the state properties are common to"
@@ -775,22 +717,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:403
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
-
-#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:405
-msgid ""
-"An unavailable font causes Pillow to raise ``OSError``. VF shuffles rows with NumPy "
-"before selecting up to 100,000 rows, so ``random_seed`` controls the forest but does "
-"not seed this sampling step by itself. VF can leave out features without warning when"
-" no space remains on the canvas. It raises ``ValueError`` with unsupervised data in "
-"every format. A batch of 224-pixel RGB images reaches the limit of :ref:`io-load-"
-"images` at 111 images."
-msgstr ""
-"Si la fuente no está disponible, Pillow lanza ``OSError``. VF mezcla las filas con "
-"NumPy antes de seleccionar hasta 100,000 filas, por lo que ``random_seed`` controla "
-"el bosque pero por sí solo no fija la semilla de este muestreo. VF puede omitir "
-"variables sin avisar cuando no queda espacio en el lienzo. Lanza ``ValueError`` con "
-"datos no supervisados en todos los formatos. Un lote de imágenes RGB de 224 píxeles "
-"alcanza el límite de :ref:`io-load-images` con 111 imágenes."
 
 #: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:408
 msgid "References"
@@ -838,14 +764,6 @@ msgid ""
 msgstr ""
 "`Implementación relacionada SuperTML HiggsML "
 "<https://github.com/GilesStrong/SuperTML_HiggsML_Test>`__."
-
-#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:428
-msgid ""
-"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/supertml.py>`__."
-msgstr ""
-"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/supertml.py>`__."
 
 #: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:430
 msgid "**Cite TINTOlib**"
@@ -1051,20 +969,6 @@ msgstr "Vector objetivo preparado y alineado con las filas de ``X``."
 msgid "``None``."
 msgstr "``None``."
 
-#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:288
-msgid ""
-"Updates ``feature_importances`` but does not fit preprocessing, mark the encoder "
-"fitted or write files. The method permutes rows with NumPy and fits on at most "
-"100,000 rows. ``random_seed`` configures the forest, not that permutation. Invalid "
-"training data can be rejected by the underlying estimator. Use ``fit`` for the full "
-"VF workflow."
-msgstr ""
-"Actualiza ``feature_importances``, pero no ajusta el preprocesamiento, no marca el "
-"codificador como ajustado ni escribe archivos. El método permuta las filas con NumPy "
-"y ajusta con un máximo de 100,000 filas. ``random_seed`` configura el bosque y no esa"
-" permutación. El estimador subyacente puede rechazar datos de entrenamiento no "
-"válidos. Use ``fit`` para el flujo completo de VF."
-
 #: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:296
 msgid "See :ref:`the SuperTML-VF workflow <supertml-vf-example>`."
 msgstr "Consulte :ref:`el flujo de SuperTML-VF <supertml-vf-example>`."
@@ -1132,3 +1036,217 @@ msgstr ""
 "Diccionario de sólo lectura con las formas lógica y exportada, la disposición, los "
 "canales y los ajustes que definen las áreas. Tiene los mismos requisitos que "
 "``get_feature_regions()``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:48
+msgid ""
+"``pixels`` is **deprecated**. In this signature, ``UNSET`` means that the argument is "
+"omitted."
+msgstr ""
+"``pixels`` está **obsoleto**. En esta firma, ``UNSET`` significa que el argumento se "
+"omite."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:55
+msgid ""
+"``pixels`` is deprecated and will be removed in a future version. Both forms work for "
+"now, and the old one emits a ``FutureWarning``. Use ``image_size`` in new code and "
+"update existing code before the old parameter is removed."
+msgstr ""
+"``pixels`` está obsoleto y se eliminará en una versión futura. De momento funcionan las"
+" dos formas, pero la antigua emite un ``FutureWarning``. Use ``image_size`` en el "
+"código nuevo y actualice el existente antes de que se elimine el parámetro antiguo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:57
+msgid ""
+"``problem=\"supervised\"`` is deprecated and will be removed in a future version. It is"
+" accepted for now and emits a ``FutureWarning``. Use ``problem=\"classification\"`` in "
+"new code and update existing code before the old value is removed. The problem CSV "
+"takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``."
+msgstr ""
+"``problem=\"supervised\"`` está obsoleto y se eliminará en una versión futura. De "
+"momento se acepta y emite un ``FutureWarning``. Use ``problem=\"classification\"`` en "
+"el código nuevo y actualice el existente antes de que se elimine el valor antiguo. El "
+"CSV del problema toma su nombre de este valor, así que ``supervised.csv`` pasa a ser "
+"``classification.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:69
+msgid ""
+"``pixels=n`` and ``image_size=(n, n)`` give the same result. Passing both raises "
+"``ValueError``. See :ref:`deprecated-parameters-1-4-3`."
+msgstr ""
+"``pixels=n`` e ``image_size=(n, n)`` dan el mismo resultado. Pasar ambos produce "
+"``ValueError``. Consulte :ref:`deprecated-parameters-1-4-3`."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:91
+msgid "``image_size``"
+msgstr "``image_size``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:92
+msgid "Keyword-only; ``\"default\"`` or a tuple ``(height, width)`` of positive integers"
+msgstr "Sólo por nombre; ``\"default\"`` o una tupla ``(height, width)`` de enteros positivos"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:93
+msgid "``\"default\"`` → ``(224, 224)``"
+msgstr "``\"default\"`` → ``(224, 224)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:94
+msgid ""
+"Image size in pixels; rectangles are allowed. EF splits the width into columns and the "
+"height into rows, and VF places text within both sides. Font and font size do not "
+"change with it. A single integer raises ``TypeError``; for a square image write ``(n, "
+"n)``."
+msgstr ""
+"Tamaño de la imagen en píxeles; se admiten rectángulos. EF divide la anchura en "
+"columnas y la altura en filas, y VF coloca el texto dentro de ambos lados. La fuente y "
+"su tamaño no cambian con él. Un único entero produce ``TypeError``; para una imagen "
+"cuadrada escriba ``(n, n)``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:102
+msgid ""
+"The base size of the font used to render text on the generated images. Booleans and "
+"non-integers raise ``TypeError``, and values below 1 raise ``ValueError``."
+msgstr ""
+"Tamaño base de la fuente usada para representar el texto en las imágenes generadas. Los"
+" booleanos y los valores no enteros producen ``TypeError``, y los menores que 1 "
+"producen ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:112
+msgid "**Deprecated.** Positive integer"
+msgstr "**Obsoleto.** Entero positivo"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:113
+msgid "Omitted"
+msgstr "Omitido"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:114
+msgid "Replaced by ``image_size=(n, n)``. Deprecated since 1.4.3."
+msgstr "Se sustituye por ``image_size=(n, n)``. Obsoleto desde la 1.4.3."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:116
+msgid ""
+"The attribute ``image_pixels`` is the side of a square image and is ``None`` on a non-"
+"square one; read ``spatial_metadata_['logical_shape']`` there."
+msgstr ""
+"El atributo ``image_pixels`` es el lado de una imagen cuadrada y vale ``None`` si no es"
+" cuadrada; en ese caso lea ``spatial_metadata_['logical_shape']``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:119
+msgid "Behavior changed in 1.4.3"
+msgstr "Comportamiento que cambia en la 1.4.3"
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:121
+msgid ""
+"VF orders the TRAIN rows with a generator seeded with ``random_seed``, without using or"
+" changing NumPy's global generator. The order is the one that 1.4.2 produced after "
+"``np.random.seed(random_seed)``. A 1.4.2 run without that call was not reproducible."
+msgstr ""
+"VF ordena las filas de TRAIN con un generador cuya semilla es ``random_seed``, sin usar"
+" ni modificar el generador global de NumPy. El orden es el que producía la 1.4.2 "
+"después de ``np.random.seed(random_seed)``. Una ejecución de la 1.4.2 sin esa llamada "
+"no era reproducible."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:122
+msgid "VF emits one ``UserWarning`` per ``transform`` when some texts do not fit in the image."
+msgstr ""
+"VF emite un ``UserWarning`` por cada ``transform`` cuando algunos textos no caben en la"
+" imagen."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:123
+msgid "EF raises ``ValueError`` when the image is too small for its cells."
+msgstr "EF produce ``ValueError`` cuando la imagen es demasiado pequeña para sus celdas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:124
+msgid "``pixels`` and ``font_size`` are validated as positive integers."
+msgstr "``pixels`` y ``font_size`` se validan como enteros positivos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:142
+msgid ""
+"Use a larger ``image_size`` or adjust the font size if the texts overlap. Variable-font"
+" (VF) mode fits a supervised random forest on TRAIN and uses its feature importance for"
+" text size."
+msgstr ""
+"Use un ``image_size`` mayor o ajuste el tamaño de fuente si los textos se superponen. "
+"El modo de fuente variable (VF) ajusta un bosque aleatorio supervisado con TRAIN y usa "
+"su importancia de variables para el tamaño del texto."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:150
+msgid ""
+"``feature_importance=True`` is VF. ``fit`` trains a random forest on TRAIN, a "
+"classifier or a regressor according to ``problem``. The features are then drawn from "
+"most to least important in the first free place, so the position depends on the "
+"observation. A text without a free place is not drawn, and each ``transform`` call "
+"reports them in one ``UserWarning``. It requires a target. If every feature importance "
+"is zero, it raises ``ValueError``."
+msgstr ""
+"``feature_importance=True`` es VF. ``fit`` entrena un bosque aleatorio con TRAIN, un "
+"clasificador o un regresor según ``problem``. Después, las variables se dibujan de la "
+"más a la menos importante en el primer hueco libre, así que la posición depende de la "
+"observación. Un texto sin hueco libre no se dibuja, y cada llamada a ``transform`` los "
+"notifica en un único ``UserWarning``. Requiere un objetivo. Si todas las importancias "
+"de las variables son cero, produce ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:152
+msgid ""
+"A larger ``image_size`` gives the texts more room. Memory and storage grow with "
+"``height * width``. In EF, an image too small for its grid of cells raises "
+"``ValueError`` in ``fit`` and ``transform``."
+msgstr ""
+"Un ``image_size`` mayor deja más sitio a los textos. La memoria y el almacenamiento "
+"crecen con ``height * width``. En EF, una imagen demasiado pequeña para su cuadrícula "
+"de celdas produce ``ValueError`` en ``fit`` y ``transform``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:153
+msgid ""
+"``random_seed`` controls the random forest and the order of the TRAIN rows that it "
+"receives. It has no effect in EF."
+msgstr ""
+"``random_seed`` controla el bosque aleatorio y el orden de las filas de TRAIN que "
+"recibe. No tiene efecto en EF."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:322
+msgid ""
+"Updates ``feature_importances`` but does not fit preprocessing, mark the encoder fitted"
+" or write files. The method permutes rows with a local generator and fits on at most "
+"100,000 rows. ``random_seed`` seeds both the forest and that permutation; NumPy's "
+"global generator is not used or changed. Invalid training data can be rejected by the "
+"underlying estimator. Use ``fit`` for the full VF workflow."
+msgstr ""
+"Actualiza ``feature_importances``, pero no ajusta el preprocesamiento, no marca el "
+"codificador como ajustado ni escribe archivos. El método permuta las filas con un "
+"generador local y ajusta con un máximo de 100.000 filas. ``random_seed`` es la semilla "
+"del bosque y de esa permutación; el generador global de NumPy no se usa ni se modifica."
+" El estimador subyacente puede rechazar datos de entrenamiento no válidos. Use ``fit`` "
+"para el flujo VF completo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:416
+msgid "Historical comparison between versions 1.4.1 and 1.4.2."
+msgstr "Comparación histórica entre las versiones 1.4.1 y 1.4.2."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:435
+msgid "Text placement and the random forest were unchanged in that release."
+msgstr "La colocación del texto y el bosque aleatorio no cambiaron en aquella versión."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:442
+msgid ""
+"An unavailable font causes Pillow to raise ``OSError``. VF can leave out texts when no "
+"space remains in the image; it reports them with a ``UserWarning``. It raises "
+"``ValueError`` with unsupervised data in every format. With the default "
+"``max_batch_bytes`` of :ref:`io-load-images`, one batch holds up to 14,266 RGB "
+"``uint8`` images of 224 by 224 pixels. ``transform`` requires the columns of ``fit``, "
+"with the same names and order."
+msgstr ""
+"Una fuente no disponible hace que Pillow produzca ``OSError``. VF puede dejar textos "
+"fuera cuando no queda espacio en la imagen; los notifica con un ``UserWarning``. "
+"Produce ``ValueError`` con datos no supervisados en todos los formatos. Con el "
+"``max_batch_bytes`` predeterminado de :ref:`io-load-images`, un lote admite hasta "
+"14.266 imágenes RGB ``uint8`` de 224 por 224 píxeles. ``transform`` exige las columnas "
+"de ``fit``, con los mismos nombres y en el mismo orden."
+
+#: ../../../../TINTOlib-Documentation/docs/source/supertml.rst:465
+msgid ""
+"`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/supertml.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/supertml.py>`__."

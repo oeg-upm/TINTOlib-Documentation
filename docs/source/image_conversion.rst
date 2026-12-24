@@ -804,7 +804,7 @@ load_image
 load_images
 ~~~~~~~~~~~
 
-.. py:function:: TINTOlib.utils.image_io.load_images(paths, **kwargs)
+.. py:function:: TINTOlib.utils.image_io.load_images(paths, *, max_batch_bytes=2 * 1024 ** 3, **kwargs)
 
    Load an ordered sequence of rasters as a stacked NumPy batch.
 
@@ -817,6 +817,12 @@ load_images
 
          Reads each path in supplied order. All resulting rasters must have
          identical shapes and dtypes.
+
+      ``max_batch_bytes``
+         Keyword-only positive integer or ``None``. **Default** 2 GiB.
+
+         Largest size in bytes of the stacked batch. ``None`` disables the
+         limit.
 
       ``**kwargs``
          Keyword options to :ref:`io-load-image`. **No extra options**.
@@ -832,17 +838,20 @@ load_images
    .. rubric:: Raises
 
    ``ValueError``
-      An empty iterable, incompatible output shapes or dtypes, or a
-      cumulative output with more than 16,777,216 elements.
+      An empty iterable, incompatible output shapes or dtypes, or a batch
+      larger than ``max_batch_bytes``. The message of the last case says how
+      many images fit.
 
    .. rubric:: Notes
 
    The forwarded names are ``layout``, ``output_layout``, ``channels``,
    ``divisor``, ``dtype``, ``drop_opaque_alpha``, ``padding`` and
    ``value_range``. The loader writes no files and adds no labels or
-   implicit preprocessing. Per-image input and expansion limits also apply.
-   The function keeps the individual arrays for stacking, so peak process
-   memory can exceed the size of the returned batch.
+   implicit preprocessing. The input and expansion limits of
+   :ref:`io-load-image`, including 16,777,216 elements, apply to each image,
+   not to the batch. The batch size is checked after the first image has been
+   loaded and converted, before the others are read, and the batch array is
+   then filled in place.
 
    .. rubric:: Examples
 
@@ -896,8 +905,9 @@ Layouts, channels and input checks
   ``float32`` and ``float64``. Invalid shapes, unsupported dtypes,
   NaN, Inf and invalid conversion options raise errors.
 * Disk reads check file size (256 MiB) and cell count (16,777,216 elements
-  including channels) before loading a payload. Array expansion and batch
-  stacking also check their element count. In-memory arrays passed
+  including channels) before loading a payload. Array expansion also checks
+  the element count of each raster, and ``load_images`` limits the bytes of
+  the whole batch. In-memory arrays passed
   directly to :ref:`raster-scaling` are caller-managed and do not have
   these disk or expansion limits.
 

@@ -15,6 +15,73 @@ feature columns aligned with the corresponding synthetic images and fit
 tabular preprocessing on TRAIN. The dual-export manifest pairs PNG and NPY
 with the same zero-based sample index within each output directory.
 
+.. _choose-image-size:
+
+Choose image_size for a CNN or a ViT
+------------------------------------
+
+``image_size`` sets the canvas as ``(height, width)`` in pixels before
+``zoom``. It is keyword-only, the shape is decided in ``fit`` and
+``transform`` does not change it. A single integer raises ``TypeError``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 38 27 35
+
+   * - Encoder
+     - Default
+     - Accepted values
+   * - IGTD and REFINED
+     - ``"squared"``, by number of features
+     - ``"default"``, ``"squared"``, ``"auto"`` or ``(height, width)``
+   * - Clusters
+     - ``"squared"``, by number of clusters. ``kde`` counts features and ``factor`` its fitted components.
+     - ``"default"``, ``"squared"``, ``"auto"`` or ``(height, width)``
+   * - TINTO, DeepInsight and Fotomics
+     - ``(20, 20)``
+     - ``"default"`` or ``(height, width)``
+   * - SuperTML
+     - ``(224, 224)``
+     - ``"default"`` or ``(height, width)``
+   * - FeatureWrap
+     - ``(8, 8)``
+     - ``"default"`` or ``(height, width)``
+
+BIE, BarGraph, DistanceMatrix and Combination have no ``image_size``. Their
+size depends on the data and on their own parameters.
+
+``"squared"`` is the smallest square that holds all the items, of side
+``ceil(sqrt(n))``. ``"auto"`` is the smallest area with
+``height <= width <= 2 * height``, ties to the squarest one. It may be
+rectangular, it uses geometry only and it optimizes no metric.
+
+Match the canvas to the model:
+
+* A network with fixed dense layers needs the size that it was built for. A
+  network with adaptive pooling accepts other sizes, but each pooling step
+  must leave at least one pixel. A small ``"squared"`` canvas, such as 3 by 3,
+  cannot be halved twice.
+* A ViT needs a height and a width that are multiples of the patch side. Set
+  such an ``image_size``, or pad the batch when you load it.
+* If the network needs square inputs, avoid ``"auto"`` or check the shape that
+  it produced in ``spatial_metadata_``.
+
+An explicit canvas must hold all the items. In IGTD, REFINED, Clusters and
+FeatureWrap, ``fit`` raises ``ValueError`` otherwise, as SuperTML equal font
+does for its cells. In TINTO, DeepInsight and Fotomics, only an explicit
+``relocate`` requires one pixel per feature.
+
+.. code-block:: python
+
+   from TINTOlib.tinto import TINTO
+   from TINTOlib.igtd import IGTD
+
+   # A multiple of a 4 by 4 patch
+   encoder = TINTO(image_size=(16, 16))
+
+   # A canvas chosen from the data, which can be rectangular
+   compact = IGTD(image_size="auto")
+
 Load a batch
 ------------
 

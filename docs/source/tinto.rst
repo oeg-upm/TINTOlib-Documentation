@@ -9,7 +9,7 @@ The TINTO method transforms tabular data into synthetic images by projecting it 
 Input requirements
 ------------------
 
-Use a numeric pandas DataFrame or string CSV path with matching feature names and order. The target is last for classification and regression. Supply only features for unsupervised encoding. Provide at least two training observations and two features for a two-component PCA. Use a grid large enough for the features.
+Use a numeric pandas DataFrame or string CSV path with matching feature names and order. The target is last for classification and regression. Supply only features for unsupervised encoding. Provide at least two training observations and two features for a two-component PCA. Use a canvas large enough for the features.
 
 Synthetic image examples
 ------------------------
@@ -37,10 +37,34 @@ See :doc:`baseclasses` for fitted state and :ref:`native-image-export` for the f
 Class signature
 ---------------
 
-.. py:class:: TINTOlib.tinto.TINTO(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, pixels=20, algorithm='PCA', blur=False, submatrix=True, amplification=np.pi, distance=2, steps=4, option='mean', times=4, train_m=True, zoom=1, format='png', cmap='binary', random_seed=1, *, png_clip=None, relocate=None, relocate_metric=None)
+.. py:class:: TINTOlib.tinto.TINTO(problem=None, transformer=_DEFAULT_TRANSFORMER, verbose=None, pixels=UNSET, algorithm='PCA', blur=False, submatrix=True, amplification=np.pi, distance=2, steps=4, option='mean', times=4, train_m=UNSET, zoom=1, format='png', cmap='binary', random_seed=1, *, png_clip=None, relocate=_OMITTED_RELOCATE, relocate_metric=None, image_size='default')
+
+   ``pixels`` and ``train_m`` are **deprecated**. In this signature, ``UNSET`` and ``_OMITTED_RELOCATE`` mean that the argument is omitted.
 
 Hyperparameters & Configuration
 -------------------------------
+
+.. warning::
+
+   ``pixels`` is deprecated and will be removed in a future version. Both forms work for now, and the old one emits a ``FutureWarning``. Use ``image_size`` in new code and update existing code before the old parameter is removed.
+
+   ``train_m`` is also deprecated and will be removed in a future version. It is still accepted for now, and passing either value emits a ``FutureWarning``. Omit it in new code and update existing code before the parameter is removed.
+
+   ``problem="supervised"`` is deprecated and will be removed in a future version. It is accepted for now and emits a ``FutureWarning``. Use ``problem="classification"`` in new code and update existing code before the old value is removed. The problem CSV takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``.
+
+.. code-block:: python
+
+   # Before (deprecated)
+   encoder = TINTO(pixels=16)
+   encoder = TINTO(blur=True, submatrix=False, train_m=False)
+   encoder = TINTO(problem="supervised")
+
+   # After
+   encoder = TINTO(image_size=(16, 16))
+   encoder = TINTO(blur=True, submatrix=False)
+   encoder = TINTO(problem="classification")
+
+``pixels=n`` and ``image_size=(n, n)`` give the same result. Passing both raises ``ValueError``. See :ref:`deprecated-parameters-1-4-3`.
 
 .. list-table::
    :header-rows: 1
@@ -62,10 +86,10 @@ Hyperparameters & Configuration
      - bool or ``None``
      - ``None`` → ``False``
      - Show execution details in the terminal.
-   * - ``pixels``
-     - Positive integer
-     - ``20``
-     - The number of pixels used to create the image (one side). Total pixels = pixels * pixels.
+   * - ``image_size``
+     - Keyword-only; ``"default"`` or a tuple ``(height, width)`` of positive integers
+     - ``"default"`` → ``(20, 20)``
+     - Canvas in pixels before ``zoom``; rectangles are allowed. A single integer raises ``TypeError``; for a square canvas write ``(n, n)``. Each axis of the projection is scaled to its own side. With relocation active, both sides must be at least 2 and ``height * width`` at least the number of features.
    * - ``algorithm``
      - ['PCA', 't-SNE']
      - ``'PCA'``
@@ -83,9 +107,9 @@ Hyperparameters & Configuration
      - ``np.pi``
      - Only used when `blur=True`. Specifies the blurring amplification.
    * - ``distance``
-     - integer
+     - integer or float
      - ``2``
-     - Only used when `blur=True`. Specifies the blurring distance (number of pixels).
+     - Only used when ``blur=True``. With ``submatrix=True``, a number of pixels. With ``submatrix=False``, a fraction of the shorter canvas side, ``min(height, width)``; the default then covers the whole canvas.
    * - ``steps``
      - integer
      - ``4``
@@ -98,10 +122,6 @@ Hyperparameters & Configuration
      - integer
      - ``4``
      - Only used when `algorithm='t-SNE'`. Specifies the replication times in t-SNE.
-   * - ``train_m``
-     - bool
-     - ``True``
-     - In the non-submatrix blur path, builds a base raster from the current input cohort.
    * - ``zoom``
      - Positive integer
      - ``1``
@@ -121,15 +141,53 @@ Hyperparameters & Configuration
    * - ``png_clip``
      - Keyword-only; ``None``, ``"auto"`` or a tuple ``(lo, hi)`` of finite numbers with ``lo < hi``
      - ``None``
-     - Fixed scale for the PNG only. ``None`` scales each image separately. See :ref:`png-clipping`.
+     - Fixed scale for the PNG only. ``None`` scales each image separately. ``None`` and ``"auto"`` gave similar accuracy in our tests. Use ``"auto"`` when absolute intensity matters or isolated outliers are expected. Consider ``None`` when all features may drift together. See :ref:`png-clipping`.
    * - ``relocate``
      - Keyword-only; ``None``, ``"lsa"``, ``"greedy"``
-     - ``None``
-     - Gives every feature its own pixel. Requires ``algorithm='PCA'`` and ``submatrix=True``. ``"greedy"`` runs Native Greedy Assignment (based on Brown et al.) and needs the ``greedy`` extra. See :ref:`feature-relocation`.
+     - Omitted → ``"lsa"`` when admissible
+     - Gives every feature its own pixel. Requires ``algorithm='PCA'`` and ``submatrix=True``. Pass ``None`` to keep the original method. ``"greedy"`` runs Native Greedy Assignment (based on Brown et al.) and needs the ``greedy`` extra. See :ref:`feature-relocation`.
    * - ``relocate_metric``
      - Keyword-only; ``None``, ``"manhattan"``, ``"euclidean"``, ``"sqeuclidean"``, ``"chebyshev"`` or ``("minkowski", p)`` with ``1 <= p <= 64``
      - ``None``
-     - Cost of moving a feature during ``fit``. ``None`` uses the default cost of the method. Any other value requires an active ``relocate``.
+     - Cost of moving a feature during ``fit``. ``None`` uses the default cost of the method. Any other value needs relocation: with ``relocate`` omitted it asks for ``"lsa"``, and with ``relocate=None`` it raises ``ValueError``.
+   * - ``pixels``
+     - **Deprecated.** Positive integer
+     - Omitted
+     - Replaced by ``image_size=(n, n)``. Deprecated since 1.4.3.
+   * - ``train_m``
+     - **Deprecated.** bool
+     - Omitted → ``False``
+     - Only used with ``submatrix=False``. ``True`` starts every image from a base raster built with all the rows passed to ``transform``. Omit it. Deprecated since 1.4.3.
+
+The attribute ``pixels`` is the side of a square canvas and is ``None`` on a non-square one; read ``spatial_metadata_['logical_shape']`` there.
+
+Defaults changed in 1.4.3
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :class: wide-reference
+
+   * - Parameter
+     - 1.4.2
+     - 1.4.3
+     - To reproduce the 1.4.2 images
+   * - ``relocate``
+     - ``None``
+     - ``"lsa"`` when the configuration and the data allow it
+     - ``relocate=None``
+   * - ``train_m``
+     - ``True``
+     - ``False``
+     - ``train_m=True`` and ``relocate=None``, while ``train_m`` exists
+
+**Relocation.** Relocation improved development-set performance in most of our comparisons (97 of 132), but not in every dataset or architecture. The comparisons used 20x20, PCA and no blur; Fotomics was evaluated with MinMax scaling and ``outliers_treatment='max/min'``, not with its defaults (LogScaler and ``'zero'``).
+
+The assignment of TINTO is global, so features that did not share a pixel can also move. Omitting ``relocate`` and passing ``None`` are different: ``None`` keeps the original method, and an explicit ``"lsa"`` or ``"greedy"`` behaves as in 1.4.2, errors included. When ``relocate`` is omitted and ``"lsa"`` is not admissible, TINTO behaves as with ``None``, without an error or a warning. :ref:`relocation-default-1-4-3` lists those cases.
+
+The choice is made at every ``fit``. Before ``fit``, the attribute ``relocate`` is ``None`` when the argument is omitted (``"lsa"`` if ``relocate_metric`` is given); after ``fit`` it holds what was applied. There is no automatic cost limit: the cost table of TINTO takes about 8 bytes × features × pixels, for example about 800 MB with a 224 by 224 canvas and 2000 features. ``relocate=None`` avoids it.
+
+**Blur base raster.** ``train_m`` changes the images only with ``submatrix=False`` and ``blur=True``. With the new default, each image depends only on its own sample; with ``True``, it also depends on the rest of the batch. The reason for the change is this independence between samples.
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -137,19 +195,19 @@ Parameter selection and recommended configurations
 Recommended starting configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-PCA with blur disabled makes the fitted layout easy to inspect and avoids the cohort-dependent blur path.
+PCA with blur disabled makes the fitted layout easy to inspect and keeps ``project_attributions`` available.
 
 Published configuration / research context
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The published benchmark JSONs use ``blur=True, option="maximum", pixels=20`` for the TINTO_blur entry. The PCA quickstart disables blur for a compact teaching example. Source: `qsar-biodeg <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_ · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/credit-approval_cleaned.json>`_. The paths label qsar-biodeg and credit-approval_cleaned as binary tasks and student_performance_por as regression.
+The published benchmark JSONs use ``blur=True``, ``option="maximum"`` and a 20 by 20 canvas for the TINTO_blur entry. They were written before version 1.4.3, so add ``relocate=None`` to reproduce their layout. The PCA quickstart disables blur for a compact teaching example. Source: `qsar-biodeg <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/qsar-biodeg.json>`_ · `student_performance_por <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/student_performance_por.json>`_ · `credit-approval_cleaned <https://github.com/manwestc/TINTOlib-benchmark/blob/22bacf72f33dca154b867c7b80542245a90745d1/configs/image_generation/credit-approval_cleaned.json>`_. The paths label qsar-biodeg and credit-approval_cleaned as binary tasks and student_performance_por as regression.
 
 When to change these parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-With blur enabled, compare the mean and maximum overlap rules on validation. Larger grids or zoom increase storage. The t-SNE route uses perplexity 50 and doubles the transposed fitting inputs once per ``times``; it needs more than 50 resulting feature rows.
+With blur enabled, compare the mean and maximum overlap rules on validation. A larger ``image_size`` or ``zoom`` increases storage. The t-SNE route uses perplexity 50 and doubles the transposed fitting inputs once per ``times``; it needs more than 50 resulting feature rows.
 
-If several features fall on the same pixel, set ``relocate="lsa"``. Without relocation or blur, the last feature written determines that pixel.
+By default, relocation gives every feature its own pixel when it is admissible. With ``relocate=None``, several features can fall on the same pixel; without blur, the last feature written then determines that pixel.
 
 Projection algorithms
 ~~~~~~~~~~~~~~~~~~~~~
@@ -165,8 +223,8 @@ Blur options
 ``blur=False`` writes each value in its own pixel. ``blur=True`` also spreads it over the pixels around it, so one pixel can combine several features and ``project_attributions`` is not available. ``amplification``, ``distance``, ``steps`` and ``option`` have no effect without blur.
 
 * ``submatrix=True`` draws a disk of radius ``distance * steps`` pixels around each feature. The image of an observation depends only on that observation and the fitted state. Use positive integers for ``distance`` and ``steps``. A zero in ``distance``, ``steps`` or ``amplification`` turns the blur off.
-* ``submatrix=False`` keeps an earlier drawing path. It swaps the rows and columns of the image and multiplies ``distance`` by the side of the image, so the default ``distance=2`` already reaches every pixel. It is not compatible with ``relocate``. Use it only to reproduce earlier images.
-* ``train_m`` applies only with ``submatrix=False``. ``True`` starts every image from a base raster built with the rows passed to ``transform``, so an image depends on the other rows. In 1.4.2, ``train_m=False`` makes ``transform`` fail in this path. Keep the default.
+* ``submatrix=False`` keeps an earlier drawing path. It swaps the rows and columns of the image and multiplies ``distance`` by the shorter side of the canvas, so the default ``distance=2`` already reaches every pixel. It is not compatible with relocation: an omitted ``relocate`` stays inactive, and an explicit value raises ``ValueError``. Use it only to reproduce earlier images.
+* The deprecated ``train_m`` applies only with ``submatrix=False``. Omit it: each image then depends only on its own sample. ``True`` starts every image from a base raster built with the rows passed to ``transform``, so an image depends on the other rows.
 * ``distance`` and ``steps`` widen the blurred area as they grow. In a small grid the disks overlap and hide the position of each feature.
 * ``amplification`` raises the intensity of the surrounding pixels. That intensity decreases with the square of the radius and never exceeds the value of the feature.
 * ``option="mean"`` averages the values that reach a pixel, which softens the overlaps. ``option="maximum"`` keeps the largest, so a high value stays visible next to low ones.
@@ -176,6 +234,7 @@ Relocation options
 
 ``relocate`` decides what happens when several features fall on the same pixel. Both solvers need PCA, ``submatrix=True``, at least as many pixels as features and unique column names:
 
+* Omitted, the default: ``"lsa"`` when admissible, and otherwise the behavior of ``None``.
 * ``None`` keeps the shared pixel. Without blur, only the last feature written remains visible.
 * ``"lsa"`` finds an assignment with the lowest total cost. Use it as the first option. Its running time grows quickly with the number of features and free pixels.
 * ``"greedy"`` improves an initial assignment step by step. The result may not have the lowest cost. It needs the ``greedy`` extra and its search order depends on ``random_seed``. Consider it when ``"lsa"`` takes too long.
@@ -288,7 +347,7 @@ Use a small numeric TRAIN cohort and a separate validation cohort. This seeded e
    train, validation = data.iloc[:24], data.iloc[24:]
    root = Path(mkdtemp(prefix="tinto-"))
 
-   encoder = TINTO(pixels=16, algorithm="PCA", blur=False, format="both", random_seed=42)
+   encoder = TINTO(image_size=(16, 16), algorithm="PCA", blur=False, format="both", random_seed=42)
    encoder.fit(train)
    encoder.transform(train, str(root / "train"))
    encoder.transform(validation, str(root / "validation"))
@@ -300,7 +359,7 @@ Reuse the cohorts and output root above. Fit the alternative configuration on TR
 
 .. code-block:: python
 
-   alternative = TINTO(pixels=16, blur=True, submatrix=True, option="maximum", format="npy", random_seed=42)
+   alternative = TINTO(image_size=(16, 16), blur=True, submatrix=True, option="maximum", format="npy", random_seed=42)
    alternative.fit(train)
    alternative.transform(validation, str(root / "alternative"))
 
@@ -311,6 +370,8 @@ A ``(16, 16)`` HW scalar NPY array is expected per observation. Binary is the de
 
 Implementation improvements in 1.4.2
 ------------------------------------
+
+Historical comparison between versions 1.4.1 and 1.4.2. The defaults that it mentions are those of 1.4.2.
 
 .. list-table::
    :header-rows: 1
@@ -333,7 +394,7 @@ Implementation improvements in 1.4.2
      - ``fitted_state_``, ``coordinates_`` and layout queries expose them directly.
      - Read-only. The encoding does not change.
 
-The PCA and t-SNE projections and the blurring operation are unchanged.
+The PCA and t-SNE projections and the blurring operation were unchanged in that release.
 Relocation is a TINTOlib extension and is not part of the TINTO publications.
 
 The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
@@ -341,7 +402,7 @@ The checks on ``format="both"`` destinations and the state properties are common
 Limitations and reproducibility
 -------------------------------
 
-The combination ``blur=True, submatrix=False, train_m=True`` can use other rows in the transform cohort to construct the base raster. This is a feature-cohort dependency, and it remains in version 1.4.2. ``relocate`` accepts only the listed names; a Boolean raises ``TypeError``. With active relocation, ``transform`` requires the same columns in the same order, and changing ``relocate`` after fitting requires another ``fit``.
+With the deprecated ``train_m=True``, the combination ``blur=True, submatrix=False`` uses the other rows passed to ``transform`` to construct the base raster; with the default, each image depends only on its own sample. ``relocate`` accepts only the listed names; a Boolean raises ``TypeError``. ``transform`` requires the columns of ``fit``, with the same names and order, and raises ``ValueError`` before writing anything otherwise. Changing ``relocate`` after fitting requires another ``fit``.
 
 Blog & Tutorials
 ----------------
@@ -367,7 +428,7 @@ The SoftwareX paper introduces the TINTO software. The Information Fusion articl
 
 `Original TINTO repository <https://github.com/oeg-upm/TINTO>`__.
 
-`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/tinto.py>`__.
+`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.3/TINTOlib/tinto.py>`__.
 
 **Cite TINTOlib**
 

@@ -222,7 +222,8 @@ Notes on the tables
   With other settings it raises ``NotImplementedError``. The position queries
   also work with blur.
 * **DeepInsight and Fotomics.** ``feature_relevance_`` is ``None`` unless the
-  encoder uses relocation or ``group_method="rev"``. It is a weight of the encoder
+  encoder applied relocation or uses ``group_method="rev"``. Relocation is applied
+  by default when it is admissible. It is a weight of the encoder
   and not the importance of a feature for a predictive model.
 * **BIE and cBIE.** Classic BIE draws the features in input order. Supervised
   cBIE draws them in the order learned during ``fit``. If cBIE receives duplicate
@@ -231,9 +232,9 @@ Notes on the tables
 * **Clusters.** ``intensity_bounds_`` is ``None`` when no active channel has
   learned bounds, as with an RBF bandwidth of zero. A cell represents a learned
   entity. Only KDE has one cell per feature. See :ref:`clusters-inspection`.
-* **FeatureWrap.** The position of each bit depends on the rows passed to
-  ``transform``, so there are no coordinates or areas to query. ``fitted_state_``
-  reports ``layout_status`` as ``"not_applicable"``.
+* **FeatureWrap.** Its bit-packed layout is not exposed, so there are no
+  coordinates or areas to query. ``fitted_state_`` reports ``layout_status`` as
+  ``"not_applicable"``, with the reason ``"bit_packed_layout_not_exposed"``.
 * **SuperTML.** With equal font (EF) each feature has a fixed cell. With variable
   font (VF), ``get_feature_regions()`` and ``spatial_metadata_`` raise
   ``NotImplementedError`` because the position of the text depends on the

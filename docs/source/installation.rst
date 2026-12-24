@@ -10,12 +10,12 @@ Installation
 Quick installation
 ##################
 
-TINTOlib 1.4.2 declares Python 3.9 or later and lists Python 3.9 through
+TINTOlib 1.4.3 declares Python 3.9 or later and lists Python 3.9 through
 3.14 in its packaging classifiers. Choose a Python version supported
 by the dependency set and platform you intend to use. The release
 repository describes the environments used for synthetic validation of
 earlier versions. See the tagged `compatibility notes
-<https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/README.md#tested-python-314-environments-tintolib-134-140-and-141-synthetic-validation>`_
+<https://github.com/oeg-upm/TINTOlib/blob/v1.4.3/README.md#tested-python-314-environments-tintolib-134-140-and-141-synthetic-validation>`_
 for the tested versions and scope. Building this manual with Python 3.15
 does not validate the library on that interpreter.
 
@@ -50,19 +50,20 @@ Create and activate an isolated environment before installing the package.
          python3 -m venv .venv
          source .venv/bin/activate
 
-To install the distribution recommended for this manual:
+To install the version described in this manual:
 
 .. code-block:: console
 
-   python -m pip install "TINTOlib==1.4.2.post1"
+   python -m pip install "TINTOlib==1.4.3"
 
-Version 1.4.2.post1 has the same library code and dependencies as 1.4.2. It
-revises only the package description and metadata. To reproduce work that
-records the original distribution, pin that one:
+To reproduce work that records an earlier version, pin that one, for example:
 
 .. code-block:: console
 
    python -m pip install "TINTOlib==1.4.2"
+
+Some defaults changed in 1.4.3. Read :doc:`migration_1_4_3` before updating
+existing code.
 
 To install the latest release available on PyPI, which can be newer than the
 one described here:
@@ -82,7 +83,7 @@ Core dependencies
 #################
 
 The following ranges are declared in the
-`v1.4.2 package metadata <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/pyproject.toml>`_.
+`v1.4.3 package metadata <https://github.com/oeg-upm/TINTOlib/blob/v1.4.3/pyproject.toml>`_.
 Install the package to obtain these dependencies automatically.
 
 .. list-table::
@@ -133,6 +134,9 @@ package versions and any installed dependency conflicts.
    python -m pip show TINTOlib numpy scipy
    python -m pip check
    python -c "from importlib.metadata import version; print(version('TINTOlib'))"
+   python -c "import TINTOlib; print(TINTOlib.__version__)"
+
+``TINTOlib.__version__`` returns the installed version.
 
 Optional dependencies
 #####################
@@ -142,9 +146,9 @@ both sets, so choose it once when you need both.
 
 .. code-block:: console
 
-   python -m pip install "TINTOlib[greedy]==1.4.2.post1"
-   python -m pip install "TINTOlib[refined]==1.4.2.post1"
-   python -m pip install "TINTOlib[all]==1.4.2.post1"
+   python -m pip install "TINTOlib[greedy]==1.4.3"
+   python -m pip install "TINTOlib[refined]==1.4.3"
+   python -m pip install "TINTOlib[all]==1.4.3"
 
 * ``greedy`` adds Numba for greedy pixel assignment in TINTO, DeepInsight
   and Fotomics. The solver itself is part of TINTOlib. Numba is loaded when a
@@ -198,7 +202,7 @@ skip the pip command in the selected tab.
 
          Get-Command mpiexec
          mpiexec /?
-         python -m pip install "TINTOlib[refined]==1.4.2.post1"
+         python -m pip install "TINTOlib[refined]==1.4.3"
          python -c "from mpi4py import MPI; print(MPI.Get_library_version())"
 
       These checks verify launcher discovery and that the Python bindings
@@ -217,7 +221,7 @@ skip the pip command in the selected tab.
 
          sudo apt update
          sudo apt install openmpi-bin libopenmpi-dev
-         python -m pip install "TINTOlib[refined]==1.4.2.post1"
+         python -m pip install "TINTOlib[refined]==1.4.3"
          mpirun --version
          python -c "from mpi4py import MPI; print(MPI.Get_library_version())"
 
@@ -230,7 +234,7 @@ skip the pip command in the selected tab.
       .. code-block:: bash
 
          brew install open-mpi
-         python -m pip install "TINTOlib[refined]==1.4.2.post1"
+         python -m pip install "TINTOlib[refined]==1.4.3"
          mpirun --version
          python -c "from mpi4py import MPI; print(MPI.Get_library_version())"
 
@@ -329,6 +333,9 @@ See :ref:`native-image-export` for the supported formats and output structure.
 
 Available Methods
 -----------------
+Parameters marked as deprecated still work and will be removed in a future
+version. See :ref:`deprecated-parameters-1-4-3`.
+
 .. list-table::
    :widths: 25 25 50
    :header-rows: 1
@@ -338,13 +345,13 @@ Available Methods
      - Hyperparameters
    * - `TINTO <https://github.com/oeg-upm/TINTO>`_
      - ``TINTO()``
-     - `problem`, `transformer`, `verbose`, `pixels`, `algorithm`, `blur`, `submatrix`, `amplification`, `distance`, `steps`, `option`, `times`, `train_m`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`, `relocate`, `relocate_metric`
+     - `problem`, `transformer`, `verbose`, `image_size`, `algorithm`, `blur`, `submatrix`, `amplification`, `distance`, `steps`, `option`, `times`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`, `relocate`, `relocate_metric`. Deprecated: `pixels`, `train_m`
    * - `IGTD <https://github.com/zhuyitan/igtd>`_
      - ``IGTD()``
-     - `problem`, `transformer`, `verbose`, `scale`, `fea_dist_method`, `image_dist_method`, `error`, `max_step`, `val_step`, `switch_t`, `min_gain`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`
+     - `problem`, `transformer`, `verbose`, `image_size`, `fea_dist_method`, `image_dist_method`, `error`, `max_step`, `val_step`, `switch_t`, `min_gain`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`. Deprecated: `scale`
    * - `REFINED <https://github.com/omidbazgirTTU/REFINED>`_
      - ``REFINED()``
-     - `problem`, `transformer`, `verbose`, `hcIterations`, `n_processors`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`
+     - `problem`, `transformer`, `verbose`, `hcIterations`, `n_processors`, `image_size`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`
    * - `BarGraph <https://github.com/anuraganands/Non-image-data-classification-with-CNN/>`_
      - ``BarGraph()``
      - `problem`, `transformer`, `verbose`, `pixel_width`, `gap`, `zoom`, `format`, `clip_bars`
@@ -356,22 +363,22 @@ Available Methods
      - `problem`, `transformer`, `verbose`, `zoom`, `format`, `clip_bars`
    * - `SuperTML <https://github.com/GilesStrong/SuperTML_HiggsML_Test>`_
      - ``SuperTML()``
-     - `problem`, `transformer`, `verbose`, `pixels`, `feature_importance`, `font_size`, `random_seed`, `format`
+     - `problem`, `transformer`, `verbose`, `image_size`, `feature_importance`, `font_size`, `random_seed`, `format`. Deprecated: `pixels`
    * - `FeatureWrap <https://link.springer.com/chapter/10.1007/978-3-319-70139-4_87>`_
      - ``FeatureWrap()``
-     - `problem`, `transformer`, `verbose`, `size`, `bins`, `zoom`, `format`
+     - `problem`, `transformer`, `verbose`, `image_size`, `bins`, `zoom`, `format`. Deprecated: `size`
    * - `BIE <https://ieeexplore.ieee.org/document/10278393>`_
      - ``BIE()``
      - `problem`, `transformer`, `verbose`, `precision`, `zoom`, `correlated`, `format`
    * - `Fotomics <https://github.com/VafaeeLab/Fotomics-Imagification>`_
      - ``Fotomics()``
-     - `image_dim`, `problem`, `transformer`, `verbose`, `outliers`, `min_percentile`, `max_percentile`, `outliers_treatment`, `assignment_method`, `relocate`, `algorithm_opt`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`, `relocate_metric`
+     - `problem`, `transformer`, `verbose`, `image_size`, `outliers`, `min_percentile`, `max_percentile`, `outliers_treatment`, `assignment_method`, `relocate`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`, `relocate_metric`. Deprecated: `image_dim`, `algorithm_opt`
    * - `DeepInsight <https://github.com/alok-ai-lab/pyDeepInsight>`_
      - ``DeepInsight()``
-     - `image_dim`, `problem`, `transformer`, `verbose`, `algorithm_rd`, `assignment_method`, `relocate`, `algorithm_opt`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`, `relocate_metric`
+     - `problem`, `transformer`, `verbose`, `image_size`, `algorithm_rd`, `assignment_method`, `relocate`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`, `relocate_metric`. Deprecated: `image_dim`, `algorithm_opt`
    * - :doc:`Clusters <clusters>`
      - ``Clusters()``
-     - `problem`, `normalize`, `verbose`, `algorithm`, `n_clusters`, `random_seed`, `n_init`, `max_iter`, `algorithmMethod`, `covariance_type`, `ensamMethod`, `bandwidth`, `kernel`, `metric`, `RBFMethod`, `format`, `npy_dtype`
+     - `problem`, `verbose`, `algorithm`, `n_clusters`, `random_seed`, `n_init`, `max_iter`, `algorithmMethod`, `covariance_type`, `ensamMethod`, `bandwidth`, `kernel`, `metric`, `RBFMethod`, `format`, `npy_dtype`, `image_size`. Deprecated: `normalize`
 
 .. _input-format:
 
@@ -395,7 +402,7 @@ CSV Files
 
    from TINTOlib.tinto import TINTO
 
-   model = TINTO()
+   model = TINTO(image_size=(20, 20))
    model.fit_transform("training.csv", "encoded/train")
 
 Generating Synthetic Images

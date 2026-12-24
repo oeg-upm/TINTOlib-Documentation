@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 14:43+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -53,21 +53,6 @@ msgstr "MixMethod"
 msgid "Instance-Centric Encoding"
 msgstr "Codificación centrada en instancias"
 
-#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:4
-msgid ""
-"The :py:class:`~TINTOlib.clusters.Clusters` class fits a ``StandardScaler`` on TRAIN "
-"before learning a representation. At transform time each standardized observation is "
-"mapped through the fitted strategy and then through fitted intensity scaling. "
-"MixMethod fits a separate intensity scaler for each channel. Vectors are padded with "
-"zeros to square rasters. The seven strategies are internal modes of one public class."
-msgstr ""
-"La clase :py:class:`~TINTOlib.clusters.Clusters` ajusta un ``StandardScaler`` en "
-"TRAIN antes de aprender una representación. Al transformar, cada observación "
-"estandarizada pasa por la estrategia ajustada y después por el escalado de intensidad"
-" ajustado. MixMethod ajusta un escalador de intensidad distinto para cada canal. Los "
-"vectores se rellenan con ceros hasta formar rasters cuadrados. Las siete estrategias "
-"son modos internos de una sola clase pública."
-
 #: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:15
 msgid "Strategy"
 msgstr "Estrategia"
@@ -75,12 +60,6 @@ msgstr "Estrategia"
 #: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:16
 msgid "Encoded quantity"
 msgstr "Magnitud codificada"
-
-#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:17
-msgid "Geometry (side before padding uses representation length)"
-msgstr ""
-"Geometría (el lado se calcula a partir de la longitud de la representación antes del "
-"relleno)"
 
 #. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:19
@@ -250,3 +229,27 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:72
 msgid "Clusters"
 msgstr "Clusters"
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:4
+msgid ""
+"The :py:class:`~TINTOlib.clusters.Clusters` class fits a ``StandardScaler`` on TRAIN "
+"before learning a representation. At transform time each standardized observation is "
+"mapped through the fitted strategy and then through fitted intensity scaling. MixMethod"
+" fits a separate intensity scaler for each channel. By default, vectors are padded with"
+" zeros to the smallest square raster that holds them; ``image_size`` can set another "
+"canvas, also a rectangular one. The seven strategies are internal modes of one public "
+"class."
+msgstr ""
+"La clase :py:class:`~TINTOlib.clusters.Clusters` ajusta un ``StandardScaler`` con TRAIN"
+" antes de aprender una representación. En la transformación, cada observación "
+"estandarizada pasa por la estrategia ajustada y después por el escalado de intensidad "
+"ajustado. MixMethod ajusta un escalador de intensidad distinto para cada canal. De "
+"forma predeterminada, los vectores se rellenan con ceros hasta el raster cuadrado más "
+"pequeño que los contiene; ``image_size`` permite fijar otro lienzo, también "
+"rectangular. Las siete estrategias son modos internos de una única clase pública."
+
+#: ../../../../TINTOlib-Documentation/docs/source/instance_centric_encoding.rst:18
+msgid "Default geometry (side before padding uses representation length)"
+msgstr ""
+"Geometría predeterminada (el lado antes del relleno usa la longitud de la "
+"representación)"

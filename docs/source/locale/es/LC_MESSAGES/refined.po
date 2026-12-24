@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 14:43+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -576,14 +576,6 @@ msgstr ""
 msgid "``None``"
 msgstr "``None``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:101
-msgid ""
-"Fixed scale for the PNG only. ``None`` scales each image separately. See :ref:`png-"
-"clipping`."
-msgstr ""
-"Escala fija sólo para el PNG. ``None`` escala cada imagen por separado. Consulte :ref"
-":`png-clipping`."
-
 #: ../../../../TINTOlib-Documentation/docs/source/refined.rst:104
 msgid "Parameter selection and recommended configurations"
 msgstr "Selección de parámetros y configuraciones recomendadas"
@@ -645,16 +637,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/refined.rst:122
 msgid "Optimization settings"
 msgstr "Ajustes de la optimización"
-
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:124
-msgid ""
-"REFINED chooses the grid itself: the side is the square root of the number of "
-"features, rounded up. Every feature has its own pixel. The options control the search"
-" for the layout:"
-msgstr ""
-"REFINED elige por sí mismo la cuadrícula: el lado es la raíz cuadrada del número de "
-"variables, redondeada hacia arriba. Cada variable tiene su propio píxel. Las opciones"
-" controlan la búsqueda de la disposición:"
 
 #: ../../../../TINTOlib-Documentation/docs/source/refined.rst:126
 msgid ""
@@ -721,23 +703,6 @@ msgstr ""
 msgid "Expected output"
 msgstr "Salida esperada"
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:256
-msgid ""
-"The default PNG colormap is viridis. The six-feature example uses a square of side "
-"``ceil(sqrt(6))``; NPY stores an HW scalar raster. The mapping encoder writes "
-"``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points to "
-"PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` records "
-"the feature grid. See :ref:`native-image-export` for classification, regression and "
-"unsupervised organization."
-msgstr ""
-"El mapa de colores PNG predeterminado es viridis. El ejemplo de seis variables usa un"
-" cuadrado de lado ``ceil(sqrt(6))`` y NPY almacena un raster escalar HW. El "
-"codificador de asignación escribe NPY ``float64`` y PNG de Matplotlib. En modo doble,"
-" el CSV de clasificación apunta al PNG, ``image_exports.csv`` empareja los formatos y"
-" ``features_positions.csv`` registra la cuadrícula de variables. Consulte :ref"
-":`native-image-export` para la organización de clasificación, regresión y aprendizaje"
-" no supervisado."
-
 #: ../../../../TINTOlib-Documentation/docs/source/refined.rst:259
 msgid "Implementation improvements in 1.4.2"
 msgstr "Mejoras de implementación en 1.4.2"
@@ -792,16 +757,6 @@ msgstr ""
 msgid "Read-only. The encoding does not change."
 msgstr "Sólo lectura. La codificación no cambia."
 
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:278
-msgid ""
-"The multidimensional scaling, the hill climbing and the use of MPI are the same as in"
-" version 1.4.1. Fitting again is not required for these options, except to change the"
-" layout itself."
-msgstr ""
-"El escalamiento multidimensional, la búsqueda por ascenso y el uso de MPI son los "
-"mismos que en la versión 1.4.1. Estas opciones no requieren un nuevo ajuste, salvo "
-"para cambiar la propia disposición."
-
 #: ../../../../TINTOlib-Documentation/docs/source/refined.rst:282
 msgid ""
 "The checks on ``format=\"both\"`` destinations and the state properties are common to"
@@ -814,17 +769,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/refined.rst:285
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
-
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:287
-msgid ""
-"Fitting launches an MPI subprocess and uses temporary intermediate files in the "
-"working directory. Use a writable isolated directory and avoid overlapping fits "
-"there. Record the MPI runtime and library versions."
-msgstr ""
-"El ajuste inicia un subproceso MPI y utiliza archivos intermedios temporales en el "
-"directorio de trabajo. Use un directorio aislado con permisos de escritura y evite "
-"ajustes simultáneos en él. Registre el entorno MPI y las versiones de las "
-"bibliotecas."
 
 #: ../../../../TINTOlib-Documentation/docs/source/refined.rst:290
 msgid "Blog & Tutorials"
@@ -872,14 +816,6 @@ msgstr "**Código de referencia**"
 #: ../../../../TINTOlib-Documentation/docs/source/refined.rst:311
 msgid "`Original REFINED repository <https://github.com/omidbazgirTTU/REFINED>`__."
 msgstr "`Repositorio original de REFINED <https://github.com/omidbazgirTTU/REFINED>`__."
-
-#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:313
-msgid ""
-"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/refined.py>`__."
-msgstr ""
-"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/refined.py>`__."
 
 #: ../../../../TINTOlib-Documentation/docs/source/refined.rst:315
 msgid "**Cite TINTOlib**"
@@ -933,3 +869,199 @@ msgstr ""
 "Referencia del escalamiento multidimensional métrico, calculado con scikit-learn, que"
 " da las posiciones iniciales de las variables. La búsqueda posterior por ascenso "
 "pertenece a REFINED."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:56
+msgid ""
+"``problem=\"supervised\"`` is deprecated and will be removed in a future version. It is"
+" accepted for now and emits a ``FutureWarning``. Use ``problem=\"classification\"`` in "
+"new code and update existing code before the old value is removed. The problem CSV "
+"takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``."
+msgstr ""
+"``problem=\"supervised\"`` está obsoleto y se eliminará en una versión futura. De "
+"momento se acepta y emite un ``FutureWarning``. Use ``problem=\"classification\"`` en "
+"el código nuevo y actualice el existente antes de que se elimine el valor antiguo. El "
+"CSV del problema toma su nombre de este valor, así que ``supervised.csv`` pasa a ser "
+"``classification.csv``."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:94
+msgid "``image_size``"
+msgstr "``image_size``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:95
+msgid ""
+"Keyword-only; ``\"default\"``, ``\"squared\"``, ``\"auto\"`` or a tuple ``(height, "
+"width)`` of positive integers"
+msgstr ""
+"Sólo por nombre; ``\"default\"``, ``\"squared\"``, ``\"auto\"`` o una tupla ``(height, "
+"width)`` de enteros positivos"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:96
+msgid "``\"default\"`` → ``\"squared\"``"
+msgstr "``\"default\"`` → ``\"squared\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:97
+msgid ""
+"Canvas in pixels before ``zoom``, decided in ``fit`` on TRAIN and kept by "
+"``transform``. ``\"squared\"``: the smallest square that holds all features, of side "
+"``ceil(sqrt(n))``. ``\"auto\"``: the smallest area with ``height <= width <= 2 * "
+"height``, ties to the squarest one. A tuple must hold all features, or ``fit`` raises "
+"``ValueError``. A single integer raises ``TypeError``; for a square canvas write ``(n, "
+"n)``."
+msgstr ""
+"Lienzo en píxeles antes de ``zoom``, decidido en ``fit`` con TRAIN y conservado por "
+"``transform``. ``\"squared\"``: el cuadrado más pequeño que contiene todas las "
+"variables, de lado ``ceil(sqrt(n))``. ``\"auto\"``: la menor área con ``height <= width"
+" <= 2 * height``; en caso de empate, la más cuadrada. Una tupla debe contener todas las"
+" variables, o ``fit`` produce ``ValueError``. Un único entero produce ``TypeError``; "
+"para un lienzo cuadrado escriba ``(n, n)``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:117
+msgid ""
+"Fixed scale for the PNG only. ``None`` scales each image separately. ``None`` and "
+"``\"auto\"`` gave similar accuracy in our tests. Use ``\"auto\"`` when absolute "
+"intensity matters or isolated outliers are expected. Consider ``None`` when all "
+"features may drift together. See :ref:`png-clipping`."
+msgstr ""
+"Escala fija sólo para el PNG. ``None`` escala cada imagen por separado. ``None`` y "
+"``\"auto\"`` dieron una exactitud similar en nuestras pruebas. Use ``\"auto\"`` cuando "
+"importe la intensidad absoluta o se esperen valores atípicos aislados. Considere "
+"``None`` cuando todas las variables puedan desplazarse a la vez. Consulte :ref:`png-"
+"clipping`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:140
+msgid ""
+"``image_size`` sets the grid. The default is the canvas of earlier versions: a square "
+"whose side is the square root of the number of features, rounded up. Every feature has "
+"its own pixel."
+msgstr ""
+"``image_size`` fija la cuadrícula. El valor predeterminado es el lienzo de las "
+"versiones anteriores: un cuadrado cuyo lado es la raíz cuadrada del número de "
+"variables, redondeada hacia arriba. Cada variable tiene su propio píxel."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:142
+msgid ""
+"``\"auto\"`` can produce a rectangle. A network that needs square inputs, or the patch "
+"size of a Vision Transformer, may not accept it. It is geometry only and optimizes no "
+"metric. See :ref:`choose-image-size`."
+msgstr ""
+"``\"auto\"`` puede producir un rectángulo. Una red que necesite entradas cuadradas, o "
+"el tamaño de parche de un Vision Transformer, puede no admitirlo. Es pura geometría y "
+"no optimiza ninguna métrica. Consulte :ref:`choose-image-size`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:147
+msgid "Features"
+msgstr "Variables"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:148
+msgid "``\"squared\"``"
+msgstr "``\"squared\"``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:149
+msgid "``\"auto\"``"
+msgstr "``\"auto\"``"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:150
+msgid "10"
+msgstr "10"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:151
+msgid "4 × 4"
+msgstr "4 × 4"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:152
+msgid "3 × 4"
+msgstr "3 × 4"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:153
+msgid "30"
+msgstr "30"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:154
+msgid "6 × 6"
+msgstr "6 × 6"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:155
+msgid "5 × 6"
+msgstr "5 × 6"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:156
+msgid "50"
+msgstr "50"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:157
+msgid "8 × 8"
+msgstr "8 × 8"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:158
+msgid "5 × 10"
+msgstr "5 × 10"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:160
+msgid "The other options control the search for the layout:"
+msgstr "Las demás opciones controlan la búsqueda de la disposición:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:292
+msgid ""
+"The default PNG colormap is viridis. The six-feature example uses the default canvas, a"
+" square of side ``ceil(sqrt(6))``; NPY stores an HW scalar raster. The mapping encoder "
+"writes ``float64`` NPY and Matplotlib PNG. In dual mode the classification CSV points "
+"to PNG, ``image_exports.csv`` pairs the formats, and ``features_positions.csv`` records"
+" the feature grid. See :ref:`native-image-export` for classification, regression and "
+"unsupervised organization."
+msgstr ""
+"El mapa de color PNG predeterminado es viridis. El ejemplo de seis variables usa el "
+"lienzo predeterminado, un cuadrado de lado ``ceil(sqrt(6))``; NPY almacena un raster "
+"escalar HW. El codificador de mapeo escribe NPY ``float64`` y PNG de Matplotlib. En "
+"modo dual, el CSV de clasificación apunta al PNG, ``image_exports.csv`` empareja los "
+"formatos y ``features_positions.csv`` registra la cuadrícula de variables. Consulte "
+":ref:`native-image-export` para la organización en clasificación, regresión y no "
+"supervisada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:297
+msgid "Historical comparison between versions 1.4.1 and 1.4.2."
+msgstr "Comparación histórica entre las versiones 1.4.1 y 1.4.2."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:316
+msgid ""
+"In that release, the multidimensional scaling, the hill climbing and the use of MPI "
+"were the same as in version 1.4.1. Fitting again is not required for these options, "
+"except to change the layout itself."
+msgstr ""
+"En aquella versión, el escalado multidimensional, el hill climbing y el uso de MPI eran"
+" los mismos que en la versión 1.4.1. No hace falta volver a ajustar para estas "
+"opciones, salvo para cambiar la propia disposición."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:325
+msgid ""
+"Fitting launches an MPI subprocess and exchanges intermediate files with it in its own "
+"temporary directory, which is removed afterwards, also when the fit fails. Concurrent "
+"fits do not share files, and the working directory is left untouched. ``transform`` "
+"requires the columns of ``fit``, with the same names and order. Record the MPI runtime "
+"and library versions."
+msgstr ""
+"El ajuste lanza un subproceso MPI e intercambia con él archivos intermedios en su "
+"propio directorio temporal, que se elimina después, también cuando el ajuste falla. Los"
+" ajustes simultáneos no comparten archivos y el directorio de trabajo queda intacto. "
+"``transform`` exige las columnas de ``fit``, con los mismos nombres y en el mismo "
+"orden. Registre las versiones del entorno de ejecución MPI y de las bibliotecas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/refined.rst:351
+msgid ""
+"`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/refined.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/refined.py>`__."

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 14:43+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -70,19 +70,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:21
 msgid "Input requirements"
 msgstr "Requisitos de entrada"
-
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:23
-msgid ""
-"Use a numeric pandas DataFrame or string CSV path with matching feature names and "
-"order. The target is last for classification and regression. Supply only features for"
-" unsupervised encoding. Supply ``image_dim``, finite inputs and enough variation for "
-"the fitted LogScaler and Fourier coordinates. Keep the same columns across splits."
-msgstr ""
-"Use un DataFrame numérico de pandas o una ruta CSV en forma de cadena, con los mismos"
-" nombres y el mismo orden de variables. El objetivo va al final para clasificación y "
-"regresión. Para codificación no supervisada, proporcione sólo variables. Indique "
-"``image_dim``, entradas finitas y variación suficiente para el LogScaler ajustado y "
-"las coordenadas de Fourier. Mantenga las mismas columnas en todas las particiones."
 
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:26
 msgid "Synthetic image examples"
@@ -227,14 +214,6 @@ msgstr "``dict`` con las dimensiones de la cuadrícula y la regla de colisión."
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:273
 msgid ":py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`"
 msgstr ":py:attr:`~TINTOlib.paramImageMethod.ParamImageMethod.feature_relevance_`"
-
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:274
-msgid ""
-"``DataFrame`` with the weight of each feature, or ``None`` without relocation or "
-"``group_method=\"rev\"``."
-msgstr ""
-"``DataFrame`` con el peso de cada variable, o ``None`` si no se usa reubicación ni "
-"``group_method=\"rev\"``."
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:275
@@ -430,14 +409,6 @@ msgstr "``image_dim``"
 msgid "Positive integer"
 msgstr "Entero positivo"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:66
-msgid "Required"
-msgstr "Obligatorio"
-
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:67
-msgid "Order size for a square matrix image."
-msgstr "Dimensión de la matriz cuadrada de la imagen."
-
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:68
 msgid "``problem``"
@@ -601,37 +572,15 @@ msgstr "``None``, ``\"lsa\"``, ``\"greedy\"``. Los valores booleanos están obso
 msgid "``None``"
 msgstr "``None``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:103
-msgid ""
-"Moves colliding features to free pixels. ``\"greedy\"`` runs Native Greedy Assignment"
-" (based on Brown et al.) and needs the ``greedy`` extra. See :ref:`feature-"
-"relocation`."
-msgstr ""
-"Mueve las variables en colisión a píxeles libres. ``\"greedy\"`` ejecuta la "
-"asignación voraz nativa (basada en Brown et al.) y necesita el extra ``greedy``. "
-"Consulte :ref:`feature-relocation`."
-
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:104
 msgid "``algorithm_opt``"
 msgstr "``algorithm_opt``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:105
-msgid "``\"lsa\"``, ``\"greedy\"``. Deprecated."
-msgstr "``\"lsa\"``, ``\"greedy\"``. Obsoleto."
-
 #. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:106
 msgid "``_DEFAULT_ALGORITHM_OPT`` → ``\"lsa\"``"
 msgstr "``_DEFAULT_ALGORITHM_OPT`` → ``\"lsa\"``"
-
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:107
-msgid ""
-"Selects the solver of the initial assignment. Passing it emits a ``FutureWarning``. "
-"See :ref:`relocation-migration`."
-msgstr ""
-"Selecciona el algoritmo de la asignación inicial. Indicarlo emite un "
-"``FutureWarning``. Consulte :ref:`relocation-migration`."
 
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:108
@@ -736,14 +685,6 @@ msgstr ""
 "Sólo por nombre: ``None``, ``\"auto\"`` o una tupla ``(lo, hi)`` de números finitos "
 "con ``lo < hi``"
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:131
-msgid ""
-"Fixed scale for the PNG only. ``None`` scales each image separately. See :ref:`png-"
-"clipping`."
-msgstr ""
-"Escala fija sólo para el PNG. ``None`` escala cada imagen por separado. Consulte :ref"
-":`png-clipping`."
-
 #. Identical by design: Literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:132
 msgid "``relocate_metric``"
@@ -756,14 +697,6 @@ msgid ""
 msgstr ""
 "Sólo por nombre: ``None``, ``\"manhattan\"``, ``\"euclidean\"``, ``\"sqeuclidean\"``,"
 " ``\"chebyshev\"`` o ``(\"minkowski\", p)`` con ``1 <= p <= 64``"
-
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:135
-msgid ""
-"Cost of moving a feature during ``fit``. ``None`` uses the default cost of the "
-"method. Any other value requires an active ``relocate``."
-msgstr ""
-"Coste de mover una variable durante ``fit``. ``None`` usa el coste predeterminado del"
-" método. Cualquier otro valor requiere ``relocate`` activo."
 
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:138
 msgid "Parameter selection and recommended configurations"
@@ -793,19 +726,6 @@ msgstr "Aquí no se establece una configuración de codificador publicada exacta
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:151
 msgid "When to change these parameters"
 msgstr "Cuándo cambiar estos parámetros"
-
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:153
-msgid ""
-"Use percentiles in increasing order within 0 to 100. Outlier treatment acts on "
-"Fourier coordinates during fitting and differs from clipping raster intensities. "
-"Inspect collisions with ``layout_statistics_`` before choosing relocation or "
-"relevance-weighted grouping."
-msgstr ""
-"Use percentiles en orden creciente dentro del intervalo de 0 a 100. El tratamiento de"
-" valores atípicos actúa sobre las coordenadas de Fourier durante el ajuste y es "
-"distinto del recorte de intensidades del raster. Inspeccione las colisiones con "
-"``layout_statistics_`` antes de elegir reubicación o agrupación ponderada por "
-"relevancia."
 
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:156
 msgid "Outlier options"
@@ -1100,10 +1020,6 @@ msgstr ""
 msgid "``fit`` raises ``ValueError`` before running a solver."
 msgstr "``fit`` lanza ``ValueError`` antes de ejecutar un algoritmo."
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:338
-msgid "Increase ``image_dim``."
-msgstr "Aumente ``image_dim``."
-
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:339
 msgid "Greedy solver"
 msgstr "Algoritmo voraz"
@@ -1178,16 +1094,6 @@ msgstr ""
 msgid "Read-only. The encoding does not change."
 msgstr "Sólo lectura. La codificación no cambia."
 
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:356
-msgid ""
-"The Fourier coordinates and the initial pixel assignment are the same as before. The "
-"corrected cost belonged to the TINTOlib relocation step, which is an extension of the"
-" published method. Saved encoders keep their stored positions."
-msgstr ""
-"Las coordenadas de Fourier y la asignación inicial de píxeles son las mismas que "
-"antes. El coste corregido pertenecía al paso de reubicación de TINTOlib, que es una "
-"extensión del método publicado. Los codificadores guardados conservan sus posiciones."
-
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:360
 msgid ""
 "The checks on ``format=\"both\"`` destinations and the state properties are common to"
@@ -1200,17 +1106,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:363
 msgid "Limitations and reproducibility"
 msgstr "Limitaciones y reproducibilidad"
-
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:365
-msgid ""
-"The LogScaler uses TRAIN minima and a fitted log maximum. Since version 1.4.1 it "
-"saturates finite low logarithm arguments at one. This handles that specific lower-"
-"domain case and leaves non-finite input handling outside the contract."
-msgstr ""
-"LogScaler usa los mínimos de TRAIN y un máximo logarítmico ajustado. Desde la versión"
-" 1.4.1 satura en uno los argumentos finitos pequeños del logaritmo. Esto cubre ese "
-"caso específico del límite inferior del dominio y deja fuera del contrato el "
-"tratamiento de entradas no finitas."
 
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:368
 msgid "References"
@@ -1246,14 +1141,6 @@ msgid ""
 msgstr ""
 "`Repositorio original de Fotomics <https://github.com/VafaeeLab/Fotomics-"
 "Imagification>`__."
-
-#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:386
-msgid ""
-"`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/fotomics.py>`__."
-msgstr ""
-"`Implementación en TINTOlib 1.4.2 <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/TINTOlib/fotomics.py>`__."
 
 #: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:388
 msgid "**Cite TINTOlib**"
@@ -1356,3 +1243,313 @@ msgid ""
 msgstr ""
 "Trabajo anterior del mismo grupo que presenta la heurística de asignación. Se cita "
 "por la heurística, no por su aplicación al alineamiento de proteínas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:23
+msgid ""
+"Use a numeric pandas DataFrame or string CSV path with matching feature names and "
+"order. The target is last for classification and regression. Supply only features for "
+"unsupervised encoding. Provide finite inputs and enough variation for the fitted "
+"LogScaler and Fourier coordinates. Keep the same columns across splits."
+msgstr ""
+"Use un DataFrame numérico de pandas o una ruta CSV en forma de cadena, con los mismos "
+"nombres y el mismo orden de variables. El objetivo va al final para clasificación y "
+"regresión. Para codificación no supervisada, proporcione sólo variables. Proporcione "
+"entradas finitas y suficiente variación para el LogScaler y las coordenadas de Fourier "
+"ajustados. Mantenga las mismas columnas en todas las particiones."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:53
+msgid ""
+"``image_dim`` and ``algorithm_opt`` are **deprecated**. In this signature, ``UNSET`` "
+"and the names that start with an underscore mean that the argument is omitted."
+msgstr ""
+"``image_dim`` y ``algorithm_opt`` están **obsoletos**. En esta firma, ``UNSET`` y los "
+"nombres que empiezan por guion bajo significan que el argumento se omite."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:60
+msgid ""
+"``image_dim`` is deprecated and will be removed in a future version. Both forms work "
+"for now, and the old one emits a ``FutureWarning``. Use ``image_size`` in new code and "
+"update existing code before the old parameter is removed."
+msgstr ""
+"``image_dim`` está obsoleto y se eliminará en una versión futura. De momento funcionan "
+"las dos formas, pero la antigua emite un ``FutureWarning``. Use ``image_size`` en el "
+"código nuevo y actualice el existente antes de que se elimine el parámetro antiguo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:62
+msgid ""
+"``algorithm_opt`` and Boolean values of ``relocate`` are also deprecated, since 1.4.2, "
+"and will be removed in a future version. They are accepted for now and emit a "
+"``FutureWarning``. Use ``relocate=None``, ``\"lsa\"`` or ``\"greedy\"``."
+msgstr ""
+"``algorithm_opt`` y los valores booleanos de ``relocate`` también están obsoletos, "
+"desde la 1.4.2, y se eliminarán en una versión futura. De momento se aceptan y emiten "
+"un ``FutureWarning``. Use ``relocate=None``, ``\"lsa\"`` o ``\"greedy\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:64
+msgid ""
+"``problem=\"supervised\"`` is deprecated and will be removed in a future version. It is"
+" accepted for now and emits a ``FutureWarning``. Use ``problem=\"classification\"`` in "
+"new code and update existing code before the old value is removed. The problem CSV "
+"takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``."
+msgstr ""
+"``problem=\"supervised\"`` está obsoleto y se eliminará en una versión futura. De "
+"momento se acepta y emite un ``FutureWarning``. Use ``problem=\"classification\"`` en "
+"el código nuevo y actualice el existente antes de que se elimine el valor antiguo. El "
+"CSV del problema toma su nombre de este valor, así que ``supervised.csv`` pasa a ser "
+"``classification.csv``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:78
+msgid ""
+"``image_dim=n``, also as the first positional argument, and ``image_size=(n, n)`` give "
+"the same result. Passing both raises ``ValueError``. ``algorithm_opt=\"greedy\"`` "
+"without relocation has no exact substitute; see :ref:`relocation-migration`. See also "
+":ref:`deprecated-parameters-1-4-3`."
+msgstr ""
+"``image_dim=n``, también como primer argumento posicional, e ``image_size=(n, n)`` dan "
+"el mismo resultado. Pasar ambos produce ``ValueError``. ``algorithm_opt=\"greedy\"`` "
+"sin reubicación no tiene un sustituto exacto; consulte :ref:`relocation-migration`. "
+"Consulte también :ref:`deprecated-parameters-1-4-3`."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:88
+msgid "``image_size``"
+msgstr "``image_size``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:89
+msgid "Keyword-only; ``\"default\"`` or a tuple ``(height, width)`` of positive integers"
+msgstr "Sólo por nombre; ``\"default\"`` o una tupla ``(height, width)`` de enteros positivos"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:90
+msgid "``\"default\"`` → ``(20, 20)``"
+msgstr "``\"default\"`` → ``(20, 20)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:91
+msgid ""
+"Canvas in pixels before ``zoom``; rectangles are allowed. A single integer raises "
+"``TypeError``; for a square canvas write ``(n, n)``."
+msgstr ""
+"Lienzo en píxeles antes de ``zoom``; se admiten rectángulos. Un único entero produce "
+"``TypeError``; para un lienzo cuadrado escriba ``(n, n)``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:126
+msgid "Omitted → ``\"lsa\"`` when admissible"
+msgstr "Omitido → ``\"lsa\"`` cuando es admisible"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:127
+msgid ""
+"Moves colliding features to free pixels. Pass ``None`` to keep the original method. "
+"``\"greedy\"`` runs Native Greedy Assignment (based on Brown et al.) and needs the "
+"``greedy`` extra. See :ref:`feature-relocation`."
+msgstr ""
+"Mueve las variables que colisionan a píxeles libres. Pase ``None`` para conservar el "
+"método original. ``\"greedy\"`` ejecuta Native Greedy Assignment (basado en Brown et "
+"al.) y necesita el extra ``greedy``. Consulte :ref:`feature-relocation`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:151
+msgid ""
+"Fixed scale for the PNG only. ``None`` scales each image separately. ``None`` and "
+"``\"auto\"`` gave similar accuracy in our tests. Use ``\"auto\"`` when absolute "
+"intensity matters or isolated outliers are expected. Consider ``None`` when all "
+"features may drift together. See :ref:`png-clipping`."
+msgstr ""
+"Escala fija sólo para el PNG. ``None`` escala cada imagen por separado. ``None`` y "
+"``\"auto\"`` dieron una exactitud similar en nuestras pruebas. Use ``\"auto\"`` cuando "
+"importe la intensidad absoluta o se esperen valores atípicos aislados. Considere "
+"``None`` cuando todas las variables puedan desplazarse a la vez. Consulte :ref:`png-"
+"clipping`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:155
+msgid ""
+"Cost of moving a feature during ``fit``. ``None`` uses the default cost of the method. "
+"Any other value needs relocation: with ``relocate`` omitted it asks for ``\"lsa\"``, "
+"and with ``relocate=None`` it raises ``ValueError``."
+msgstr ""
+"Coste de mover una variable durante ``fit``. ``None`` usa el coste predeterminado del "
+"método. Cualquier otro valor necesita reubicación: con ``relocate`` omitido pide "
+"``\"lsa\"``, y con ``relocate=None`` produce ``ValueError``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:157
+msgid "**Deprecated.** Positive integer; also the first positional argument"
+msgstr "**Obsoleto.** Entero positivo; también el primer argumento posicional"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:158
+msgid "Omitted"
+msgstr "Omitido"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:159
+msgid "Replaced by ``image_size=(n, n)``. Deprecated since 1.4.3."
+msgstr "Se sustituye por ``image_size=(n, n)``. Obsoleto desde la 1.4.3."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:161
+msgid "**Deprecated.** ``\"lsa\"``, ``\"greedy\"``"
+msgstr "**Obsoleto.** ``\"lsa\"``, ``\"greedy\"``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:163
+msgid ""
+"Selects the solver of the initial assignment. Passing it emits a ``FutureWarning``. "
+"Replaced by ``relocate``, with the exception described in :ref:`relocation-migration`. "
+"Deprecated since 1.4.2."
+msgstr ""
+"Selecciona el algoritmo de la asignación inicial. Pasarlo emite un ``FutureWarning``. "
+"Se sustituye por ``relocate``, con la excepción descrita en :ref:`relocation-"
+"migration`. Obsoleto desde la 1.4.2."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:166
+msgid "Defaults changed in 1.4.3"
+msgstr "Valores predeterminados que cambian en la 1.4.3"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:173
+msgid "1.4.2"
+msgstr "1.4.2"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:174
+msgid "1.4.3"
+msgstr "1.4.3"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:175
+msgid "To reproduce the 1.4.2 images"
+msgstr "Para reproducir las imágenes de la 1.4.2"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:178
+msgid "``\"lsa\"`` when the configuration and the data allow it"
+msgstr "``\"lsa\"`` cuando la configuración y los datos lo permiten"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:179
+msgid "``relocate=None``"
+msgstr "``relocate=None``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:180
+msgid "Canvas size"
+msgstr "Tamaño del lienzo"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:181
+msgid "``image_dim`` was required"
+msgstr "``image_dim`` era obligatorio"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:182
+msgid "``image_size`` defaults to ``(20, 20)``"
+msgstr "``image_size`` vale ``(20, 20)`` de forma predeterminada"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:183
+msgid "Pass the same side as ``image_size=(n, n)``"
+msgstr "Pase el mismo lado como ``image_size=(n, n)``"
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:185
+msgid ""
+"**Relocation.** Relocation improved development-set performance in most of our "
+"comparisons (97 of 132), but not in every dataset or architecture. The comparisons used"
+" 20x20, PCA and no blur; Fotomics was evaluated with MinMax scaling and "
+"``outliers_treatment='max/min'``, not with its defaults (LogScaler and ``'zero'``)."
+msgstr ""
+"**Reubicación.** La reubicación mejoró el rendimiento en el conjunto de desarrollo en "
+"la mayoría de nuestras comparaciones (97 de 132), pero no en todos los conjuntos de "
+"datos ni arquitecturas. Las comparaciones usaron 20x20, PCA y sin desenfoque; Fotomics "
+"se evaluó con escalado MinMax y ``outliers_treatment='max/min'``, no con sus valores "
+"predeterminados (LogScaler y ``'zero'``)."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:187
+msgid ""
+"In Fotomics, only features that share a pixel move. Omitting ``relocate`` and passing "
+"``None`` are different: ``None`` keeps the original method, and an explicit ``\"lsa\"``"
+" or ``\"greedy\"`` behaves as in 1.4.2, errors included. When ``relocate`` is omitted "
+"and ``\"lsa\"`` is not admissible, Fotomics behaves as with ``None``, without an error "
+"or a warning. :ref:`relocation-default-1-4-3` lists those cases."
+msgstr ""
+"En Fotomics sólo se mueven las variables que comparten píxel. Omitir ``relocate`` y "
+"pasar ``None`` son cosas distintas: ``None`` conserva el método original, y un "
+"``\"lsa\"`` o ``\"greedy\"`` explícito se comporta como en la 1.4.2, errores incluidos."
+" Cuando ``relocate`` se omite y ``\"lsa\"`` no es admisible, Fotomics se comporta como "
+"con ``None``, sin error ni aviso. :ref:`relocation-default-1-4-3` enumera esos casos."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:189
+msgid ""
+"The choice is made at every ``fit``. Before ``fit``, the attribute ``relocate`` is "
+"``None`` when the argument is omitted (``\"lsa\"`` if ``relocate_metric`` is given); "
+"after ``fit`` it holds what was applied. No automatic cost limit applies to the "
+"assignment; ``relocate=None`` avoids its cost."
+msgstr ""
+"La decisión se toma en cada ``fit``. Antes de ``fit``, el atributo ``relocate`` es "
+"``None`` cuando el argumento se omite (``\"lsa\"`` si se indica ``relocate_metric``); "
+"después de ``fit`` contiene lo que se aplicó. La asignación no tiene un límite de coste"
+" automático; ``relocate=None`` evita su coste."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:207
+msgid ""
+"Use percentiles in increasing order within 0 to 100. Outlier treatment acts on Fourier "
+"coordinates during fitting and differs from clipping raster intensities. Inspect "
+"collisions with ``layout_statistics_``. Relocation is applied by default when it is "
+"admissible; pass ``relocate=None`` to study shared pixels and relevance-weighted "
+"grouping."
+msgstr ""
+"Use percentiles en orden creciente entre 0 y 100. El tratamiento de atípicos actúa "
+"sobre las coordenadas de Fourier durante el ajuste y es distinto del recorte de las "
+"intensidades del raster. Examine las colisiones con ``layout_statistics_``. La "
+"reubicación se aplica de forma predeterminada cuando es admisible; pase "
+"``relocate=None`` para estudiar los píxeles compartidos y la agrupación ponderada por "
+"relevancia."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:235
+msgid ""
+"Omitted, the default: ``\"lsa\"`` when admissible, and otherwise the behavior of "
+"``None``. When relocation is applied, no pixel is shared, so ``group_method`` has no "
+"effect."
+msgstr ""
+"Omitido, el valor predeterminado: ``\"lsa\"`` cuando es admisible y, en caso contrario,"
+" el comportamiento de ``None``. Cuando se aplica la reubicación, no se comparte ningún "
+"píxel, así que ``group_method`` no tiene efecto."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:329
+msgid ""
+"``DataFrame`` with the weight of each feature, or ``None`` when no relocation was "
+"applied and ``group_method`` is not ``\"rev\"``."
+msgstr ""
+"``DataFrame`` con el peso de cada variable, o ``None`` cuando no se ha aplicado "
+"reubicación y ``group_method`` no es ``\"rev\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:378
+msgid ""
+"Historical comparison between versions 1.4.1 and 1.4.2. The defaults that it mentions "
+"are those of 1.4.2."
+msgstr ""
+"Comparación histórica entre las versiones 1.4.1 y 1.4.2. Los valores predeterminados "
+"que menciona son los de la 1.4.2."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:395
+msgid "Use a larger canvas."
+msgstr "Usar un lienzo mayor."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:413
+msgid ""
+"The Fourier coordinates and the initial pixel assignment were not changed in that "
+"release. The corrected cost belonged to the TINTOlib relocation step, which is an "
+"extension of the published method. Saved encoders keep their stored positions."
+msgstr ""
+"Las coordenadas de Fourier y la asignación inicial de píxeles no cambiaron en aquella "
+"versión. El coste corregido pertenecía al paso de reubicación de TINTOlib, que es una "
+"extensión del método publicado. Los codificadores guardados conservan sus posiciones "
+"almacenadas."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:422
+msgid ""
+"The LogScaler uses TRAIN minima and a fitted log maximum. Since version 1.4.1 it "
+"saturates finite low logarithm arguments at one. This handles that specific lower-"
+"domain case and leaves non-finite input handling outside the contract. ``transform`` "
+"requires the columns of ``fit``, with the same names and order."
+msgstr ""
+"El LogScaler usa los mínimos de TRAIN y un máximo logarítmico ajustado. Desde la "
+"versión 1.4.1 satura en uno los argumentos finitos bajos del logaritmo. Esto resuelve "
+"ese caso concreto del dominio inferior y deja fuera del contrato el tratamiento de "
+"entradas no finitas. ``transform`` exige las columnas de ``fit``, con los mismos "
+"nombres y en el mismo orden."
+
+#: ../../../../TINTOlib-Documentation/docs/source/fotomics.rst:443
+msgid ""
+"`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/fotomics.py>`__."
+msgstr ""
+"`Implementación en TINTOlib 1.4.3 <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/TINTOlib/fotomics.py>`__."

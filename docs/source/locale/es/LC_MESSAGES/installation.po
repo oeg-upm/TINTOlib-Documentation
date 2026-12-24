@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 14:43+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -42,27 +42,6 @@ msgstr "Instalación"
 msgid "Quick installation"
 msgstr "Instalación rápida"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:13
-msgid ""
-"TINTOlib 1.4.2 declares Python 3.9 or later and lists Python 3.9 through 3.14 in its "
-"packaging classifiers. Choose a Python version supported by the dependency set and "
-"platform you intend to use. The release repository describes the environments used "
-"for synthetic validation of earlier versions. See the tagged `compatibility notes "
-"<https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/README.md#tested-python-314"
-"-environments-tintolib-134-140-and-141-synthetic-validation>`_ for the tested "
-"versions and scope. Building this manual with Python 3.15 does not validate the "
-"library on that interpreter."
-msgstr ""
-"TINTOlib 1.4.2 declara Python 3.9 o posterior y enumera las versiones de Python 3.9 a"
-" 3.14 en los clasificadores del paquete. Elija una versión de Python compatible con "
-"las dependencias y la plataforma que vaya a utilizar. El repositorio de la versión "
-"describe los entornos usados en la validación con datos sintéticos de versiones "
-"anteriores. Consulte `las notas de compatibilidad del tag <https://github.com/oeg-"
-"upm/TINTOlib/blob/v1.4.2/README.md#tested-python-314-environments-"
-"tintolib-134-140-and-141-synthetic-validation>`_ para conocer las versiones probadas "
-"y el alcance de las pruebas. Compilar este manual con Python 3.15 no valida la "
-"biblioteca en ese intérprete."
-
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:22
 msgid "Create and activate an isolated environment before installing the package."
 msgstr "Cree y active un entorno aislado antes de instalar el paquete."
@@ -92,20 +71,6 @@ msgstr "Linux"
 msgid "macOS"
 msgstr "macOS"
 
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:53
-msgid "To install the distribution recommended for this manual:"
-msgstr "Para instalar la distribución recomendada para este manual:"
-
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:59
-msgid ""
-"Version 1.4.2.post1 has the same library code and dependencies as 1.4.2. It revises "
-"only the package description and metadata. To reproduce work that records the "
-"original distribution, pin that one:"
-msgstr ""
-"La versión 1.4.2.post1 tiene el mismo código de la biblioteca y las mismas "
-"dependencias que 1.4.2. Sólo revisa la descripción y los metadatos del paquete. Para "
-"reproducir un trabajo que registra la distribución original, fije esa versión:"
-
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:67
 msgid ""
 "To install the latest release available on PyPI, which can be newer than the one "
@@ -131,16 +96,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:82
 msgid "Core dependencies"
 msgstr "Dependencias principales"
-
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:84
-msgid ""
-"The following ranges are declared in the `v1.4.2 package metadata <https://github.com"
-"/oeg-upm/TINTOlib/blob/v1.4.2/pyproject.toml>`_. Install the package to obtain these "
-"dependencies automatically."
-msgstr ""
-"Los siguientes rangos se declaran en `los metadatos del paquete v1.4.2 "
-"<https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/pyproject.toml>`_. Instale el "
-"paquete para obtener estas dependencias automáticamente."
 
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:92
 msgid "Package"
@@ -583,17 +538,6 @@ msgid "``TINTO()``"
 msgstr "``TINTO()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:341
-msgid ""
-"`problem`, `transformer`, `verbose`, `pixels`, `algorithm`, `blur`, `submatrix`, "
-"`amplification`, `distance`, `steps`, `option`, `times`, `train_m`, `zoom`, `format`,"
-" `cmap`, `random_seed`, `png_clip`, `relocate`, `relocate_metric`"
-msgstr ""
-"`problem`, `transformer`, `verbose`, `pixels`, `algorithm`, `blur`, `submatrix`, "
-"`amplification`, `distance`, `steps`, `option`, `times`, `train_m`, `zoom`, `format`,"
-" `cmap`, `random_seed`, `png_clip`, `relocate`, `relocate_metric`"
-
-#. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:342
 msgid "`IGTD <https://github.com/zhuyitan/igtd>`_"
 msgstr "`IGTD <https://github.com/zhuyitan/igtd>`_"
@@ -604,17 +548,6 @@ msgid "``IGTD()``"
 msgstr "``IGTD()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:344
-msgid ""
-"`problem`, `transformer`, `verbose`, `scale`, `fea_dist_method`, `image_dist_method`,"
-" `error`, `max_step`, `val_step`, `switch_t`, `min_gain`, `zoom`, `format`, `cmap`, "
-"`random_seed`, `png_clip`"
-msgstr ""
-"`problem`, `transformer`, `verbose`, `scale`, `fea_dist_method`, `image_dist_method`,"
-" `error`, `max_step`, `val_step`, `switch_t`, `min_gain`, `zoom`, `format`, `cmap`, "
-"`random_seed`, `png_clip`"
-
-#. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:345
 msgid "`REFINED <https://github.com/omidbazgirTTU/REFINED>`_"
 msgstr "`REFINED <https://github.com/omidbazgirTTU/REFINED>`_"
@@ -623,15 +556,6 @@ msgstr "`REFINED <https://github.com/omidbazgirTTU/REFINED>`_"
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:346
 msgid "``REFINED()``"
 msgstr "``REFINED()``"
-
-#. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:347
-msgid ""
-"`problem`, `transformer`, `verbose`, `hcIterations`, `n_processors`, `zoom`, "
-"`format`, `cmap`, `random_seed`, `png_clip`"
-msgstr ""
-"`problem`, `transformer`, `verbose`, `hcIterations`, `n_processors`, `zoom`, "
-"`format`, `cmap`, `random_seed`, `png_clip`"
 
 #. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:348
@@ -701,15 +625,6 @@ msgid "``SuperTML()``"
 msgstr "``SuperTML()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:359
-msgid ""
-"`problem`, `transformer`, `verbose`, `pixels`, `feature_importance`, `font_size`, "
-"`random_seed`, `format`"
-msgstr ""
-"`problem`, `transformer`, `verbose`, `pixels`, `feature_importance`, `font_size`, "
-"`random_seed`, `format`"
-
-#. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:360
 msgid "`FeatureWrap <https://link.springer.com/chapter/10.1007/978-3-319-70139-4_87>`_"
 msgstr "`FeatureWrap <https://link.springer.com/chapter/10.1007/978-3-319-70139-4_87>`_"
@@ -718,11 +633,6 @@ msgstr "`FeatureWrap <https://link.springer.com/chapter/10.1007/978-3-319-70139-
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:361
 msgid "``FeatureWrap()``"
 msgstr "``FeatureWrap()``"
-
-#. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:362
-msgid "`problem`, `transformer`, `verbose`, `size`, `bins`, `zoom`, `format`"
-msgstr "`problem`, `transformer`, `verbose`, `size`, `bins`, `zoom`, `format`"
 
 #. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:363
@@ -750,19 +660,6 @@ msgid "``Fotomics()``"
 msgstr "``Fotomics()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:368
-msgid ""
-"`image_dim`, `problem`, `transformer`, `verbose`, `outliers`, `min_percentile`, "
-"`max_percentile`, `outliers_treatment`, `assignment_method`, `relocate`, "
-"`algorithm_opt`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`,"
-" `relocate_metric`"
-msgstr ""
-"`image_dim`, `problem`, `transformer`, `verbose`, `outliers`, `min_percentile`, "
-"`max_percentile`, `outliers_treatment`, `assignment_method`, `relocate`, "
-"`algorithm_opt`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`,"
-" `relocate_metric`"
-
-#. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:369
 msgid "`DeepInsight <https://github.com/alok-ai-lab/pyDeepInsight>`_"
 msgstr "`DeepInsight <https://github.com/alok-ai-lab/pyDeepInsight>`_"
@@ -773,17 +670,6 @@ msgid "``DeepInsight()``"
 msgstr "``DeepInsight()``"
 
 #. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:371
-msgid ""
-"`image_dim`, `problem`, `transformer`, `verbose`, `algorithm_rd`, "
-"`assignment_method`, `relocate`, `algorithm_opt`, `group_method`, `zoom`, `format`, "
-"`cmap`, `random_seed`, `png_clip`, `relocate_metric`"
-msgstr ""
-"`image_dim`, `problem`, `transformer`, `verbose`, `algorithm_rd`, "
-"`assignment_method`, `relocate`, `algorithm_opt`, `group_method`, `zoom`, `format`, "
-"`cmap`, `random_seed`, `png_clip`, `relocate_metric`"
-
-#. Identical by design: Name, identifier, or original source text
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:372
 msgid ":doc:`Clusters <clusters>`"
 msgstr ":doc:`Clusters <clusters>`"
@@ -792,17 +678,6 @@ msgstr ":doc:`Clusters <clusters>`"
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:373
 msgid "``Clusters()``"
 msgstr "``Clusters()``"
-
-#. Identical by design: Name, identifier, or original source text
-#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:374
-msgid ""
-"`problem`, `normalize`, `verbose`, `algorithm`, `n_clusters`, `random_seed`, "
-"`n_init`, `max_iter`, `algorithmMethod`, `covariance_type`, `ensamMethod`, "
-"`bandwidth`, `kernel`, `metric`, `RBFMethod`, `format`, `npy_dtype`"
-msgstr ""
-"`problem`, `normalize`, `verbose`, `algorithm`, `n_clusters`, `random_seed`, "
-"`n_init`, `max_iter`, `algorithmMethod`, `covariance_type`, `ensamMethod`, "
-"`bandwidth`, `kernel`, `metric`, `RBFMethod`, `format`, `npy_dtype`"
 
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:379
 msgid "Input Format"
@@ -935,3 +810,143 @@ msgstr ":ref:`Codificación centrada en instancias <instance-centric-encoding-ga
 #: ../../../../TINTOlib-Documentation/docs/source/installation.rst:445
 msgid ":ref:`Direct Encoding <direct-encoding-gallery>`"
 msgstr ":ref:`Codificación directa <direct-encoding-gallery>`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:13
+msgid ""
+"TINTOlib 1.4.3 declares Python 3.9 or later and lists Python 3.9 through 3.14 in its "
+"packaging classifiers. Choose a Python version supported by the dependency set and "
+"platform you intend to use. The release repository describes the environments used for "
+"synthetic validation of earlier versions. See the tagged `compatibility notes "
+"<https://github.com/oeg-upm/TINTOlib/blob/v1.4.3/README.md#tested-python-314"
+"-environments-tintolib-134-140-and-141-synthetic-validation>`_ for the tested versions "
+"and scope. Building this manual with Python 3.15 does not validate the library on that "
+"interpreter."
+msgstr ""
+"TINTOlib 1.4.3 declara Python 3.9 o posterior e incluye de Python 3.9 a 3.14 en sus "
+"clasificadores de empaquetado. Elija una versión de Python compatible con el conjunto "
+"de dependencias y la plataforma que vaya a usar. El repositorio de la versión describe "
+"los entornos usados para la validación sintética de versiones anteriores. Consulte las "
+"`notas de compatibilidad etiquetadas <https://github.com/oeg-"
+"upm/TINTOlib/blob/v1.4.3/README.md#tested-python-314-environments-"
+"tintolib-134-140-and-141-synthetic-validation>`_ para conocer las versiones probadas y "
+"su alcance. Compilar este manual con Python 3.15 no valida la biblioteca con ese "
+"intérprete."
+
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:53
+msgid "To install the version described in this manual:"
+msgstr "Para instalar la versión que describe este manual:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:59
+msgid "To reproduce work that records an earlier version, pin that one, for example:"
+msgstr ""
+"Para reproducir un trabajo que registre una versión anterior, fije esa versión, por "
+"ejemplo:"
+
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:65
+msgid ""
+"Some defaults changed in 1.4.3. Read :doc:`migration_1_4_3` before updating existing "
+"code."
+msgstr ""
+"Algunos valores predeterminados cambiaron en la 1.4.3. Lea :doc:`migration_1_4_3` antes"
+" de actualizar el código existente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:85
+msgid ""
+"The following ranges are declared in the `v1.4.3 package metadata <https://github.com"
+"/oeg-upm/TINTOlib/blob/v1.4.3/pyproject.toml>`_. Install the package to obtain these "
+"dependencies automatically."
+msgstr ""
+"Los siguientes rangos se declaran en los `metadatos del paquete v1.4.3 "
+"<https://github.com/oeg-upm/TINTOlib/blob/v1.4.3/pyproject.toml>`_. Instale el paquete "
+"para obtener estas dependencias automáticamente."
+
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:139
+msgid "``TINTOlib.__version__`` returns the installed version."
+msgstr "``TINTOlib.__version__`` devuelve la versión instalada."
+
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:336
+msgid ""
+"Parameters marked as deprecated still work and will be removed in a future version. See"
+" :ref:`deprecated-parameters-1-4-3`."
+msgstr ""
+"Los parámetros marcados como obsoletos siguen funcionando y se eliminarán en una "
+"versión futura. Consulte :ref:`deprecated-parameters-1-4-3`."
+
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:348
+msgid ""
+"`problem`, `transformer`, `verbose`, `image_size`, `algorithm`, `blur`, `submatrix`, "
+"`amplification`, `distance`, `steps`, `option`, `times`, `zoom`, `format`, `cmap`, "
+"`random_seed`, `png_clip`, `relocate`, `relocate_metric`. Deprecated: `pixels`, "
+"`train_m`"
+msgstr ""
+"`problem`, `transformer`, `verbose`, `image_size`, `algorithm`, `blur`, `submatrix`, "
+"`amplification`, `distance`, `steps`, `option`, `times`, `zoom`, `format`, `cmap`, "
+"`random_seed`, `png_clip`, `relocate`, `relocate_metric`. Obsoletos: `pixels`, "
+"`train_m`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:351
+msgid ""
+"`problem`, `transformer`, `verbose`, `image_size`, `fea_dist_method`, "
+"`image_dist_method`, `error`, `max_step`, `val_step`, `switch_t`, `min_gain`, `zoom`, "
+"`format`, `cmap`, `random_seed`, `png_clip`. Deprecated: `scale`"
+msgstr ""
+"`problem`, `transformer`, `verbose`, `image_size`, `fea_dist_method`, "
+"`image_dist_method`, `error`, `max_step`, `val_step`, `switch_t`, `min_gain`, `zoom`, "
+"`format`, `cmap`, `random_seed`, `png_clip`. Obsoleto: `scale`"
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:354
+msgid ""
+"`problem`, `transformer`, `verbose`, `hcIterations`, `n_processors`, `image_size`, "
+"`zoom`, `format`, `cmap`, `random_seed`, `png_clip`"
+msgstr ""
+"`problem`, `transformer`, `verbose`, `hcIterations`, `n_processors`, `image_size`, "
+"`zoom`, `format`, `cmap`, `random_seed`, `png_clip`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:366
+msgid ""
+"`problem`, `transformer`, `verbose`, `image_size`, `feature_importance`, `font_size`, "
+"`random_seed`, `format`. Deprecated: `pixels`"
+msgstr ""
+"`problem`, `transformer`, `verbose`, `image_size`, `feature_importance`, `font_size`, "
+"`random_seed`, `format`. Obsoleto: `pixels`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:369
+msgid ""
+"`problem`, `transformer`, `verbose`, `image_size`, `bins`, `zoom`, `format`. "
+"Deprecated: `size`"
+msgstr ""
+"`problem`, `transformer`, `verbose`, `image_size`, `bins`, `zoom`, `format`. Obsoleto: "
+"`size`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:375
+msgid ""
+"`problem`, `transformer`, `verbose`, `image_size`, `outliers`, `min_percentile`, "
+"`max_percentile`, `outliers_treatment`, `assignment_method`, `relocate`, "
+"`group_method`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`, `relocate_metric`."
+" Deprecated: `image_dim`, `algorithm_opt`"
+msgstr ""
+"`problem`, `transformer`, `verbose`, `image_size`, `outliers`, `min_percentile`, "
+"`max_percentile`, `outliers_treatment`, `assignment_method`, `relocate`, "
+"`group_method`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`, `relocate_metric`."
+" Obsoletos: `image_dim`, `algorithm_opt`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:378
+msgid ""
+"`problem`, `transformer`, `verbose`, `image_size`, `algorithm_rd`, `assignment_method`,"
+" `relocate`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`, "
+"`relocate_metric`. Deprecated: `image_dim`, `algorithm_opt`"
+msgstr ""
+"`problem`, `transformer`, `verbose`, `image_size`, `algorithm_rd`, `assignment_method`,"
+" `relocate`, `group_method`, `zoom`, `format`, `cmap`, `random_seed`, `png_clip`, "
+"`relocate_metric`. Obsoletos: `image_dim`, `algorithm_opt`"
+
+#: ../../../../TINTOlib-Documentation/docs/source/installation.rst:381
+msgid ""
+"`problem`, `verbose`, `algorithm`, `n_clusters`, `random_seed`, `n_init`, `max_iter`, "
+"`algorithmMethod`, `covariance_type`, `ensamMethod`, `bandwidth`, `kernel`, `metric`, "
+"`RBFMethod`, `format`, `npy_dtype`, `image_size`. Deprecated: `normalize`"
+msgstr ""
+"`problem`, `verbose`, `algorithm`, `n_clusters`, `random_seed`, `n_init`, `max_iter`, "
+"`algorithmMethod`, `covariance_type`, `ensamMethod`, `bandwidth`, `kernel`, `metric`, "
+"`RBFMethod`, `format`, `npy_dtype`, `image_size`. Obsoleto: `normalize`"

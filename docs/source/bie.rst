@@ -63,6 +63,18 @@ Class signature
 Hyperparameters & Configuration
 -------------------------------
 
+.. warning::
+
+   ``problem="supervised"`` is deprecated and will be removed in a future version. It is accepted for now and emits a ``FutureWarning``. Use ``problem="classification"`` in new code and update existing code before the old value is removed. The problem CSV takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``.
+
+.. code-block:: python
+
+   # Before (deprecated)
+   encoder = BIE(problem="supervised")
+
+   # After
+   encoder = BIE(problem="classification")
+
 .. list-table::
    :header-rows: 1
    :class: wide-reference
@@ -312,6 +324,8 @@ writes NPY files under ``images/`` with shape ``(4, 128)`` and an
 Implementation improvements in 1.4.2
 ------------------------------------
 
+Historical comparison between versions 1.4.1 and 1.4.2.
+
 .. list-table::
    :header-rows: 1
    :class: wide-reference
@@ -325,7 +339,7 @@ Implementation improvements in 1.4.2
      - ``fitted_state_`` gives the order and its source, and ``get_feature_regions()`` gives the row of each feature.
      - Read-only. The encoding does not change.
 
-The bit encoding, the Pearson ordering and the export data types are the same as in version 1.4.1. Fitting again is not required.
+In that release, the bit encoding, the Pearson ordering and the export data types were the same as in version 1.4.1, and fitting again was not required.
 
 The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
 
@@ -336,7 +350,9 @@ The class does not impute undefined correlations. The numeric encoding of
 classification labels can change the learned layout. Keep the preprocessor,
 feature columns and label coding fixed when comparing outputs. The
 floating-point representation describes values after any configured
-preprocessing.
+preprocessing. ``transform`` requires the columns of ``fit``, with the same
+names and in the same order, with one exception: correlated BIE without a
+``transformer`` selects its columns by name and accepts any order.
 
 Blog & Tutorials
 ----------------
@@ -369,7 +385,7 @@ The 2023 IEEE Access article introduces BIE. The 2025 Journal of Data Science ar
 
 `Journal of Data Science supplementary code <https://jds-online.org/journal/JDS/article/1360/file/12976>`__.
 
-`Implementation in TINTOlib 1.4.2 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.2/TINTOlib/bie.py>`__.
+`Implementation in TINTOlib 1.4.3 <https://github.com/oeg-upm/TINTOlib/blob/v1.4.3/TINTOlib/bie.py>`__.
 
 **Cite TINTOlib**
 

@@ -1,0 +1,156 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Manuel Castillo-Cara
+# This file is distributed under the same license as the TINTOlib package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TINTOlib 1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:43+0100\n"
+"PO-Revision-Date: 2026-12-24 00:00+0100\n"
+"Last-Translator: TINTOlib Documentation\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:4
+msgid "Write your own encoder"
+msgstr "Escriba su propio codificador"
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:8
+msgid "Subclass the TINTOlib base classes to write an encoder with PNG, NPY and dual export."
+msgstr ""
+"Derive de las clases base de TINTOlib para escribir un codificador con exportación PNG,"
+" NPY y dual."
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:9
+msgid ""
+"Subclass :py:class:`~TINTOlib.abstractImageMethod.AbstractImageMethod`, or "
+":py:class:`~TINTOlib.mappingMethod.MappingMethod` if your method places each feature on"
+" one pixel. The base class loads the data, applies ``transformer``, checks the columns,"
+" names the files, writes the problem CSV and saves or loads the model. "
+":doc:`baseclasses` documents both classes."
+msgstr ""
+"Derive de :py:class:`~TINTOlib.abstractImageMethod.AbstractImageMethod`, o de "
+":py:class:`~TINTOlib.mappingMethod.MappingMethod` si su método coloca cada variable en "
+"un píxel. La clase base carga los datos, aplica ``transformer``, comprueba las "
+"columnas, nombra los archivos, escribe el CSV del problema y guarda o carga el modelo. "
+":doc:`baseclasses` documenta ambas clases."
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:16
+msgid "What every subclass implements"
+msgstr "Qué implementa toda subclase"
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:39
+msgid ""
+"``_fitAlg(x, y)`` and ``_transformAlg(x, y)`` receive the transformed features as a "
+"DataFrame. ``y`` is ``None`` with ``problem=\"unsupervised\"``."
+msgstr ""
+"``_fitAlg(x, y)`` y ``_transformAlg(x, y)`` reciben las variables transformadas como un"
+" DataFrame. ``y`` es ``None`` con ``problem=\"unsupervised\"``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:41
+msgid ""
+"Call ``self._save_image(image, target, index)`` once per sample. It builds the path, in"
+" a class subfolder or in ``images``, calls your writer and records the route."
+msgstr ""
+"Llame a ``self._save_image(image, target, index)`` una vez por muestra. Construye la "
+"ruta, en una subcarpeta de clase o en ``images``, llama a su función de escritura y "
+"registra la ruta."
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:44
+msgid ""
+"``saveHyperparameters`` pickles the attributes that ``_fitAlg`` sets, so keep them "
+"picklable."
+msgstr ""
+"``saveHyperparameters`` serializa con pickle los atributos que asigna ``_fitAlg``, así "
+"que deben poder serializarse."
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:47
+msgid "The encoder is then used like the built-in ones."
+msgstr "A partir de ahí, el codificador se usa como los incorporados."
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:59
+msgid "NPY export"
+msgstr "Exportación NPY"
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:61
+msgid ""
+"``format=\"npy\"`` is refused with ``ValueError`` unless ``_supports_npy_export()`` "
+"returns ``True``; the default is ``False``. The method only declares the capability, "
+"which is checked in the constructor, when a model is loaded and before writing. When "
+"you declare it, ``_img_to_file`` receives a path that ends in ``.npy`` and must write "
+"the NPY itself."
+msgstr ""
+"``format=\"npy\"`` se rechaza con ``ValueError`` salvo que ``_supports_npy_export()`` "
+"devuelva ``True``; el valor predeterminado es ``False``. El método sólo declara la "
+"capacidad, que se comprueba en el constructor, al cargar un modelo y antes de escribir."
+" Cuando la declare, ``_img_to_file`` recibe una ruta terminada en ``.npy`` y debe "
+"escribir el NPY por sí mismo."
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:79
+msgid ""
+"By default the NPY path is not checked for symbolic links and the write is not atomic. "
+"Return ``True`` from ``_strict_npy_destination_guard()`` to have the base class check "
+"the destination and write the CSV atomically."
+msgstr ""
+"De forma predeterminada, en la ruta NPY no se comprueban los enlaces simbólicos y la "
+"escritura no es atómica. Devuelva ``True`` en ``_strict_npy_destination_guard()`` para "
+"que la clase base compruebe el destino y escriba el CSV de forma atómica."
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:84
+msgid "Dual export"
+msgstr "Exportación dual"
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:86
+msgid ""
+"Declare ``_supports_dual_export()`` and implement ``_img_to_files(image_matrix, "
+"png_file, npy_file)``."
+msgstr ""
+"Declare ``_supports_dual_export()`` e implemente ``_img_to_files(image_matrix, "
+"png_file, npy_file)``."
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:99
+msgid ""
+"The output folder must be new or empty. Create exactly those two files, both new: the "
+"base class records them so that a failure removes the whole export. It does not make "
+"your two writes atomic."
+msgstr ""
+"La carpeta de salida debe ser nueva o estar vacía. Cree exactamente esos dos archivos, "
+"ambos nuevos: la clase base los registra para que un fallo elimine toda la exportación."
+" No convierte en atómicas sus dos escrituras."
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:104
+msgid "Subclasses of MappingMethod"
+msgstr "Subclases de MappingMethod"
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:106
+msgid ""
+"``MappingMethod`` already writes PNG, NPY and both from a two-dimensional array. Its "
+"``_supports_npy_export`` and ``_supports_dual_export`` return ``True`` only while you "
+"do not override ``_img_to_file``. If you override it, declare them and implement "
+"``_img_to_files`` as above."
+msgstr ""
+"``MappingMethod`` ya escribe PNG, NPY y ambos a partir de un array bidimensional. Sus "
+"``_supports_npy_export`` y ``_supports_dual_export`` devuelven ``True`` sólo mientras "
+"no redefina ``_img_to_file``. Si lo redefine, declárelos e implemente ``_img_to_files``"
+" como se indica arriba."
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:112
+msgid "Column check"
+msgstr "Comprobación de columnas"
+
+#: ../../../../TINTOlib-Documentation/docs/source/custom_encoders.rst:114
+msgid ""
+"``transform`` rejects columns that differ from those of ``fit``. There is nothing to "
+"implement. If you override ``loadHyperparameters`` without calling the base class, the "
+"check is not restored for loaded models."
+msgstr ""
+"``transform`` rechaza las columnas que difieren de las de ``fit``. No hay nada que "
+"implementar. Si redefine ``loadHyperparameters`` sin llamar a la clase base, la "
+"comprobación no se restaura en los modelos cargados."

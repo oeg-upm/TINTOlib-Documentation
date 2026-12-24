@@ -14,7 +14,8 @@ Encoding mechanism
 A fitted ``StandardScaler`` preprocesses features. The selected
 strategy then produces distances, probabilities, densities, factor scores,
 or a combination across channels. The encoder applies fitted intensity
-scaling and pads each vector to a square raster. Standalone k-means and
+scaling and places each vector on a raster, by default the smallest square
+that holds it, filling the remaining cells with zeros. Standalone k-means and
 k-medoids reorder the representation using proximity between centroids or
 medoids. ``mixMethod`` uses one channel per selected strategy in list
 order and fills unused channels with zeros.
@@ -54,7 +55,9 @@ Import Clusters
 Class signature
 ---------------
 
-.. py:class:: TINTOlib.clusters.Clusters(problem=None, normalize=None, verbose=None, algorithm="kmeans", n_clusters=None, random_seed=None, n_init=None, max_iter=None, algorithmMethod=None, covariance_type=None, ensamMethod=None, bandwidth=None, kernel=None, metric=None, RBFMethod=None, *, format="png", npy_dtype="uint8")
+.. py:class:: TINTOlib.clusters.Clusters(problem=None, normalize=None, verbose=None, algorithm="kmeans", n_clusters=None, random_seed=None, n_init=None, max_iter=None, algorithmMethod=None, covariance_type=None, ensamMethod=None, bandwidth=None, kernel=None, metric=None, RBFMethod=None, *, format="png", npy_dtype="uint8", image_size="default")
+
+   ``normalize`` is **deprecated**.
 
    Instance-centric encoder. Parameters before ``*`` can be passed
    by position or keyword. The constructor uses ``None`` for most
@@ -67,6 +70,24 @@ Hyperparameters & Configuration
 The table gives effective values for the applicable strategy. Leave
 unrelated options unset. For ``mixMethod``, accepted strategy parameters
 come from the selected channels.
+
+.. warning::
+
+   ``normalize`` is deprecated and will be removed in a future version. It is accepted for now and has no effect, and passing ``True`` or ``False`` emits a ``FutureWarning``. Omit it in new code and update existing code before the parameter is removed.
+
+   ``problem="supervised"`` is deprecated and will be removed in a future version. It is accepted for now and emits a ``FutureWarning``. Use ``problem="classification"`` in new code and update existing code before the old value is removed. The problem CSV takes its name from this value, so ``supervised.csv`` becomes ``classification.csv``.
+
+.. code-block:: python
+
+   # Before (deprecated)
+   encoder = Clusters(normalize=False)
+   encoder = Clusters(problem="supervised")
+
+   # After
+   encoder = Clusters()
+   encoder = Clusters(problem="classification")
+
+See :ref:`deprecated-parameters-1-4-3`.
 
 .. list-table::
    :header-rows: 1
@@ -82,11 +103,6 @@ come from the selected channels.
      - None (resolves to 'classification')
      - The type of problem, defining how the images are grouped.
      - All
-   * - ``normalize``
-     - Supplying any non-None value emits FutureWarning.
-     - ``None``
-     - Deprecated compatibility parameter. Clusters always uses its fitted StandardScaler.
-     - All
    * - ``verbose``
      - bool or ``None``
      - None (resolves to False)
@@ -100,7 +116,7 @@ come from the selected channels.
    * - ``n_clusters``
      - Positive integer; ``'auto'`` or a list of candidate integers where supported
      - ``None`` → 16
-     - Number of clusters or latent components used to represent the data. The image side is computed from the square root of this value, rounded up when necessary. It can also be ``'auto'`` or a list of candidate integers for automatic selection based on SSIM stability. Automatic selection is not available for ``aggloKNN``, and ``kde`` does not use this parameter.
+     - Number of clusters or latent components used to represent the data. With the default ``image_size``, the canvas is the smallest square that holds one cell per cluster or component. It can also be ``'auto'`` or a list of candidate integers for automatic selection based on SSIM stability. Automatic selection is not available for ``aggloKNN``, and ``kde`` does not use this parameter.
      - ['kmeans', 'gaussianMix', 'aggloKNN', 'mixMethod', 'kmedoids', 'factor']
    * - ``random_seed``
      - Integer
@@ -162,6 +178,34 @@ come from the selected channels.
      - ``'uint8'``
      - Keyword-only NPY dtype. The float64 option stores raster values before quantization and requires NPY or dual export.
      - All
+   * - ``image_size``
+     - Keyword-only; ``"default"``, ``"squared"``, ``"auto"`` or a tuple ``(height, width)`` of positive integers
+     - ``"default"`` → ``"squared"``
+     - Canvas in pixels, decided in ``fit``. It must hold one cell per cluster, per feature in ``kde`` or per fitted component in ``factor``, or ``fit`` raises ``ValueError``. ``"squared"`` is the smallest square that holds them. ``"auto"`` is the smallest area with ``height <= width <= 2 * height``, ties to the squarest one. A single integer raises ``TypeError``. It does not change how ``n_clusters="auto"`` or a list picks the number of clusters.
+     - All
+   * - ``normalize``
+     - **Deprecated.** Supplying any non-None value emits ``FutureWarning``.
+     - ``None``
+     - Deprecated since 1.3.3; omit it. It has no effect, because Clusters always uses its fitted StandardScaler.
+     - All
+
+``"auto"`` can produce a rectangle. A network that needs square inputs, or the patch size of a Vision Transformer, may not accept it. It is geometry only and optimizes no metric. See :ref:`choose-image-size`.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Cells
+     - ``"squared"``
+     - ``"auto"``
+   * - 10
+     - 4 × 4
+     - 3 × 4
+   * - 30
+     - 6 × 6
+     - 5 × 6
+   * - 50
+     - 8 × 8
+     - 5 × 10
 
 Parameter selection and recommended configurations
 --------------------------------------------------
@@ -341,8 +385,8 @@ Kernel Density Estimation
 See :doc:`clusters_kde` for the strategy-specific example and parameter table.
 
 ``algorithm="kde"`` estimates one density per feature and evaluates
-it for each observation. The raster size depends on the number of input
-features. Configure ``bandwidth``, ``kernel`` and ``metric``.
+it for each observation. The default raster size depends on the number of
+input features. Configure ``bandwidth``, ``kernel`` and ``metric``.
 Use a positive numeric bandwidth. This strategy does not use a cluster
 count and is unavailable as a MixMethod channel.
 
@@ -442,7 +486,9 @@ method and load override.
 
    This override validates the state before updating attributes. Older
    states without ``npy_dtype`` use ``"uint8"``. A fitted legacy state
-   missing its fitted scaler requires retraining. The call writes no files.
+   missing its fitted scaler requires retraining. States without ``format``
+   load with ``"png"``; set ``format`` after loading if you relied on another
+   value. The call writes no files.
 
    .. rubric:: Examples
 
@@ -532,7 +578,7 @@ or a factor. Only KDE cells correspond to one input feature.
       ``include_padding``
          ``bool``. **Default** ``False``.
 
-         Add the zero-filled cells that complete the square.
+         Add the zero-filled cells that complete the canvas.
 
       ``include_empty_channels``
          ``bool``. **Default** ``False``.
@@ -636,6 +682,8 @@ single-format and dual layouts and rollback behavior.
 Implementation improvements in 1.4.2
 ------------------------------------
 
+Historical comparison between versions 1.4.1 and 1.4.2.
+
 .. list-table::
    :header-rows: 1
    :class: wide-reference
@@ -653,7 +701,7 @@ Implementation improvements in 1.4.2
      - ``fitted_state_`` and ``intensity_bounds_`` raise ``RuntimeError`` when the settings contradict the fitted model.
      - Fit again after changing the configuration.
 
-The seven strategies, their intensity scaling and the export data types are the same as in version 1.4.1. Fitting again is not required.
+In that release, the seven strategies, their intensity scaling and the export data types were the same as in version 1.4.1, and fitting again was not required.
 
 The checks on ``format="both"`` destinations and the state properties are common to all encoders. See :ref:`dual-export-destination` and :doc:`model_inspection`.
 
@@ -666,7 +714,9 @@ values may fall outside [0, 255]. These arrays encode transformed values
 and padding. Recovery of the original tabular variables is outside the
 raster export contract. The default ``uint8`` arrays contain the
 quantized PNG raster values. Keep the seed, training cohort, component
-selection and channel order fixed when comparing outputs.
+selection and channel order fixed when comparing outputs. ``transform``
+requires the columns of ``fit``, with the same names and order. Saved states
+that do not record the column names are not checked.
 
 Blog & Tutorials
 ----------------
