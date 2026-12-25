@@ -121,12 +121,12 @@ img.tinto-flow,
 /* Diagrams are drawn with large lettering: shown narrower so that it matches the running text. */
 article img.tinto-flow,
 article .tinto-flow img {
-    max-width: min(100%, 32rem);
+    max-width: min(100%, 29rem);
 }
 
 article img.tinto-flow[src*="encoding-workflow"],
 article .tinto-flow img[src*="encoding-workflow"] {
-    max-width: min(100%, 42rem);
+    max-width: min(100%, 38rem);
 }
 
 /* Resource links on the landing page. A plain list of links that wraps on narrow screens. */
@@ -276,7 +276,7 @@ img.encoder-illustration,
 img.architecture-illustration,
 .architecture-illustration img {
     display: block;
-    max-width: min(100%, 40rem);
+    max-width: min(100%, 37rem);
     height: auto;
     margin-inline: auto;
     box-sizing: border-box;
