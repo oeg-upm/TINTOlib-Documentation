@@ -2,6 +2,8 @@
 body {
     /* Added once to every size with its own base. Sizes in em take it from their parent. */
     --tinto-type-step: 1pt;
+    /* Taken off running text only. Tables, code and other objects keep their size. */
+    --tinto-text-trim: 0.5pt;
     --tinto-border: var(--color-card-border, var(--color-foreground-border, currentColor));
     --tinto-surface: var(--color-background-secondary, transparent);
 }
@@ -19,7 +21,7 @@ article {
     --tinto-table-font-size: calc(0.7083rem + var(--tinto-type-step));
     --tinto-code-font-size: calc(0.6667rem + var(--tinto-type-step));
     font-family: var(--font-stack--headings);
-    font-size: calc(0.9167rem + var(--tinto-type-step));
+    font-size: calc(0.9167rem + var(--tinto-type-step) - var(--tinto-text-trim));
     line-height: 1.58;
 }
 
@@ -39,7 +41,7 @@ article h3 {
 }
 
 article figcaption {
-    font-size: calc(0.92em + 0.08 * var(--tinto-type-step));
+    font-size: calc(0.92em + 0.08 * var(--tinto-type-step) + 0.92 * var(--tinto-text-trim));
 }
 
 article :is(code, pre, .sig) {
@@ -48,6 +50,19 @@ article :is(code, pre, .sig) {
 
 article :is(code, .sig-inline) {
     font-size: calc(0.95em + 0.05 * var(--tinto-type-step));
+}
+
+/* Inline code in running text keeps its size although the text around it is smaller. */
+article :is(p, li, dd, dt) :is(code, .sig-inline) {
+    font-size: calc(0.95em + 0.05 * var(--tinto-type-step) + 0.95 * var(--tinto-text-trim));
+}
+
+article .admonition :is(code, .sig-inline) {
+    font-size: calc(0.95em + 0.05 * var(--tinto-type-step));
+}
+
+article :is(.tinto-grid, .institution-grid, .tinto-link-bar) {
+    font-size: calc(0.9167rem + var(--tinto-type-step));
 }
 
 article :is(pre, .sig:not(.sig-inline)) {
@@ -66,7 +81,7 @@ article :is(pre, .sig:not(.sig-inline)) :is(code, .sig-inline) {
 .tinto-intro {
     max-width: 39rem;
     margin: 0.5rem auto 0.8rem;
-    font-size: calc(1rem + var(--tinto-type-step));
+    font-size: calc(1rem + var(--tinto-type-step) - var(--tinto-text-trim));
     line-height: 1.5;
 }
 
@@ -431,28 +446,47 @@ article .table-wrapper:focus-visible {
     outline-offset: 2px;
 }
 
-/* Base classes: a band for each signature and a rule for each block of its description. */
-article #base-classes > section > h2 {
-    padding-top: 0.6rem;
-    border-top: 2px solid var(--tinto-border);
+/* Section limits. A thick rule opens each section and a thin one each subsection. */
+article section > h2 {
+    margin-block: 3rem 1rem;
+    padding-top: 1rem;
+    border-top: 3px solid var(--tinto-border);
 }
 
-article #base-classes dl:is(.py.method, .py.property) {
-    margin-block: 1.4rem;
+article section > h3 {
+    margin-block: 2.25rem 0.8rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--tinto-border);
 }
 
-article #base-classes dl:is(.py.method, .py.property) > dt.sig {
-    padding-block: 0.5rem;
-    border-inline-start: 3px solid var(--color-brand-content);
-    border-radius: 0 0.25rem 0.25rem 0;
+/* API entries: one frame per class, method or property, so its start and end are visible. */
+article dl.py {
+    margin-block: 1.25rem 2rem;
+    border: 1px solid var(--tinto-border);
+    border-inline-start: 4px solid var(--color-brand-content);
+    border-radius: 0.4rem;
+}
+
+article dl.py > dt.sig {
+    margin: 0;
+    padding-block: 0.6rem;
+    padding-inline-end: 0.75rem;
+    border-bottom: 1px solid var(--tinto-border);
+    border-radius: 0 0.35rem 0 0;
     background: var(--tinto-surface);
     overflow-wrap: anywhere;
 }
 
-article #base-classes dl:is(.py.method, .py.property) > dd > p.rubric {
-    margin-block: 1rem 0.4rem;
+article dl.py > dd {
+    margin-inline-start: 0;
+    padding: 0.25rem 1rem 0.5rem;
+}
+
+article dl.py > dd > p.rubric {
+    margin-block: 1.1rem 0.5rem;
     padding-bottom: 0.15rem;
     border-bottom: 1px solid var(--tinto-border);
+    font-weight: 700;
 }
 
 article .api-parameters dl > dt {
@@ -485,7 +519,7 @@ article pre {
     flex-wrap: wrap;
     gap: 0.75rem;
     margin: 0.5rem 1rem;
-    font-size: calc(0.875rem + var(--tinto-type-step));
+    font-size: calc(0.875rem + var(--tinto-type-step) - var(--tinto-text-trim));
 }
 
 article .sd-tab-set {

@@ -9,6 +9,10 @@ Migrating from 1.4.2 to 1.4.3
 Version 1.4.3 changes some defaults and behaviors, and deprecates some
 parameters. Read the first table before running 1.4.2 code with it.
 
+.. seealso::
+
+   Tutorial with runnable examples: `Migrating to TINTOlib 1.4.3: New Defaults, Deprecated Parameters and Reproducible Images <https://www.manuelcastillo.eu/blog/2027/01/15-tintolib-1-4-3-migration/>`__.
+
 What changes if you change nothing
 ----------------------------------
 

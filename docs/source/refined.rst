@@ -327,6 +327,7 @@ Fitting launches an MPI subprocess and exchanges intermediate files with it in i
 Blog & Tutorials
 ----------------
 
+* `Choosing the Image Size in TINTOlib: Fixed, Square and Compact Canvases <https://www.manuelcastillo.eu/blog/2027/01/16-tintolib-image-size/>`__. How ``image_size`` and ``zoom`` define the canvas, and how to prepare it for CNNs and ViTs.
 * `TINTO vs REFINED vs IGTD: Comparing Tabular-to-Image Methods in TINTOlib <https://www.manuelcastillo.eu/blog/2026/06/27-tinto-vs-refined-vs-igtd-comparison/>`__. Compares how the three methods place features. It predates version 1.4.2 and its IGTD intensity scale.
 
 References

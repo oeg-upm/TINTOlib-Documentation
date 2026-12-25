@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 18:06+0100\n"
-"PO-Revision-Date: 2026-12-07 00:00+0100\n"
+"PO-Revision-Date: 2026-12-25 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -206,27 +206,6 @@ msgstr ""
 "las intensidades del raster. No puede deshacer mapas de colores ni recuperar las "
 "variables tabulares."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:682
-msgid ""
-"All arrays here have HW shape ``(2, 2)``. Raw retains ``float64``; F0 preserves the "
-"out-of-range values as ``float32``. F1 clips them as ``float64``. P8 is ``uint8``, "
-"with the midpoint rounded to 128 because ``np.rint(127.5)`` rounds to the even "
-"integer. The diagnostics count one cell below zero and one above one, for a clipped "
-"fraction of ``0.5``. The inverse returns a ``float64`` array with midpoint ``128 / "
-"255`` and cannot restore values lost through saturation. Controlled quantization uses"
-" the same fixed bounds across splits. :ref:`image-conversion` also describes legacy "
-"colormapping, which scales for display per image."
-msgstr ""
-"Todos los arrays de este ejemplo tienen forma HW ``(2, 2)``. La representación sin "
-"transformación conserva ``float64``. F0 conserva los valores fuera de rango como "
-"``float32``. F1 los recorta a ``float64``. P8 es ``uint8`` y redondea el punto medio "
-"a 128, porque ``np.rint(127.5)`` redondea al entero par. Los diagnósticos cuentan una"
-" celda por debajo de cero y otra por encima de uno, con una fracción de recorte de "
-"``0.5``. La inversa devuelve un array ``float64`` con punto medio ``128 / 255`` y no "
-"puede recuperar los valores perdidos por saturación. La cuantización controlada usa "
-"los mismos límites fijos en todas las particiones. :ref:`image-conversion` también "
-"describe el mapa de colores histórico con escalado por imagen para visualización."
-
 #: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:693
 msgid ""
 "Load F0 and F1 without a divisor. For P8, use ``divisor=255`` only if the model "
@@ -291,12 +270,6 @@ msgstr "Entrada y resultado"
 #: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:33
 msgid "**Create.** Start without bounds"
 msgstr "**Crear.** Empezar sin límites"
-
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:129
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:173
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:570
-msgid "Result"
-msgstr "Resultado"
 
 #. Identical by design: RST literal or cross-reference
 #: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:34
@@ -473,46 +446,9 @@ msgstr ":ref:`scale-worked-example` sigue estos pasos con números."
 msgid "No parameters."
 msgstr "Sin parámetros."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:130
-msgid "Initial state"
-msgstr "Estado inicial"
-
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:131
-msgid "``RasterScale`` instance"
-msgstr "Instancia de ``RasterScale``"
-
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:132
-msgid ""
-"Unfitted, with no numerical bounds. Use :ref:`scale-fit`, :ref:`scale-fit-files`, "
-":ref:`scale-from-bounds` or :ref:`scale-from-dict` before an operation that needs "
-"fitted bounds."
-msgstr ""
-"Sin ajustar y sin límites numéricos. Use :ref:`scale-fit`, :ref:`scale-fit-files`, "
-":ref:`scale-from-bounds` o :ref:`scale-from-dict` antes de realizar una operación que"
-" requiera límites ajustados."
-
 #: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:137
 msgid "Read-only bounds"
 msgstr "Límites de sólo lectura"
-
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:174
-msgid "Precondition and error"
-msgstr "Precondición y error"
-
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:175
-msgid "Tuple ``(a, b)`` of finite Python floats with finite positive span."
-msgstr ""
-"Tupla ``(a, b)`` de valores finitos en coma flotante de Python, con amplitud positiva"
-" finita."
-
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:176
-msgid ""
-"Requires fitted or explicitly supplied bounds. Raises ``RuntimeError`` if there are "
-"none. It has no numerical default and no setter."
-msgstr ""
-"Requiere límites ajustados o suministrados de forma explícita. Si no existen, lanza "
-"``RuntimeError``. Carece de valor numérico predeterminado y no admite asignación "
-"directa."
 
 #: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:181
 msgid "Fit from arrays"
@@ -751,10 +687,6 @@ msgstr ""
 msgid "Export scale state"
 msgstr "Exportación del estado de la escala"
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:571
-msgid "Precondition and side effects"
-msgstr "Precondición y efectos secundarios"
-
 #: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:572
 msgid ""
 "A JSON-compatible dictionary with exactly ``schema_version=1``, "
@@ -762,14 +694,6 @@ msgid ""
 msgstr ""
 "Diccionario compatible con JSON, con exactamente ``schema_version=1``, "
 "``kind=\"scalar_minmax\"`` y ``bounds=[a, b]``."
-
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:573
-msgid ""
-"Requires fitted bounds; otherwise raises ``RuntimeError``. It writes no files. The "
-"caller decides whether and where to serialize the dictionary."
-msgstr ""
-"Requiere límites ajustados. En caso contrario, lanza ``RuntimeError``. No escribe "
-"archivos. Quien llama a la función decide si serializa el diccionario y dónde."
 
 #: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:578
 msgid "Restore scale state"
@@ -954,12 +878,6 @@ msgstr "Véase también"
 #: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:623
 msgid ":ref:`scale-operations`, :ref:`scale-transform`."
 msgstr ":ref:`scale-operations`, :ref:`scale-transform`."
-
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:125
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:169
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:566
-msgid "State summary"
-msgstr "Resumen del estado"
 
 #: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:141
 msgid "Read the fitted scalar bounds without changing state."
@@ -1227,12 +1145,6 @@ msgstr ""
 msgid "Export the fitted state as a JSON-compatible dictionary."
 msgstr "Exporta el estado ajustado como diccionario compatible con JSON."
 
-#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:546
-msgid "A JSON-compatible dictionary. See the schema summary below."
-msgstr ""
-"Diccionario compatible con JSON. Consulte el resumen del esquema que figura a "
-"continuación."
-
 #: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:555
 msgid "The dict is returned in memory. The caller chooses whether and where to serialize it."
 msgstr ""
@@ -1266,3 +1178,27 @@ msgstr ""
 "El método no realiza operaciones de archivo. Para los límites ``(0.0, 1.0)``, el "
 "estado tiene la forma que se muestra a continuación. El ejemplo paso a paso lo "
 "restaura con ``RasterScale.from_dict(scale.to_dict())``."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:15
+msgid ""
+"Tutorial: `Scaling Rasters with RasterScale: Fit on TRAIN and Keep the Scale with the "
+"Model <https://www.manuelcastillo.eu/blog/2027/02/21-tintolib-raster-scale/>`__."
+msgstr ""
+"Tutorial: `Scaling Rasters with RasterScale: Fit on TRAIN and Keep the Scale with the "
+"Model <https://www.manuelcastillo.eu/blog/2027/02/21-tintolib-raster-scale/>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/raster_scaling.rst:657
+msgid ""
+"All arrays have HW shape ``(2, 2)``. P8 rounds the midpoint to 128 because "
+"``np.rint(127.5)`` rounds to the even integer, and the diagnostics count one cell below"
+" zero and one above one (clipped fraction ``0.5``). The inverse returns ``float64`` "
+"values with midpoint ``128 / 255`` and cannot recover saturated values. For display "
+"only, :ref:`image-conversion` also offers a colormap that scales each image separately."
+msgstr ""
+"Todos los arrays tienen forma HW ``(2, 2)``. P8 redondea el punto medio a 128 porque "
+"``np.rint(127.5)`` redondea al entero par, y los diagnósticos cuentan una celda por "
+"debajo de cero y otra por encima de uno (fracción recortada ``0.5``). La inversa "
+"devuelve valores ``float64`` con punto medio ``128 / 255`` y no puede recuperar los "
+"valores saturados. Solo para visualizar, :ref:`image-conversion` ofrece además un mapa "
+"de colores que escala cada imagen por separado."

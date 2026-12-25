@@ -241,6 +241,10 @@ Two parameters decide what happens when several features share a pixel. ``layout
 
 Relocation moves only the colliding features and needs at least as many pixels as features. The default cost is the Manhattan distance multiplied by the relevance. See :ref:`feature-relocation` and, for Boolean ``relocate`` and ``algorithm_opt``, :ref:`relocation-migration`.
 
+.. seealso::
+
+   Tutorial: `When Two Features Share a Pixel: Feature Relocation in TINTOlib <https://www.manuelcastillo.eu/blog/2027/01/17-tintolib-feature-relocation/>`__.
+
 ``random_seed`` affects only the greedy solver. The Fourier transform has no random component.
 
 .. _fotomics-members:

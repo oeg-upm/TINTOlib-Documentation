@@ -121,6 +121,10 @@ With ``F`` features, the side of the image is ``pixel_width * F + gap * (F + 1)`
 * ``clip_bars=False`` keeps the drawing of earlier versions. Values outside 0 to 1 can leave the bar area.
 * ``clip_bars=True`` limits each height to that area. Use it when validation data can exceed the TRAIN range. Values below 0 and equal to 0 then look the same, and so do values above 1 and equal to 1.
 
+.. seealso::
+
+   Tutorial: `Comparable PNG Images in TINTOlib: Fixed Scales with png_clip and clip_bars <https://www.manuelcastillo.eu/blog/2027/02/19-tintolib-png-fixed-scale/>`__.
+
 .. _bargraph-members:
 
 Methods

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 16:49+0100\n"
-"PO-Revision-Date: 2026-12-24 00:00+0100\n"
+"PO-Revision-Date: 2026-12-25 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -805,3 +805,21 @@ msgstr ""
 "**Sin disposición que consultar.** FeatureWrap no expone su disposición empaquetada en "
 "bits, y SuperTML con fuente variable no tiene un área por variable que valga para todas"
 " las observaciones. Su ``layout_status`` es ``\"not_applicable\"``."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:167
+msgid ""
+"Tutorial: `Where Did Each Feature Go? Coordinates and Fitted State in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2027/03/23-tintolib-coordinates-fitted-state/>`__."
+msgstr ""
+"Tutorial: `Where Did Each Feature Go? Coordinates and Fitted State in TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2027/03/23-tintolib-coordinates-fitted-state/>`__."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_inspection.rst:341
+msgid ""
+"Tutorial: `From Image Heatmaps to Feature Attributions with project_attributions "
+"<https://www.manuelcastillo.eu/blog/2027/03/24-tintolib-feature-attributions/>`__."
+msgstr ""
+"Tutorial: `From Image Heatmaps to Feature Attributions with project_attributions "
+"<https://www.manuelcastillo.eu/blog/2027/03/24-tintolib-feature-attributions/>`__."
