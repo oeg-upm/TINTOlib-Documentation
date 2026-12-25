@@ -10,6 +10,10 @@ already encoded. To fix the scale of the PNG files that a mapping encoder
 draws, use :ref:`png-clipping`. IGTD learns its own intensity bounds on
 TRAIN, as described in :ref:`igtd-intensity-scale`.
 
+.. seealso::
+
+   Tutorial: `Scaling Rasters with RasterScale: Fit on TRAIN and Keep the Scale with the Model <https://www.manuelcastillo.eu/blog/2027/02/21-tintolib-raster-scale/>`__.
+
 .. _scale-operations:
 
 RasterScale operations
@@ -121,16 +125,6 @@ Constructor
 
    :ref:`scale-operations`, :ref:`scale-transform`.
 
-.. rubric:: State summary
-
-.. list-table::
-   :header-rows: 1
-
-   * - Result
-     - Initial state
-   * - ``RasterScale`` instance
-     - Unfitted, with no numerical bounds. Use :ref:`scale-fit`, :ref:`scale-fit-files`, :ref:`scale-from-bounds` or :ref:`scale-from-dict` before an operation that needs fitted bounds.
-
 .. _scale-bounds:
 
 Read-only bounds
@@ -164,16 +158,6 @@ Read-only bounds
    .. rubric:: See also
 
    :ref:`scale-operations`, :ref:`scale-transform`.
-
-.. rubric:: State summary
-
-.. list-table::
-   :header-rows: 1
-
-   * - Result
-     - Precondition and error
-   * - Tuple ``(a, b)`` of finite Python floats with finite positive span.
-     - Requires fitted or explicitly supplied bounds. Raises ``RuntimeError`` if there are none. It has no numerical default and no setter.
 
 .. _scale-fit:
 
@@ -543,7 +527,8 @@ Export scale state
 
    .. rubric:: Returns
 
-   A JSON-compatible dictionary. See the schema summary below.
+   A JSON-compatible dictionary with exactly ``schema_version=1``,
+   ``kind="scalar_minmax"`` and ``bounds=[a, b]``.
 
    .. rubric:: Raises
 
@@ -561,16 +546,6 @@ Export scale state
    .. rubric:: See also
 
    :ref:`scale-operations`, :ref:`scale-transform`.
-
-.. rubric:: State summary
-
-.. list-table::
-   :header-rows: 1
-
-   * - Result
-     - Precondition and side effects
-   * - A JSON-compatible dictionary with exactly ``schema_version=1``, ``kind="scalar_minmax"`` and ``bounds=[a, b]``.
-     - Requires fitted bounds; otherwise raises ``RuntimeError``. It writes no files. The caller decides whether and where to serialize the dictionary.
 
 .. _scale-from-dict:
 
@@ -679,16 +654,12 @@ The analytically expected values for the example are listed below.
      - ``[[0, 128], [255, 255]]``
      - ``uint8``
 
-All arrays here have HW shape ``(2, 2)``. Raw retains
-``float64``; F0 preserves the out-of-range values as ``float32``.
-F1 clips them as ``float64``. P8 is ``uint8``, with the midpoint
-rounded to 128 because ``np.rint(127.5)`` rounds to the even integer.
-The diagnostics count one cell below zero and one above one, for a
-clipped fraction of ``0.5``. The inverse returns a ``float64``
-array with midpoint ``128 / 255`` and cannot restore values lost
-through saturation. Controlled quantization uses the same fixed bounds
-across splits. :ref:`image-conversion` also describes legacy colormapping,
-which scales for display per image.
+All arrays have HW shape ``(2, 2)``. P8 rounds the midpoint to 128 because
+``np.rint(127.5)`` rounds to the even integer, and the diagnostics count one
+cell below zero and one above one (clipped fraction ``0.5``). The inverse
+returns ``float64`` values with midpoint ``128 / 255`` and cannot recover
+saturated values. For display only, :ref:`image-conversion` also offers a
+colormap that scales each image separately.
 
 Load F0 and F1 without a divisor. For P8, use ``divisor=255`` only if
 the model expects unit-range floating-point pixels and the downstream

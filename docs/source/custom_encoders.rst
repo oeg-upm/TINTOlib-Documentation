@@ -12,6 +12,10 @@ feature on one pixel. The base class loads the data, applies ``transformer``,
 checks the columns, names the files, writes the problem CSV and saves or loads
 the model. :doc:`baseclasses` documents both classes.
 
+.. seealso::
+
+   Tutorial with a complete encoder: `Writing Your Own Tabular-to-Image Encoder with TINTOlib <https://www.manuelcastillo.eu/blog/2027/04/26-tintolib-custom-encoder/>`__.
+
 What every subclass implements
 ------------------------------
 

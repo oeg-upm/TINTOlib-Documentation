@@ -162,6 +162,10 @@ grid before ``zoom``. ``row_start``, ``row_end``, ``col_start`` and
 ``col_end`` delimit the same cell in the exported raster. The end is excluded,
 as in Python slices.
 
+.. seealso::
+
+   Tutorial: `Where Did Each Feature Go? Coordinates and Fitted State in TINTOlib <https://www.manuelcastillo.eu/blog/2027/03/23-tintolib-coordinates-fitted-state/>`__.
+
 .. code-block:: python
 
    coordinates = encoder.coordinates_
@@ -331,6 +335,10 @@ Feature ``a`` receives 0.6 and ``b`` receives -0.2. The 0.1 placed on an empty
 pixel belongs to no feature and stays in the residual. The features therefore
 collect 0.8 of the total absolute attribution of 0.9, about 89%. These values
 are invented for the example and do not come from a model.
+
+.. seealso::
+
+   Tutorial: `From Image Heatmaps to Feature Attributions with project_attributions <https://www.manuelcastillo.eu/blog/2027/03/24-tintolib-feature-attributions/>`__.
 
 .. list-table::
    :header-rows: 1

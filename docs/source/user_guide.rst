@@ -34,6 +34,10 @@ To update code written for an earlier version, see the
    drawn, or to relate a model's attributions to the original features. See
    :doc:`model_inspection`.
 
+.. seealso::
+
+   Tutorial on fitting without data leakage: `Fit on TRAIN, Transform Everything: Leakage-Free Synthetic Images with TINTOlib <https://www.manuelcastillo.eu/blog/2027/01/18-tintolib-train-only-fitting/>`__.
+
 .. _user-guide-examples:
 
 Practical examples by goal
@@ -83,202 +87,38 @@ Each row links to code that already exists in this manual, or to the section tha
 Cross-cutting API at a glance
 -----------------------------
 
-:doc:`encoder_members` lists every encoder property and method and shows which
-encoders support it.
-
-Encoder lifecycle
-~~~~~~~~~~~~~~~~~
-
-:py:class:`~TINTOlib.abstractImageMethod.AbstractImageMethod` defines
-the common lifecycle. :py:class:`~TINTOlib.mappingMethod.MappingMethod`
-adds feature-to-pixel assignment and coordinate export, and
-:py:class:`~TINTOlib.paramImageMethod.ParamImageMethod` extends it with
-parametric pixel assignment. These are shared base classes. Where a
-constructor supports a preprocessing transformer, the shared lifecycle
-fits it on features and applies its transform to later splits. Consult
-the constructor and :doc:`baseclasses` for the supported transformer
-contract, and the encoder page for method-specific behavior.
+The shared operations are grouped by task. :doc:`api` links every signature,
+and :doc:`encoder_members` shows which encoders support each member.
 
 .. list-table::
    :header-rows: 1
-   :widths: 24 18 20 23 15
+   :widths: 18 34 30 18
+   :class: api-page
 
-   * - Operation or symbol
-     - Purpose
-     - Main arguments
-     - Result or side effect
-     - Detailed reference
-   * - ``fit(data)``
-     - Learn encoder state on TRAIN.
-     - Numeric DataFrame or CSV path string.
-     - Returns ``None``; updates fitted state.
-     - :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit`
-   * - ``transform(data, folder)``
-     - Encode an individual split.
-     - Split data and its output directory.
-     - Returns ``None``; writes rasters and CSVs.
-     - :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.transform`
-   * - ``fit_transform(data, folder)``
-     - Fit and export TRAIN in one call.
-     - Training data and its output directory.
-     - Returns ``None``; updates fitted state and writes exports.
-     - :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.fit_transform`
-   * - ``saveHyperparameters(filename)``
-     - Persist configuration and available fitted state.
-     - Pickle path, default ``"objs.pkl"``.
-     - Returns ``None``; writes the pickle.
-     - :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.saveHyperparameters`
-   * - ``loadHyperparameters(filename)``
-     - Restore saved state.
-     - Trusted pickle path, default ``"objs.pkl"``.
-     - Returns ``None``; updates the instance.
-     - :py:meth:`~TINTOlib.abstractImageMethod.AbstractImageMethod.loadHyperparameters`
-
-Fitted state and spatial inspection
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-   :widths: 24 26 30 20
-
-   * - Operation or symbol
-     - Purpose
-     - Available in
-     - Detailed reference
-   * - ``fitted_state_``
-     - Read a snapshot of the learned state.
-     - All twelve encoders.
-     - :ref:`inspect-fitted-state`
-   * - ``intensity_bounds_``
-     - Read intensity bounds learned on TRAIN.
-     - All twelve encoders. The value is ``None`` except in IGTD and Clusters.
-     - :ref:`inspect-fitted-state`
-   * - ``coordinates_`` and layout queries
-     - Find the pixel of a feature, or the features of a pixel.
-     - TINTO, IGTD, REFINED, DeepInsight and Fotomics.
-     - :ref:`inspect-geometry`
-   * - ``get_feature_regions()``
-     - Find the rows, columns or cells of each feature.
-     - BIE, BarGraph, DistanceMatrix, Combination and SuperTML with equal font.
-     - :ref:`inspect-geometry`
-   * - ``entity_coordinates_``
-     - Find the cell of each learned center, component or factor.
-     - Clusters.
-     - :ref:`inspect-geometry`
-   * - ``get_image_mapping(...)``
-     - Relate raster values to features.
-     - TINTO, IGTD, REFINED, DeepInsight and Fotomics.
-     - :ref:`inspect-raster-mapping`
-   * - ``project_attributions(...)``
-     - Sum a signed attribution map per feature.
-     - The same five encoders. TINTO requires PCA, ``submatrix=True`` and no blur.
-     - :ref:`inspect-attribution`
-
-Native export, conversion and loading
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-   :widths: 20 22 24 20 14
-
-   * - Operation or symbol
-     - Purpose
-     - Main arguments
-     - Result or side effect
-     - Detailed reference
-   * - Native export
-     - Write the representation the encoder supports.
-     - Constructor options ``format``, ``zoom``, ``cmap``, ``png_clip`` and Clusters ``npy_dtype``, where exposed.
-     - Rasters and CSVs; dual output also writes a manifest.
-     - :ref:`native-export-parameters`
-   * - ``png_to_npy``
-     - Decode PNG or reconstruct from linear grayscale.
-     - PNG path, optional destination, normalization or bounds.
-     - ``Path`` to an NPY file.
-     - :ref:`io-png-to-npy`
-   * - ``npy_to_png``
-     - Write pixels, quantize with fixed bounds, or render for display.
-     - NPY path, layout and conversion mode.
-     - ``Path`` to a PNG file.
-     - :ref:`io-npy-to-png`
-   * - ``convert_images``
-     - Convert a directory of existing rasters.
-     - Source/destination roots, target format and converter options.
-     - Report dictionary; writes converted rasters and optional JSON.
-     - :ref:`io-convert-images`
-   * - ``save_raster``
-     - Write values already held in memory.
-     - Array, destination and optional representation.
-     - ``Path`` to PNG or NPY.
-     - :ref:`io-save-raster`
-   * - ``load_image``
-     - Read one raster with explicit preprocessing.
-     - Path, optional output axes, channels, division and padding.
-     - Contiguous ``numpy.ndarray``.
-     - :ref:`io-load-image`
-   * - ``load_images``
-     - Read and stack a batch in supplied order.
-     - Ordered paths, ``max_batch_bytes`` and loader options.
-     - ``numpy.ndarray`` with a leading observation axis.
+   * - Task
+     - Operations
+     - What to know
+     - Reference
+   * - Fit, encode and save
+     - ``fit``, ``transform``, ``fit_transform``, ``saveHyperparameters``, ``loadHyperparameters``
+     - Fit on TRAIN and encode each split into its own folder. Load only pickle files that you trust.
+     - :doc:`baseclasses`
+   * - Inspect the fitted encoder
+     - ``fitted_state_``, ``intensity_bounds_``, ``coordinates_``, ``get_feature_regions()``, ``entity_coordinates_``, ``get_image_mapping()``, ``project_attributions()``
+     - Read-only. Availability depends on the encoder.
+     - :doc:`model_inspection`
+   * - Export and convert
+     - The ``format`` parameter, ``png_to_npy``, ``npy_to_png``, ``convert_images``, ``save_raster``
+     - Native NPY keeps the values of the encoder. Converting a PNG recovers only its pixels.
+     - :ref:`native-image-export`, :ref:`image-conversion`
+   * - Load for a model
+     - ``load_image``, ``load_images``
+     - Layout, channels and divisor are explicit. No normalization is added.
      - :ref:`io-load-images`
-
-Fixed-bounds scaling
-~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-   :widths: 19 24 25 18 14
-
-   * - Operation or symbol
-     - Purpose
-     - Main arguments
-     - Result or side effect
-     - Detailed reference
-   * - ``RasterScale()``
-     - Create a scale.
-     - None.
-     - New unfitted instance.
-     - :ref:`scale-constructor`
-   * - ``fit``
-     - Learn global extrema from TRAIN arrays.
-     - Scalar rasters and HW or NHW layout.
-     - Same fitted instance.
-     - :ref:`scale-fit`
-   * - ``fit_files``
-     - Learn global extrema from TRAIN files.
-     - Nonempty iterable of scalar HW NPY paths.
-     - Same fitted instance.
-     - :ref:`scale-fit-files`
-   * - ``from_bounds``
-     - Supply bounds directly.
-     - Pair ``(a, b)``.
-     - New fitted instance.
-     - :ref:`scale-from-bounds`
-   * - ``bounds``
-     - Inspect frozen bounds.
-     - Read-only property.
-     - Tuple of two Python floats.
-     - :ref:`scale-bounds`
-   * - ``transform``
-     - Apply a scalar representation.
-     - Rasters, layout, representation, dtype and diagnostics option.
-     - Array or array/diagnostics pair.
-     - :ref:`scale-transform`
-   * - ``inverse_transform``
-     - Reconstruct the original raster scale approximately.
-     - Scaled values, layout, representation and dtype.
-     - Floating-point array.
-     - :ref:`scale-inverse-transform`
-   * - ``to_dict``
-     - Export fitted state.
-     - None.
-     - JSON-compatible dictionary; no file is written.
-     - :ref:`scale-to-dict`
-   * - ``from_dict``
-     - Restore fitted state.
-     - Validated state dictionary.
-     - New fitted instance.
-     - :ref:`scale-from-dict`
+   * - Scale with fixed bounds
+     - ``RasterScale``: ``fit``, ``fit_files``, ``from_bounds``, ``transform``, ``inverse_transform``, ``to_dict``, ``from_dict``
+     - Fit on TRAIN only and reuse the same instance on every other split.
+     - :ref:`raster-scaling`
 
 Choose the representation and workflow
 --------------------------------------
@@ -309,6 +149,7 @@ See :doc:`api` for the canonical signatures.
 Blog & Tutorials
 ----------------
 
+* `A Complete, Reproducible Tabular-to-Image Workflow with TINTOlib <https://www.manuelcastillo.eu/blog/2027/03/25-tintolib-complete-workflow/>`__. An experiment with TRAIN-only fitting, tabular baselines, several seeds and one TEST evaluation.
 * `What is TINTOlib and why should we transform tabular data into synthetic images? <https://www.manuelcastillo.eu/blog/2026/05/02-what-is-it-tintolib-synthetic-images/>`__. Motivation and basic encoding workflow.
 * `Improving Deep Learning by Exploiting Synthetic Images — Part II: From Synthetic Images to Hybrid Neural Networks <https://www.manuelcastillo.eu/blog/2026/06/04-from-synthetic-images-to-hybrid-neural-networks/>`__. How encoded images feed networks with a visual and a tabular branch.
 

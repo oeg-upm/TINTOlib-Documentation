@@ -118,6 +118,8 @@ Encoder families
 Blog & Tutorials
 ----------------
 
+* `Migrating to TINTOlib 1.4.3: New Defaults, Deprecated Parameters and Reproducible Images <https://www.manuelcastillo.eu/blog/2027/01/15-tintolib-1-4-3-migration/>`__. New defaults, exact replacements for deprecated parameters and the settings that reproduce 1.4.2 images.
+* `A Complete, Reproducible Tabular-to-Image Workflow with TINTOlib <https://www.manuelcastillo.eu/blog/2027/03/25-tintolib-complete-workflow/>`__. An experiment with TRAIN-only fitting, tabular baselines, several seeds and one TEST evaluation.
 * `Introduction to TINTOlib: Unlocking the Power of Vision Architectures for Tabular Data <https://www.manuelcastillo.eu/blog/2026/05/01-introduction-to-tintolib-tabular-to-image/>`__. Conceptual introduction to the library and to vision models for tabular data.
 * `What is TINTOlib and why should we transform tabular data into synthetic images? <https://www.manuelcastillo.eu/blog/2026/05/02-what-is-it-tintolib-synthetic-images/>`__. Motivation and basic encoding workflow.
 * `Improving Deep Learning by Exploiting Synthetic Images — Part I: Why Tabular Data Needs Spatial Representations <https://www.manuelcastillo.eu/blog/2026/06/03-improving-deep-learning-exploiting-synthetic-images-part-1/>`__. Reasons for giving tabular features a spatial arrangement.

@@ -191,6 +191,10 @@ With Matplotlib's per-image scaling, the same raster value can have a different
 color in two PNG files. ``png_clip`` draws every PNG on one scale and saturates
 the values outside it. The NPY raster is never clipped.
 
+.. seealso::
+
+   Tutorial: `Comparable PNG Images in TINTOlib: Fixed Scales with png_clip and clip_bars <https://www.manuelcastillo.eu/blog/2027/02/19-tintolib-png-fixed-scale/>`__.
+
 .. list-table::
    :header-rows: 1
 

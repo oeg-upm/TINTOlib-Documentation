@@ -407,6 +407,7 @@ With the deprecated ``train_m=True``, the combination ``blur=True, submatrix=Fal
 Blog & Tutorials
 ----------------
 
+* `When Two Features Share a Pixel: Feature Relocation in TINTOlib <https://www.manuelcastillo.eu/blog/2027/01/17-tintolib-feature-relocation/>`__. Pixel collisions in TINTO, DeepInsight and Fotomics, and the ``relocate`` options.
 * `TINTO vs REFINED vs IGTD: Comparing Tabular-to-Image Methods in TINTOlib <https://www.manuelcastillo.eu/blog/2026/06/27-tinto-vs-refined-vs-igtd-comparison/>`__. Compares how the three methods place features. It predates version 1.4.2 and its IGTD intensity scale.
 
 References

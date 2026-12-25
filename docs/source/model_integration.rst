@@ -24,6 +24,10 @@ Choose image_size for a CNN or a ViT
 ``zoom``. It is keyword-only, the shape is decided in ``fit`` and
 ``transform`` does not change it. A single integer raises ``TypeError``.
 
+.. seealso::
+
+   Tutorial: `Choosing the Image Size in TINTOlib: Fixed, Square and Compact Canvases <https://www.manuelcastillo.eu/blog/2027/01/16-tintolib-image-size/>`__.
+
 .. list-table::
    :header-rows: 1
    :widths: 38 27 35
@@ -86,24 +90,28 @@ Load a batch
 ------------
 
 After completing :doc:`quickstart`, use the checked TINTO arrays
-``x_train``, ``x_validation`` and their target vectors. The
-tutorial loads scalar NPY as NCHW ``float32`` without dividing by
-255. For a channels-last model, load with ``output_layout="HWC"``
-to obtain NHWC and keep the manifest order.
+``x_train``, ``x_validation`` and their target vectors. The tutorial loads
+scalar NPY as NCHW ``float32`` without dividing by 255. ``load_images``
+keeps the order of the paths and adds no normalization on its own.
 
-Use ``channels=3`` to explicitly replicate a single channel for models
-that require three. For opaque RGBA PNGs, request
-``drop_opaque_alpha=True`` before loading three-channel data. Use the
-same representation, axis order, dtype and preprocessing across model
-splits. ``load_images`` adds no normalization on its own. Set
-``divisor=255`` only for a pixel-scale raster when a unit-range float
-array is required, and apply that division only once across the loader and
-the model's input pipeline. Leave the divisor unset for already scaled
-floats. For native mapping NPY, choose a scalar preprocessing policy based
-on the encoder's raster values. If fitting :ref:`raster-scaling`, use
-TRAIN only and reuse the scale on later splits.
+* **Layout.** For a channels-last model, load with ``output_layout="HWC"``
+  to obtain NHWC.
+* **Channels.** ``channels=3`` replicates a single channel. For opaque RGBA
+  PNGs, request ``drop_opaque_alpha=True`` to load three channels.
+* **Scaling.** Set ``divisor=255`` only for a pixel-scale raster when the
+  model needs floats from 0 to 1, and divide only once in the whole
+  pipeline. Leave it unset for floats that are already scaled.
+* **Native NPY.** Choose the preprocessing from the values of the encoder.
+  If you fit :ref:`raster-scaling`, use TRAIN only and reuse the scale.
+* **Consistency.** Use the same representation, axis order, dtype and
+  preprocessing in every split.
+
 See :ref:`io-load-image`, :ref:`io-load-images` and :ref:`scale-transform`
-for the complete loading and scaling options.
+for all loading and scaling options.
+
+.. seealso::
+
+   Tutorial: `Loading Synthetic Images for Training: Layouts, Memory and Label Alignment <https://www.manuelcastillo.eu/blog/2027/02/22-tintolib-loading-images/>`__.
 
 Native float NPY and its visualization PNG can have different values and
 channel counts. For a comparison that holds decoded pixels fixed across
@@ -188,6 +196,10 @@ If an explanation method gives one signed value per raster cell,
 mapping encoders. The map must be aligned with the encoder grid. See
 :ref:`inspect-attribution` for an example and its limits.
 
+.. seealso::
+
+   Tutorial: `From Image Heatmaps to Feature Attributions with project_attributions <https://www.manuelcastillo.eu/blog/2027/03/24-tintolib-feature-attributions/>`__.
+
 .. _model-forward-demos:
 
 PyTorch forward demonstrations
@@ -269,6 +281,7 @@ forward demonstrations do not measure predictive performance.
 Blog & Tutorials
 ----------------
 
+* `A Complete, Reproducible Tabular-to-Image Workflow with TINTOlib <https://www.manuelcastillo.eu/blog/2027/03/25-tintolib-complete-workflow/>`__. An experiment with TRAIN-only fitting, tabular baselines, several seeds and one TEST evaluation.
 * `Introduction to TINTOlib: Unlocking the Power of Vision Architectures for Tabular Data <https://www.manuelcastillo.eu/blog/2026/05/01-introduction-to-tintolib-tabular-to-image/>`__. Conceptual introduction to the library and to vision models for tabular data.
 * `Improving Deep Learning by Exploiting Synthetic Images — Part I: Why Tabular Data Needs Spatial Representations <https://www.manuelcastillo.eu/blog/2026/06/03-improving-deep-learning-exploiting-synthetic-images-part-1/>`__. Reasons for giving tabular features a spatial arrangement.
 * `Improving Deep Learning by Exploiting Synthetic Images — Part II: From Synthetic Images to Hybrid Neural Networks <https://www.manuelcastillo.eu/blog/2026/06/04-from-synthetic-images-to-hybrid-neural-networks/>`__. How encoded images feed networks with a visual and a tabular branch.

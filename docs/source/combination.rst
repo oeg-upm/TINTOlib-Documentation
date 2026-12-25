@@ -116,6 +116,10 @@ The three channels are fixed. The options change the values they receive and the
 * ``clip_bars=True`` limits the green bars to their area. Use it when validation data can exceed the TRAIN range. The red and blue channels do not change.
 * ``zoom`` repeats each cell in the three channels. The side becomes ``F * zoom`` and the information stays the same.
 
+.. seealso::
+
+   Tutorial: `Comparable PNG Images in TINTOlib: Fixed Scales with png_clip and clip_bars <https://www.manuelcastillo.eu/blog/2027/02/19-tintolib-png-fixed-scale/>`__.
+
 .. _combination-members:
 
 Methods

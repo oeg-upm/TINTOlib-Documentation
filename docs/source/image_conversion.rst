@@ -7,6 +7,10 @@ Import the following functions from ``TINTOlib.utils.image_io``.
 They operate on encoded rasters. The native format support for each
 synthetic image encoder is listed under :ref:`native-image-export`.
 
+.. seealso::
+
+   Tutorial: `From PNG to NumPy and Back: What Each Conversion Keeps <https://www.manuelcastillo.eu/blog/2027/02/20-tintolib-png-npy-conversion/>`__.
+
 .. _io-choose-operation:
 
 Choose the right operation

@@ -42,6 +42,10 @@ produce collisions, and ``relocate`` moves features to free pixels. Since
 version 1.4.3 they apply ``"lsa"`` by default when it is admissible; see
 :ref:`relocation-default-1-4-3`.
 
+.. seealso::
+
+   Tutorial with worked examples: `When Two Features Share a Pixel: Feature Relocation in TINTOlib <https://www.manuelcastillo.eu/blog/2027/01/17-tintolib-feature-relocation/>`__.
+
 .. figure:: /_static/diagrams/feature-relocation.svg
    :alt: On the left, features A, B and C share a pixel and D has its own. On the right, A and D stay and B and C occupy free pixels. A table gives the cost of the same move under four metrics.
    :class: tinto-flow

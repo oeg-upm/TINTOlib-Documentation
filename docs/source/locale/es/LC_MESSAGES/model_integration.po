@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: TINTOlib 1.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 16:49+0100\n"
-"PO-Revision-Date: 2026-12-24 00:00+0100\n"
+"PO-Revision-Date: 2026-12-25 00:00+0100\n"
 "Last-Translator: TINTOlib Documentation\n"
 "Language: es\n"
 "Language-Team: Spanish\n"
@@ -39,18 +39,6 @@ msgstr ""
 #: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:19
 msgid "Load a batch"
 msgstr "Cargue un lote"
-
-#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:21
-msgid ""
-"After completing :doc:`quickstart`, use the checked TINTO arrays ``x_train``, "
-"``x_validation`` and their target vectors. The tutorial loads scalar NPY as NCHW "
-"``float32`` without dividing by 255. For a channels-last model, load with "
-"``output_layout=\"HWC\"`` to obtain NHWC and keep the manifest order."
-msgstr ""
-"Tras completar :doc:`quickstart`, use los arrays de TINTO comprobados ``x_train`` y "
-"``x_validation``, y sus vectores objetivo. El tutorial carga el NPY escalar como NCHW"
-" ``float32`` sin dividir por 255. Para un modelo con canales al final, cargue con "
-"``output_layout=\"HWC\"`` para obtener NHWC y mantenga el orden del manifiesto."
 
 #: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:41
 msgid ""
@@ -329,34 +317,6 @@ msgstr ""
 "anterior de IGTD, dependiente del lote, que la versión 1.4.2 sustituye por límites "
 "aprendidos en TRAIN."
 
-#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:27
-msgid ""
-"Use ``channels=3`` to explicitly replicate a single channel for models that require "
-"three. For opaque RGBA PNGs, request ``drop_opaque_alpha=True`` before loading three-"
-"channel data. Use the same representation, axis order, dtype and preprocessing across"
-" model splits. ``load_images`` adds no normalization on its own. Set ``divisor=255`` "
-"only for a pixel-scale raster when a unit-range float array is required, and apply "
-"that division only once across the loader and the model's input pipeline. Leave the "
-"divisor unset for already scaled floats. For native mapping NPY, choose a scalar "
-"preprocessing policy based on the encoder's raster values. If fitting :ref:`raster-"
-"scaling`, use TRAIN only and reuse the scale on later splits. See :ref:`io-load-"
-"image`, :ref:`io-load-images` and :ref:`scale-transform` for the complete loading and"
-" scaling options."
-msgstr ""
-"Use ``channels=3`` para replicar explícitamente un único canal si el modelo requiere "
-"tres. Para PNG RGBA opacos, solicite ``drop_opaque_alpha=True`` antes de cargar los "
-"tres canales. Utilice la misma representación, orden de ejes, tipo de dato y "
-"preprocesamiento en todas las particiones del modelo. ``load_images`` no añade "
-"normalización por sí solo. Defina ``divisor=255`` únicamente para un ráster en escala"
-" de píxeles cuando necesite un array de coma flotante en el intervalo unitario. "
-"Aplique esa división una sola vez entre el cargador y el procesamiento de entrada del"
-" modelo. Deje el divisor sin definir para valores de coma flotante ya escalados. En "
-"los NPY nativos de codificadores de asignación, elija el preprocesamiento escalar "
-"según los valores del ráster del codificador. Si ajusta :ref:`raster-scaling`, use "
-"sólo TRAIN y reutilice la escala en las particiones posteriores. Consulte :ref:`io-"
-"load-image`, :ref:`io-load-images` y :ref:`scale-transform` para conocer todas las "
-"opciones de carga y escalado."
-
 #: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:21
 msgid "Choose image_size for a CNN or a ViT"
 msgstr "Elegir image_size para una CNN o un ViT"
@@ -503,3 +463,104 @@ msgstr ""
 "FeatureWrap, ``fit`` produce ``ValueError`` en caso contrario, como hace el modo de "
 "fuente igual de SuperTML con sus celdas. En TINTO, DeepInsight y Fotomics, sólo un "
 "``relocate`` explícito exige un píxel por variable."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:29
+msgid ""
+"Tutorial: `Choosing the Image Size in TINTOlib: Fixed, Square and Compact Canvases "
+"<https://www.manuelcastillo.eu/blog/2027/01/16-tintolib-image-size/>`__."
+msgstr ""
+"Tutorial: `Choosing the Image Size in TINTOlib: Fixed, Square and Compact Canvases "
+"<https://www.manuelcastillo.eu/blog/2027/01/16-tintolib-image-size/>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:92
+msgid ""
+"After completing :doc:`quickstart`, use the checked TINTO arrays ``x_train``, "
+"``x_validation`` and their target vectors. The tutorial loads scalar NPY as NCHW "
+"``float32`` without dividing by 255. ``load_images`` keeps the order of the paths and "
+"adds no normalization on its own."
+msgstr ""
+"Después de completar :doc:`quickstart`, use los arrays de TINTO comprobados "
+"``x_train``, ``x_validation`` y sus vectores objetivo. El tutorial carga NPY escalares "
+"como NCHW ``float32`` sin dividir entre 255. ``load_images`` conserva el orden de las "
+"rutas y no añade ninguna normalización por sí misma."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:97
+msgid ""
+"**Layout.** For a channels-last model, load with ``output_layout=\"HWC\"`` to obtain "
+"NHWC."
+msgstr ""
+"**Disposición.** Para un modelo con canales al final, cargue con "
+"``output_layout=\"HWC\"`` para obtener NHWC."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:99
+msgid ""
+"**Channels.** ``channels=3`` replicates a single channel. For opaque RGBA PNGs, request"
+" ``drop_opaque_alpha=True`` to load three channels."
+msgstr ""
+"**Canales.** ``channels=3`` replica un único canal. Para PNG RGBA opacos, pida "
+"``drop_opaque_alpha=True`` para cargar tres canales."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:101
+msgid ""
+"**Scaling.** Set ``divisor=255`` only for a pixel-scale raster when the model needs "
+"floats from 0 to 1, and divide only once in the whole pipeline. Leave it unset for "
+"floats that are already scaled."
+msgstr ""
+"**Escalado.** Use ``divisor=255`` solo con un ráster en escala de píxeles cuando el "
+"modelo necesite valores flotantes de 0 a 1, y divida una sola vez en todo el flujo. No "
+"lo indique para valores flotantes ya escalados."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:104
+msgid ""
+"**Native NPY.** Choose the preprocessing from the values of the encoder. If you fit "
+":ref:`raster-scaling`, use TRAIN only and reuse the scale."
+msgstr ""
+"**NPY nativo.** Elija el preprocesamiento según los valores del codificador. Si ajusta "
+":ref:`raster-scaling`, use solo TRAIN y reutilice la escala."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:106
+msgid ""
+"**Consistency.** Use the same representation, axis order, dtype and preprocessing in "
+"every split."
+msgstr ""
+"**Coherencia.** Use la misma representación, orden de ejes, dtype y preprocesamiento en"
+" todas las particiones."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:109
+msgid ""
+"See :ref:`io-load-image`, :ref:`io-load-images` and :ref:`scale-transform` for all "
+"loading and scaling options."
+msgstr ""
+"Consulte :ref:`io-load-image`, :ref:`io-load-images` y :ref:`scale-transform` para ver "
+"todas las opciones de carga y escalado."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:114
+msgid ""
+"Tutorial: `Loading Synthetic Images for Training: Layouts, Memory and Label Alignment "
+"<https://www.manuelcastillo.eu/blog/2027/02/22-tintolib-loading-images/>`__."
+msgstr ""
+"Tutorial: `Loading Synthetic Images for Training: Layouts, Memory and Label Alignment "
+"<https://www.manuelcastillo.eu/blog/2027/02/22-tintolib-loading-images/>`__."
+
+#. Identical by design: Name, identifier, or original source text
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:201
+msgid ""
+"Tutorial: `From Image Heatmaps to Feature Attributions with project_attributions "
+"<https://www.manuelcastillo.eu/blog/2027/03/24-tintolib-feature-attributions/>`__."
+msgstr ""
+"Tutorial: `From Image Heatmaps to Feature Attributions with project_attributions "
+"<https://www.manuelcastillo.eu/blog/2027/03/24-tintolib-feature-attributions/>`__."
+
+#: ../../../../TINTOlib-Documentation/docs/source/model_integration.rst:284
+msgid ""
+"`A Complete, Reproducible Tabular-to-Image Workflow with TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2027/03/25-tintolib-complete-workflow/>`__. An "
+"experiment with TRAIN-only fitting, tabular baselines, several seeds and one TEST "
+"evaluation."
+msgstr ""
+"`A Complete, Reproducible Tabular-to-Image Workflow with TINTOlib "
+"<https://www.manuelcastillo.eu/blog/2027/03/25-tintolib-complete-workflow/>`__. Un "
+"experimento con ajuste solo con TRAIN, modelos tabulares de referencia, varias semillas"
+" y una sola evaluación en TEST."
