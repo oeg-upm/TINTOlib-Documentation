@@ -52,15 +52,6 @@ article :is(code, .sig-inline) {
     font-size: calc(0.95em + 0.05 * var(--tinto-type-step));
 }
 
-/* Inline code in running text keeps its size although the text around it is smaller. */
-article :is(p, li, dd, dt) :is(code, .sig-inline) {
-    font-size: calc(0.95em + 0.05 * var(--tinto-type-step) + 0.95 * var(--tinto-text-trim));
-}
-
-article .admonition :is(code, .sig-inline) {
-    font-size: calc(0.95em + 0.05 * var(--tinto-type-step));
-}
-
 article :is(.tinto-grid, .institution-grid, .tinto-link-bar) {
     font-size: calc(0.9167rem + var(--tinto-type-step));
 }
@@ -125,6 +116,17 @@ img.tinto-flow,
     max-width: 100%;
     height: auto;
     margin-inline: auto;
+}
+
+/* Diagrams are drawn with large lettering: shown narrower so that it matches the running text. */
+article img.tinto-flow,
+article .tinto-flow img {
+    max-width: min(100%, 32rem);
+}
+
+article img.tinto-flow[src*="encoding-workflow"],
+article .tinto-flow img[src*="encoding-workflow"] {
+    max-width: min(100%, 42rem);
 }
 
 /* Resource links on the landing page. A plain list of links that wraps on narrow screens. */
@@ -274,7 +276,7 @@ img.encoder-illustration,
 img.architecture-illustration,
 .architecture-illustration img {
     display: block;
-    max-width: min(100%, 45rem);
+    max-width: min(100%, 40rem);
     height: auto;
     margin-inline: auto;
     box-sizing: border-box;
