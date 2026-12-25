@@ -44,6 +44,11 @@ are updating from 1.4.2, read :doc:`migration_1_4_3`.
    vector from the tabular data. A CNN or ViT can also be used on its
    own. See :ref:`model-integration`.
 
+.. raw:: html
+
+   <div id="tintolib-stats" aria-live="polite"></div>
+   <script src="_static/tintolib-stats.js" defer></script>
+
 .. _contents:
 
 Explore the manual
